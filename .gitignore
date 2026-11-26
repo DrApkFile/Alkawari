@@ -3,3 +3,4 @@ cache/
 .env
 node_modules/
 *.recovery.lock
+*.recovery.lock
