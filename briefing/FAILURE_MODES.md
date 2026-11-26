@@ -39,6 +39,7 @@ Decided before writing the code that calls each dependency.
 |---|---|---|---|---|
 | Read fails | Yes | Show `—` and "could not read"; never a cached or guessed value presented as current | app | component test |
 | Tx broadcast unknown | Wallet returns no receipt within timeout | State `UNKNOWN`: show the tx hash and "check explorer"; **no resubmit button** for createRule until the hash resolves | app state machine | test |
+| Log range limits | **Seen 2026-11-26:** public Base Sepolia RPC caps `eth_getLogs` at 200 blocks (= 40 s at 200 ms blocks); Lasna rejects very wide ranges ("block range too wide") | Evidence script and app read logs in chunks (≤ 200 blocks on Base Sepolia) starting from a known block (deploy block in `addresses.json`); never "from 0" | `scripts/evidence-loops.ts`, app | test with a fake RPC that rejects > 200 |
 | Wrong network | User on another chain | Wallet switch request; refuse to build a tx for a chain not in `addresses.json` | app | test |
 
 ## Secrets

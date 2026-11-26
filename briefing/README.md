@@ -27,6 +27,13 @@ Repo root: `CLAUDE.md`, `DECISIONS.md`, `CLAIMS.md`, `THREAT_MODEL.md`, `ROADMAP
 ## Phases skipped
 None skipped. Phase 8–10 (build, records, pre-submit audit) happen during the build.
 
+## Spike status (2026-11-27)
+Confirmed live: S1 full loop, S3 subscribe inside `react()` (78,616 gas), S4 CRON
+emitter + topic, S5 refuse-vs-revert billing, S7 unsubscribe. Partial: S6 (≈0.013
+lREACT per reaction; ≈0.0000006 ETH per callback on Base Sepolia). Details and tx
+hashes in `REALITY_SPIKES.md`.
+
 ## Not verified yet (do not rely on until spiked)
-Deadline time (Q1), dynamic subscription from `react()` (S3), Unichain Sepolia
-proxy address (S2), Groq strict mode for our schema (S8), mainnet costs (S11).
+Deadline time (Q1), Unichain Sepolia proxy address (S2, needs Unichain ETH), Groq
+strict mode for our schema (S8), OpenRouter challenger (S9), Reactive MCP (S10),
+mainnet costs (S11).
