@@ -15,6 +15,14 @@
     "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
     "deployBlock": 64356963
   },
+  "1301": {
+    "name": "Unichain Sepolia",
+    "engine": null,
+    "executor": null,
+    "usdc": null,
+    "callbackProxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+    "deployBlock": null
+  },
   "retired": [
     {
       "label": "first deployment",

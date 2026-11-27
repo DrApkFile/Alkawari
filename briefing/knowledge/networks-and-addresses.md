@@ -57,10 +57,15 @@ anything above is lost):
 
 ## Docs drift already seen
 - An older entrant's README (Proven, Mar 2026) and FlowPilot list Unichain Sepolia's
-  proxy as `0x9299472A6399Fd1027ebF067571Eb3e3D7837FC4`. The docs today say
-  `0x775c9B990ADe401060B78D0e98684eEf8d2466C1`. **Conflict on record.** Settle with
-  REALITY_SPIKES S2 (which address actually delivers a callback today) and pin the
-  winner.
+  proxy as `0x9299472A6399Fd1027ebF067571Eb3e3D7837FC4`. The docs list
+  `0x775c9B990ADe401060B78D0e98684eEf8d2466C1`. **Resolved 2026-11-27 (REALITY_SPIKES S2,
+  read-only evidence):** `0x775c…66C1` is a 218-byte proxy whose implementation
+  `0xd00a7f9034337d900e68b20c0da45c3a4f1bf784` has code keccak
+  `0x58346a43df5dfbbb297192e5cebf1617cdef9eade8463ae8896d481819649858`, the same code as
+  Base Sepolia's proxy implementation `0x49e4ac6954e39c006b0a31955a26a9655c7ce059`, which
+  delivered our live callbacks. `0x9299…7FC4` is a 6,312-byte standalone contract, the
+  pre-Omni proxy. **Never use it**; the deploy script refuses it. A live callback on
+  Unichain Sepolia is still to come (second executor).
 - Several proxies share addresses across chains (Base Sepolia = Robinhood mainnet;
   Unichain mainnet = HyperEVM). Not an error by itself; confirm bytecode exists on
   the chain you deploy to.
@@ -70,6 +75,11 @@ Base Sepolia produces 200 ms blocks since its Denim upgrade. Use timestamps, nev
 block counts, for any timer, cooldown, daily cap window or deadline.
 
 ## Token addresses
+| Chain | Token | Address | Decimals | Checked on chain |
+|---|---|---|---|---|
+| Base Sepolia 84532 | Circle USDC | `0x036CbD53842c5426634e7929541eC2318f3dCF7e` | 6 | yes: read by `deployExecutor` before the second deployment, and live transfers in leash run 1 |
+| Unichain Sepolia 1301 | Circle USDC | `0x31d0220469e10c4E71834a79b1f276d740d3768F` | 6 (given, not read yet) | **no**: read `decimals()` on Unichain Sepolia before marking it checked |
+
 Do not let the model supply any address. Pin a per-chain token list
 (`app/src/tokens/<chainId>.ts`) with symbol, address, decimals, each verified by
 reading `symbol()`/`decimals()` on-chain in a spike. For testnets we deploy our own
