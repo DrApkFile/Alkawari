@@ -14,5 +14,19 @@
     "usdc": null,
     "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
     "deployBlock": null
-  }
+  },
+  "retired": [
+    {
+      "label": "first deployment",
+      "retiredOn": "2026-11-27",
+      "supersededBy": "D13",
+      "reason": "callback gas limit 300,000 starved real USDC transferFrom",
+      "5318007": {
+        "engine": "0x7A34bC2F99B460D7929420Fa9f47a02ce0B43106"
+      },
+      "84532": {
+        "executor": "0xCea53cb962758B1212810b9DBB78b4f4c7EE0584"
+      }
+    }
+  ]
 }
