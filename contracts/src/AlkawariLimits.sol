@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.29;
+
+enum Environment {
+    Testnet,
+    Mainnet
+}
+
+struct LimitValues {
+    uint256 productMaxPerDayWholeTokens;
+    uint256 minScheduleSeconds;
+    uint256 maxRulesPerSubscription;
+    uint256 maxScheduleRules;
+}
+
+library AlkawariLimits {
+    uint256 internal constant TESTNET_DEFAULT_PER_RUN = 100;
+    uint256 internal constant TESTNET_DEFAULT_PER_DAY = 200;
+    uint256 internal constant TESTNET_PRODUCT_MAX_PER_DAY = 1000;
+    uint256 internal constant TESTNET_DEFAULT_EXPIRY_DAYS = 30;
+    uint256 internal constant TESTNET_MIN_SCHEDULE_SECONDS = 120;
+    uint256 internal constant TESTNET_MAX_RULES_PER_SUBSCRIPTION = 8;
+    uint256 internal constant TESTNET_MAX_SCHEDULE_RULES = 16;
+
+    uint256 internal constant MAINNET_DEFAULT_PER_RUN = 5;
+    uint256 internal constant MAINNET_DEFAULT_PER_DAY = 10;
+    uint256 internal constant MAINNET_PRODUCT_MAX_PER_DAY = 25;
+    uint256 internal constant MAINNET_DEFAULT_EXPIRY_DAYS = 14;
+    uint256 internal constant MAINNET_MIN_SCHEDULE_SECONDS = 3600;
+    uint256 internal constant MAINNET_MAX_RULES_PER_SUBSCRIPTION = 8;
+    uint256 internal constant MAINNET_MAX_SCHEDULE_RULES = 16;
+
+    uint64 internal constant CALLBACK_GAS_LIMIT = 300_000;
+    uint256 internal constant BPS_DENOMINATOR = 10_000;
+
+    function forEnvironment(Environment env_) internal pure returns (LimitValues memory) {
+        if (env_ == Environment.Mainnet) {
+            return LimitValues({
+                productMaxPerDayWholeTokens: MAINNET_PRODUCT_MAX_PER_DAY,
+                minScheduleSeconds: MAINNET_MIN_SCHEDULE_SECONDS,
+                maxRulesPerSubscription: MAINNET_MAX_RULES_PER_SUBSCRIPTION,
+                maxScheduleRules: MAINNET_MAX_SCHEDULE_RULES
+            });
+        }
+        return LimitValues({
+            productMaxPerDayWholeTokens: TESTNET_PRODUCT_MAX_PER_DAY,
+            minScheduleSeconds: TESTNET_MIN_SCHEDULE_SECONDS,
+            maxRulesPerSubscription: TESTNET_MAX_RULES_PER_SUBSCRIPTION,
+            maxScheduleRules: TESTNET_MAX_SCHEDULE_RULES
+        });
+    }
+}

@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.29;
+
+import { ISystemContract } from "@reactive/src/interfaces/ISystemContract.sol";
+import { AlkawariLimits, Environment } from "./AlkawariLimits.sol";
+import { IAlkawariCallback } from "./IAlkawari.sol";
+import { EngineRegistry } from "./EngineRegistry.sol";
+import { EngineRuleSet } from "./EngineRuleSet.sol";
+
+contract AlkawariEngine is EngineRuleSet {
+    /// @notice A callback to an executor was requested for this rule and trigger.
+    event TriggerForwarded(
+        uint256 indexed chainId, address indexed executor, uint256 indexed ruleId, bytes32 triggerKey, uint256 observedAmount
+    );
+
+    uint256 internal constant TRANSFER_DATA_LENGTH = 32;
+    uint256 internal constant TRANSFER_OP_CODE = 3;
+    uint256 internal constant RULE_CREATED_OP_CODE = 3;
+    uint256 internal constant RULE_CANCELLED_OP_CODE = 2;
+
+    constructor(Environment env_) payable EngineRegistry(env_) {}
+
+    /// @notice Pay outstanding Reactive debt from this contract's balance.
+    function coverDebt() external {
+        _coverDebt();
+    }
+
+    /// @notice Entry point for subscribed logs; returns without reverting on anything it does not recognise.
+    function react(LogRecord calldata log_) external onlySystem {
+        if (log_.contractAddress == CRON_EMITTER) {
+            _onCron(log_);
+        } else if (isExecutor[log_.chainId][log_.contractAddress]) {
+            _onExecutorLog(log_);
+        } else {
+            _onTransfer(log_);
+        }
+    }
+
+    function _onExecutorLog(LogRecord calldata log_) private {
+        if (
+            log_.topic0 == RULE_CREATED_TOPIC0 && log_.opCode == RULE_CREATED_OP_CODE
+                && log_.data.length == RULE_CREATED_DATA_LENGTH
+        ) {
+            _register(log_.chainId, log_.contractAddress, log_.topic1, abi.decode(log_.data, (RuleCreatedData)));
+        } else if (log_.topic0 == RULE_CANCELLED_TOPIC0 && log_.opCode == RULE_CANCELLED_OP_CODE) {
+            _unregister(log_.chainId, log_.contractAddress, log_.topic1);
+        }
+    }
+
+    function _onTransfer(LogRecord calldata log_) private {
+        if (log_.topic0 != TRANSFER_TOPIC0 || log_.opCode != TRANSFER_OP_CODE) return;
+        if (log_.data.length != TRANSFER_DATA_LENGTH) return;
+        RuleRef[] storage refs = _subscriptions[subscriptionKeyFor(log_.chainId, log_.contractAddress, log_.topic2)].refs;
+        uint256 size = refs.length;
+        if (size == 0) return;
+        uint256 observed = abi.decode(log_.data, (uint256));
+        if (observed == 0) return;
+        bytes32 triggerKey = keccak256(abi.encode(log_.chainId, log_.txHash, log_.logIndex));
+        for (uint256 i; i < size; ++i) {
+            RuleRef storage ref = refs[i];
+            if (observed >= ref.minAmount) _forward(ref.chainId, ref.executor, ref.ruleId, observed, triggerKey);
+        }
+    }
+
+    function _onCron(LogRecord calldata log_) private {
+        if (log_.chainId != block.chainid || log_.topic0 != cronTopic0) return;
+        uint256 size = _schedules.length;
+        for (uint256 i; i < size; ++i) {
+            ScheduleRef storage schedule = _schedules[i];
+            uint256 scheduledRunAt = schedule.nextRunAt;
+            if (block.timestamp < scheduledRunAt) continue;
+            schedule.nextRunAt = uint64(block.timestamp + schedule.everySeconds);
+            bytes32 triggerKey = keccak256(abi.encode("cron", schedule.ruleId, scheduledRunAt));
+            _forward(schedule.chainId, schedule.executor, schedule.ruleId, 0, triggerKey);
+        }
+    }
+
+    function _forward(uint256 chainId_, address executor_, uint256 ruleId_, uint256 observed_, bytes32 triggerKey_)
+        private
+    {
+        SYSTEM.requestCallbackV_1_0(
+            ISystemContract.CallbackConfiguration_V_1_0({
+                chainId: chainId_,
+                recipient: executor_,
+                gasLimit: AlkawariLimits.CALLBACK_GAS_LIMIT,
+                payload: abi.encodeCall(IAlkawariCallback.onTrigger, (address(0), ruleId_, observed_, triggerKey_))
+            })
+        );
+        emit TriggerForwarded(chainId_, executor_, ruleId_, triggerKey_, observed_);
+    }
+}

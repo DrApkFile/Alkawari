@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.29;
+
+import { console2 } from "forge-std/console2.sol";
+import { IReactive } from "@reactive/src/interfaces/IReactive.sol";
+import { AlkawariFixture } from "./AlkawariFixture.sol";
+
+contract EngineGasTest is AlkawariFixture {
+    uint256 internal constant REACT_GAS_CEILING = 900_000;
+    uint256 internal constant MAX_RULES_PER_SUBSCRIPTION = 8;
+    uint256 internal constant MAX_SCHEDULE_RULES = 16;
+    uint64 internal constant EVERY = 600;
+
+    function test_keepsReactGasUnder900kAtMaxRulesPerSubscriptionAndMaxScheduleRules() public {
+        for (uint256 i; i < MAX_RULES_PER_SUBSCRIPTION; ++i) {
+            _createAndRegister(_fixedRule(ONE_USDC));
+        }
+        for (uint256 i; i < MAX_SCHEDULE_RULES; ++i) {
+            _createAndRegister(_scheduleRule(EVERY, ONE_USDC));
+        }
+        IReactive.LogRecord memory transfer = _transferLog(BASE_SEPOLIA, triggerTokenOnBase, owner, 50 * ONE_USDC, 1);
+        uint256 fanOutGas = _measuredReact(transfer);
+        vm.warp(block.timestamp + EVERY);
+        uint256 cronGas = _measuredReact(_cronLog());
+        console2.log("react gas, transfer fan-out to 8 rules:", fanOutGas);
+        console2.log("react gas, cron tick with 16 due rules:", cronGas);
+        assertLt(fanOutGas, REACT_GAS_CEILING);
+        assertLt(cronGas, REACT_GAS_CEILING);
+    }
+
+    function test_keepsRegistrationAndCancellationReactGasUnder900k() public {
+        vm.recordLogs();
+        uint256 ruleId = _create(_fixedRule(ONE_USDC));
+        uint256 registerGas = _measuredReact(_toRecord(vm.getRecordedLogs()[0]));
+        vm.recordLogs();
+        vm.prank(owner);
+        executor.cancelRule(ruleId);
+        uint256 cancelGas = _measuredReact(_toRecord(vm.getRecordedLogs()[0]));
+        console2.log("react gas, first RuleCreated (subscribes):", registerGas);
+        console2.log("react gas, last RuleCancelled (unsubscribes):", cancelGas);
+        assertLt(registerGas, REACT_GAS_CEILING);
+        assertLt(cancelGas, REACT_GAS_CEILING);
+    }
+
+    function _measuredReact(IReactive.LogRecord memory log_) private returns (uint256 used_) {
+        vm.cool(address(engine));
+        vm.cool(SYSTEM_ADDRESS);
+        vm.prank(SYSTEM_ADDRESS);
+        uint256 before = gasleft();
+        engine.react(log_);
+        used_ = before - gasleft();
+    }
+}
