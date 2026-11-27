@@ -6,7 +6,7 @@ import { IReactive } from "@reactive/src/interfaces/IReactive.sol";
 import { IPayable } from "@reactive/src/interfaces/IPayable.sol";
 import { AlkawariEngine } from "../src/AlkawariEngine.sol";
 import { AlkawariExecutor } from "../src/AlkawariExecutor.sol";
-import { Environment } from "../src/AlkawariLimits.sol";
+import { AlkawariLimits, Environment } from "../src/AlkawariLimits.sol";
 import { RuleInput, TriggerTokenConfig } from "../src/AlkawariTypes.sol";
 import { MockSystemContract } from "./mocks/MockSystemContract.sol";
 import { MockCallbackProxy } from "./mocks/MockCallbackProxy.sol";
@@ -98,7 +98,7 @@ abstract contract AlkawariFixture is ReactiveLogs, RuleInputs {
 
     function _deliver(uint256 ruleId_, uint256 observed_, bytes32 triggerKey_) internal {
         bytes memory payload = abi.encodeCall(executor.onTrigger, (address(0), ruleId_, observed_, triggerKey_));
-        assertTrue(proxy.deliver(address(executor), address(engine), 300_000, payload), "callback reverted");
+        assertTrue(proxy.deliver(address(executor), address(engine), AlkawariLimits.CALLBACK_GAS_LIMIT, payload), "callback reverted");
     }
 
     function _react(IReactive.LogRecord memory log_) internal {

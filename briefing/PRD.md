@@ -87,7 +87,7 @@ event TriggerForwarded(uint256 indexed chainId, address indexed executor, uint25
 `onTrigger(address reactive_, uint256 ruleId, uint256 observedAmount, bytes32 triggerKey)`
 - `triggerKey = keccak256(abi.encode(log.chainId, log.txHash, log.logIndex))` for
   events; `keccak256(abi.encode("cron", ruleId, scheduledRunAt))` for schedules.
-- Gas limit per callback: `CALLBACK_GAS_LIMIT = 300_000` (≥ 100k minimum; tune from S6).
+- Gas limit per callback: `CALLBACK_GAS_LIMIT = 1_000_000` (≥ 100k minimum). Raised from 300,000 by D13: the proxy forwarded only ~122k of a 300k limit and real USDC `transferFrom` ran out of gas.
 
 ## 4. Architecture and owners
 ```
@@ -137,7 +137,7 @@ Named constants (one file each side: `contracts/src/AlkawariLimits.sol`, `packag
 | ENGINE_SCHEDULE_RULES (= per-executor × MAX_EXECUTORS) | 16 | 16 |
 | MAX_SCHEDULE_RULES_PER_OWNER (per executor) | 2 | 2 |
 | MAX_SCHEDULE_EXPIRY_DAYS | 7 | 14 |
-| CALLBACK_GAS_LIMIT | 300000 | 300000 |
+| CALLBACK_GAS_LIMIT | 1000000 | 1000000 |
 | MAX_EXPIRED_DROPS_PER_REACT | 4 | 4 |
 
 ## 6. Core engines as ordered steps (first failure returns)

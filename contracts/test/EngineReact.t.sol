@@ -103,7 +103,7 @@ contract EngineReactTest is AlkawariFixture {
         assertEq(requests.length, 1);
         assertEq(requests[0].chainId, block.chainid);
         assertEq(requests[0].recipient, address(executor));
-        assertEq(requests[0].gasLimit, 300_000);
+        assertEq(requests[0].gasLimit, 1_000_000);
         (address reactive, uint256 id, uint256 observed, bytes32 key) = _decodePayload(requests[0].payload);
         assertEq(reactive, address(0));
         assertEq(id, ruleId);

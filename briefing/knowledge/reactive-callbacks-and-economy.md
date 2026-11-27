@@ -54,12 +54,20 @@ contract Executor is AbstractCallback {
   So an executor that reverts on a cap breach still pays. Budget for it and prefer
   "record refusal and return" over revert for expected refusals (see PRD §6).
 - Callback to an address with no code is rejected before any charge.
+- Measured cost per callback on Base Sepolia: about **0.0000006–0.0000014 ETH**
+  (S5 samples: 580,872,600,000 wei ≈ 0.00000058 ETH and 589,109,400,000 wei ≈
+  0.00000059 ETH; the upper end is from later live runs, reported 2026-11-27).
+  An earlier session note said 0.00058 ETH. That was a wei→ETH conversion error, 1000× too high.
 
 ## Gas limits
 - Reactive transactions: max 900,000 gas.
 - Callbacks: minimum 100,000 gas limit; lower requests are ignored. No documented max.
 - The proxy reserves `_extraGas + _maxChargeGas` before calling; too little left ⇒
   `InsufficientGas`.
+- **Observed (D13, Base Sepolia, tx `0x330d32be…dda4`):** the reserve comes out of the
+  requested limit, it isn't added on top. With `gasLimit` 300,000 the callee got ~122k.
+  Size the limit for callee work + reserve. Real USDC `onTrigger` to a fresh recipient
+  used 149,004 gas on a fork.
 
 ## Design consequences for us
 1. Expected refusals (cap reached, rule paused, replay) are **recorded as events and
