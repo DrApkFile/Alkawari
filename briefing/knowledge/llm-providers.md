@@ -22,6 +22,30 @@ threads, OpenRouter limits docs and secondary comparisons (Sept–Nov 2026). The
   everywhere, enums for every closed set. Some JSON-schema features are rejected by
   Groq; test the exact schema in S8.
 
+### Checked 2026-11-27 against the docs and the live API
+Sources read: https://console.groq.com/docs/structured-outputs ,
+https://console.groq.com/docs/model/openai/gpt-oss-120b ,
+https://console.groq.com/docs/rate-limits ,
+https://console.groq.com/docs/api-reference#chat-create (the pages show no date).
+- The docs list `openai/gpt-oss-120b` under "support `strict: true`, which uses
+  constrained decoding". Strict mode requires every property in `required` and
+  `additionalProperties: false` on every object. Streaming and tool use can't be
+  combined with structured outputs.
+- **Live: the top-level schema must be `type: "object"`.** A root `anyOf` returned
+  400 "schema must have type 'object' and not have 'oneOf'/'anyOf'/'enum'/'not' at
+  the top level". `anyOf` nested under a property works. So our schema is
+  `{ answer: plan | refusal }` (DECISIONS D22).
+- **Live: strict mode worked.** 15 of 15 calls with the envelope schema returned
+  schema-valid JSON with `finish_reason: stop`, at `temperature: 0`,
+  `reasoning_effort: "low"` and `include_reasoning: false`. Each request was about
+  1,367–1,453 prompt + 61–229 completion tokens (about 1.4–1.7K in total, under the
+  2.5K budgeted above), with latency of 0.9–6.2 s. No 429 was seen.
+- On a 429 the response carries `retry-after` (seconds). `x-ratelimit-reset-tokens`
+  and `x-ratelimit-reset-requests` use a duration format such as `7.66s`.
+- `reasoning_effort` for gpt-oss accepts `low | medium | high` (default medium).
+  `include_reasoning: false` leaves the reasoning out of the response.
+- The `usage` fields are `prompt_tokens`, `completion_tokens`, `total_tokens`.
+
 ## OpenRouter: challenger
 - Models whose ID ends in `:free`: $0 per token, 20 requests/minute, **50
   requests/day** on an account that has never bought ≥$10 credits. Failed attempts
@@ -39,4 +63,4 @@ threads, OpenRouter limits docs and secondary comparisons (Sept–Nov 2026). The
   a countdown. No fallback to another model during a user request (that would make
   results irreproducible); the challenger is used only in evaluation runs.
 - Temperature 0 for evaluation runs; record model ID, provider, date and prompt hash
-  per call in `evidence/runs/<runId>.jsonl`.
+  per call. As built: one JSON record per call in `evidence/planner-calls/` (D24).

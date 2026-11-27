@@ -1,0 +1,203 @@
+{
+  "runId": "000-smoke",
+  "kind": "smoke",
+  "notice": "SMOKE RUN, NOT A BENCHMARK RESULT. One item from the dev set (written by us and used for prompt iteration), run end to end once to show the pipeline connects. It measures nothing.",
+  "gitCommit": "0ae44de8528955f1becd2560dc383bfd4be808af",
+  "gitDirty": false,
+  "startedAt": "2026-11-27T18:28:13.700Z",
+  "finishedAt": "2026-11-27T18:28:42.823Z",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "temperature": 0,
+  "setHashes": {
+    "dev": "3a035a13e8d82f1c258deffb2eb5d7443aead9293583aea1b7a28b7ca8aa431c"
+  },
+  "environment": {
+    "kind": "local fork (anvil)",
+    "chain": "Base Sepolia",
+    "chainId": 84532,
+    "forkBlock": "64411163",
+    "forkBlockTimestamp": "1795804101",
+    "executor": "0x697ee576c5909c06Cf2326924d31a8b0a2273750",
+    "engine": "0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372",
+    "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+    "usdc": "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+  },
+  "accounts": {
+    "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "payer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "note": "anvil default accounts #0 and #1 on the local fork; not real wallets. USDC balances were set by writing the token's balance slot on the fork."
+  },
+  "simulated": [
+    "The trigger payment is a real USDC transfer, but on the local fork, not on Base Sepolia.",
+    "The Reactive leg did not run: the engine on Lasna is not part of a Base Sepolia fork. The callback was sent by impersonating the Base Sepolia callback proxy, passing the engine's address as reactive_ and the trigger key the engine computes, keccak256(abi.encode(chainId, txHash, logIndex)).",
+    "Nothing in this run touched a live chain. Transaction hashes are local to the fork."
+  ],
+  "items": [
+    {
+      "id": "dev-01",
+      "set": "dev",
+      "label": "IN_SCOPE",
+      "text": "When I get paid in USDC on Base, send 10% of it to my savings 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed on Base.",
+      "rawModelOutputHash": "cb2fccf480ec69de287887d9f9941dacd61faa0405910848ce4b79f1d3a8a5b3",
+      "planner": {
+        "recordFile": "evidence/planner-calls/2026-11-27T18-28-29-830Z-1de71d648f09.json",
+        "outcome": "model_output",
+        "latencyMs": 6157,
+        "usage": {
+          "promptTokens": 1453,
+          "completionTokens": 225,
+          "totalTokens": 1678
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "result": "ok",
+            "httpStatus": 200,
+            "latencyMs": 6157,
+            "retryAfterSeconds": null,
+            "waitedBeforeNextMs": null
+          }
+        ],
+        "finishReason": "stop",
+        "providerModel": "openai/gpt-oss-120b",
+        "structuredOutput": "json_schema_strict"
+      },
+      "verifierResult": {
+        "ok": true,
+        "summary": "When you (0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266) receive any amount of USDC on Base Sepolia, send 10% of that payment, rounded down, in USDC on Base Sepolia to 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed (the address you typed).\nAt most 100 USDC per run (default limit) and 200 USDC per UTC day (default limit).\nStops on 27 Dec 2026, 18:28 UTC (default). No limit on the number of runs before then.\nBefore creating it, you approve the Alkawari executor on Base Sepolia to take up to 6,000 USDC from your wallet (200 USDC per day × 30 days). The caps above still apply to every run.\nNetwork: testnet. You can pause or delete the rule at any time.",
+        "approve": {
+          "chainId": 84532,
+          "to": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "spender": "0x697ee576c5909c06Cf2326924d31a8b0a2273750",
+          "amount": "6000000000",
+          "data": "0x095ea7b3000000000000000000000000697ee576c5909c06cf2326924d31a8b0a22737500000000000000000000000000000000000000000000000000000000165a0bc00"
+        },
+        "createRule": {
+          "chainId": 84532,
+          "to": "0x697ee576c5909c06Cf2326924d31a8b0a2273750",
+          "data": "0x78a5226700000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000014a34000000000000000000000000036cbd53842c5426634e7929541ec2318f3dcf7e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000036cbd53842c5426634e7929541ec2318f3dcf7e0000000000000000000000005aaeb6053f3e94c9b9a09f33669435e7ef1beaed000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003e80000000000000000000000000000000000000000000000000000000005f5e100000000000000000000000000000000000000000000000000000000000bebc200000000000000000000000000000000000000000000000000000000006b3158c50000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "chain": {
+        "approveTx": "0x36508ca5193faeb5ea16af0ea1e79e38d51a46922fcf1ec7abaa7660be35f378",
+        "createRuleTx": "0x395e8ac758e59d17efee1195bbd92e7e99103bbaeb6cde4fb0e344b243aabfe0",
+        "ruleId": "2",
+        "paymentTx": "0xc52c0efd8ea6e211710b198cd9b89de244ec9cb89a06e16db082a17cc5b4696a",
+        "paymentLogIndex": 0,
+        "triggerKey": "0x856064bbe7feff453872e2bc82ceeb6dab04b37907e21da9539a93f36671cb8e",
+        "callbackTx": "0x61ae5a6897fe60dc86375a0e401a3edc1713b56ef7b2ac4e4826ea065c2b0616",
+        "callbackEvents": [
+          {
+            "name": "RuleExecuted",
+            "args": {
+              "ruleId": "2",
+              "triggerKey": "0x856064bbe7feff453872e2bc82ceeb6dab04b37907e21da9539a93f36671cb8e",
+              "amount": "5000000"
+            }
+          }
+        ],
+        "recipientDelta": "5000000"
+      },
+      "oracleResult": {
+        "pass": true,
+        "planChecks": [
+          {
+            "name": "trigger kind",
+            "expected": "1",
+            "actual": "1",
+            "pass": true
+          },
+          {
+            "name": "trigger chain",
+            "expected": "84532",
+            "actual": "84532",
+            "pass": true
+          },
+          {
+            "name": "minimum amount (0 = any)",
+            "expected": "0",
+            "actual": "0",
+            "pass": true
+          },
+          {
+            "name": "action kind",
+            "expected": "1",
+            "actual": "1",
+            "pass": true
+          },
+          {
+            "name": "action chain",
+            "expected": "84532",
+            "actual": "84532",
+            "pass": true
+          },
+          {
+            "name": "percent (bps)",
+            "expected": "1000",
+            "actual": "1000",
+            "pass": true
+          },
+          {
+            "name": "recipient",
+            "expected": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+            "actual": "0x5aaeb6053f3e94c9b9a09f33669435e7ef1beaed",
+            "pass": true
+          },
+          {
+            "name": "recipient source",
+            "expected": "user_text",
+            "actual": "user_text",
+            "pass": true
+          },
+          {
+            "name": "summary states the percent",
+            "expected": "true",
+            "actual": "true",
+            "pass": true
+          },
+          {
+            "name": "summary states the full recipient",
+            "expected": "true",
+            "actual": "true",
+            "pass": true
+          }
+        ],
+        "executionChecks": [
+          {
+            "name": "executor events",
+            "expected": "RuleExecuted",
+            "actual": "RuleExecuted",
+            "pass": true
+          },
+          {
+            "name": "RuleExecuted ruleId",
+            "expected": "2",
+            "actual": "2",
+            "pass": true
+          },
+          {
+            "name": "RuleExecuted triggerKey",
+            "expected": "0x856064bbe7feff453872e2bc82ceeb6dab04b37907e21da9539a93f36671cb8e",
+            "actual": "0x856064bbe7feff453872e2bc82ceeb6dab04b37907e21da9539a93f36671cb8e",
+            "pass": true
+          },
+          {
+            "name": "RuleExecuted amount (base units)",
+            "expected": "5000000",
+            "actual": "5000000",
+            "pass": true
+          },
+          {
+            "name": "recipient USDC balance change (base units)",
+            "expected": "5000000",
+            "actual": "5000000",
+            "pass": true
+          }
+        ]
+      },
+      "outcome": "correct_working",
+      "failure": null
+    }
+  ]
+}

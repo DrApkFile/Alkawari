@@ -1,0 +1,36 @@
+{
+  "recordVersion": 1,
+  "recordedAt": "2026-11-27T18:17:36.794Z",
+  "purpose": "dev iteration dev-01",
+  "provider": "groq",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "model": "openai/gpt-oss-120b",
+  "providerModel": null,
+  "providerRequestId": null,
+  "temperature": 0,
+  "reasoningEffort": "low",
+  "structuredOutput": "json_schema_strict",
+  "promptHash": "b5edeb1458610039f5110d8f2b2d0a8e030110be671c3e54794be1a6fc4e06c8",
+  "systemPromptHash": "89fc92d307b86430d613934ff08f63e030bc96137653921483ccafc8bda6679d",
+  "responseSchemaHash": "d6630c44849a93e7c9d926beb9f2ff553bbfabe78289d9435c420515eef9bdc8",
+  "outcome": "PLANNER_REQUEST_REJECTED",
+  "finishReason": null,
+  "rawOutput": null,
+  "outputIsJson": false,
+  "providerError": {
+    "code": null,
+    "message": "invalid JSON schema for response_format: 'alkawari_planner_output': Invalid schema for function 'response_format: 'alkawari_planner_output'': schema must have type 'object' and not have 'oneOf'/'anyOf'/'enum'/'not' at the top level."
+  },
+  "latencyMs": 5674,
+  "usage": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "http_error",
+      "httpStatus": 400,
+      "latencyMs": 5674,
+      "retryAfterSeconds": null,
+      "waitedBeforeNextMs": null
+    }
+  ]
+}

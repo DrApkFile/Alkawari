@@ -43,3 +43,11 @@ Recorded the first time each was hit. Installed versions are the source of truth
   with the struct fields in **alphabetical order of the JSON keys** (a JSON key named `calldata` can map to a
   field named `data`).
 - `vm.snapshotState()` / `vm.revertToState(id)` are the current names (not `snapshot`/`revertTo`).
+
+## Zod 4.6.7 JSON Schema export, Node 24
+- `z.toJSONSchema(schema)` exists. It emits `oneOf` for `z.discriminatedUnion` and
+  `anyOf` with `{type:"null"}` for `.nullable()`. Groq strict mode needs `anyOf` and
+  an object at the top level, so the planner's response schema is hand-written,
+  with a drift test against `z.toJSONSchema(plannerOutputSchema)`.
+- Node 24 has `process.loadEnvFile(path)` (we use it in the eval scripts) and
+  `AbortSignal.timeout(ms)`, which rejects `fetch` with a `TimeoutError`.
