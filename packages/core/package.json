@@ -1,0 +1,13 @@
+{
+  "name": "@alkawari/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "viem": "2.58.8",
+    "zod": "4.6.7"
+  }
+}

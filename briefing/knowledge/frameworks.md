@@ -22,3 +22,24 @@ Recorded the first time each was hit. Installed versions are the source of truth
 - The `reentrancy-events` lint is interprocedural and loop-aware: an emit inside a loop
   is flagged when an earlier iteration made an external call, even if each iteration
   emits before its own call.
+
+## TypeScript 6.0.3 (not 7), typescript-eslint 8.74.0, ESLint 10.16.0
+- Checked: 2026-11-27. `npm view typescript` → latest 7.0.2, but typescript-eslint 8.74.0 has the peer
+  `typescript >=4.8.4 <6.1.0`, so we pin 6.0.3.
+- TS 6 with `moduleResolution: Bundler`: `.ts` import paths need `allowImportingTsExtensions` (only allowed with `noEmit`).
+- ESLint 10 loads `eslint.config.ts` only if `jiti` is installed.
+- `tseslint.config(...)` is deprecated (flagged by `no-deprecated` in strictTypeChecked); use `defineConfig` from `eslint/config`.
+- `restrict-template-expressions` no longer accepts `allowBigInt`; bigint in templates passes with `allowNumber: true`.
+
+## Zod 4.6.7, Vitest 5.1.2, fast-check 4.11.0
+- Zod 4: `z.strictObject({...})` refuses unknown keys; an unknown top-level key gives an issue with an empty `path`.
+  `z.number().int()` refuses values outside the safe-integer range (2^60 fails).
+- Vitest 5 runs `.ts` with `with { type: "json" }` imports, and `toMatchSnapshot` writes `__snapshots__/` on first run.
+- fast-check 4: `fc.sample(arb, { seed, numRuns })` is deterministic for a fixed seed; `fc.option(arb, { nil: null, freq })`.
+
+## Foundry JSON fixtures (forge 1.10.0)
+- `vm.parseJson*` re-parses the whole string on every call. Parsing one entry at a time from a 270 KB fixture
+  ran out of the 1.07B test gas. Decode the array once: `abi.decode(vm.parseJson(json, ".accepted"), (Entry[]))`,
+  with the struct fields in **alphabetical order of the JSON keys** (a JSON key named `calldata` can map to a
+  field named `data`).
+- `vm.snapshotState()` / `vm.revertToState(id)` are the current names (not `snapshot`/`revertTo`).

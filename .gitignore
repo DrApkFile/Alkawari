@@ -5,3 +5,6 @@ node_modules/
 *.recovery.lock
 *.recovery.lock
 *.tar.gz
+app/.next/
+app/next-env.d.ts
+*.tsbuildinfo
