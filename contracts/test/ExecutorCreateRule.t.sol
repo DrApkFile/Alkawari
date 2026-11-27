@@ -114,8 +114,8 @@ contract ExecutorCreateRuleTest is AlkawariFixture, IAlkawariExecutorEvents {
         assertEq(_create(_fixedRule(ONE_USDC)), 9);
     }
 
-    function test_revertsCapacityReachedOnTheSeventeenthScheduleRule() public {
-        for (uint256 i; i < 16; ++i) {
+    function test_revertsCapacityReachedOnTheNinthScheduleRule() public {
+        for (uint256 i; i < 8; ++i) {
             _create(_scheduleRule(600, ONE_USDC));
         }
         _expectCreateRevert(_scheduleRule(600, ONE_USDC), ExecutorConfig.CapacityReached.selector);

@@ -72,6 +72,16 @@ event RuleRefused(uint256 indexed ruleId, bytes32 indexed triggerKey, uint8 reas
 event Alert(uint256 indexed ruleId, bytes32 indexed triggerKey, uint256 observedAmount);
 ```
 
+Engine events (emitted on Reactive by `AlkawariEngine`; `triggerKind` is `uint256`, not `uint8`, so decoding untrusted log data never needs a narrowing cast):
+```solidity
+event ExecutorAdded(uint256 indexed chainId, address indexed executor);
+event RuleRegistered(uint256 indexed chainId, address indexed executor, uint256 indexed ruleId, uint256 triggerKind);
+event RuleNotRegistered(uint256 indexed chainId, address indexed executor, uint256 indexed ruleId, uint256 triggerKind); // app shows "not watching"
+event RuleUnregistered(uint256 indexed chainId, address indexed executor, uint256 indexed ruleId);
+event SubscriptionChanged(bytes32 indexed subscriptionKey, bool subscribed); // key 0 = CRON subscription
+event TriggerForwarded(uint256 indexed chainId, address indexed executor, uint256 indexed ruleId, bytes32 triggerKey, uint256 observedAmount);
+```
+
 ### 3.5 Callback payload (engine → executor)
 `onTrigger(address reactive_, uint256 ruleId, uint256 observedAmount, bytes32 triggerKey)`
 - `triggerKey = keccak256(abi.encode(log.chainId, log.txHash, log.logIndex))` for
@@ -122,7 +132,8 @@ Named constants (one file each side: `contracts/src/AlkawariLimits.sol`, `packag
 | MAX_RULES_PER_SUBSCRIPTION (per executor) | 8 | 8 |
 | MAX_EXECUTORS | 2 | 2 |
 | ENGINE_RULES_PER_SUBSCRIPTION (= per-executor × MAX_EXECUTORS, so the engine can never be fuller than the executors allow) | 16 | 16 |
-| MAX_SCHEDULE_RULES | 16 | 16 |
+| MAX_SCHEDULE_RULES (per executor) | 8 | 8 |
+| ENGINE_SCHEDULE_RULES (= per-executor × MAX_EXECUTORS) | 16 | 16 |
 | CALLBACK_GAS_LIMIT | 300000 | 300000 |
 
 ## 6. Core engines as ordered steps (first failure returns)

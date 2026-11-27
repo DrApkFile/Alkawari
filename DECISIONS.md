@@ -50,11 +50,15 @@ Fixed (warning gone):
 Kept, with the reason each is safe:
 | Warning | Where | Why it's safe |
 |---|---|---|
-| reentrancy-events | `AlkawariEngine._forward` (fan-out loop) | The emit follows the *previous iteration's* `SYSTEM.requestCallbackV_1_0`. The callee is the Reactive system contract (`0x8888…`, trusted; `react` is `onlySystem`). No engine state is read after a call in a way that a re-entry could change, and the loop is bounded by `ENGINE_RULES_PER_SUBSCRIPTION`/`MAX_SCHEDULE_RULES`. |
+| reentrancy-events | `AlkawariEngine._forward` (fan-out loop) | The emit follows the *previous iteration's* `SYSTEM.requestCallbackV_1_0`. The callee is the Reactive system contract (`0x8888…`, trusted; `react` is `onlySystem`). No engine state is read after a call in a way that a re-entry could change, and the loop is bounded by `ENGINE_RULES_PER_SUBSCRIPTION`/`ENGINE_SCHEDULE_RULES`. |
 | reentrancy-events ×2 | `AlkawariExecutor.onTrigger` (`RuleRefused`), `_act` (`RuleExecuted`) | These events report the token call's result, so they must follow it. All state (usedTriggerKey, runs, dayIndex, spentInDay) is written **before** the call and rolled back on failure (PRD §6.3; tested in `ExecutorOrderingTest`). Re-entering `onTrigger` is impossible because it is gated by `onlyServiceProvider` (callback proxy). The token is from the executor's deploy-time allowlist. |
 | unsafe-typecast | `AlkawariExecutor._act`: `uint64(block.timestamp / 1 days)` | A day index fits in `uint64` for about 5×10^16 years. Widening it would cost a storage slot per rule. |
 | unsafe-typecast | `ExecutorRuleBook._emitCreated`: `uint64(block.timestamp)` | Can't truncate before the year ~5.8×10^11. The following `+ everySeconds` is checked arithmetic, so an absurd interval reverts `createRule` with a panic, and no state is written. The event field is `uint64` per PRD §3.4. |
 | unsafe-typecast | `EngineRuleSet._addTriggerRef`: `address(uint160(data_.triggerContract))` | Guarded by `triggerContract > type(uint160).max → not registered` immediately above. The data is decoded as `uint256` on purpose, so a dirty address never makes `react` revert. |
-| unsafe-typecast ×4 | `EngineRuleSet`: `uint32(size + 1)`, `uint32(index_ + 1)` | `size`/`index_` are bounded by `ENGINE_RULES_PER_SUBSCRIPTION` (16) and `MAX_SCHEDULE_RULES` (16), checked before the push. `uint32` keeps `Location` in 2 slots. |
+| unsafe-typecast ×4 | `EngineRuleSet`: `uint32(size + 1)`, `uint32(index_ + 1)` | `size`/`index_` are bounded by `ENGINE_RULES_PER_SUBSCRIPTION` (16) and `ENGINE_SCHEDULE_RULES` (16), checked before the push. `uint32` keeps `Location` in 2 slots. |
 
 Other lints left visible (not reentrancy/typecast): `calls-loop` in the bounded fan-out and the constructor's `decimals()` reads; `require-revert-in-loop` in constructor allowlist validation (deploy-time, intended); `divide-before-multiply` in `_percentOf`, which is the intended overflow-safe exact floor `(q·B + r)·p / B = q·p + ⌊r·p / B⌋`.
+
+## D9: Schedule capacity follows D7
+Decision: Schedule capacity follows D7. Per-executor schedule cap 8, engine 16.
+Rejected: engine cap 32 (~720k gas per tick on mocks, too close to 900k).

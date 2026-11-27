@@ -101,7 +101,7 @@ abstract contract EngineRuleSet is EngineRegistry {
         RuleCreatedData memory data_
     ) private returns (bool added_, SubscriptionChange memory opened_) {
         uint256 size = _schedules.length;
-        if (size >= maxScheduleRules) return (false, opened_);
+        if (size >= engineScheduleRules) return (false, opened_);
         if (data_.everySeconds == 0 || data_.everySeconds > MAX_SCHEDULE_SECONDS) return (false, opened_);
         if (data_.firstRunAt > MAX_SCHEDULE_SECONDS) return (false, opened_);
         if (size == 0) opened_ = _cronSubscription();

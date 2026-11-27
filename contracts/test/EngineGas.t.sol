@@ -10,10 +10,11 @@ contract EngineGasTest is AlkawariFixture {
     uint256 internal constant REACT_GAS_CEILING = 900_000;
     uint256 internal constant MAX_RULES_PER_SUBSCRIPTION = 8;
     uint256 internal constant ENGINE_RULES_PER_SUBSCRIPTION = 16;
-    uint256 internal constant MAX_SCHEDULE_RULES = 16;
+    uint256 internal constant MAX_SCHEDULE_RULES_PER_EXECUTOR = 8;
+    uint256 internal constant ENGINE_SCHEDULE_RULES = 16;
     uint64 internal constant EVERY = 600;
 
-    function test_keepsReactGasUnder900kAtEngineRulesPerSubscriptionAndMaxScheduleRules() public {
+    function test_keepsReactGasUnder900kAtEngineRulesPerSubscriptionAndEngineScheduleRules() public {
         AlkawariExecutor second = _addSecondExecutor();
         for (uint256 i; i < MAX_RULES_PER_SUBSCRIPTION; ++i) {
             _createAndRegister(_fixedRule(ONE_USDC));
@@ -21,9 +22,11 @@ contract EngineGasTest is AlkawariFixture {
         }
         bytes32 key = engine.subscriptionKeyFor(BASE_SEPOLIA, triggerTokenOnBase, uint256(uint160(owner)));
         assertEq(engine.subscriptionSize(key), ENGINE_RULES_PER_SUBSCRIPTION);
-        for (uint256 i; i < MAX_SCHEDULE_RULES; ++i) {
+        for (uint256 i; i < MAX_SCHEDULE_RULES_PER_EXECUTOR; ++i) {
             _createAndRegister(_scheduleRule(EVERY, ONE_USDC));
+            _createAndRegisterOn(second, _scheduleRule(EVERY, ONE_USDC));
         }
+        assertEq(engine.scheduleCount(), ENGINE_SCHEDULE_RULES);
         IReactive.LogRecord memory transfer = _transferLog(BASE_SEPOLIA, triggerTokenOnBase, owner, 50 * ONE_USDC, 1);
         uint256 fanOutGas = _measuredReact(transfer);
         vm.warp(block.timestamp + EVERY);

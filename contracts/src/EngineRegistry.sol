@@ -63,7 +63,7 @@ abstract contract EngineRegistry is AbstractReactive {
     uint256 public immutable cronTopic0;
     uint256 public immutable engineRulesPerSubscription;
     uint256 public immutable maxExecutors;
-    uint256 public immutable maxScheduleRules;
+    uint256 public immutable engineScheduleRules;
     uint256 public executorCount;
 
     mapping(uint256 chainId => mapping(address executor => bool trusted)) public isExecutor;
@@ -81,7 +81,7 @@ abstract contract EngineRegistry is AbstractReactive {
         LimitValues memory limits = AlkawariLimits.forEnvironment(env_);
         engineRulesPerSubscription = limits.engineRulesPerSubscription;
         maxExecutors = limits.maxExecutors;
-        maxScheduleRules = limits.maxScheduleRules;
+        engineScheduleRules = limits.engineScheduleRules;
         cronTopic0 = env_ == Environment.Mainnet ? CRON1000_TOPIC0 : CRON100_TOPIC0;
     }
 
