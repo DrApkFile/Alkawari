@@ -34,7 +34,7 @@ contract DeployScriptTest is Test {
         vm.chainId(LASNA);
         address engine = deploy.deployEngine(0);
         vm.chainId(BASE_SEPOLIA);
-        address executor = deploy.deployExecutor(PINNED_PROXY, engine, address(usdc), 0);
+        address executor = deploy.deployExecutor(PINNED_PROXY, engine, address(usdc), 6, 0);
         assertEq(AlkawariExecutor(payable(executor))._CALLBACK_SENDER(), engine);
         assertEq(AlkawariExecutor(payable(executor)).triggerEquivalent(BASE_SEPOLIA, address(usdc)), address(usdc));
         vm.chainId(LASNA);
@@ -56,14 +56,14 @@ contract DeployScriptTest is Test {
         vm.chainId(BASE_SEPOLIA);
         address token = address(new EighteenDecimalToken());
         vm.expectRevert(abi.encodeWithSelector(Deploy.UnexpectedDecimals.selector, uint8(18), uint8(6)));
-        deploy.deployExecutor(PINNED_PROXY, makeAddr("engine"), token, 0);
+        deploy.deployExecutor(PINNED_PROXY, makeAddr("engine"), token, 6, 0);
     }
 
     function test_refusesAProxyOtherThanThePinnedBaseSepoliaProxy() public {
         vm.chainId(BASE_SEPOLIA);
         address other = makeAddr("otherProxy");
         vm.expectRevert(abi.encodeWithSelector(Deploy.ProxyNotPinned.selector, other, PINNED_PROXY));
-        deploy.deployExecutor(other, makeAddr("engine"), address(usdc), 0);
+        deploy.deployExecutor(other, makeAddr("engine"), address(usdc), 6, 0);
     }
 
     function test_refusesEachStepOnTheWrongChain() public {
@@ -71,6 +71,6 @@ contract DeployScriptTest is Test {
         deploy.deployEngine(0);
         vm.chainId(LASNA);
         vm.expectRevert(abi.encodeWithSelector(Deploy.WrongChain.selector, BASE_SEPOLIA, LASNA));
-        deploy.deployExecutor(PINNED_PROXY, makeAddr("engine"), address(usdc), 0);
+        deploy.deployExecutor(PINNED_PROXY, makeAddr("engine"), address(usdc), 6, 0);
     }
 }
