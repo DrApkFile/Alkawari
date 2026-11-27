@@ -68,3 +68,9 @@ Context: Review found that one wallet could fill an executor's 8 schedule slots 
 Decision: MAX_SCHEDULE_RULES_PER_OWNER = 2 per executor (`CapacityReached`), and schedule rules expire within MAX_SCHEDULE_EXPIRY_DAYS (7 testnet, 14 mainnet; `LimitAboveMax`). Expired rules can be cancelled by anyone (PRD §6.3), so slots come back without the griefer's help.
 Consequence: Several wallets can still fill the slots together, for up to MAX_SCHEDULE_EXPIRY_DAYS. Recorded as not fully defended in THREAT_MODEL.md. The verifier must cap the default schedule expiry at MAX_SCHEDULE_EXPIRY_DAYS (DEFAULT_EXPIRY_DAYS is 30 on testnet).
 Rejected: a creation fee or deposit (extra token flow for non-developers).
+
+## D11: A trigger token pairs with an action token only at equal decimals
+Context: A1 sends percentBps of an amount observed on the trigger chain, in action-chain base units. If the two tokens' decimals differ, the amount is off by a power of ten, and the per-run cap is the only thing that stops it.
+Decision: `TriggerTokenConfig.triggerDecimals`; the executor constructor reverts `DecimalsMismatch` unless it equals the paired action token's `decimals()`.
+Consequence: The executor can't read the trigger chain, so `triggerDecimals` is only as true as the deploy script's read. The deploy script must read `decimals()` on the trigger chain over RPC and refuse to deploy on a mismatch.
+Rejected: scaling amounts between decimals (more arithmetic in the money path for a case our token list doesn't have).

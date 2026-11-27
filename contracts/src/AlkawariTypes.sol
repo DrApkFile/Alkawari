@@ -71,4 +71,5 @@ struct TriggerTokenConfig {
     uint256 chainId;
     address token;
     address actionEquivalent;
+    uint8 triggerDecimals;
 }

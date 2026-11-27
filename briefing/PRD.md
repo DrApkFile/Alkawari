@@ -175,7 +175,7 @@ Every refusal emits `RuleRefused(ruleId, triggerKey, reason)` and returns.
 Reason codes 1–12 are defined once in `contracts/src/AlkawariTypes.sol` (`RefusalReason`, incl. 12 = `AMOUNT_ZERO`, a percent that rounds to nothing) and mirrored in `packages/core/src/errors.ts`; the parity test covers them.
 Order inside `onTrigger`: all state writes (usedTriggerKey, runs, spentToday) happen before the token call; on `TRANSFER_FAILED` the run and spend are rolled back but the trigger key stays used (no automatic retry; documented).
 Schedule triggerKey = `keccak256(abi.encode("cron", ruleId, scheduledRunAt))` with "cron" ABI-encoded as a string.
-A1 across chains: the trigger token on the trigger chain maps to its counterpart on the action chain via a pairing fixed at executor deployment; A1 requires a pair.
+A1 across chains: the trigger token on the trigger chain maps to its counterpart on the action chain via a pairing fixed at executor deployment; A1 requires a pair. Each pairing carries `triggerDecimals`; the executor constructor reverts `DecimalsMismatch(triggerDecimals, actionDecimals)` unless it equals the action token's on-chain `decimals()` (D11). The deploy script reads `triggerDecimals` from the trigger chain; the executor cannot.
 Anyone may cancel a rule that is expired or has used all its runs (frees capacity; engine unsubscribes).
 
 ### 6.4 Engine `react(log)` (onlySystem; never reverts on unexpected input)

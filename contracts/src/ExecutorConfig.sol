@@ -21,6 +21,7 @@ abstract contract ExecutorConfig is AbstractCallback, IAlkawariExecutorEvents {
     error IncompatibleBlocks();
     error AmountInvalid();
     error ExpiryInvalid();
+    error DecimalsMismatch(uint8 triggerDecimals, uint8 actionDecimals);
 
     uint256 public immutable productMaxPerDayWholeTokens;
     uint256 public immutable minScheduleSeconds;
@@ -30,6 +31,7 @@ abstract contract ExecutorConfig is AbstractCallback, IAlkawariExecutorEvents {
     uint256 public immutable maxScheduleExpirySeconds;
 
     mapping(address token => uint256 unit) public tokenUnit;
+    mapping(address token => uint8 decimals) public tokenDecimals;
     mapping(uint256 chainId => mapping(address token => address actionToken)) public triggerEquivalent;
 
     constructor(
@@ -47,13 +49,17 @@ abstract contract ExecutorConfig is AbstractCallback, IAlkawariExecutorEvents {
         maxScheduleRulesPerOwner = limits.maxScheduleRulesPerOwner;
         maxScheduleExpirySeconds = limits.maxScheduleExpiryDays * 1 days;
         for (uint256 i; i < actionTokens_.length; ++i) {
-            tokenUnit[actionTokens_[i]] = 10 ** IERC20Minimal(actionTokens_[i]).decimals();
+            uint8 decimals = IERC20Minimal(actionTokens_[i]).decimals();
+            tokenDecimals[actionTokens_[i]] = decimals;
+            tokenUnit[actionTokens_[i]] = 10 ** decimals;
         }
         for (uint256 i; i < triggerTokens_.length; ++i) {
             TriggerTokenConfig memory config = triggerTokens_[i];
             if (tokenUnit[config.actionEquivalent] == 0 || config.token == address(0) || config.chainId == 0) {
                 revert TokenNotAllowed();
             }
+            uint8 actionDecimals = tokenDecimals[config.actionEquivalent];
+            if (config.triggerDecimals != actionDecimals) revert DecimalsMismatch(config.triggerDecimals, actionDecimals);
             triggerEquivalent[config.chainId][config.token] = config.actionEquivalent;
         }
     }

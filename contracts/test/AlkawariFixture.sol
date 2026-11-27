@@ -20,6 +20,7 @@ abstract contract AlkawariFixture is Test, RuleInputs {
     uint256 internal constant TRANSFER_TOPIC0 = uint256(keccak256("Transfer(address,address,uint256)"));
     uint256 internal constant START_TIME = 1_795_000_000;
     uint256 internal constant OWNER_FUNDS = 10_000e6;
+    uint8 internal constant USDC_DECIMALS = 6;
     bytes32 internal constant CALLBACK_REQUESTED_TOPIC0 =
         keccak256("CallbackRequested(uint256,address,address,uint64,bytes)");
 
@@ -60,8 +61,8 @@ abstract contract AlkawariFixture is Test, RuleInputs {
         address[] memory actionTokens = new address[](1);
         actionTokens[0] = address(usdc);
         TriggerTokenConfig[] memory triggerTokens = new TriggerTokenConfig[](2);
-        triggerTokens[0] = TriggerTokenConfig(BASE_SEPOLIA, triggerTokenOnBase, address(usdc));
-        triggerTokens[1] = TriggerTokenConfig(block.chainid, address(usdc), address(usdc));
+        triggerTokens[0] = TriggerTokenConfig(BASE_SEPOLIA, triggerTokenOnBase, address(usdc), USDC_DECIMALS);
+        triggerTokens[1] = TriggerTokenConfig(block.chainid, address(usdc), address(usdc), USDC_DECIMALS);
         return new AlkawariExecutor(
             IPayable(payable(address(proxy))), address(engine), Environment.Testnet, actionTokens, triggerTokens
         );
