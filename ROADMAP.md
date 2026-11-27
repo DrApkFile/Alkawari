@@ -7,3 +7,7 @@
 - Per-user prepaid fee budgets so the operator doesn't fund REACT/ETH.
 - ENS / address book sync; off-chain notifications.
 - More networks from the Reactive mainnet list (Arbitrum, BSC, Robinhood).
+- Benchmark run loop (`eval/run.ts` verifies a frozen set against the manifest and stops; the planner → verifier → fork → oracle loop over a set is not built).
+- Oracle fork test for hand-written plans (`eval/oracle-ceiling.ts` reports `FORK_TEST_NOT_BUILT`; no frozen item needed it, D29).
+- An in-scope set we did not write: B1 and B2 have 0 in-scope items after the oracle (D29), so C2 can't be measured on them. Candidates: B4 live judge prompts (opt-in), or sentences from an independent writer who never sees the verifier. Each would be a new, separately frozen set.
+- Human labels for B1/B2 from `eval/labels/blind-sheet.csv` (the `labels.human` field is null; filling it is a new labels version and a new manifest).
