@@ -1,6 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { FrozenSetRefused, loadFrozenSet, MANIFEST_PATH, sha256File, type Manifest } from "../lib/frozenSets.ts";
 
@@ -55,5 +56,12 @@ describe("frozen benchmark sets", () => {
     const root = frozenRepo();
     rmSync(join(root, "eval/sets/b1.json"));
     expect(() => loadFrozenSet(root, "b1")).toThrow(/set b1 file eval\/sets\/b1\.json is missing/);
+  });
+});
+
+describe("the committed benchmark freeze", () => {
+  it("F07 every committed set and the labels match evidence/benchmark/manifest.json", () => {
+    const root = fileURLToPath(new URL("../../", import.meta.url));
+    for (const name of SETS) expect(loadFrozenSet(root, name).name).toBe(name);
   });
 });
