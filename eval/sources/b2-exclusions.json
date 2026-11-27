@@ -1,0 +1,73 @@
+{
+  "note": "Repos returned by the GitHub search that are not Reactive Omni Buildathon entries. Decided by reading each About line and README on 2026-11-27, before any model run. Every other result is kept.",
+  "excluded": [
+    {
+      "repo": "0smanturgut/bearproof-agentid",
+      "reason": "OTHER_EVENT: About line says it is an entry for BNB Chain Agent Arena; the Reactive entry is 0smanturgut/bearproof-reactive"
+    },
+    {
+      "repo": "0smanturgut/bearproof-celo",
+      "reason": "OTHER_EVENT: About line says it is an entry for Celo Agents Open for Business"
+    },
+    {
+      "repo": "0smanturgut/bearproof-cmc-agent",
+      "reason": "OTHER_EVENT: About line says it is an entry for CoinMarketCap API Hackathon R2"
+    },
+    {
+      "repo": "0smanturgut/bearproof-concordium",
+      "reason": "OTHER_EVENT: About line says it is an entry for Concordium Trusted Agents"
+    },
+    {
+      "repo": "0smanturgut/bearproof-okx",
+      "reason": "OTHER_EVENT: About line says it is an entry for X Layer TapeOut Accelerate"
+    },
+    {
+      "repo": "0xTreasureDev/0xTreasureDev",
+      "reason": "NOT_AN_ENTRY: the owner's profile README; the entry it names (0xTreasureDev/goalvault-autopay) is a separate repo"
+    },
+    {
+      "repo": "abnsatime/reactive-learn-and-notes",
+      "reason": "NOT_AN_ENTRY: learning notes for the ETHPanda x Reactive builder camp"
+    },
+    {
+      "repo": "alfasurya91/sentinel-guardian-agent",
+      "reason": "OTHER_EVENT: About line describes a BNB Chain Agent ID product; the Reactive integration is a later README section"
+    },
+    {
+      "repo": "emptytouch/reactive-builder-camp-notes",
+      "reason": "NOT_AN_ENTRY: learning notes for the ETHPanda x Reactive builder camp"
+    },
+    {
+      "repo": "ethpanda-org/reactive-builder-camp",
+      "reason": "NOT_AN_ENTRY: the builder camp starter template, cheatsheet and FAQ"
+    },
+    {
+      "repo": "goBuildRun/aralpha-global-agent",
+      "reason": "OTHER_EVENT: README is led by an HSK Chain Horizon Hackathon entry; the Reactive part is a later section"
+    },
+    {
+      "repo": "Hackathon-Radar/hackathons",
+      "reason": "NOT_AN_ENTRY: a list of hackathons that mentions the buildathon"
+    },
+    {
+      "repo": "jianzhenyuan8-collab/reactive-camp-notes",
+      "reason": "NOT_AN_ENTRY: learning notes for the ETHPanda x Reactive builder camp"
+    },
+    {
+      "repo": "masboyalexandria/mandatepay",
+      "reason": "OTHER_EVENT: About line says it is an entry for HSK Chain Horizon Hackathon; its Reactive work is masboyalexandria/setpay"
+    },
+    {
+      "repo": "xiaomomo19/reactive-builder-camp",
+      "reason": "NOT_AN_ENTRY: a copy of the builder camp starter template"
+    },
+    {
+      "repo": "xiapushan/reactive-learning",
+      "reason": "NOT_AN_ENTRY: learning notes for the ETHPanda x Reactive builder camp"
+    },
+    {
+      "repo": "Zhang-Jingdian/reactive-camp",
+      "reason": "NOT_AN_ENTRY: a copy of the builder camp starter README"
+    }
+  ]
+}

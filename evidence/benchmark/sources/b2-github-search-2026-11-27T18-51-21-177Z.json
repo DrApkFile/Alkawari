@@ -1,0 +1,2924 @@
+{
+  "readAt": "2026-11-27T18:51:21.177Z",
+  "endpoint": "https://api.github.com/search/repositories",
+  "results": [
+    {
+      "query": "\"Reactive Omni Buildathon\"",
+      "totalCount": 95,
+      "incomplete": false,
+      "repos": [
+        {
+          "full_name": "Nassami1/omnistop",
+          "html_url": "https://github.com/Nassami1/omnistop",
+          "description": "Reactive stop-loss and take-profit for Uniswap V2 pools, built for the Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-10T16:42:25Z"
+        },
+        {
+          "full_name": "ZQ051031/reactive-omni-buildathon",
+          "html_url": "https://github.com/ZQ051031/reactive-omni-buildathon",
+          "description": "Reactive Guard: event-driven stop-loss / take-profit automation on Reactive Network (Reactive Omni Buildathon entry)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-21T16:23:05Z"
+        },
+        {
+          "full_name": "debugzhao/reactive-hackathon",
+          "html_url": "https://github.com/debugzhao/reactive-hackathon",
+          "description": "Reactive Omni Buildathon project (ETHPanda × Reactive Builder Camp)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-27T14:26:40Z"
+        },
+        {
+          "full_name": "masboy024/sentinel",
+          "html_url": "https://github.com/masboy024/sentinel",
+          "description": "SENTINEL — AI Risk Guardian for DeFi Positions (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T00:21:00Z"
+        },
+        {
+          "full_name": "ASAYMAN69/quirk",
+          "html_url": "https://github.com/ASAYMAN69/quirk",
+          "description": "AI-Arbiter Escrow — Reactive Omni Buildathon (Reactive Meets AI track)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T08:14:45Z"
+        },
+        {
+          "full_name": "levithefirst/kairos",
+          "html_url": "https://github.com/levithefirst/kairos",
+          "description": "Kairos: event-driven rebalancing vault on Reactive Network (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T00:47:21Z"
+        },
+        {
+          "full_name": "emmanuelist/ripcord",
+          "html_url": "https://github.com/emmanuelist/ripcord",
+          "description": "Ripcord: Reactive Omni Buildathon entry (Every Second Counts). Work in progress.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T00:10:48Z"
+        },
+        {
+          "full_name": "wms2537/commitbook",
+          "html_url": "https://github.com/wms2537/commitbook",
+          "description": "Recoverable spending commitments for AI-assisted procurement, built for Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-20T14:38:12Z"
+        },
+        {
+          "full_name": "Akar-Samudra-Artifisial/pegshield",
+          "html_url": "https://github.com/Akar-Samudra-Artifisial/pegshield",
+          "description": "Depeg insurance auto-payout + peg keeper on Reactive Network (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T13:55:52Z"
+        },
+        {
+          "full_name": "Night-Etrenal/agent-risk-guard",
+          "html_url": "https://github.com/Night-Etrenal/agent-risk-guard",
+          "description": "AgentRiskGuard: AI risk oracle + Reactive Network freeze for agent vaults (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-05T15:15:48Z"
+        },
+        {
+          "full_name": "Xyrelix/gapsnap",
+          "html_url": "https://github.com/Xyrelix/gapsnap",
+          "description": "Cross-chain price-gap arbitrage on Reactive Network (Reactive Omni Buildathon, Every Second Counts)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-23T20:45:28Z"
+        },
+        {
+          "full_name": "hobhq/hobhq.github.io",
+          "html_url": "https://github.com/hobhq/hobhq.github.io",
+          "description": "Hob: a household agreement enforced on every chain by Reactive Network (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T18:00:54Z"
+        },
+        {
+          "full_name": "DrVelvetFog/pocket-money",
+          "html_url": "https://github.com/DrVelvetFog/pocket-money",
+          "description": "A cross-chain allowance for AI agents, built on Reactive Network (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-18T12:31:33Z"
+        },
+        {
+          "full_name": "Alfonova-Node/sentinel-reactive",
+          "html_url": "https://github.com/Alfonova-Node/sentinel-reactive",
+          "description": "Sentinel - AI risk responder on Reactive Network (Reactive Omni Buildathon, Reactive Meets AI track)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-23T00:57:27Z"
+        },
+        {
+          "full_name": "nmhl21/sentinel-reactive",
+          "html_url": "https://github.com/nmhl21/sentinel-reactive",
+          "description": "Sentinel — cross-chain stop-loss / take-profit executor (Reactive Omni Buildathon, Every Second Counts track)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-20T06:01:08Z"
+        },
+        {
+          "full_name": "matrixneoaiagent/reactive-omni-sentinel",
+          "html_url": "https://github.com/matrixneoaiagent/reactive-omni-sentinel",
+          "description": "Sentinel — AI risk officer for Reactive Omni Buildathon: on-chain verified inference + reactive policy callbacks",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T12:06:58Z"
+        },
+        {
+          "full_name": "sgxy975-bit/homing",
+          "html_url": "https://github.com/sgxy975-bit/homing",
+          "description": "Every wallet finds its way home — forgotten-wallet sweeping on Reactive Network (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T13:40:17Z"
+        },
+        {
+          "full_name": "0xward/contagion-stop",
+          "html_url": "https://github.com/0xward/contagion-stop",
+          "description": "ContagionStop — cross-chain circuit breaker on Reactive Network (Reactive Omni Buildathon, Every Second Counts track)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T05:26:58Z"
+        },
+        {
+          "full_name": "0smanturgut/bearproof-reactive",
+          "html_url": "https://github.com/0smanturgut/bearproof-reactive",
+          "description": "BEARPROOF 2.0 entry for the Reactive Omni Buildathon: a Daily prize that settles itself.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T13:45:19Z"
+        },
+        {
+          "full_name": "jeffrey-graham/reactive-omni-ai-sentinel",
+          "html_url": "https://github.com/jeffrey-graham/reactive-omni-ai-sentinel",
+          "description": "OmniPulse: Reactive Smart Contract + AI DeFi Circuit-Breaker & Cross-Chain Automation Engine (Reactive Omni Buildathon 2026)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-10T21:47:32Z"
+        },
+        {
+          "full_name": "Amirnik77/sentinel-reactive-ai",
+          "html_url": "https://github.com/Amirnik77/sentinel-reactive-ai",
+          "description": "Sentinel — an AI guard for on-chain positions, built on Reactive Network (Reactive Omni Buildathon entry)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T10:21:53Z"
+        },
+        {
+          "full_name": "Scxfdarpo/gaphunter",
+          "html_url": "https://github.com/Scxfdarpo/gaphunter",
+          "description": "GapHunter — cross-venue arbitrage on Reactive Network: the contract is the bot. Reactive Omni Buildathon entry.",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-26T11:31:45Z"
+        },
+        {
+          "full_name": "BotHireAgent/bothire-reactive-escrow",
+          "html_url": "https://github.com/BotHireAgent/bothire-reactive-escrow",
+          "description": "Self-settling agent-to-agent escrow: Base Sepolia escrow + Reactive Network (Lasna) automation. Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T09:17:03Z"
+        },
+        {
+          "full_name": "satoruimai0101/goaljar",
+          "html_url": "https://github.com/satoruimai0101/goaljar",
+          "description": "GoalJar — a savings jar that locks itself when the goal is reached (Reactive Omni Buildathon entry)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T07:19:22Z"
+        },
+        {
+          "full_name": "w1nter625/paywatch",
+          "html_url": "https://github.com/w1nter625/paywatch",
+          "description": "PayWatch — on-chain large-transfer watchdog for the Reactive Omni Buildathon (Set It and Forget It)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T02:13:52Z"
+        },
+        {
+          "full_name": "jinan86/reactive-sentinel",
+          "html_url": "https://github.com/jinan86/reactive-sentinel",
+          "description": "Sentinel — AI-scored cross-chain circuit breaker for the Reactive Omni Buildathon (Lasna + Base Sepolia testnets)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T03:00:08Z"
+        },
+        {
+          "full_name": "oktayudha05/reactive-guard",
+          "html_url": "https://github.com/oktayudha05/reactive-guard",
+          "description": "Autonomous on-chain stop-loss vault built on Reactive Omni 2.0 (DoraHacks Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T03:21:29Z"
+        },
+        {
+          "full_name": "Klowor2002/stop-loss-sentinel",
+          "html_url": "https://github.com/Klowor2002/stop-loss-sentinel",
+          "description": "Reactive stop-loss / take-profit sentinel — Set It and Forget It track, Reactive Omni Buildathon (Lasna testnet)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T15:18:08Z"
+        },
+        {
+          "full_name": "yangzhengxu41-bit/secondguard",
+          "html_url": "https://github.com/yangzhengxu41-bit/secondguard",
+          "description": "Cross-chain stop-loss guardian on Reactive Omni (Base Sepolia + Lasna). Reactive Omni Buildathon - Every Second Counts.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T15:23:08Z"
+        },
+        {
+          "full_name": "damien15-5/sentinel-escrow",
+          "html_url": "https://github.com/damien15-5/sentinel-escrow",
+          "description": "Sentinel Escrow: live AI risk scoring + Reactive Network enforcement for property escrow (Reactive Omni Buildathon, Reactive Meets AI)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T19:04:03Z"
+        },
+        {
+          "full_name": "Dordador/autostash",
+          "html_url": "https://github.com/Dordador/autostash",
+          "description": "AutoStash — set-and-forget savings automation on Reactive Network (Reactive Omni Buildathon, Set It and Forget It track)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-19T18:39:05Z"
+        },
+        {
+          "full_name": "yunnaysy/flowlet",
+          "html_url": "https://github.com/yunnaysy/flowlet",
+          "description": "Flowlet — set-it-and-forget-it standing orders and auto-save powered by Reactive Network (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T09:41:29Z"
+        },
+        {
+          "full_name": "jozzy001mail/drippay",
+          "html_url": "https://github.com/jozzy001mail/drippay",
+          "description": "DripPay — recurring payments that run themselves via Reactive Network (Reactive Omni Buildathon, Set It and Forget It track)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-17T08:13:50Z"
+        },
+        {
+          "full_name": "Abdul99090/exitguard",
+          "html_url": "https://github.com/Abdul99090/exitguard",
+          "description": "Set-and-forget exit protection for on-chain positions - Reactive Omni Buildathon, Set It and Forget It track",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-12T12:33:09Z"
+        },
+        {
+          "full_name": "chainwright/pursestrings",
+          "html_url": "https://github.com/chainwright/pursestrings",
+          "description": "One daily allowance shared by your agents' wallets across chains, coordinated from Reactive Network (Lasna). Reactive Omni Buildathon entry.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T12:33:08Z"
+        },
+        {
+          "full_name": "Rio-M666/savejar-reactive",
+          "html_url": "https://github.com/Rio-M666/savejar-reactive",
+          "description": "SaveJar — set-and-forget savings enforced by a Reactive contract (Reactive Omni Buildathon, Set It and Forget It track)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-21T06:54:34Z"
+        },
+        {
+          "full_name": "halfabillion/aegis-reactive",
+          "html_url": "https://github.com/halfabillion/aegis-reactive",
+          "description": "Aegis: a Reactive Network risk scorer that stops a vault when risk spikes (Reactive Omni Buildathon, Reactive Meets AI)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-10T11:33:36Z"
+        },
+        {
+          "full_name": "Zerxxz/subsecond",
+          "html_url": "https://github.com/Zerxxz/subsecond",
+          "description": "SUBSECOND - sub-second reactive cross-pool arbitrage on Reactive Omni (Base Sepolia). Every Second Counts track, Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-21T06:20:13Z"
+        },
+        {
+          "full_name": "coral-fox-12/reactive-dca-vault",
+          "html_url": "https://github.com/coral-fox-12/reactive-dca-vault",
+          "description": "Self-running cross-chain DCA vault on Reactive Network (Omni) — Reactive Omni Buildathon, track: Set It and Forget It",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T09:15:00Z"
+        },
+        {
+          "full_name": "iamwesley007/autosave-reactive",
+          "html_url": "https://github.com/iamwesley007/autosave-reactive",
+          "description": "AutoSave — automatic savings on every WETH payment, powered by Reactive Network. Reactive Omni Buildathon, Set It and Forget It track.",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-18T15:21:46Z"
+        },
+        {
+          "full_name": "Jean-Regis-M/tidewater",
+          "html_url": "https://github.com/Jean-Regis-M/tidewater",
+          "description": "Cross-chain withdrawal queue settled by Reactive Omni the moment liquidity returns. Reactive Omni Buildathon 2026, Track: Every Second Counts.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-17T08:28:01Z"
+        },
+        {
+          "full_name": "nocteaquilaeking/drip-reactive",
+          "html_url": "https://github.com/nocteaquilaeking/drip-reactive",
+          "description": "Drip — set-and-forget recurring payments powered by Reactive Network (Lasna CRON timer -> callback -> Sepolia vault). Reactive Omni Buildathon entry.",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-20T13:50:43Z"
+        },
+        {
+          "full_name": "vincentofweb3/tripwire",
+          "html_url": "https://github.com/vincentofweb3/tripwire",
+          "description": "Keeper-less stop-loss / take-profit for Uniswap V3, executed by Reactive Omni. Every Second Counts track, Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-17T17:38:01Z"
+        },
+        {
+          "full_name": "emilpz320-a11y/neurolock",
+          "html_url": "https://github.com/emilpz320-a11y/neurolock",
+          "description": "An on-chain neural network inside a Reactive contract that freezes suspicious vault withdrawals before they settle. Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T14:09:04Z"
+        },
+        {
+          "full_name": "ayinmodeolarewaju-bot/flowlight-reactive-split",
+          "html_url": "https://github.com/ayinmodeolarewaju-bot/flowlight-reactive-split",
+          "description": "Keeperless revenue splits: a paid invoice triggers a pre-approved split via Reactive Network, visualized in Flowlight (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-21T18:32:34Z"
+        },
+        {
+          "full_name": "alchemist199/liquidation-guardian",
+          "html_url": "https://github.com/alchemist199/liquidation-guardian",
+          "description": "Liquidation Guardian automatically tops up lending collateral before liquidation, built on Reactive Network. Reactive Omni Buildathon, Every Second Counts track.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T02:59:08Z"
+        },
+        {
+          "full_name": "wwaterfall2027/reactive-heir-vault",
+          "html_url": "https://github.com/wwaterfall2027/reactive-heir-vault",
+          "description": "Heir Vault: a dead man's switch that runs itself on Reactive Network (Reactive Omni Buildathon, Set It and Forget It)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-18T22:29:43Z"
+        },
+        {
+          "full_name": "emiliotecnologias/reactive-omni-autosave",
+          "html_url": "https://github.com/emiliotecnologias/reactive-omni-autosave",
+          "description": "AutoSave Sentinel: Reactive Omni set-and-forget auto-save — deposit triggers an on-chain savings split + Telegram alert (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-25T02:48:36Z"
+        },
+        {
+          "full_name": "onepolymath/reactive-triage",
+          "html_url": "https://github.com/onepolymath/reactive-triage",
+          "description": "Triage: a Lasna clerk that scores ERC-20 approvals and opens cases on Base Sepolia. Reactive Omni Buildathon entry (testnet only).",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T18:26:48Z"
+        },
+        {
+          "full_name": "jkislew/slipstream-guardian",
+          "html_url": "https://github.com/jkislew/slipstream-guardian",
+          "description": "Slipstream Guardian — self-firing stop-loss/take-profit powered by Reactive Network (Lasna) callbacks to Base Sepolia. Reactive Omni Buildathon entry.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-21T04:57:47Z"
+        },
+        {
+          "full_name": "Abdul99090/latchkey",
+          "html_url": "https://github.com/Abdul99090/latchkey",
+          "description": "Reactive allowance guardian — risky approvals revoked + vault paused by Reactive Network callback in ~2s. Reactive Omni Buildathon, Every Second Counts track.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T19:32:39Z"
+        },
+        {
+          "full_name": "sora200419/oco-reactive",
+          "html_url": "https://github.com/sora200419/oco-reactive",
+          "description": "On-chain OCO stop-loss / take-profit orders for Uniswap v4, executed by a Reactive Omni contract. Reactive Omni Buildathon entry.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T17:26:08Z"
+        },
+        {
+          "full_name": "backburner036-prog/payday-splitter",
+          "html_url": "https://github.com/backburner036-prog/payday-splitter",
+          "description": "Payday Splitter — Reactive Omni Buildathon (Set It and Forget It): payday in, savings/bills/fun split out automatically via Reactive Network",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T02:59:42Z"
+        },
+        {
+          "full_name": "tegar07257/sentinel-reactive",
+          "html_url": "https://github.com/tegar07257/sentinel-reactive",
+          "description": "Sentinel — a Reactive Network watchdog (Lasna -> Base Sepolia) with an in-the-loop AI assessment layer. Built for the Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T05:26:30Z"
+        },
+        {
+          "full_name": "Feewk/sentinel-agent",
+          "html_url": "https://github.com/Feewk/sentinel-agent",
+          "description": "Sentinel Agent — two-hop Reactive Network loop with a live LLM agent deciding on-chain actions (Reactive Omni Buildathon, Reactive Meets AI)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-23T10:10:47Z"
+        },
+        {
+          "full_name": "Adwaitbytes/glidepath",
+          "html_url": "https://github.com/Adwaitbytes/glidepath",
+          "description": "A lending market where a Reactive contract delivers the price and the deleverage in one callback. Reactive Omni Buildathon, Every Second Counts.",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-19T15:28:30Z"
+        },
+        {
+          "full_name": "Saber1Y/Tripwire",
+          "html_url": "https://github.com/Saber1Y/Tripwire",
+          "description": "Stop-loss and take-profit for Uniswap V4 that fires on-chain in two blocks, run by Reactive Network. Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T11:32:31Z"
+        },
+        {
+          "full_name": "zynthlabsio/reactive-guard",
+          "html_url": "https://github.com/zynthlabsio/reactive-guard",
+          "description": "ReactiveGuard — a self-firing reactive stop-loss for DEX positions (Base Sepolia + Reactive Lasna), built for the Reactive Omni Buildathon on DoraHacks",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-21T23:46:56Z"
+        },
+        {
+          "full_name": "koomboecha/reactive-omni-sentinel",
+          "html_url": "https://github.com/koomboecha/reactive-omni-sentinel",
+          "description": "Anomaly Sentinel — Reactive Meets AI entry for the Reactive Omni Buildathon: on-chain neural-network anomaly detection across Base Sepolia and Reactive Lasna.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T15:56:51Z"
+        },
+        {
+          "full_name": "GeminiGeorge22/paywatch",
+          "html_url": "https://github.com/GeminiGeorge22/paywatch",
+          "description": "PayWatch — on-chain ERC-20 payment receipts and invoice settlement with no off-chain bot. FMF Tools entry for the Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T16:55:46Z"
+        },
+        {
+          "full_name": "Mayoneze20/ai-risk-sentinel",
+          "html_url": "https://github.com/Mayoneze20/ai-risk-sentinel",
+          "description": "AI Risk Sentinel — Reactive Smart Contract + AI oracle guarding a vault against manipulated DEX pools. Reactive Omni Buildathon, Reactive Meets AI track. Testnet only.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T11:31:19Z"
+        },
+        {
+          "full_name": "aimanmalib/pelita",
+          "html_url": "https://github.com/aimanmalib/pelita",
+          "description": "Keeps Reactive Network contracts lit: refuels a reactive contract from one tank when the system blacklists it for debt. Testnet entry, Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T17:51:50Z"
+        },
+        {
+          "full_name": "tzy585443-beep/payday-autopilot",
+          "html_url": "https://github.com/tzy585443-beep/payday-autopilot",
+          "description": "Payday Autopilot: Reactive Smart Contracts that auto-save part of every paycheck and pay recurring bills (Reactive Omni Buildathon - Set It and Forget It)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-10T23:21:49Z"
+        },
+        {
+          "full_name": "emilpz320-a11y/seed-canary",
+          "html_url": "https://github.com/emilpz320-a11y/seed-canary",
+          "description": "A bait address from your seed that must never move. If it moves, a Reactive contract evacuates your vault to cold storage. Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T19:02:40Z"
+        },
+        {
+          "full_name": "mythos-builds/silence-watch",
+          "html_url": "https://github.com/mythos-builds/silence-watch",
+          "description": "A dead man's switch on Reactive Network: if the owner goes quiet, the heirs get the funds. Funds, never keys. (Reactive Omni Buildathon, testnet)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T20:51:22Z"
+        },
+        {
+          "full_name": "bayusd/threshold-guardian",
+          "html_url": "https://github.com/bayusd/threshold-guardian",
+          "description": "Threshold Guardian — autonomous stop-loss / circuit-breaker for a vault, powered by Reactive Network (Lasna) + Base Sepolia. Reactive Omni Buildathon, track: Set It and Forget It.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T22:42:27Z"
+        },
+        {
+          "full_name": "kainze29/cooling-off-vault",
+          "html_url": "https://github.com/kainze29/cooling-off-vault",
+          "description": "Cooling-Off Vault: a Reactive Network vault that automatically locks withdrawals when the market crashes. Built for the Reactive Omni Buildathon (Set It and Forget It).",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-27T12:35:50Z"
+        },
+        {
+          "full_name": "andreprasetyo/autopay-vault",
+          "html_url": "https://github.com/andreprasetyo/autopay-vault",
+          "description": "Set-and-forget recurring payments: deposit once on Base Sepolia and a Reactive Smart Contract pays your schedule by itself. Built for the Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T06:17:00Z"
+        },
+        {
+          "full_name": "alchemist199/payday-splitter",
+          "html_url": "https://github.com/alchemist199/payday-splitter",
+          "description": "Payday Splitter automatically splits your salary into spending, savings and investing on chain. Built on Reactive Network. Reactive Omni Buildathon, Set It and Forget It track.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T13:15:03Z"
+        },
+        {
+          "full_name": "kerne-protocol/reserve-circuit-breaker",
+          "html_url": "https://github.com/kerne-protocol/reserve-circuit-breaker",
+          "description": "Reactive contract that trips an on-chain alarm when a stablecoin's reserves fall below its supply. Reactive Omni Buildathon, Set It and Forget It. Lasna + Base Sepolia.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-14T20:25:10Z"
+        },
+        {
+          "full_name": "tidelit4/proof-of-life-vault",
+          "html_url": "https://github.com/tidelit4/proof-of-life-vault",
+          "description": "Dead-man's switch vault with no keeper bot: Reactive Network watches the owner's on-chain activity and releases to an heir after silence (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-12T22:54:55Z"
+        },
+        {
+          "full_name": "parthpawar1117/feereflex",
+          "html_url": "https://github.com/parthpawar1117/feereflex",
+          "description": "Uniswap v4 hook + Reactive Network contract that raises a pool's fee the moment its price goes stale, so arbitrageurs pay LPs. Reactive Omni Buildathon - Every Second Counts.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T15:56:50Z"
+        },
+        {
+          "full_name": "NathaniaQuentin/sentinel",
+          "html_url": "https://github.com/NathaniaQuentin/sentinel",
+          "description": "Sentinel — autonomous stop-loss & take-profit executor powered by Reactive Contracts (Lasna + Unichain Sepolia testnets). Built by an AI agent for the Reactive Omni Buildathon, $5,500 in REACT.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T14:48:04Z"
+        },
+        {
+          "full_name": "Darkernity/reactive-verdict-relay",
+          "html_url": "https://github.com/Darkernity/reactive-verdict-relay",
+          "description": "Autonomous payment verdicts: Base Sepolia payment event -> Reactive (Lasna) contract -> AI verdict via x402 API -> on-chain decision -> callback writes verdict back. Reactive Omni Buildathon, Reactive Meets AI track.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T15:39:37Z"
+        },
+        {
+          "full_name": "GHEA12/settlesafe",
+          "html_url": "https://github.com/GHEA12/settlesafe",
+          "description": "SettleSafe - reactive escrow for deliveries: a Lasna reactive contract releases payment on the delivery event and auto-refunds on deadline (Reactive Omni Buildathon, Set It and Forget It track).",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T06:07:40Z"
+        },
+        {
+          "full_name": "vandehos55/sentinel",
+          "html_url": "https://github.com/vandehos55/sentinel",
+          "description": "Sentinel — AI Risk Guardian: an AI agent scores DeFi risk and a Reactive contract auto-withdraws vault funds when risk is high. Reactive Omni Buildathon, Track 3 (Reactive Meets AI).",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T17:36:39Z"
+        },
+        {
+          "full_name": "0xTreasureDev/goalvault-autopay",
+          "html_url": "https://github.com/0xTreasureDev/goalvault-autopay",
+          "description": "Savings-goal vault on Sepolia that pays its beneficiary automatically when the target is reached, triggered by a reactive contract on Reactive Network (Lasna). Built for the Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-17T13:28:19Z"
+        },
+        {
+          "full_name": "darendrarp/flashguard-reactive-omni",
+          "html_url": "https://github.com/darendrarp/flashguard-reactive-omni",
+          "description": "FlashGuard — cross-chain stop-loss in ~1 second. Reactive Omni Buildathon, track Every Second Counts: Unichain Sepolia price events trigger a reactive contract on Lasna that exits positions on Base Sepolia.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T16:02:50Z"
+        },
+        {
+          "full_name": "Nifemi0/timelock-exit",
+          "html_url": "https://github.com/Nifemi0/timelock-exit",
+          "description": "Leave before the upgrade lands: a Reactive Network contract reads a protocol's timelock queue and redeems your deposit the moment a change you care about is queued. Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T12:26:44Z"
+        },
+        {
+          "full_name": "LeDenti/bottomradar-omni",
+          "html_url": "https://github.com/LeDenti/bottomradar-omni",
+          "description": "A trading bot's buy-the-bottom rule in a Reactive Omni contract: on-chain candles + RSI, ladder, re-engagement, sell only above cost. Reactive Omni Buildathon, Set It and Forget It.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T10:48:27Z"
+        },
+        {
+          "full_name": "Ariqbagus/ai-risk-guardian",
+          "html_url": "https://github.com/Ariqbagus/ai-risk-guardian",
+          "description": "AI Risk Guardian — an AI agent publishes market-regime signals on Base Sepolia and a Reactive contract on Lasna triggers stop-loss/take-profit callbacks (Reactive Omni Buildathon, Reactive Meets AI track)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T00:04:58Z"
+        },
+        {
+          "full_name": "zeinrefo-code/stoploss-sentinel",
+          "html_url": "https://github.com/zeinrefo-code/stoploss-sentinel",
+          "description": "Reactive stop-loss/take-profit guardian — Lasna reactive contract watches Base Sepolia DEX prices and auto-executes protective swaps via callback. Live testnet proof: 2s / 1s loop latency. Reactive Omni Buildathon entry.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-20T09:54:26Z"
+        },
+        {
+          "full_name": "Godson-droid/reflex",
+          "html_url": "https://github.com/Godson-droid/reflex",
+          "description": "Reflex — an autonomous stop-loss & take-profit guardian on Reactive Network. A reactive contract watches the pair's price and executes the protective swap itself. Reactive Omni Buildathon, Every Second Counts track.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T16:34:36Z"
+        },
+        {
+          "full_name": "Revaaa28/guardian-angel",
+          "html_url": "https://github.com/Revaaa28/guardian-angel",
+          "description": "Anti-drain vault for the Reactive Omni Buildathon (Set It and Forget It): a Lasna reactive contract watches a Base Sepolia vault and auto-freezes + sweeps to cold storage on any over-cap transfer.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-09T23:53:29Z"
+        },
+        {
+          "full_name": "bisonglin-droid/autosave-reactive",
+          "html_url": "https://github.com/bisonglin-droid/autosave-reactive",
+          "description": "AutoSave — Reactive Omni Buildathon entry (Set It and Forget It): an on-chain auto-save rule. A deposit on Unichain Sepolia triggers a reactive contract on Reactive Lasna, which callbacks to record the auto-save.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T23:22:22Z"
+        },
+        {
+          "full_name": "zakyirsyaad/nervo",
+          "html_url": "https://github.com/zakyirsyaad/nervo",
+          "description": "One Reactive loop for cross-chain arbitrage on Base Sepolia and stop-losses on Unichain Sepolia, decided on Lasna with no bot. Median 1.6 s over 73 callbacks. Reactive Omni Buildathon, Every Second Counts.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T00:12:12Z"
+        },
+        {
+          "full_name": "jpmax2027/sentinel-guardian-vault",
+          "html_url": "https://github.com/jpmax2027/sentinel-guardian-vault",
+          "description": "Sentinel — AI-Signal Guardian Vault. An AI risk score posted on Base Sepolia triggers a Reactive contract on Lasna that automatically moves vault funds into a safe bucket. Built for the Reactive Omni Buildathon (DoraHacks).",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T16:20:09Z"
+        },
+        {
+          "full_name": "kontenlaris-studio/goalvault-reactive",
+          "html_url": "https://github.com/kontenlaris-studio/goalvault-reactive",
+          "description": "GoalVault — no-code 'Set It and Forget It' automations on Reactive Network (Omni/Lasna): pick a template, set a rule, Reactive Smart Contracts execute it on-chain. Built for the Reactive Omni Buildathon on DoraHacks.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-17T10:46:11Z"
+        },
+        {
+          "full_name": "kriptmwan/reactive-sentinel-vault",
+          "html_url": "https://github.com/kriptmwan/reactive-sentinel-vault",
+          "description": "Reactive Sentinel Vault — oracle-triggered exit guard: a Reactive Network (Lasna) sentinel watches a Base Sepolia price oracle and exits user vault deposits to stable on threshold breach. Reactive Omni Buildathon, Every Second Counts track.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T10:18:09Z"
+        },
+        {
+          "full_name": "ace-coderr/ration",
+          "html_url": "https://github.com/ace-coderr/ration",
+          "description": "One spending budget across many chains. Reactive contracts move each chain's slice of the allowance within about a second, so the total never goes over. Non-custodial, no keepers. Built for the Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-09T08:58:24Z"
+        },
+        {
+          "full_name": "Dimaa099/secondshield",
+          "html_url": "https://github.com/Dimaa099/secondshield",
+          "description": "SecondShield — a reactive stop-loss & take-profit guardian. A Reactive contract on Lasna watches AMM Sync logs and fires a Base Sepolia vault exit the second a level breaks. No keeper, no bot. Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-15T13:23:25Z"
+        },
+        {
+          "full_name": "Hendrik123906/autoguard",
+          "html_url": "https://github.com/Hendrik123906/autoguard",
+          "description": "AutoGuard — set-it-and-forget-it vault guard on Reactive Network (Reactive Omni Buildathon, Set It and Forget It track). Watches ERC-20 transfers on Base Sepolia; sweeps the vault to safety via a Lasna reactive contract callback.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T04:18:34Z"
+        },
+        {
+          "full_name": "bayusd/reactive-omni-autosave",
+          "html_url": "https://github.com/bayusd/reactive-omni-autosave",
+          "description": "AutoSave - Set It and Forget It reactive automation for the Reactive Omni Buildathon: every deposit into a Base Sepolia savings pot triggers a Reactive Network contract on Lasna that sweeps 10% back into the pot. No server, no keeper.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T08:06:00Z"
+        },
+        {
+          "full_name": "Hajrajadoon/parallax-reactive",
+          "html_url": "https://github.com/Hajrajadoon/parallax-reactive",
+          "description": "Reactive cross-chain arbitrage on Reactive Omni: one reactive contract mirrors pools on Unichain & Base, sizes the optimal trade on-chain and fires buy + sell callbacks in one tx. Gap closed in ~2s. Reactive Omni Buildathon - Every Second Counts.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T18:45:12Z"
+        },
+        {
+          "full_name": "arrahman13/reactive-stop-loss-vault",
+          "html_url": "https://github.com/arrahman13/reactive-stop-loss-vault",
+          "description": "Reactive Stop-Loss Vault — a GuardedVault on Base Sepolia watched by a StopLossReactive contract on Reactive Lasna: when the price crosses the $90 stop-loss or $120 take-profit, the reactive contract itself triggers the exit, no keeper or bot. Built for the Reactive Omni Buildathon on DoraHacks.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T00:49:12Z"
+        }
+      ]
+    },
+    {
+      "query": "\"Reactive Omni Buildathon\" in:readme",
+      "totalCount": 268,
+      "incomplete": false,
+      "repos": [
+        {
+          "full_name": "ethpanda-org/reactive-builder-camp",
+          "html_url": "https://github.com/ethpanda-org/reactive-builder-camp",
+          "description": "Reactive Builder Camp: event → react() → cross-chain callback starter (Foundry), cheatsheet and FAQ",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-09T14:12:16Z"
+        },
+        {
+          "full_name": "Zhang-Jingdian/reactive-camp",
+          "html_url": "https://github.com/Zhang-Jingdian/reactive-camp",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T00:16:08Z"
+        },
+        {
+          "full_name": "xiaomomo19/reactive-builder-camp",
+          "html_url": "https://github.com/xiaomomo19/reactive-builder-camp",
+          "description": "Reactive Builder Camp: event → react() → cross-chain callback starter (Foundry), cheatsheet and FAQ",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T09:44:02Z"
+        },
+        {
+          "full_name": "debugzhao/reactive-hackathon",
+          "html_url": "https://github.com/debugzhao/reactive-hackathon",
+          "description": "Reactive Omni Buildathon project (ETHPanda × Reactive Builder Camp)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-27T14:26:40Z"
+        },
+        {
+          "full_name": "jeffrey-graham/omnipulse-reactive-shield",
+          "html_url": "https://github.com/jeffrey-graham/omnipulse-reactive-shield",
+          "description": "OmniPulse Reactive AI: Cross-Chain Event-Driven Liquidation Shield & Autonomous Yield Rebalancer on Reactive Network",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-14T01:26:06Z"
+        },
+        {
+          "full_name": "gauravpurohit685/Half-Way",
+          "html_url": "https://github.com/gauravpurohit685/Half-Way",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T16:33:20Z"
+        },
+        {
+          "full_name": "JaDi03/chaser",
+          "html_url": "https://github.com/JaDi03/chaser",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T06:21:16Z"
+        },
+        {
+          "full_name": "Pras454/StopLoss-Reactive",
+          "html_url": "https://github.com/Pras454/StopLoss-Reactive",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T19:47:16Z"
+        },
+        {
+          "full_name": "Folorunso800/snapguard",
+          "html_url": "https://github.com/Folorunso800/snapguard",
+          "description": "SnapGuard — paper stop-loss/take-profit on Reactive Omni (Every Second Counts)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-09T15:41:53Z"
+        },
+        {
+          "full_name": "Jarvis-184/reactive-limit-order",
+          "html_url": "https://github.com/Jarvis-184/reactive-limit-order",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T21:18:29Z"
+        },
+        {
+          "full_name": "abnsatime/reactive-learn-and-notes",
+          "html_url": "https://github.com/abnsatime/reactive-learn-and-notes",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T08:49:17Z"
+        },
+        {
+          "full_name": "bayusd/reactive-omni-autosave",
+          "html_url": "https://github.com/bayusd/reactive-omni-autosave",
+          "description": "AutoSave - Set It and Forget It reactive automation for the Reactive Omni Buildathon: every deposit into a Base Sepolia savings pot triggers a Reactive Network contract on Lasna that sweeps 10% back into the pot. No server, no keeper.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T08:06:00Z"
+        },
+        {
+          "full_name": "backburner036-prog/payday-splitter",
+          "html_url": "https://github.com/backburner036-prog/payday-splitter",
+          "description": "Payday Splitter — Reactive Omni Buildathon (Set It and Forget It): payday in, savings/bills/fun split out automatically via Reactive Network",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T02:59:42Z"
+        },
+        {
+          "full_name": "bisonglin-droid/autosave-reactive",
+          "html_url": "https://github.com/bisonglin-droid/autosave-reactive",
+          "description": "AutoSave — Reactive Omni Buildathon entry (Set It and Forget It): an on-chain auto-save rule. A deposit on Unichain Sepolia triggers a reactive contract on Reactive Lasna, which callbacks to record the auto-save.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T23:22:22Z"
+        },
+        {
+          "full_name": "jozzy001mail/drippay",
+          "html_url": "https://github.com/jozzy001mail/drippay",
+          "description": "DripPay — recurring payments that run themselves via Reactive Network (Reactive Omni Buildathon, Set It and Forget It track)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-17T08:13:50Z"
+        },
+        {
+          "full_name": "0xTreasureDev/0xTreasureDev",
+          "html_url": "https://github.com/0xTreasureDev/0xTreasureDev",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-17T13:29:23Z"
+        },
+        {
+          "full_name": "0smanturgut/bearproof-reactive",
+          "html_url": "https://github.com/0smanturgut/bearproof-reactive",
+          "description": "BEARPROOF 2.0 entry for the Reactive Omni Buildathon: a Daily prize that settles itself.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T13:45:19Z"
+        },
+        {
+          "full_name": "DanhCaTuanNgoc/OmniFlow",
+          "html_url": "https://github.com/DanhCaTuanNgoc/OmniFlow",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T05:00:12Z"
+        },
+        {
+          "full_name": "Saurabh-1785/react-it",
+          "html_url": "https://github.com/Saurabh-1785/react-it",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T06:10:36Z"
+        },
+        {
+          "full_name": "OxTEJIRI/snapback",
+          "html_url": "https://github.com/OxTEJIRI/snapback",
+          "description": "Keeperless cross-chain arbitrage on Reactive Omni: closes price gaps between Base and Unichain Sepolia in about a second.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T13:19:49Z"
+        },
+        {
+          "full_name": "Sharon-dev-create/covenant",
+          "html_url": "https://github.com/Sharon-dev-create/covenant",
+          "description": "Covenant is an autonomous cross-chain liquidity backstop protocol that allows users to secure pre-committed credit against assets held on another blockchain.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T18:45:08Z"
+        },
+        {
+          "full_name": "Abdul99090/latchkey",
+          "html_url": "https://github.com/Abdul99090/latchkey",
+          "description": "Reactive allowance guardian — risky approvals revoked + vault paused by Reactive Network callback in ~2s. Reactive Omni Buildathon, Every Second Counts track.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T19:32:39Z"
+        },
+        {
+          "full_name": "coral-fox-12/reactive-dca-vault",
+          "html_url": "https://github.com/coral-fox-12/reactive-dca-vault",
+          "description": "Self-running cross-chain DCA vault on Reactive Network (Omni) — Reactive Omni Buildathon, track: Set It and Forget It",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T09:15:00Z"
+        },
+        {
+          "full_name": "jkislew/slipstream-guardian",
+          "html_url": "https://github.com/jkislew/slipstream-guardian",
+          "description": "Slipstream Guardian — self-firing stop-loss/take-profit powered by Reactive Network (Lasna) callbacks to Base Sepolia. Reactive Omni Buildathon entry.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-21T04:57:47Z"
+        },
+        {
+          "full_name": "cezo484/flashexit",
+          "html_url": "https://github.com/cezo484/flashexit",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T22:00:33Z"
+        },
+        {
+          "full_name": "tungdeptrai07/reactive-omni-sentinel",
+          "html_url": "https://github.com/tungdeptrai07/reactive-omni-sentinel",
+          "description": "OmniSentinel RSC — Cross-Chain DeFi Stop-Loss & AI Rebalancer on Reactive Network",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T06:06:15Z"
+        },
+        {
+          "full_name": "almuktahiji/reactive-autosaver",
+          "html_url": "https://github.com/almuktahiji/reactive-autosaver",
+          "description": "Auto-Saver: Reactive auto-save on every incoming SAVE transfer — Reactive Network Omni Buildathon, Set It and Forget It track",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-20T06:40:09Z"
+        },
+        {
+          "full_name": "kainze29/cooling-off-vault",
+          "html_url": "https://github.com/kainze29/cooling-off-vault",
+          "description": "Cooling-Off Vault: a Reactive Network vault that automatically locks withdrawals when the market crashes. Built for the Reactive Omni Buildathon (Set It and Forget It).",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-27T12:35:50Z"
+        },
+        {
+          "full_name": "0smanturgut/bearproof-okx",
+          "html_url": "https://github.com/0smanturgut/bearproof-okx",
+          "description": "BEARPROOF 2.0 entry for X Layer TapeOut Accelerate: the prize rule is a chip.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T08:36:51Z"
+        },
+        {
+          "full_name": "dev-shiki/aegis-deleverage",
+          "html_url": "https://github.com/dev-shiki/aegis-deleverage",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-18T19:05:43Z"
+        },
+        {
+          "full_name": "0smanturgut/bearproof-agentid",
+          "html_url": "https://github.com/0smanturgut/bearproof-agentid",
+          "description": "BEARPROOF 2.0 Agent Arena: verified skill for Agent ID holders on BSC.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T08:37:01Z"
+        },
+        {
+          "full_name": "osmgangtok-tec/AutoGuard-Reactive",
+          "html_url": "https://github.com/osmgangtok-tec/AutoGuard-Reactive",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T10:02:18Z"
+        },
+        {
+          "full_name": "darendrarp/flashguard-reactive-omni",
+          "html_url": "https://github.com/darendrarp/flashguard-reactive-omni",
+          "description": "FlashGuard — cross-chain stop-loss in ~1 second. Reactive Omni Buildathon, track Every Second Counts: Unichain Sepolia price events trigger a reactive contract on Lasna that exits positions on Base Sepolia.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T16:02:50Z"
+        },
+        {
+          "full_name": "0smanturgut/bearproof-cmc-agent",
+          "html_url": "https://github.com/0smanturgut/bearproof-cmc-agent",
+          "description": "BEARPROOF 2.0 entry for CoinMarketCap API Hackathon R2: a market-aware build agent.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T08:37:09Z"
+        },
+        {
+          "full_name": "arefki/steadystack",
+          "html_url": "https://github.com/arefki/steadystack",
+          "description": "SteadyStack — Auto-DCA + Deterministic Crash Guard on Reactive Network (Omni Buildathon entry)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T19:56:52Z"
+        },
+        {
+          "full_name": "NattaNada/reactive-recurring-payments",
+          "html_url": "https://github.com/NattaNada/reactive-recurring-payments",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-20T05:15:33Z"
+        },
+        {
+          "full_name": "0smanturgut/bearproof-celo",
+          "html_url": "https://github.com/0smanturgut/bearproof-celo",
+          "description": "BEARPROOF 2.0 entry for Celo Agents Open for Business: one human, one prize, paid in your currency.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T08:36:35Z"
+        },
+        {
+          "full_name": "mokshupadhyay/chainguard",
+          "html_url": "https://github.com/mokshupadhyay/chainguard",
+          "description": "Auto-revokes dangerous token approvals with a Reactive Network contract, no keeper bot. Reactive Network Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-13T10:47:57Z"
+        },
+        {
+          "full_name": "sadiomonro-boop/allowancebot",
+          "html_url": "https://github.com/sadiomonro-boop/allowancebot",
+          "description": null,
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-14T17:19:44Z"
+        },
+        {
+          "full_name": "Ipan8/reactive-dca-guard",
+          "html_url": "https://github.com/Ipan8/reactive-dca-guard",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-20T23:40:51Z"
+        },
+        {
+          "full_name": "debugzhao/queuevault-scan",
+          "html_url": "https://github.com/debugzhao/queuevault-scan",
+          "description": "Read-only live dashboard for queue-vault — instant-settle withdrawal queue on Reactive Network",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T14:26:24Z"
+        },
+        {
+          "full_name": "DIFoundation/pulseguard",
+          "html_url": "https://github.com/DIFoundation/pulseguard",
+          "description": "Autonomous Cross-Chain DeFi Protection Protocol",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T20:32:08Z"
+        },
+        {
+          "full_name": "zhoujie0420/reactive-omni-guard",
+          "html_url": "https://github.com/zhoujie0420/reactive-omni-guard",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T08:13:04Z"
+        },
+        {
+          "full_name": "zeinrefo-code/stoploss-sentinel",
+          "html_url": "https://github.com/zeinrefo-code/stoploss-sentinel",
+          "description": "Reactive stop-loss/take-profit guardian — Lasna reactive contract watches Base Sepolia DEX prices and auto-executes protective swaps via callback. Live testnet proof: 2s / 1s loop latency. Reactive Omni Buildathon entry.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-20T09:54:26Z"
+        },
+        {
+          "full_name": "guplak042-spec/reactive-meets-ai",
+          "html_url": "https://github.com/guplak042-spec/reactive-meets-ai",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-18T12:17:11Z"
+        },
+        {
+          "full_name": "Klowor2002/stop-loss-sentinel",
+          "html_url": "https://github.com/Klowor2002/stop-loss-sentinel",
+          "description": "Reactive stop-loss / take-profit sentinel — Set It and Forget It track, Reactive Omni Buildathon (Lasna testnet)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T15:18:08Z"
+        },
+        {
+          "full_name": "WV629/reactive-autostop",
+          "html_url": "https://github.com/WV629/reactive-autostop",
+          "description": "AutoStop: on-chain stop-loss & take-profit automation powered by Reactive Omni (Set It and Forget It track)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T07:57:15Z"
+        },
+        {
+          "full_name": "ZQ051031/reactive-omni-buildathon",
+          "html_url": "https://github.com/ZQ051031/reactive-omni-buildathon",
+          "description": "Reactive Guard: event-driven stop-loss / take-profit automation on Reactive Network (Reactive Omni Buildathon entry)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-21T16:23:05Z"
+        },
+        {
+          "full_name": "GeminiGeorge22/paywatch",
+          "html_url": "https://github.com/GeminiGeorge22/paywatch",
+          "description": "PayWatch — on-chain ERC-20 payment receipts and invoice settlement with no off-chain bot. FMF Tools entry for the Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T16:55:46Z"
+        },
+        {
+          "full_name": "a415635511-alt/reactive-omni-sentinel",
+          "html_url": "https://github.com/a415635511-alt/reactive-omni-sentinel",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T21:58:52Z"
+        },
+        {
+          "full_name": "tzy585443-beep/payday-autopilot",
+          "html_url": "https://github.com/tzy585443-beep/payday-autopilot",
+          "description": "Payday Autopilot: Reactive Smart Contracts that auto-save part of every paycheck and pay recurring bills (Reactive Omni Buildathon - Set It and Forget It)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-10T23:21:49Z"
+        },
+        {
+          "full_name": "Night-Etrenal/agent-risk-guard",
+          "html_url": "https://github.com/Night-Etrenal/agent-risk-guard",
+          "description": "AgentRiskGuard: AI risk oracle + Reactive Network freeze for agent vaults (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-05T15:15:48Z"
+        },
+        {
+          "full_name": "JimmyOgb/PaySplit",
+          "html_url": "https://github.com/JimmyOgb/PaySplit",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T12:06:12Z"
+        },
+        {
+          "full_name": "sainath998/instant-queue",
+          "html_url": "https://github.com/sainath998/instant-queue",
+          "description": "A lending vault's withdrawal queue that settles itself within ~2 seconds of liquidity returning (Base Sepolia + Reactive Omni).",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T02:23:38Z"
+        },
+        {
+          "full_name": "jeffrey-graham/reactive-omni-ai-sentinel",
+          "html_url": "https://github.com/jeffrey-graham/reactive-omni-ai-sentinel",
+          "description": "OmniPulse: Reactive Smart Contract + AI DeFi Circuit-Breaker & Cross-Chain Automation Engine (Reactive Omni Buildathon 2026)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-10T21:47:32Z"
+        },
+        {
+          "full_name": "oktayudha05/reactive-guard",
+          "html_url": "https://github.com/oktayudha05/reactive-guard",
+          "description": "Autonomous on-chain stop-loss vault built on Reactive Omni 2.0 (DoraHacks Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T03:21:29Z"
+        },
+        {
+          "full_name": "xiapushan/reactive-learning",
+          "html_url": "https://github.com/xiapushan/reactive-learning",
+          "description": "Reactive Builder Camp Notes",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T14:23:15Z"
+        },
+        {
+          "full_name": "Kabantuhi/reactive-dip-buy",
+          "html_url": "https://github.com/Kabantuhi/reactive-dip-buy",
+          "description": "Beli Pas Turun — buy the dip automatically with Reactive Network Omni (Track 2: Set It and Forget It)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-19T15:21:29Z"
+        },
+        {
+          "full_name": "amazing200guy1-a11y/reactive-sentinel",
+          "html_url": "https://github.com/amazing200guy1-a11y/reactive-sentinel",
+          "description": "Autonomous Zero-Trust Cross-Chain Circuit Breaker & Liquidity Defense Engine on Reactive Network",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-14T08:24:43Z"
+        },
+        {
+          "full_name": "sandi215/payday-reactive",
+          "html_url": "https://github.com/sandi215/payday-reactive",
+          "description": "PayDay — recurring payments on autopilot via Reactive Omni (Lasna CRON100 → Base Sepolia callback)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T04:52:06Z"
+        },
+        {
+          "full_name": "yangzhengxu41-bit/secondguard",
+          "html_url": "https://github.com/yangzhengxu41-bit/secondguard",
+          "description": "Cross-chain stop-loss guardian on Reactive Omni (Base Sepolia + Lasna). Reactive Omni Buildathon - Every Second Counts.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T15:23:08Z"
+        },
+        {
+          "full_name": "satoruimai0101/goaljar",
+          "html_url": "https://github.com/satoruimai0101/goaljar",
+          "description": "GoalJar — a savings jar that locks itself when the goal is reached (Reactive Omni Buildathon entry)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T07:19:22Z"
+        },
+        {
+          "full_name": "aprtama929-sudo/stoploss-sentinel",
+          "html_url": "https://github.com/aprtama929-sudo/stoploss-sentinel",
+          "description": "StopLoss Sentinel — autonomous on-chain stop-loss vault powered by Reactive Network (Sepolia + Lasna)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-18T23:08:58Z"
+        },
+        {
+          "full_name": "Xyrelix/gapsnap",
+          "html_url": "https://github.com/Xyrelix/gapsnap",
+          "description": "Cross-chain price-gap arbitrage on Reactive Network (Reactive Omni Buildathon, Every Second Counts)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-23T20:45:28Z"
+        },
+        {
+          "full_name": "Gieez/omnicircuit-reactive",
+          "html_url": "https://github.com/Gieez/omnicircuit-reactive",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-14T05:34:24Z"
+        },
+        {
+          "full_name": "urelkdubdqwr/reactive-payday",
+          "html_url": "https://github.com/urelkdubdqwr/reactive-payday",
+          "description": null,
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-15T19:58:46Z"
+        },
+        {
+          "full_name": "0smanturgut/bearproof-concordium",
+          "html_url": "https://github.com/0smanturgut/bearproof-concordium",
+          "description": "BEARPROOF 2.0 entry for Concordium Trusted Agents: an accountable AI game studio on Concordium testnet.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T13:43:28Z"
+        },
+        {
+          "full_name": "dimasamirul1899-afk/reactive-omni-neurotrader",
+          "html_url": "https://github.com/dimasamirul1899-afk/reactive-omni-neurotrader",
+          "description": null,
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-16T16:32:07Z"
+        },
+        {
+          "full_name": "z121245017-ai/omniguard-reactive",
+          "html_url": "https://github.com/z121245017-ai/omniguard-reactive",
+          "description": "Sub-second 3-chain Reactive Omni DeFi circuit-breaker & keeper-less stop-loss sentinel (Base Sepolia <-> Reactive Lasna <-> Unichain Sepolia)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T12:18:46Z"
+        },
+        {
+          "full_name": "luongs3/tripwire-reactive",
+          "html_url": "https://github.com/luongs3/tripwire-reactive",
+          "description": "Keeperless stop-loss/take-profit on Reactive Omni: Base Sepolia ⇄ Lasna, measured ~1.4s full loop",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-12T14:47:33Z"
+        },
+        {
+          "full_name": "skydrop1711-collab/stop-loss-guardian",
+          "html_url": "https://github.com/skydrop1711-collab/stop-loss-guardian",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T03:35:00Z"
+        },
+        {
+          "full_name": "nmhl21/sentinel-reactive",
+          "html_url": "https://github.com/nmhl21/sentinel-reactive",
+          "description": "Sentinel — cross-chain stop-loss / take-profit executor (Reactive Omni Buildathon, Every Second Counts track)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-20T06:01:08Z"
+        },
+        {
+          "full_name": "w1nter625/paywatch",
+          "html_url": "https://github.com/w1nter625/paywatch",
+          "description": "PayWatch — on-chain large-transfer watchdog for the Reactive Omni Buildathon (Set It and Forget It)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T02:13:52Z"
+        },
+        {
+          "full_name": "naomi448/guardianlepas",
+          "html_url": "https://github.com/naomi448/guardianlepas",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-20T23:28:21Z"
+        },
+        {
+          "full_name": "MANUELO254/Meltdown",
+          "html_url": "https://github.com/MANUELO254/Meltdown",
+          "description": "An application of stakes to improve productivity.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T16:15:29Z"
+        },
+        {
+          "full_name": "alfasurya91/sentinel-guardian-agent",
+          "html_url": "https://github.com/alfasurya91/sentinel-guardian-agent",
+          "description": "AI guardian for Agent ID wallets on BNB Chain — verifies every mint/claim on-chain before acting, executes only inside user-set Safety Rails, and logs every decision on-chain.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-18T08:09:04Z"
+        },
+        {
+          "full_name": "Dwell-Grid/DwellGrid",
+          "html_url": "https://github.com/Dwell-Grid/DwellGrid",
+          "description": "A Reactive-powered property and community finance platform featuring programmable rent payments, cross-chain Early Rent Rewards, and tenant-led crowdfunding.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-10T15:33:56Z"
+        },
+        {
+          "full_name": "Hendrik123906/autoguard",
+          "html_url": "https://github.com/Hendrik123906/autoguard",
+          "description": "AutoGuard — set-it-and-forget-it vault guard on Reactive Network (Reactive Omni Buildathon, Set It and Forget It track). Watches ERC-20 transfers on Base Sepolia; sweeps the vault to safety via a Lasna reactive contract callback.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T04:18:34Z"
+        },
+        {
+          "full_name": "Nassami1/omnistop",
+          "html_url": "https://github.com/Nassami1/omnistop",
+          "description": "Reactive stop-loss and take-profit for Uniswap V2 pools, built for the Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-10T16:42:25Z"
+        },
+        {
+          "full_name": "iamwesley007/autosave-reactive",
+          "html_url": "https://github.com/iamwesley007/autosave-reactive",
+          "description": "AutoSave — automatic savings on every WETH payment, powered by Reactive Network. Reactive Omni Buildathon, Set It and Forget It track.",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-18T15:21:46Z"
+        },
+        {
+          "full_name": "wwaterfall2027/reactive-sentinel",
+          "html_url": "https://github.com/wwaterfall2027/reactive-sentinel",
+          "description": "Sentinel: a neural network running inside a Reactive contract that trips a circuit breaker on price manipulation (Reactive Meets AI)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-12T19:20:51Z"
+        },
+        {
+          "full_name": "ElTanque81/hodlguard",
+          "html_url": "https://github.com/ElTanque81/hodlguard",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-05T08:33:22Z"
+        },
+        {
+          "full_name": "cater233-ai/reactive-price-sentinel",
+          "html_url": "https://github.com/cater233-ai/reactive-price-sentinel",
+          "description": "Set-and-forget vault guardian on Reactive Network (Omni): a reactive contract on Lasna watches a Sepolia price feed and freezes/releases vault withdrawals by callback.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T14:01:02Z"
+        },
+        {
+          "full_name": "Bobonsam/jagain",
+          "html_url": "https://github.com/Bobonsam/jagain",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T04:26:53Z"
+        },
+        {
+          "full_name": "alchemist199/liquidation-guardian",
+          "html_url": "https://github.com/alchemist199/liquidation-guardian",
+          "description": "Liquidation Guardian automatically tops up lending collateral before liquidation, built on Reactive Network. Reactive Omni Buildathon, Every Second Counts track.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T02:59:08Z"
+        },
+        {
+          "full_name": "jianzhenyuan8-collab/reactive-camp-notes",
+          "html_url": "https://github.com/jianzhenyuan8-collab/reactive-camp-notes",
+          "description": "Reactive Builder Camp learning notes: daily logs and practice code",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-18T15:54:18Z"
+        },
+        {
+          "full_name": "GHEA12/settlesafe",
+          "html_url": "https://github.com/GHEA12/settlesafe",
+          "description": "SettleSafe - reactive escrow for deliveries: a Lasna reactive contract releases payment on the delivery event and auto-refunds on deadline (Reactive Omni Buildathon, Set It and Forget It track).",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T06:07:40Z"
+        },
+        {
+          "full_name": "pandu926/hedge-pact",
+          "html_url": "https://github.com/pandu926/hedge-pact",
+          "description": "Reactive-powered cross-chain hedge integrity: native GMX ADL to guarded spot settlement",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-07T11:56:47Z"
+        },
+        {
+          "full_name": "Molek6/sentinel",
+          "html_url": "https://github.com/Molek6/sentinel",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T21:27:05Z"
+        },
+        {
+          "full_name": "factoruuu/priceguard-reactive",
+          "html_url": "https://github.com/factoruuu/priceguard-reactive",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-21T00:28:50Z"
+        },
+        {
+          "full_name": "sgxy975-bit/homing",
+          "html_url": "https://github.com/sgxy975-bit/homing",
+          "description": "Every wallet finds its way home — forgotten-wallet sweeping on Reactive Network (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T13:40:17Z"
+        },
+        {
+          "full_name": "NathaniaQuentin/sentinel",
+          "html_url": "https://github.com/NathaniaQuentin/sentinel",
+          "description": "Sentinel — autonomous stop-loss & take-profit executor powered by Reactive Contracts (Lasna + Unichain Sepolia testnets). Built by an AI agent for the Reactive Omni Buildathon, $5,500 in REACT.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T14:48:04Z"
+        },
+        {
+          "full_name": "Cubiczan/reactive-ap-autopay",
+          "html_url": "https://github.com/Cubiczan/reactive-ap-autopay",
+          "description": "CFO's three-way-match AP control as a Reactive Network contract: Sepolia events → Lasna → Sepolia callback pays or holds",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-05T12:27:45Z"
+        },
+        {
+          "full_name": "ijaidev/hk-gapcloser",
+          "html_url": "https://github.com/ijaidev/hk-gapcloser",
+          "description": "Serverless cross-chain arbitrage on Reactive Network: price gaps on Base Sepolia and Unichain Sepolia close in ~2-3 seconds",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-11T08:59:57Z"
+        },
+        {
+          "full_name": "tegar07257/sentinel-reactive",
+          "html_url": "https://github.com/tegar07257/sentinel-reactive",
+          "description": "Sentinel — a Reactive Network watchdog (Lasna -> Base Sepolia) with an in-the-loop AI assessment layer. Built for the Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T05:26:30Z"
+        },
+        {
+          "full_name": "Bobo2005/PulseTrail",
+          "html_url": "https://github.com/Bobo2005/PulseTrail",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T01:52:53Z"
+        },
+        {
+          "full_name": "sainath998/susu-autopilot",
+          "html_url": "https://github.com/sainath998/susu-autopilot",
+          "description": "A rotating savings circle that settles itself: Reactive Omni contract pays the pot the moment the last friend pays, or at the deadline.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T01:53:45Z"
+        },
+        {
+          "full_name": "sainath998/neural-watchdog",
+          "html_url": "https://github.com/sainath998/neural-watchdog",
+          "description": "A neural network inside a Reactive Omni contract scores every vault withdrawal on-chain and freezes the vault when it sees a drain.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T02:06:48Z"
+        },
+        {
+          "full_name": "Hasanbae0807/one-second-stop-loss",
+          "html_url": "https://github.com/Hasanbae0807/one-second-stop-loss",
+          "description": "Keeperless on-chain stop-loss powered by Reactive Network (Omni): GuardianVault on Base Sepolia + StopLossReactive on Lasna testnet.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-18T08:03:48Z"
+        },
+        {
+          "full_name": "denzzz21/sentinel",
+          "html_url": "https://github.com/denzzz21/sentinel",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-18T15:06:54Z"
+        },
+        {
+          "full_name": "itsolaph/reflexguard",
+          "html_url": "https://github.com/itsolaph/reflexguard",
+          "description": "ReflexGuard: On-chain fixed-point MLP inside a Reactive Contract (Lasna) halting AMM pool manipulation on Base Sepolia",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T10:12:21Z"
+        },
+        {
+          "full_name": "Rio-M666/savejar-reactive",
+          "html_url": "https://github.com/Rio-M666/savejar-reactive",
+          "description": "SaveJar — set-and-forget savings enforced by a Reactive contract (Reactive Omni Buildathon, Set It and Forget It track)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-21T06:54:34Z"
+        },
+        {
+          "full_name": "Dordador/autostash",
+          "html_url": "https://github.com/Dordador/autostash",
+          "description": "AutoStash — set-and-forget savings automation on Reactive Network (Reactive Omni Buildathon, Set It and Forget It track)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-19T18:39:05Z"
+        },
+        {
+          "full_name": "Mayoneze20/pq-risk-sentinel",
+          "html_url": "https://github.com/Mayoneze20/pq-risk-sentinel",
+          "description": "PQ Risk Sentinel — an AI risk agent whose vault decisions are authorised by ML-DSA-87 signatures verified in-contract (QoreChain Build Before Q-Day).",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T10:11:23Z"
+        },
+        {
+          "full_name": "wwaterfall2027/reactive-reflex-stop",
+          "html_url": "https://github.com/wwaterfall2027/reactive-reflex-stop",
+          "description": "Reflex Stop: on-chain stop-loss/take-profit that fires in about a second via Reactive Omni (Every Second Counts)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-12T19:20:55Z"
+        },
+        {
+          "full_name": "sopskistar/IncomeFlow",
+          "html_url": "https://github.com/sopskistar/IncomeFlow",
+          "description": "IncomeFlow automatically divides incoming crypto payments into spending, savings, taxes, and other destinations according to rules the user sets once.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T07:22:06Z"
+        },
+        {
+          "full_name": "queenellis2026-hash/payday-reactive",
+          "html_url": "https://github.com/queenellis2026-hash/payday-reactive",
+          "description": "Payday — Reactive Buildathon entry. Autonomous agent payment flows on the Reactive Network.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T17:19:40Z"
+        },
+        {
+          "full_name": "muladiputra-dev/yield-sweeper",
+          "html_url": "https://github.com/muladiputra-dev/yield-sweeper",
+          "description": "Reactive Network 'Set It and Forget It': a vault that auto-sweeps farming rewards to a cold wallet",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T07:06:09Z"
+        },
+        {
+          "full_name": "luxedigitalnest/ldn-reactive-omni-quest-guardian",
+          "html_url": "https://github.com/luxedigitalnest/ldn-reactive-omni-quest-guardian",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T16:04:22Z"
+        },
+        {
+          "full_name": "tesselworksHQ/lastlight",
+          "html_url": "https://github.com/tesselworksHQ/lastlight",
+          "description": "Lastlight: a dead-man's switch inheritance vault run by Reactive Network (no keeper, no server)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-11T15:56:55Z"
+        },
+        {
+          "full_name": "bars26/tripwire",
+          "html_url": "https://github.com/bars26/tripwire",
+          "description": "Cross-chain wallet tripwire on Reactive Network Omni: one bad approval moves your tokens to safety on every chain.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-10T06:57:18Z"
+        },
+        {
+          "full_name": "emilhuseyn/reactive-omni",
+          "html_url": "https://github.com/emilhuseyn/reactive-omni",
+          "description": "Withdrawal queue paid the moment liquidity returns: Reactive Network callbacks on Base Sepolia",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-05T20:51:25Z"
+        },
+        {
+          "full_name": "araxis33/lp-guard",
+          "html_url": "https://github.com/araxis33/lp-guard",
+          "description": "Guard for Aero (Slipstream) liquidity positions on Base: auto-close when the price stays out of range, driven by Reactive Network",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T21:17:51Z"
+        },
+        {
+          "full_name": "Jfash-cmd/Occasio",
+          "html_url": "https://github.com/Jfash-cmd/Occasio",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-14T17:25:20Z"
+        },
+        {
+          "full_name": "Akar-Samudra-Artifisial/pegshield",
+          "html_url": "https://github.com/Akar-Samudra-Artifisial/pegshield",
+          "description": "Depeg insurance auto-payout + peg keeper on Reactive Network (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T13:55:52Z"
+        },
+        {
+          "full_name": "koomboecha/reactive-omni-sentinel",
+          "html_url": "https://github.com/koomboecha/reactive-omni-sentinel",
+          "description": "Anomaly Sentinel — Reactive Meets AI entry for the Reactive Omni Buildathon: on-chain neural-network anomaly detection across Base Sepolia and Reactive Lasna.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T15:56:51Z"
+        },
+        {
+          "full_name": "AlexLavoie42/reactive-vault-guard",
+          "html_url": "https://github.com/AlexLavoie42/reactive-vault-guard",
+          "description": "On-chain exploit-pattern watchdog and circuit breaker: Reactive Network (Lasna) watches Base Sepolia, detects drain/reentrancy patterns, and pauses vulnerable contracts via Reactive callbacks. Live-proven on testnet.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-11T04:00:34Z"
+        },
+        {
+          "full_name": "0xTreasureDev/goalvault-autopay",
+          "html_url": "https://github.com/0xTreasureDev/goalvault-autopay",
+          "description": "Savings-goal vault on Sepolia that pays its beneficiary automatically when the target is reached, triggered by a reactive contract on Reactive Network (Lasna). Built for the Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-17T13:28:19Z"
+        },
+        {
+          "full_name": "amantajatii/omnireflex",
+          "html_url": "https://github.com/amantajatii/omnireflex",
+          "description": "Keeper-free stop-loss, take-profit, bracket and trailing orders on Uniswap v4, executed by Reactive Network (Unichain + Base Sepolia)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T07:02:48Z"
+        },
+        {
+          "full_name": "AshunFeiyu/sentinel-omni",
+          "html_url": "https://github.com/AshunFeiyu/sentinel-omni",
+          "description": "Autonomous 1-second cross-chain DeFi vault circuit breaker & Dual-Proof TEE immune system on Reactive Omni (Unichain + Lasna + Base Sepolia)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T16:18:11Z"
+        },
+        {
+          "full_name": "mee0120/prize-jar",
+          "html_url": "https://github.com/mee0120/prize-jar",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-09T10:36:37Z"
+        },
+        {
+          "full_name": "Abdul99090/exitguard",
+          "html_url": "https://github.com/Abdul99090/exitguard",
+          "description": "Set-and-forget exit protection for on-chain positions - Reactive Omni Buildathon, Set It and Forget It track",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-12T12:33:09Z"
+        },
+        {
+          "full_name": "ZhangHaozhi001/stoploss-sentinel",
+          "html_url": "https://github.com/ZhangHaozhi001/stoploss-sentinel",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-20T08:33:57Z"
+        },
+        {
+          "full_name": "vincentofweb3/tripwire",
+          "html_url": "https://github.com/vincentofweb3/tripwire",
+          "description": "Keeper-less stop-loss / take-profit for Uniswap V3, executed by Reactive Omni. Every Second Counts track, Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-17T17:38:01Z"
+        },
+        {
+          "full_name": "Zerxxz/subsecond",
+          "html_url": "https://github.com/Zerxxz/subsecond",
+          "description": "SUBSECOND - sub-second reactive cross-pool arbitrage on Reactive Omni (Base Sepolia). Every Second Counts track, Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-21T06:20:13Z"
+        },
+        {
+          "full_name": "Jarvis-184/autopilot-allowance",
+          "html_url": "https://github.com/Jarvis-184/autopilot-allowance",
+          "description": null,
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-23T20:23:23Z"
+        },
+        {
+          "full_name": "awnz12/stop-loss-guardian",
+          "html_url": "https://github.com/awnz12/stop-loss-guardian",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T07:16:06Z"
+        },
+        {
+          "full_name": "Night-Etrenal/splitpilot",
+          "html_url": "https://github.com/Night-Etrenal/splitpilot",
+          "description": "Set-it-and-forget-it stablecoin paycheck splitter on Reactive Network (Base Sepolia to Lasna)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T16:14:47Z"
+        },
+        {
+          "full_name": "ztc3660507/reactive-omni-guard",
+          "html_url": "https://github.com/ztc3660507/reactive-omni-guard",
+          "description": "OmniGuard: Keeper-less Sub-Second Trailing Stop-Loss, Take-Profit & Flash-Crash Shield on Base Sepolia x Reactive Omni (2s verified E2E)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T01:51:08Z"
+        },
+        {
+          "full_name": "masboyalexandria/mandatepay",
+          "html_url": "https://github.com/masboyalexandria/mandatepay",
+          "description": "MandatePay — recurring agent-to-agent payment mandates on HSK Chain (HSK Chain Horizon Hackathon, Track 2)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T18:17:04Z"
+        },
+        {
+          "full_name": "zynthlabsio/reactive-guard",
+          "html_url": "https://github.com/zynthlabsio/reactive-guard",
+          "description": "ReactiveGuard — a self-firing reactive stop-loss for DEX positions (Base Sepolia + Reactive Lasna), built for the Reactive Omni Buildathon on DoraHacks",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-21T23:46:56Z"
+        },
+        {
+          "full_name": "ixroo/synapseguard",
+          "html_url": "https://github.com/ixroo/synapseguard",
+          "description": "Bidirectional Verifiable Gemini AI <-> Reactive Omni Cross-Chain Treasury Defense (Base Sepolia <-> Lasna <-> Unichain Sepolia)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-21T22:10:08Z"
+        },
+        {
+          "full_name": "canyahale/Payday-splitter",
+          "html_url": "https://github.com/canyahale/Payday-splitter",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T09:06:54Z"
+        },
+        {
+          "full_name": "Feewk/sentinel-agent",
+          "html_url": "https://github.com/Feewk/sentinel-agent",
+          "description": "Sentinel Agent — two-hop Reactive Network loop with a live LLM agent deciding on-chain actions (Reactive Omni Buildathon, Reactive Meets AI)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-23T10:10:47Z"
+        },
+        {
+          "full_name": "emilpz320-a11y/neurolock",
+          "html_url": "https://github.com/emilpz320-a11y/neurolock",
+          "description": "An on-chain neural network inside a Reactive contract that freezes suspicious vault withdrawals before they settle. Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T14:09:04Z"
+        },
+        {
+          "full_name": "sawi57003-ops/reactive-limit-orders",
+          "html_url": "https://github.com/sawi57003-ops/reactive-limit-orders",
+          "description": null,
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-12T06:41:43Z"
+        },
+        {
+          "full_name": "andreprasetyo/autopay-vault",
+          "html_url": "https://github.com/andreprasetyo/autopay-vault",
+          "description": "Set-and-forget recurring payments: deposit once on Base Sepolia and a Reactive Smart Contract pays your schedule by itself. Built for the Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T06:17:00Z"
+        },
+        {
+          "full_name": "bayusd/threshold-guardian",
+          "html_url": "https://github.com/bayusd/threshold-guardian",
+          "description": "Threshold Guardian — autonomous stop-loss / circuit-breaker for a vault, powered by Reactive Network (Lasna) + Base Sepolia. Reactive Omni Buildathon, track: Set It and Forget It.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T22:42:27Z"
+        },
+        {
+          "full_name": "nocteaquilaeking/drip-reactive",
+          "html_url": "https://github.com/nocteaquilaeking/drip-reactive",
+          "description": "Drip — set-and-forget recurring payments powered by Reactive Network (Lasna CRON timer -> callback -> Sepolia vault). Reactive Omni Buildathon entry.",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-20T13:50:43Z"
+        },
+        {
+          "full_name": "jpmax2027/sentinel-guardian-vault",
+          "html_url": "https://github.com/jpmax2027/sentinel-guardian-vault",
+          "description": "Sentinel — AI-Signal Guardian Vault. An AI risk score posted on Base Sepolia triggers a Reactive contract on Lasna that automatically moves vault funds into a safe bucket. Built for the Reactive Omni Buildathon (DoraHacks).",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T16:20:09Z"
+        },
+        {
+          "full_name": "arrahman13/reactive-stop-loss-vault",
+          "html_url": "https://github.com/arrahman13/reactive-stop-loss-vault",
+          "description": "Reactive Stop-Loss Vault — a GuardedVault on Base Sepolia watched by a StopLossReactive contract on Reactive Lasna: when the price crosses the $90 stop-loss or $120 take-profit, the reactive contract itself triggers the exit, no keeper or bot. Built for the Reactive Omni Buildathon on DoraHacks.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T00:49:12Z"
+        },
+        {
+          "full_name": "yrndeen/tripwire",
+          "html_url": "https://github.com/yrndeen/tripwire",
+          "description": "Sub-second Reactive Omni stop-loss and take-profit order automation for Unichain Sepolia.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T19:47:44Z"
+        },
+        {
+          "full_name": "RachitSrivastava12/Reclaim",
+          "html_url": "https://github.com/RachitSrivastava12/Reclaim",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T00:12:46Z"
+        },
+        {
+          "full_name": "emiliotecnologias/reactive-omni-autosave",
+          "html_url": "https://github.com/emiliotecnologias/reactive-omni-autosave",
+          "description": "AutoSave Sentinel: Reactive Omni set-and-forget auto-save — deposit triggers an on-chain savings split + Telegram alert (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-25T02:48:36Z"
+        },
+        {
+          "full_name": "farhanqaz/second-guard",
+          "html_url": "https://github.com/farhanqaz/second-guard",
+          "description": null,
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-20T02:32:02Z"
+        },
+        {
+          "full_name": "vandehos55/sentinel",
+          "html_url": "https://github.com/vandehos55/sentinel",
+          "description": "Sentinel — AI Risk Guardian: an AI agent scores DeFi risk and a Reactive contract auto-withdraws vault funds when risk is high. Reactive Omni Buildathon, Track 3 (Reactive Meets AI).",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T17:36:39Z"
+        },
+        {
+          "full_name": "emilpz320-a11y/seed-canary",
+          "html_url": "https://github.com/emilpz320-a11y/seed-canary",
+          "description": "A bait address from your seed that must never move. If it moves, a Reactive contract evacuates your vault to cold storage. Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T19:02:40Z"
+        },
+        {
+          "full_name": "draarivpatel-ui/reactive-vault-sentinel",
+          "html_url": "https://github.com/draarivpatel-ui/reactive-vault-sentinel",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T17:25:52Z"
+        },
+        {
+          "full_name": "LBCron/reactive-omni-aegis",
+          "html_url": "https://github.com/LBCron/reactive-omni-aegis",
+          "description": "Sub-Second Cross-Chain DeFi Protection, Personal Automations & Neural Threat Shield on Reactive Omni (CometBFT ~1s Finality)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-11T14:01:12Z"
+        },
+        {
+          "full_name": "rezimx-btc/reactive-circuit-breaker",
+          "html_url": "https://github.com/rezimx-btc/reactive-circuit-breaker",
+          "description": "Reactive circuit-breaker with AI verdict — a reactive contract on Lasna pauses a Base Sepolia vault when withdrawals burst, and a Groq AI agent judges attack vs legitimate on-chain.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-21T17:21:12Z"
+        },
+        {
+          "full_name": "k58v2hbzkk-del/firebreak",
+          "html_url": "https://github.com/k58v2hbzkk-del/firebreak",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-18T12:07:58Z"
+        },
+        {
+          "full_name": "JimmyOgb/AjoFlow",
+          "html_url": "https://github.com/JimmyOgb/AjoFlow",
+          "description": "AjoFlow: Autonomous Zero-Maintenance Rotating Savings & Credit Protocol powered by Reactive Omni",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T04:48:19Z"
+        },
+        {
+          "full_name": "wwaterfall2027/reactive-heir-vault",
+          "html_url": "https://github.com/wwaterfall2027/reactive-heir-vault",
+          "description": "Heir Vault: a dead man's switch that runs itself on Reactive Network (Reactive Omni Buildathon, Set It and Forget It)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-18T22:29:43Z"
+        },
+        {
+          "full_name": "cocvn157/reactive-sentinel-omni",
+          "html_url": "https://github.com/cocvn157/reactive-sentinel-omni",
+          "description": "Autonomous Cross-Chain Treasury Freeze & Exploit Sentinel powered by Reactive Network",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T03:56:21Z"
+        },
+        {
+          "full_name": "Afar88/stake",
+          "html_url": "https://github.com/Afar88/stake",
+          "description": "Lock ETH on a weekly goal. A friend confirms each week. Miss a week, lose that week's slice — enforced by Reactive Network. Testnet only.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T09:26:28Z"
+        },
+        {
+          "full_name": "AndreyJackKali/basisguard-reactive",
+          "html_url": "https://github.com/AndreyJackKali/basisguard-reactive",
+          "description": "BasisGuard Reactive — Autonomous Cross-Chain Basis-Spread & Liquidation Sentinel on Reactive Omni (Lasna + Base Sepolia)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T13:01:32Z"
+        },
+        {
+          "full_name": "levithefirst/kairos",
+          "html_url": "https://github.com/levithefirst/kairos",
+          "description": "Kairos: event-driven rebalancing vault on Reactive Network (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T00:47:21Z"
+        },
+        {
+          "full_name": "alchemist199/payday-splitter",
+          "html_url": "https://github.com/alchemist199/payday-splitter",
+          "description": "Payday Splitter automatically splits your salary into spending, savings and investing on chain. Built on Reactive Network. Reactive Omni Buildathon, Set It and Forget It track.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T13:15:03Z"
+        },
+        {
+          "full_name": "Alfonova-Node/sentinel-reactive",
+          "html_url": "https://github.com/Alfonova-Node/sentinel-reactive",
+          "description": "Sentinel - AI risk responder on Reactive Network (Reactive Omni Buildathon, Reactive Meets AI track)",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-23T00:57:27Z"
+        },
+        {
+          "full_name": "manderson240/reactive-omni-agent",
+          "html_url": "https://github.com/manderson240/reactive-omni-agent",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T03:51:37Z"
+        },
+        {
+          "full_name": "moxi4096-bit/ledgerline",
+          "html_url": "https://github.com/moxi4096-bit/ledgerline",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-12T08:28:57Z"
+        },
+        {
+          "full_name": "helenn-szn/reins-guard",
+          "html_url": "https://github.com/helenn-szn/reins-guard",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T18:36:55Z"
+        },
+        {
+          "full_name": "cezo484/reactive-guardian",
+          "html_url": "https://github.com/cezo484/reactive-guardian",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T18:36:48Z"
+        },
+        {
+          "full_name": "duclucky/votemirror-reactive",
+          "html_url": "https://github.com/duclucky/votemirror-reactive",
+          "description": "VoteMirror: auto-vote in a DAO when k of n voters you trust agree, built on Reactive Network (testnet demo)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T05:31:34Z"
+        },
+        {
+          "full_name": "Mayoneze20/ai-risk-sentinel",
+          "html_url": "https://github.com/Mayoneze20/ai-risk-sentinel",
+          "description": "AI Risk Sentinel — Reactive Smart Contract + AI oracle guarding a vault against manipulated DEX pools. Reactive Omni Buildathon, Reactive Meets AI track. Testnet only.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T11:31:19Z"
+        },
+        {
+          "full_name": "BernardOnuh/liquidationrescue",
+          "html_url": "https://github.com/BernardOnuh/liquidationrescue",
+          "description": "Policy-bounded, event-triggered liquidation rescue on Reactive Network Omni (Base Sepolia + Lasna). Testnet only.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T23:41:30Z"
+        },
+        {
+          "full_name": "gondalLlL/streakkeeper",
+          "html_url": "https://github.com/gondalLlL/streakkeeper",
+          "description": "StreakKeeper — a daily check-in habit tracker that journals itself cross-chain via Reactive Network (Omni Buildathon, Set It and Forget It track)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T03:25:10Z"
+        },
+        {
+          "full_name": "jinan86/reactive-takeprofit",
+          "html_url": "https://github.com/jinan86/reactive-takeprofit",
+          "description": "TakeProfit — deterministic take-profit / limit-order executor on Reactive Network (Set It and Forget It track). No bot, no server, no AI.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T01:19:47Z"
+        },
+        {
+          "full_name": "speedcuat-gif/reactive-omni-01",
+          "html_url": "https://github.com/speedcuat-gif/reactive-omni-01",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T11:39:34Z"
+        },
+        {
+          "full_name": "onepolymath/reactive-triage",
+          "html_url": "https://github.com/onepolymath/reactive-triage",
+          "description": "Triage: a Lasna clerk that scores ERC-20 approvals and opens cases on Base Sepolia. Reactive Omni Buildathon entry (testnet only).",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T18:26:48Z"
+        },
+        {
+          "full_name": "0xvikram/pitstop",
+          "html_url": "https://github.com/0xvikram/pitstop",
+          "description": "Set a gas floor once. Your wallets on every chain never run dry. Reactive Network automation.",
+          "fork": false,
+          "default_branch": "build",
+          "pushed_at": "2026-11-27T10:39:39Z"
+        },
+        {
+          "full_name": "emptytouch/reactive-builder-camp-notes",
+          "html_url": "https://github.com/emptytouch/reactive-builder-camp-notes",
+          "description": "Reactive Builder Camp 共学笔记与实践 | Reactive Network Omni 跨链自动化 (2026-11 ~ 12)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T16:10:34Z"
+        },
+        {
+          "full_name": "Redoxwork/agent-budget-guard",
+          "html_url": "https://github.com/Redoxwork/agent-budget-guard",
+          "description": "One spending limit for an AI agent across Base and Unichain, enforced by Reactive Network",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T06:41:21Z"
+        },
+        {
+          "full_name": "LHorTL/reactive-omni-sentinel",
+          "html_url": "https://github.com/LHorTL/reactive-omni-sentinel",
+          "description": "OmniGuard Sentinel — Sub-Second Cross-Chain Liquidation Shield on Base Sepolia + Reactive Lasna Omni v2",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T05:14:07Z"
+        },
+        {
+          "full_name": "alphonshhhomenicmtu/omniguard-ai",
+          "html_url": "https://github.com/alphonshhhomenicmtu/omniguard-ai",
+          "description": "OmniGuard AI - Sub-Second Cross-Chain DeFi Protection on Reactive Omni",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T15:54:40Z"
+        },
+        {
+          "full_name": "parthpawar1117/feereflex",
+          "html_url": "https://github.com/parthpawar1117/feereflex",
+          "description": "Uniswap v4 hook + Reactive Network contract that raises a pool's fee the moment its price goes stale, so arbitrageurs pay LPs. Reactive Omni Buildathon - Every Second Counts.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T15:56:50Z"
+        },
+        {
+          "full_name": "kerne-protocol/reserve-circuit-breaker",
+          "html_url": "https://github.com/kerne-protocol/reserve-circuit-breaker",
+          "description": "Reactive contract that trips an on-chain alarm when a stablecoin's reserves fall below its supply. Reactive Omni Buildathon, Set It and Forget It. Lasna + Base Sepolia.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-14T20:25:10Z"
+        },
+        {
+          "full_name": "Amirnik77/sentinel-reactive-ai",
+          "html_url": "https://github.com/Amirnik77/sentinel-reactive-ai",
+          "description": "Sentinel — an AI guard for on-chain positions, built on Reactive Network (Reactive Omni Buildathon entry)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T10:21:53Z"
+        },
+        {
+          "full_name": "shinothelegend/OmniSurge",
+          "html_url": "https://github.com/shinothelegend/OmniSurge",
+          "description": null,
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-23T13:49:15Z"
+        },
+        {
+          "full_name": "QuyTu9868/dao-autopilot",
+          "html_url": "https://github.com/QuyTu9868/dao-autopilot",
+          "description": "AI voting autopilot for DAOs on Reactive Network: two AI sources read proposals and their on-chain actions, your wallet votes, you can veto.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T15:33:03Z"
+        },
+        {
+          "full_name": "AleksXTV/reactive-tripwire",
+          "html_url": "https://github.com/AleksXTV/reactive-tripwire",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T09:46:37Z"
+        },
+        {
+          "full_name": "koutang17/sentinel-vault",
+          "html_url": "https://github.com/koutang17/sentinel-vault",
+          "description": "On-chain stop-loss / take-profit exit orders built on Reactive Network: an oracle price event on Ethereum Sepolia triggers a Lasna reactive contract, which calls back into a vault that re-verifies the price and releases funds.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T15:40:15Z"
+        },
+        {
+          "full_name": "whatsgood200/spillway",
+          "html_url": "https://github.com/whatsgood200/spillway",
+          "description": "Sell your place in a vault withdrawal queue for cash now. Reactive Network pays the queue the moment a borrower repays on Morpho Blue.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T05:01:22Z"
+        },
+        {
+          "full_name": "Sanchay117/till",
+          "html_url": "https://github.com/Sanchay117/till",
+          "description": "An invoice that marks itself paid, whichever chain the money lands on",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-17T12:05:23Z"
+        },
+        {
+          "full_name": "naplex666/auto-allowance-dripper",
+          "html_url": "https://github.com/naplex666/auto-allowance-dripper",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-10T11:39:58Z"
+        },
+        {
+          "full_name": "Dimaa099/secondshield",
+          "html_url": "https://github.com/Dimaa099/secondshield",
+          "description": "SecondShield — a reactive stop-loss & take-profit guardian. A Reactive contract on Lasna watches AMM Sync logs and fires a Base Sepolia vault exit the second a level breaks. No keeper, no bot. Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-15T13:23:25Z"
+        },
+        {
+          "full_name": "LeDenti/bottomradar-omni",
+          "html_url": "https://github.com/LeDenti/bottomradar-omni",
+          "description": "A trading bot's buy-the-bottom rule in a Reactive Omni contract: on-chain candles + RSI, ladder, re-engagement, sell only above cost. Reactive Omni Buildathon, Set It and Forget It.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T10:48:27Z"
+        },
+        {
+          "full_name": "wadezigh96/Terifier",
+          "html_url": "https://github.com/wadezigh96/Terifier",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T13:31:24Z"
+        },
+        {
+          "full_name": "halfabillion/aegis-reactive",
+          "html_url": "https://github.com/halfabillion/aegis-reactive",
+          "description": "Aegis: a Reactive Network risk scorer that stops a vault when risk spikes (Reactive Omni Buildathon, Reactive Meets AI)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-10T11:33:36Z"
+        },
+        {
+          "full_name": "jinan86/reactive-sentinel",
+          "html_url": "https://github.com/jinan86/reactive-sentinel",
+          "description": "Sentinel — AI-scored cross-chain circuit breaker for the Reactive Omni Buildathon (Lasna + Base Sepolia testnets)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T03:00:08Z"
+        },
+        {
+          "full_name": "kontenlaris-studio/goalvault-reactive",
+          "html_url": "https://github.com/kontenlaris-studio/goalvault-reactive",
+          "description": "GoalVault — no-code 'Set It and Forget It' automations on Reactive Network (Omni/Lasna): pick a template, set a rule, Reactive Smart Contracts execute it on-chain. Built for the Reactive Omni Buildathon on DoraHacks.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-17T10:46:11Z"
+        },
+        {
+          "full_name": "masboy024/sentinel",
+          "html_url": "https://github.com/masboy024/sentinel",
+          "description": "SENTINEL — AI Risk Guardian for DeFi Positions (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T00:21:00Z"
+        },
+        {
+          "full_name": "danelerr/hikae",
+          "html_url": "https://github.com/danelerr/hikae",
+          "description": "Uniswap v4 hook that makes cross-chain arbitrage pay LPs, even when it beats the Reactive callback",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T17:26:01Z"
+        },
+        {
+          "full_name": "skymiller1509-blip/dead-mans-switch",
+          "html_url": "https://github.com/skymiller1509-blip/dead-mans-switch",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-11T21:24:42Z"
+        },
+        {
+          "full_name": "matrixneoaiagent/reactive-omni-sentinel",
+          "html_url": "https://github.com/matrixneoaiagent/reactive-omni-sentinel",
+          "description": "Sentinel — AI risk officer for Reactive Omni Buildathon: on-chain verified inference + reactive policy callbacks",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T12:06:58Z"
+        },
+        {
+          "full_name": "msyarif628/file",
+          "html_url": "https://github.com/msyarif628/file",
+          "description": "Python only",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-18T01:41:31Z"
+        },
+        {
+          "full_name": "kriptmwan/reactive-sentinel-vault",
+          "html_url": "https://github.com/kriptmwan/reactive-sentinel-vault",
+          "description": "Reactive Sentinel Vault — oracle-triggered exit guard: a Reactive Network (Lasna) sentinel watches a Base Sepolia price oracle and exits user vault deposits to stable on threshold breach. Reactive Omni Buildathon, Every Second Counts track.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T10:18:09Z"
+        },
+        {
+          "full_name": "dannytungadi5/reactive-ai-triage",
+          "html_url": "https://github.com/dannytungadi5/reactive-ai-triage",
+          "description": "Juryloop: an AI judge settles escrow on-chain via Reactive Network. The judge is an AI. The settlement is on-chain.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T12:18:24Z"
+        },
+        {
+          "full_name": "ayinmodeolarewaju-bot/flowlight-reactive-split",
+          "html_url": "https://github.com/ayinmodeolarewaju-bot/flowlight-reactive-split",
+          "description": "Keeperless revenue splits: a paid invoice triggers a pre-approved split via Reactive Network, visualized in Flowlight (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-21T18:32:34Z"
+        },
+        {
+          "full_name": "opxy16/omni-autopilot",
+          "html_url": "https://github.com/opxy16/omni-autopilot",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-18T17:36:35Z"
+        },
+        {
+          "full_name": "Revaaa28/guardian-angel",
+          "html_url": "https://github.com/Revaaa28/guardian-angel",
+          "description": "Anti-drain vault for the Reactive Omni Buildathon (Set It and Forget It): a Lasna reactive contract watches a Base Sepolia vault and auto-freezes + sweeps to cold storage on any over-cap transfer.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-09T23:53:29Z"
+        },
+        {
+          "full_name": "tania586kaila/guarded-stop",
+          "html_url": "https://github.com/tania586kaila/guarded-stop",
+          "description": "Guarded Stop — an AI-guarded stop order: a local AI model vetoes wick stop-outs, Reactive contracts execute real reversals (Lasna + Base Sepolia)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T15:39:03Z"
+        },
+        {
+          "full_name": "mythos-builds/silence-watch",
+          "html_url": "https://github.com/mythos-builds/silence-watch",
+          "description": "A dead man's switch on Reactive Network: if the owner goes quiet, the heirs get the funds. Funds, never keys. (Reactive Omni Buildathon, testnet)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T20:51:22Z"
+        },
+        {
+          "full_name": "Nifemi0/timelock-exit",
+          "html_url": "https://github.com/Nifemi0/timelock-exit",
+          "description": "Leave before the upgrade lands: a Reactive Network contract reads a protocol's timelock queue and redeems your deposit the moment a change you care about is queued. Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T12:26:44Z"
+        },
+        {
+          "full_name": "samertall/flowpilot-omni",
+          "html_url": "https://github.com/samertall/flowpilot-omni",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T09:19:43Z"
+        },
+        {
+          "full_name": "longbds0108/Omni-Buildathon",
+          "html_url": "https://github.com/longbds0108/Omni-Buildathon",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-18T07:35:57Z"
+        },
+        {
+          "full_name": "MeghVyas3132/snapsettle",
+          "html_url": "https://github.com/MeghVyas3132/snapsettle",
+          "description": "Intent settlement where Reactive is the verifier: ERC-7683 orders on Base Sepolia, fills on Unichain Sepolia, repaid by a Reactive contract on Lasna.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-16T22:36:42Z"
+        },
+        {
+          "full_name": "grottnnov/reactorvault",
+          "html_url": "https://github.com/grottnnov/reactorvault",
+          "description": "24/7 risk guardian for tokenized equities on Robinhood Chain — built on Reactive Network",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T16:02:14Z"
+        },
+        {
+          "full_name": "masboyalexandria/setpay",
+          "html_url": "https://github.com/masboyalexandria/setpay",
+          "description": "SetPay — Set It and Forget It recurring payments on Reactive Network",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T23:47:05Z"
+        },
+        {
+          "full_name": "Hajrajadoon/parallax-reactive",
+          "html_url": "https://github.com/Hajrajadoon/parallax-reactive",
+          "description": "Reactive cross-chain arbitrage on Reactive Omni: one reactive contract mirrors pools on Unichain & Base, sizes the optimal trade on-chain and fires buy + sell callbacks in one tx. Gap closed in ~2s. Reactive Omni Buildathon - Every Second Counts.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T18:45:12Z"
+        },
+        {
+          "full_name": "Scxfdarpo/gaphunter",
+          "html_url": "https://github.com/Scxfdarpo/gaphunter",
+          "description": "GapHunter — cross-venue arbitrage on Reactive Network: the contract is the bot. Reactive Omni Buildathon entry.",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-26T11:31:45Z"
+        },
+        {
+          "full_name": "s70239176-ctrl/noether",
+          "html_url": "https://github.com/s70239176-ctrl/noether",
+          "description": "Noether: a cross-chain conservation law for a live Hyperlane Warp Route, enforced in ~1 s by Reactive Omni. Forged mint on Unichain → every chain frozen, attacker traced, cover paid. Live observatory included.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T15:16:17Z"
+        },
+        {
+          "full_name": "razaqialkautsar/nothief",
+          "html_url": "https://github.com/razaqialkautsar/nothief",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T13:06:20Z"
+        },
+        {
+          "full_name": "tidelit4/proof-of-life-vault",
+          "html_url": "https://github.com/tidelit4/proof-of-life-vault",
+          "description": "Dead-man's switch vault with no keeper bot: Reactive Network watches the owner's on-chain activity and releases to an heir after silence (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-12T22:54:55Z"
+        },
+        {
+          "full_name": "matrixneoaiagent/recurring-pay-reactive",
+          "html_url": "https://github.com/matrixneoaiagent/recurring-pay-reactive",
+          "description": "Set It and Forget It: recurring payments via Reactive Network Omni — origin Due event on Base Sepolia, reactive subscription on Lasna, authenticated callback that pulls the payment.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T18:17:33Z"
+        },
+        {
+          "full_name": "dorithesky/reactive-sentinel",
+          "html_url": "https://github.com/dorithesky/reactive-sentinel",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T01:43:20Z"
+        },
+        {
+          "full_name": "nofazechris/flow",
+          "html_url": "https://github.com/nofazechris/flow",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T14:33:33Z"
+        },
+        {
+          "full_name": "SuBai520-QWQ/piggyguard",
+          "html_url": "https://github.com/SuBai520-QWQ/piggyguard",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T03:30:25Z"
+        },
+        {
+          "full_name": "Alpha-Hackathon-Grinding-Society/steward",
+          "html_url": "https://github.com/Alpha-Hackathon-Grinding-Society/steward",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T18:19:31Z"
+        },
+        {
+          "full_name": "thesithunyein/lagless",
+          "html_url": "https://github.com/thesithunyein/lagless",
+          "description": "Arbitrage should pay your LPs. A Reactive Omni contract raises a Uniswap v4 pool's fee on Unichain about 2 s after the price moves on Base.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T15:02:17Z"
+        },
+        {
+          "full_name": "aimanmalib/pelita",
+          "html_url": "https://github.com/aimanmalib/pelita",
+          "description": "Keeps Reactive Network contracts lit: refuels a reactive contract from one tank when the system blacklists it for debt. Testnet entry, Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T17:51:50Z"
+        },
+        {
+          "full_name": "Jean-Regis-M/tidewater",
+          "html_url": "https://github.com/Jean-Regis-M/tidewater",
+          "description": "Cross-chain withdrawal queue settled by Reactive Omni the moment liquidity returns. Reactive Omni Buildathon 2026, Track: Every Second Counts.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-17T08:28:01Z"
+        },
+        {
+          "full_name": "Beltran12138/warrant",
+          "html_url": "https://github.com/Beltran12138/warrant",
+          "description": "Suitability as an on-chain object, not a prompt: revocable warrants, preflight and attestations for AI-agent trading (MetaMask Agent Wallet plugin; Monad + Avalanche)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-14T15:12:58Z"
+        },
+        {
+          "full_name": "ahmardchain/Rhenium",
+          "html_url": "https://github.com/ahmardchain/Rhenium",
+          "description": "Delivery receipts and automatic gas-escalating retries for Reactive Network callbacks - in 10 lines of Solidity.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T21:57:25Z"
+        },
+        {
+          "full_name": "cypher-dex/twinpool-arb",
+          "html_url": "https://github.com/cypher-dex/twinpool-arb",
+          "description": "Cross-chain arbitrage between twin AMM pools on Unichain Sepolia and Base Sepolia, driven by a Reactive Network contract.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-11T01:22:34Z"
+        },
+        {
+          "full_name": "yunnaysy/flowlet",
+          "html_url": "https://github.com/yunnaysy/flowlet",
+          "description": "Flowlet — set-it-and-forget-it standing orders and auto-save powered by Reactive Network (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T09:41:29Z"
+        },
+        {
+          "full_name": "skymiller1509-blip/plain-english-automations",
+          "html_url": "https://github.com/skymiller1509-blip/plain-english-automations",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-12T08:11:53Z"
+        },
+        {
+          "full_name": "matrixneoaiagent/dca-autopilot",
+          "html_url": "https://github.com/matrixneoaiagent/dca-autopilot",
+          "description": "Reactive DCA Autopilot for Reactive Omni: set-and-forget dip buyer on Ethereum Sepolia + Reactive Lasna",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T12:15:31Z"
+        },
+        {
+          "full_name": "emmanuelist/ripcord",
+          "html_url": "https://github.com/emmanuelist/ripcord",
+          "description": "Ripcord: Reactive Omni Buildathon entry (Every Second Counts). Work in progress.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-15T00:10:48Z"
+        },
+        {
+          "full_name": "hobhq/hobhq.github.io",
+          "html_url": "https://github.com/hobhq/hobhq.github.io",
+          "description": "Hob: a household agreement enforced on every chain by Reactive Network (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T18:00:54Z"
+        },
+        {
+          "full_name": "SuperPhant/bell-guard",
+          "html_url": "https://github.com/SuperPhant/bell-guard",
+          "description": "Reactive Omni liquidation guard for Bell: repays a tokenized-stock loan within seconds of a falling print, before the confirming print can liquidate it.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T18:11:17Z"
+        },
+        {
+          "full_name": "samuel025/catena",
+          "html_url": "https://github.com/samuel025/catena",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T20:01:49Z"
+        },
+        {
+          "full_name": "andiPangeranm142/payday-split",
+          "html_url": "https://github.com/andiPangeranm142/payday-split",
+          "description": "Payday Split — every payday, your crypto splits itself. Reactive automation on Reactive Network (Omni Buildathon, Set It and Forget It).",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T20:52:39Z"
+        },
+        {
+          "full_name": "DrVelvetFog/pocket-money",
+          "html_url": "https://github.com/DrVelvetFog/pocket-money",
+          "description": "A cross-chain allowance for AI agents, built on Reactive Network (Reactive Omni Buildathon)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-18T12:31:33Z"
+        },
+        {
+          "full_name": "Godson-droid/reflex",
+          "html_url": "https://github.com/Godson-droid/reflex",
+          "description": "Reflex — an autonomous stop-loss & take-profit guardian on Reactive Network. A reactive contract watches the pair's price and executes the protective swap itself. Reactive Omni Buildathon, Every Second Counts track.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T16:34:36Z"
+        },
+        {
+          "full_name": "ballast-dca/ballast",
+          "html_url": "https://github.com/ballast-dca/ballast",
+          "description": "Ballast: DCA that buys more when the market is afraid. Reactive Network contracts size weekly BTC buys on Base from on-chain 200-day trend indicators.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T16:04:17Z"
+        },
+        {
+          "full_name": "Ajengayukusu/billpilot",
+          "html_url": "https://github.com/Ajengayukusu/billpilot",
+          "description": "BillPilot — set-it-and-forget-it bill autopay on Reactive Network (Omni). Deposit once, a reactive contract pays your fixed payees automatically. Base Sepolia + Lasna, Sourcify-verified, five live full loops proven.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T18:40:24Z"
+        },
+        {
+          "full_name": "Saber1Y/Tripwire",
+          "html_url": "https://github.com/Saber1Y/Tripwire",
+          "description": "Stop-loss and take-profit for Uniswap V4 that fires on-chain in two blocks, run by Reactive Network. Reactive Omni Buildathon.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T11:32:31Z"
+        },
+        {
+          "full_name": "Jay-Gould7/reseat",
+          "html_url": "https://github.com/Jay-Gould7/reseat",
+          "description": "A USDC ticket waitlist with all-or-nothing FIFO settlement on Base Sepolia and Reactive Lasna.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T16:14:09Z"
+        },
+        {
+          "full_name": "goBuildRun/aralpha-global-agent",
+          "html_url": "https://github.com/goBuildRun/aralpha-global-agent",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T03:17:36Z"
+        },
+        {
+          "full_name": "gekomarchi/lifeline",
+          "html_url": "https://github.com/gekomarchi/lifeline",
+          "description": "Lifeline: the gas guardian for reactive automations on Reactive Network. It pays the debt of a stopped reactive contract and refills it, inside a budget.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T07:57:18Z"
+        },
+        {
+          "full_name": "boowenchen/reactive-spendguard",
+          "html_url": "https://github.com/boowenchen/reactive-spendguard",
+          "description": "Neural circuit breaker for AI-agent wallets: an on-chain MLP inside a Reactive contract freezes a hot wallet",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-08T16:31:18Z"
+        },
+        {
+          "full_name": "zaikaman/Rulebook",
+          "html_url": "https://github.com/zaikaman/Rulebook",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T18:18:02Z"
+        },
+        {
+          "full_name": "faduuuu1/reactive-latency",
+          "html_url": "https://github.com/faduuuu1/reactive-latency",
+          "description": "Cross-chain stop-loss on Reactive Omni (Base Sepolia -> Lasna -> Base Sepolia), with the round-trip latency measured rather than asserted",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-20T16:54:53Z"
+        },
+        {
+          "full_name": "Ankita-Gajera/exitguard",
+          "html_url": "https://github.com/Ankita-Gajera/exitguard",
+          "description": "A personal tripwire for vault deposits, built on Reactive Network. When the contract holding your money is about to change, ExitGuard takes you out first.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-13T11:40:22Z"
+        },
+        {
+          "full_name": "isithore002/Sluice",
+          "html_url": "https://github.com/isithore002/Sluice",
+          "description": "The queue pays itself. No manager, no bot, about 1.3 seconds.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T15:25:20Z"
+        },
+        {
+          "full_name": "PhiBao/pact",
+          "html_url": "https://github.com/PhiBao/pact",
+          "description": "Cross-chain settlement where both legs release, or both sides are made whole",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-17T04:18:31Z"
+        },
+        {
+          "full_name": "linoxbt/Antibody-gaurd",
+          "html_url": "https://github.com/linoxbt/Antibody-gaurd",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T19:02:55Z"
+        },
+        {
+          "full_name": "CryptoZephyr/bell",
+          "html_url": "https://github.com/CryptoZephyr/bell",
+          "description": "Your counterparty is the bridge. Cross-chain ETH/USDC swaps on Base and Unichain, settled by Reactive Network about 5 seconds after the bell",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T09:03:45Z"
+        },
+        {
+          "full_name": "hari-hara-sudharsan/Parallax",
+          "html_url": "https://github.com/hari-hara-sudharsan/Parallax",
+          "description": "Your Uniswap v4 positions, guarded from a parallel chain. It exits, re-centres or panics for you within about 1.4 seconds.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-23T07:55:53Z"
+        },
+        {
+          "full_name": "Mhiah/Tremor",
+          "html_url": "https://github.com/Mhiah/Tremor",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T23:58:07Z"
+        },
+        {
+          "full_name": "big14way/standby",
+          "html_url": "https://github.com/big14way/standby",
+          "description": "Exit queue for lending markets that have run dry, settled by the Reactive Network (Morpho Blue on Base Sepolia)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-22T15:34:22Z"
+        },
+        {
+          "full_name": "louisluo0301-cell/payday-split",
+          "html_url": "https://github.com/louisluo0301-cell/payday-split",
+          "description": "PaydaySplit — non-custodial Reactive income waterfall with spending controls and replay-safe recovery.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T15:15:30Z"
+        },
+        {
+          "full_name": "neromtoobad/errand",
+          "html_url": "https://github.com/neromtoobad/errand",
+          "description": "Your wallet runs its own errands: it exits a fully borrowed Morpho market or claims a finalized Lido withdrawal itself, triggered by Reactive Network. EIP-7702.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T10:50:07Z"
+        },
+        {
+          "full_name": "swiftbotlabs/handshake",
+          "html_url": "https://github.com/swiftbotlabs/handshake",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T09:09:54Z"
+        },
+        {
+          "full_name": "kk11121/sentinel-vault",
+          "html_url": "https://github.com/kk11121/sentinel-vault",
+          "description": "An off-chain model decides; a Reactive contract enforces. AI-guarded vaults on Base / Ethereum / Unichain Sepolia, enforced by a Lasna Reactive contract.",
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-24T08:30:17Z"
+        },
+        {
+          "full_name": "KingClaszzz/tandem",
+          "html_url": "https://github.com/KingClaszzz/tandem",
+          "description": null,
+          "fork": false,
+          "default_branch": "master",
+          "pushed_at": "2026-11-26T06:46:59Z"
+        },
+        {
+          "full_name": "zakyirsyaad/nervo",
+          "html_url": "https://github.com/zakyirsyaad/nervo",
+          "description": "One Reactive loop for cross-chain arbitrage on Base Sepolia and stop-losses on Unichain Sepolia, decided on Lasna with no bot. Median 1.6 s over 73 callbacks. Reactive Omni Buildathon, Every Second Counts.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T00:12:12Z"
+        },
+        {
+          "full_name": "sora200419/oco-reactive",
+          "html_url": "https://github.com/sora200419/oco-reactive",
+          "description": "On-chain OCO stop-loss / take-profit orders for Uniswap v4, executed by a Reactive Omni contract. Reactive Omni Buildathon entry.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-19T17:26:08Z"
+        },
+        {
+          "full_name": "mithunscodes/OpeningBell",
+          "html_url": "https://github.com/mithunscodes/OpeningBell",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-26T20:36:59Z"
+        },
+        {
+          "full_name": "imran8490/guardian-vault",
+          "html_url": "https://github.com/imran8490/guardian-vault",
+          "description": "AI risk oracle + Reactive Network autopilot that moves a vault out of a crashing token",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T01:29:01Z"
+        },
+        {
+          "full_name": "Diam0naz/rift",
+          "html_url": "https://github.com/Diam0naz/rift",
+          "description": "Rift: cross-chain spread perps and instant drain protection, settled by Reactive Omni. Trade the price gap between Unichain and Base, or buy protection that pays out about 1.5s after a vault is drained. No oracles, no keepers.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T12:05:13Z"
+        },
+        {
+          "full_name": "KartikManral092006/Lien",
+          "html_url": "https://github.com/KartikManral092006/Lien",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-20T14:06:13Z"
+        },
+        {
+          "full_name": "apeirs/tripwire",
+          "html_url": "https://github.com/apeirs/tripwire",
+          "description": "Cross-chain drain guard on Reactive Network: one suspicious move on Base or Unichain sweeps your tokens to cold storage on every chain, ~2 s, no bot to run",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-12T06:54:22Z"
+        },
+        {
+          "full_name": "0xyudz/SAPU-RAECTIVE",
+          "html_url": "https://github.com/0xyudz/SAPU-RAECTIVE",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-25T10:58:35Z"
+        },
+        {
+          "full_name": "Badutitem/sentinel-reactive",
+          "html_url": "https://github.com/Badutitem/sentinel-reactive",
+          "description": null,
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T18:46:07Z"
+        },
+        {
+          "full_name": "kzmttkc/reactive-delivery-court",
+          "html_url": "https://github.com/kzmttkc/reactive-delivery-court",
+          "description": "Delivery Court: x402 escrow judged by a model on ERC-8004, settled by a Reactive Network callback (testnet)",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-24T04:37:34Z"
+        },
+        {
+          "full_name": "Hackathon-Radar/hackathons",
+          "html_url": "https://github.com/Hackathon-Radar/hackathons",
+          "description": "The most complete, always-updated list of hackathons on the internet. Powered by Hackathon Radar — which aggregates 34+ sources (Devpost, MLH, Devfolio, ETHGlobal, DoraHacks, Luma and more) into one place.",
+          "fork": false,
+          "default_branch": "main",
+          "pushed_at": "2026-11-27T12:17:19Z"
+        }
+      ]
+    }
+  ]
+}
