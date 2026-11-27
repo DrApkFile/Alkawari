@@ -134,6 +134,8 @@ Named constants (one file each side: `contracts/src/AlkawariLimits.sol`, `packag
 | ENGINE_RULES_PER_SUBSCRIPTION (= per-executor × MAX_EXECUTORS, so the engine can never be fuller than the executors allow) | 16 | 16 |
 | MAX_SCHEDULE_RULES (per executor) | 8 | 8 |
 | ENGINE_SCHEDULE_RULES (= per-executor × MAX_EXECUTORS) | 16 | 16 |
+| MAX_SCHEDULE_RULES_PER_OWNER (per executor) | 2 | 2 |
+| MAX_SCHEDULE_EXPIRY_DAYS | 7 | 14 |
 | CALLBACK_GAS_LIMIT | 300000 | 300000 |
 
 ## 6. Core engines as ordered steps (first failure returns)
@@ -147,7 +149,7 @@ Named constants (one file each side: `contracts/src/AlkawariLimits.sol`, `packag
 5. V5 recipient: `"self"` → connected address; `"book:<label>"` → exactly one address-book entry; `0x…` → must be a valid checksummable address **and appear verbatim (case-insensitive) in `userText`** → `RECIPIENT_NOT_FROM_USER` / `RECIPIENT_INVALID`
 6. V6 compatibility: `send_percent` requires `token_received`; percent token must equal trigger token → `INCOMPATIBLE_BLOCKS`
 7. V7 amounts: `^(0|[1-9]\d*)(\.\d+)?$`, fraction digits ≤ token decimals (read from chain), > 0; percentBps 1..10000 → `AMOUNT_INVALID`
-8. V8 limits: for money actions, fill nulls from named defaults and mark `limitsSource = "default"`; for `notify`, perRun and perDay must be 0 and are never filled (executor rejects non-zero caps on notify with `LimitInvalid`); any limit > PRODUCT_MAX → `LIMIT_ABOVE_MAX`; fixed amount > perRun → `LIMIT_ABOVE_MAX`
+8. V8 limits: for money actions, fill nulls from named defaults and mark `limitsSource = "default"`; for `notify`, perRun and perDay must be 0 and are never filled (executor rejects non-zero caps on notify with `LimitInvalid`); any limit > PRODUCT_MAX → `LIMIT_ABOVE_MAX`; for `schedule` triggers the default expiry is min(DEFAULT_EXPIRY_DAYS, MAX_SCHEDULE_EXPIRY_DAYS) and a user expiry above MAX_SCHEDULE_EXPIRY_DAYS → `LIMIT_ABOVE_MAX` (D10); fixed amount > perRun → `LIMIT_ABOVE_MAX`
 9. V9 loop: trigger is `token_received` of token T by owner on chain X **and** action sends T on chain X to owner → `LOOP_RISK`
 10. V10 schedule: everySeconds < MIN_SCHEDULE_SECONDS → `SCHEDULE_TOO_FREQUENT`
 11. Render summary; return `VerifiedRule`.
@@ -156,6 +158,7 @@ Named constants (one file each side: `contracts/src/AlkawariLimits.sol`, `packag
 Reverts: `TokenNotAllowed`, `RecipientInvalid` (zero, executor, token), `LimitAboveMax`,
 `PercentInvalid`, `ScheduleTooFrequent`, `LoopRisk` (same check as V9), `CapacityReached`.
 These duplicate V3–V10 on purpose: the chain must not depend on our TypeScript.
+Schedule capacity (D10): `CapacityReached` also when the owner already has MAX_SCHEDULE_RULES_PER_OWNER live schedule rules on this executor (cancel frees the slot). A schedule rule whose `expiresAt` is later than `block.timestamp + MAX_SCHEDULE_EXPIRY_DAYS` reverts `LimitAboveMax`.
 
 ### 6.3 Executor `onTrigger` (callback; never reverts for expected refusals)
 1. `onlyServiceProvider` + `onlyCallbackSender(reactive_)` (revert)

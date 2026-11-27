@@ -7,6 +7,7 @@ abstract contract RuleInputs {
     uint256 internal constant BASE_SEPOLIA = 84532;
     uint256 internal constant ONE_USDC = 1e6;
     uint64 internal constant THIRTY_DAYS = 30 days;
+    uint64 internal constant SEVEN_DAYS = 7 days;
     uint64 internal constant TESTNET_MIN_SCHEDULE = 120;
 
     address internal triggerTokenOnBase;
@@ -39,6 +40,7 @@ abstract contract RuleInputs {
         input_.recipient = savings;
         input_.amount = amount_;
         _defaultCaps(input_);
+        input_.expiresAt = uint64(block.timestamp) + SEVEN_DAYS;
     }
 
     function _notifyRule() internal view returns (RuleInput memory input_) {

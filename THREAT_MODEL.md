@@ -17,6 +17,7 @@
 - Origin-chain re-orgs after Reactive observed the log (Reactive treats observed events as canonical).
 - Reactive Network validator or callback-proxy compromise.
 - Token contracts that are malicious but on our pinned list (list is tiny: USDC + our test mUSDC).
+- Multi-wallet capacity griefing (not fully defended). One owner is held to MAX_SCHEDULE_RULES_PER_OWNER (2) schedule rules per executor, and every schedule rule expires within MAX_SCHEDULE_EXPIRY_DAYS (7 testnet / 14 mainnet), but four wallets can still fill an executor's 8 schedule slots. Token-received slots are keyed by the owner's own address, so they can't be filled by others. Impact: other users get `CapacityReached` on schedules until the rules expire and someone cancels them (D10).
 - Engine owner key compromise (could add a malicious executor to the trusted list; mitigated only by the user's own allowance and the executor's per-rule checks on *its* rules).
 
 ## Not analysed at all

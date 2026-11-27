@@ -42,11 +42,13 @@ contract EngineTwoExecutorsTest is AlkawariFixture {
     {
         AlkawariExecutor second = _addSecondExecutor();
         for (uint256 i; i < SCHEDULE_RULES_PER_EXECUTOR; ++i) {
-            _createAndRegister(_scheduleRule(EVERY, ONE_USDC));
-            _createAndRegisterOn(second, _scheduleRule(EVERY, ONE_USDC));
+            address scheduleOwner = _scheduleOwner(i);
+            _createAndRegisterAs(executor, scheduleOwner, _scheduleRule(EVERY, ONE_USDC));
+            _createAndRegisterAs(second, scheduleOwner, _scheduleRule(EVERY, ONE_USDC));
         }
         assertEq(engine.scheduleCount(), 2 * SCHEDULE_RULES_PER_EXECUTOR);
-        vm.prank(owner);
+        address freshOwner = _scheduleOwner(SCHEDULE_RULES_PER_EXECUTOR);
+        vm.prank(freshOwner);
         vm.expectRevert(ExecutorConfig.CapacityReached.selector);
         second.createRule(_scheduleRule(EVERY, ONE_USDC));
         vm.warp(block.timestamp + EVERY);

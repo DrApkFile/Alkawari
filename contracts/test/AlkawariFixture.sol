@@ -28,6 +28,7 @@ abstract contract AlkawariFixture is Test, RuleInputs {
     MockUSDC internal usdc;
     AlkawariEngine internal engine;
     AlkawariExecutor internal executor;
+    AlkawariExecutor internal secondExecutor;
     address internal owner = makeAddr("owner");
 
     struct CallbackRequest {
@@ -75,8 +76,32 @@ abstract contract AlkawariFixture is Test, RuleInputs {
         return executor_.createRule(input_);
     }
 
+    function _createAs(AlkawariExecutor executor_, address owner_, RuleInput memory input_) internal returns (uint256) {
+        vm.prank(owner_);
+        return executor_.createRule(input_);
+    }
+
+    function _scheduleOwner(uint256 index_) internal returns (address owner_) {
+        owner_ = makeAddr(string.concat("scheduleOwner", vm.toString(index_)));
+        usdc.mint(owner_, OWNER_FUNDS);
+        vm.startPrank(owner_);
+        usdc.approve(address(executor), type(uint256).max);
+        if (address(secondExecutor) != address(0)) usdc.approve(address(secondExecutor), type(uint256).max);
+        vm.stopPrank();
+    }
+
+    function _createAndRegisterAs(AlkawariExecutor executor_, address owner_, RuleInput memory input_)
+        internal
+        returns (uint256 ruleId_)
+    {
+        vm.recordLogs();
+        ruleId_ = _createAs(executor_, owner_, input_);
+        _relayExecutorLogs(vm.getRecordedLogs());
+    }
+
     function _addSecondExecutor() internal returns (AlkawariExecutor second_) {
         second_ = _deployExecutor();
+        secondExecutor = second_;
         engine.addExecutor(block.chainid, address(second_));
         vm.prank(owner);
         usdc.approve(address(second_), type(uint256).max);

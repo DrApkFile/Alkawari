@@ -2,9 +2,12 @@
 pragma solidity ^0.8.29;
 
 import { AlkawariFixture } from "./AlkawariFixture.sol";
+import { IPayable } from "@reactive/src/interfaces/IPayable.sol";
+import { AlkawariExecutor } from "../src/AlkawariExecutor.sol";
+import { Environment } from "../src/AlkawariLimits.sol";
 import { ExecutorConfig } from "../src/ExecutorConfig.sol";
 import { IAlkawariExecutorEvents } from "../src/IAlkawari.sol";
-import { REACTIVE_IGNORE_TOPIC, Rule, RuleInput, TriggerKind } from "../src/AlkawariTypes.sol";
+import { REACTIVE_IGNORE_TOPIC, Rule, RuleInput, TriggerKind, TriggerTokenConfig } from "../src/AlkawariTypes.sol";
 
 contract ExecutorCreateRuleTest is AlkawariFixture, IAlkawariExecutorEvents {
     function test_storesRuleAndEmitsRuleCreatedWithOwnerAsTransferRecipientTopic() public {
@@ -114,11 +117,48 @@ contract ExecutorCreateRuleTest is AlkawariFixture, IAlkawariExecutorEvents {
         assertEq(_create(_fixedRule(ONE_USDC)), 9);
     }
 
-    function test_revertsCapacityReachedOnTheNinthScheduleRule() public {
+    function test_revertsCapacityReachedOnTheNinthScheduleRuleAcrossOwners() public {
         for (uint256 i; i < 8; ++i) {
-            _create(_scheduleRule(600, ONE_USDC));
+            _createAs(executor, _scheduleOwner(i / 2), _scheduleRule(600, ONE_USDC));
         }
+        address fifthOwner = _scheduleOwner(4);
+        vm.prank(fifthOwner);
+        vm.expectRevert(ExecutorConfig.CapacityReached.selector);
+        executor.createRule(_scheduleRule(600, ONE_USDC));
+    }
+
+    function test_D10_revertsCapacityReachedOnAThirdScheduleRuleFromOneOwnerWhileASecondOwnerCanStillCreate() public {
+        _create(_scheduleRule(600, ONE_USDC));
+        _create(_scheduleRule(600, ONE_USDC));
         _expectCreateRevert(_scheduleRule(600, ONE_USDC), ExecutorConfig.CapacityReached.selector);
+        assertEq(_createAs(executor, _scheduleOwner(1), _scheduleRule(600, ONE_USDC)), 3);
+    }
+
+    function test_D10_freesAnOwnersScheduleSlotWhenOneOfTheirScheduleRulesIsCancelled() public {
+        uint256 first = _create(_scheduleRule(600, ONE_USDC));
+        _create(_scheduleRule(600, ONE_USDC));
+        vm.prank(owner);
+        executor.cancelRule(first);
+        assertEq(_create(_scheduleRule(600, ONE_USDC)), 3);
+    }
+
+    function test_D10_revertsLimitAboveMaxForAScheduleRuleExpiringAfterSevenDaysOnTestnet() public {
+        RuleInput memory input = _scheduleRule(600, ONE_USDC);
+        input.expiresAt = uint64(block.timestamp) + SEVEN_DAYS + 1;
+        _expectCreateRevert(input, ExecutorConfig.LimitAboveMax.selector);
+        input.expiresAt = uint64(block.timestamp) + SEVEN_DAYS;
+        assertEq(_create(input), 1);
+        assertEq(_create(_fixedRule(ONE_USDC)), 2);
+    }
+
+    function test_D10_mainnetExecutorAllowsTwoScheduleRulesPerOwnerExpiringWithinFourteenDays() public {
+        AlkawariExecutor mainnet = new AlkawariExecutor(
+            IPayable(payable(address(proxy))), address(engine), Environment.Mainnet, new address[](0),
+            new TriggerTokenConfig[](0)
+        );
+        assertEq(mainnet.maxScheduleRulesPerOwner(), 2);
+        assertEq(mainnet.maxScheduleExpirySeconds(), 14 days);
+        assertEq(executor.maxScheduleExpirySeconds(), 7 days);
     }
 
     function _expectCreateRevert(RuleInput memory input_, bytes4 selector_) private {

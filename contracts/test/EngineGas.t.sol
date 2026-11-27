@@ -23,8 +23,9 @@ contract EngineGasTest is AlkawariFixture {
         bytes32 key = engine.subscriptionKeyFor(BASE_SEPOLIA, triggerTokenOnBase, uint256(uint160(owner)));
         assertEq(engine.subscriptionSize(key), ENGINE_RULES_PER_SUBSCRIPTION);
         for (uint256 i; i < MAX_SCHEDULE_RULES_PER_EXECUTOR; ++i) {
-            _createAndRegister(_scheduleRule(EVERY, ONE_USDC));
-            _createAndRegisterOn(second, _scheduleRule(EVERY, ONE_USDC));
+            address scheduleOwner = _scheduleOwner(i);
+            _createAndRegisterAs(executor, scheduleOwner, _scheduleRule(EVERY, ONE_USDC));
+            _createAndRegisterAs(second, scheduleOwner, _scheduleRule(EVERY, ONE_USDC));
         }
         assertEq(engine.scheduleCount(), ENGINE_SCHEDULE_RULES);
         IReactive.LogRecord memory transfer = _transferLog(BASE_SEPOLIA, triggerTokenOnBase, owner, 50 * ONE_USDC, 1);

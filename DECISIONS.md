@@ -62,3 +62,9 @@ Other lints left visible (not reentrancy/typecast): `calls-loop` in the bounded 
 ## D9: Schedule capacity follows D7
 Decision: Schedule capacity follows D7. Per-executor schedule cap 8, engine 16.
 Rejected: engine cap 32 (~720k gas per tick on mocks, too close to 900k).
+
+## D10: Schedule griefing is bounded per owner and in time
+Context: Review found that one wallet could fill an executor's 8 schedule slots (D9) with long-lived rules, which locks every other user out of schedules and makes us pay CRON ticks.
+Decision: MAX_SCHEDULE_RULES_PER_OWNER = 2 per executor (`CapacityReached`), and schedule rules expire within MAX_SCHEDULE_EXPIRY_DAYS (7 testnet, 14 mainnet; `LimitAboveMax`). Expired rules can be cancelled by anyone (PRD §6.3), so slots come back without the griefer's help.
+Consequence: Several wallets can still fill the slots together, for up to MAX_SCHEDULE_EXPIRY_DAYS. Recorded as not fully defended in THREAT_MODEL.md. The verifier must cap the default schedule expiry at MAX_SCHEDULE_EXPIRY_DAYS (DEFAULT_EXPIRY_DAYS is 30 on testnet).
+Rejected: a creation fee or deposit (extra token flow for non-developers).

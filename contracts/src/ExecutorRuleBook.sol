@@ -12,6 +12,7 @@ abstract contract ExecutorRuleBook is ExecutorChecks {
 
     uint256 public ruleCount;
     mapping(bytes32 subscriptionKey => uint256 activeRules) public activeOnSubscription;
+    mapping(address owner => uint256 activeScheduleRules) public activeSchedulesByOwner;
     mapping(uint256 ruleId => Rule) internal _rules;
 
     /// @notice Store a capped rule owned by the caller; reverts on any input the product does not allow.
@@ -50,6 +51,7 @@ abstract contract ExecutorRuleBook is ExecutorChecks {
         if (msg.sender != rule.owner && !_isFinished(rule)) revert NotRuleOwner();
         rule.cancelled = true;
         activeOnSubscription[rule.subscriptionKey] -= 1;
+        if (rule.triggerKind == TriggerKind.SCHEDULE) activeSchedulesByOwner[rule.owner] -= 1;
         emit RuleCancelled(ruleId_);
     }
 
@@ -70,9 +72,13 @@ abstract contract ExecutorRuleBook is ExecutorChecks {
     }
 
     function _reserveCapacity(bytes32 subscriptionKey_, uint8 triggerKind_) private {
-        uint256 cap = triggerKind_ == TriggerKind.SCHEDULE ? maxScheduleRules : maxRulesPerSubscription;
+        bool isSchedule = triggerKind_ == TriggerKind.SCHEDULE;
+        uint256 cap = isSchedule ? maxScheduleRules : maxRulesPerSubscription;
         if (activeOnSubscription[subscriptionKey_] >= cap) revert CapacityReached();
         activeOnSubscription[subscriptionKey_] += 1;
+        if (!isSchedule) return;
+        if (activeSchedulesByOwner[msg.sender] >= maxScheduleRulesPerOwner) revert CapacityReached();
+        activeSchedulesByOwner[msg.sender] += 1;
     }
 
     function _store(uint256 ruleId_, RuleInput calldata input_, bytes32 subscriptionKey_) private {

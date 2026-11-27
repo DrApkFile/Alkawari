@@ -26,6 +26,8 @@ abstract contract ExecutorConfig is AbstractCallback, IAlkawariExecutorEvents {
     uint256 public immutable minScheduleSeconds;
     uint256 public immutable maxRulesPerSubscription;
     uint256 public immutable maxScheduleRules;
+    uint256 public immutable maxScheduleRulesPerOwner;
+    uint256 public immutable maxScheduleExpirySeconds;
 
     mapping(address token => uint256 unit) public tokenUnit;
     mapping(uint256 chainId => mapping(address token => address actionToken)) public triggerEquivalent;
@@ -42,6 +44,8 @@ abstract contract ExecutorConfig is AbstractCallback, IAlkawariExecutorEvents {
         minScheduleSeconds = limits.minScheduleSeconds;
         maxRulesPerSubscription = limits.maxRulesPerSubscription;
         maxScheduleRules = limits.maxScheduleRules;
+        maxScheduleRulesPerOwner = limits.maxScheduleRulesPerOwner;
+        maxScheduleExpirySeconds = limits.maxScheduleExpiryDays * 1 days;
         for (uint256 i; i < actionTokens_.length; ++i) {
             tokenUnit[actionTokens_[i]] = 10 ** IERC20Minimal(actionTokens_[i]).decimals();
         }

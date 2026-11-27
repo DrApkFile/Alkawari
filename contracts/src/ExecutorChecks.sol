@@ -63,6 +63,9 @@ abstract contract ExecutorChecks is ExecutorConfig {
 
     function _checkLimits(RuleInput calldata input_) internal view {
         if (input_.expiresAt <= block.timestamp) revert ExpiryInvalid();
+        if (input_.triggerKind == TriggerKind.SCHEDULE && input_.expiresAt > block.timestamp + maxScheduleExpirySeconds) {
+            revert LimitAboveMax();
+        }
         if (input_.actionKind == ActionKind.NOTIFY) {
             if (input_.perRun != 0 || input_.perDay != 0) revert LimitInvalid();
             return;
