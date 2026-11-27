@@ -232,7 +232,7 @@ Contracts (Foundry; titles carry acceptance IDs where relevant)
 - never sends to an address other than the rule's recipient (fuzz)
 - refuses with RULE_PAUSED after pause and executes again after resume
 - reverts createRule with LoopRisk when the action would re-fire its own trigger
-- keeps react gas under 900k at MAX_RULES_PER_SUBSCRIPTION and MAX_SCHEDULE_RULES
+- keeps react gas under 900k at ENGINE_RULES_PER_SUBSCRIPTION and ENGINE_SCHEDULE_RULES
 - runs a schedule rule only when block.timestamp reaches nextRunAt (A06)
 Core (Vitest)
 - every verifier code has at least one fixture that produces it (exhaustive over the code union)
