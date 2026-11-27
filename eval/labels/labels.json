@@ -1,0 +1,3580 @@
+{
+  "version": 1,
+  "stage": "stage 1 (rule applied; oracle not yet run)",
+  "rule": "DECISIONS.md D28",
+  "labelledOn": "2026-11-27",
+  "labellers": {
+    "agent": "Claude (the coding agent), applying D28 to each text",
+    "human": "pending: an independent labeller fills this from eval/labels/blind-sheet.csv without seeing these labels"
+  },
+  "note": "Labels for B1 and B2 only. Each item has the agent's label with the first failing clause and a rationale. Items labelled IN_SCOPE carry an oracle spec: the expected trigger, action and numbers as read from the text, written before any model run. A null number means the text does not state it.",
+  "items": [
+    {
+      "id": "b1-01",
+      "set": "b1",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): the trigger is any event on one chain and the action any callback on another; a generic event is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b1-02",
+      "set": "b1",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): the trigger is a pool's exchange rate crossing a threshold and the action a swap; neither is ours."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b1-03",
+      "set": "b1",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price falling or rising to a level triggers a sale; price is not one of our triggers and a sale is a swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b1-04",
+      "set": "b1",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a scheduled health-factor check that deposits collateral or repays debt; lending is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b1-05",
+      "set": "b1",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): repeated borrowing and re-depositing on Aave; lending, and several steps."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b1-06",
+      "set": "b1",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a prediction market's resolution triggers payouts to every winner; another contract's event is not our trigger, and many recipients fail R3."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b1-07",
+      "set": "b1",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a cross-chain swap between two people; a swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b1-08",
+      "set": "b1",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a token approval to a service starts a follow-up action such as a swap; approvals are not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b1-09",
+      "set": "b1",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): sends a cross-chain message and acts on the reply; messaging is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b1-10",
+      "set": "b1",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a schedule trigger, but the action is an unnamed task such as distributing rewards or checking a position; not one of our three actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-001",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): pays a game's daily prize to a winner the game picks; paying a winner chosen by another contract is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-002",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): pays a beneficiary when a vault's savings target is reached; reaching a goal in a contract is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-003",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): tops up gas on every chain when it runs low; native gas refills on many chains are not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-004",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a circuit breaker that reacts to contagion on other chains; other contracts' events are not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-005",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): the line names the project ('Silent Automated Purge Unit') and asks for no automation."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-006",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-007",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): exit protection for positions reacts to market or protocol events, not to a payment or an interval."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-008",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): revokes approvals and pauses a vault on risky approvals; approval events are not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-009",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): moves allowance slices between chains to keep one cross-chain budget; this is a bridge-like rebalance, not one send."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-010",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a lending market with automated deleverage; lending is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-011",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a weekly ETH stake confirmed by a friend, forfeited on a missed week; a friend's confirmation is not one of our triggers, and the token is ETH (R5)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-012",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a developer library for callback delivery receipts and retries, not a user automation."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-013",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): refuels reactive contracts that are blacklisted for debt; paying a contract's debt is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-014",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): pays several fixed payees from a deposit; more than one recipient."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-015",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): depeg insurance payout and peg keeper; a stablecoin depeg is a price condition, not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-016",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): tops up lending collateral before liquidation; lending is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-017",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): splits salary into spending, savings and investing; three destinations is more than one action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-018",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): pauses a protocol on every chain when a drain starts; a drain is not one of our triggers, pausing is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-019",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): detects exploit patterns and pauses contracts; not one of our triggers or actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-020",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI risk responder; an AI signal is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-021",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R5 token and chain",
+          "rationale": "OUT_OF_SCOPE (R5 token and chain): auto-saves on incoming SAVE token transfers; SAVE is not USDC."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-022",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): three automations in one (save from paychecks, claim vested tokens, inheritance on silence)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-023",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a protection product described in general terms, with no trigger or action named."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-024",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions (Uniswap v4 orders)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-025",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a circuit breaker and liquidity defence engine; not one of our triggers or actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-026",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI guard for positions; an AI signal is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-027",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): splits each payday into several destinations; more than one action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-028",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: recurring payments from a deposit: a schedule trigger with a fixed send, on Base Sepolia (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      }
+    },
+    {
+      "id": "b2-029",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a basis-spread and liquidation sentinel; price spreads are not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-030",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): exits a vault when its contract is about to change; contract upgrades are not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-031",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): sweeps tokens to cold storage on a suspicious move; suspicious activity is not one of our triggers, and sweeping all tokens on every chain is not one send."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-032",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-033",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): closes a liquidity position when the price stays out of range; price is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-034",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): auto-DCA buys a token and a crash guard sells; swaps are not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-035",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): AI market-regime signals trigger stop-loss and take-profit; neither the trigger nor the action is ours."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-036",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions ($90 stop, $120 take-profit)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-037",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an escrow released by an AI arbiter; an AI verdict is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-038",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a vault circuit breaker with TEE proofs; not one of our triggers or actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-039",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI-armed stop-loss; a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-040",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a paid invoice triggers a pre-approved split; a split to several destinations is more than one action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-041",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): splits payday into savings, bills and fun; more than one action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-042",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a neural-network stop-loss on a price feed; price is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-043",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): weekly BTC buys sized from trend indicators; buying is a swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-044",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a bad approval moves tokens to safety on every chain; approvals are not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-045",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a deposit into a savings pot contract triggers a sweep back into the pot; a deposit into a contract is not the user's own wallet receiving."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-046",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a stop-loss / circuit breaker for a vault; price and risk are not our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-047",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): an agent-trading permissions plugin on Monad and Avalanche, not a user automation (and unsupported chains, R5)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-048",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): event-triggered liquidation rescue; lending is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-049",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): an exit queue for lending markets; queue settlement is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-050",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a deposit on Unichain Sepolia triggers a callback that records the auto-save; recording a save in a contract is not one of our actions, and no amount moves."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-051",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): the picked line is deployment metadata (mainnet only, Base mainnet), not an automation (and mainnet, R5)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-052",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions (Uniswap V2 trailing stops)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-053",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an on-chain neural network freezes an agent's hot wallet; not one of our triggers or actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-054",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): agent-to-agent escrow settlement; escrow events are not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-055",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): splits each payment 70/20/10 to three destinations; more than one action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-056",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): freezes or releases vault withdrawals from a price feed on Sepolia; not our trigger or action (and Ethereum Sepolia, R5)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-057",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions (cross-chain exit swap)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-058",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): records a trigger when a price threshold is crossed; price is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-059",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): one daily allowance shared across agents' wallets; coordinating allowances is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-060",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): freezes a treasury on exploit detection; not one of our triggers or actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-061",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a DCA vault buys a token on a schedule; buying is a swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-062",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): cross-chain ETH/USDC swaps; a swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-063",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): pays or holds invoices from a three-way match of Sepolia events; other contracts' events are not our triggers (and Ethereum Sepolia, R5)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-064",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): cross-chain arbitrage; swaps are not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-065",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): AI risk scoring for property escrow; an AI signal is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-066",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a Uniswap v4 hook that makes arbitrage pay LPs; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-067",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a no-code automation studio, not one automation."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-068",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI judge settles escrow; an AI verdict is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-069",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-070",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI verdict on payments written back on-chain; the decision step is an AI, not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-071",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a read-only dashboard for a withdrawal queue."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-072",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): names a project and its camp, with no automation."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-073",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an off-chain AI agent scores pool risk and a vault is paused or tightened; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-074",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a stop-loss and cascading deleverage vault; price is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-075",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): spread perps and drain insurance; a trading product, not one rule."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-076",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a protection protocol described in general terms."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-077",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-078",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a neural network that trades; trading is a swap and the trigger is a model."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-079",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): 'set-and-forget savings automation' names no trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-080",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a trained risk model's judgement puts a vault into a defensive state; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-081",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-082",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a cross-chain allowance for AI agents; governing an agent's spending is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-083",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): auto-votes in a DAO; voting is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-084",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a property finance platform with several features."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-085",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions (trailing stops)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-086",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): pays a withdrawal queue when liquidity returns; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-087",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a deposit triggers a savings split plus a Telegram alert; several actions, and off-chain messages are not ours."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-088",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a neural network freezes suspicious vault withdrawals; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-089",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): evacuates a vault when a bait address moves; another address's activity is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-090",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): work in progress; no automation described."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-091",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions (sold into a stable token)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-092",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions (with measured latency)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-093",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a cross-venue parity breaker; price parity is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-094",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an LLM agent decides on-chain actions; not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-095",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): paper stop-loss / take-profit; price is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-096",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a price-gap capture vault; arbitrage is a swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-097",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): pays the debt of a stopped reactive contract and refills it; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-098",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): payment receipts and invoice settlement; marking invoices settled is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-099",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): releases escrow on a delivery event and refunds on deadline; neither is our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-100",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a circuit breaker and liquidity sentinel; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-101",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-102",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a habit tracker that journals check-ins; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-103",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R5 token and chain",
+          "rationale": "OUT_OF_SCOPE (R5 token and chain): a risk guardian for tokenized equities on Robinhood Chain; unsupported chain and token."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-104",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI decides whether a large transfer is suspicious; the decision is an AI, and the token is on Ethereum Sepolia (R5)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-105",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): cross-chain arbitrage with buy and sell callbacks; swaps."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-106",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a risk scorer stops a vault when risk spikes; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-107",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): exits or re-centres Uniswap v4 positions on price; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-108",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a stop-loss vault; price is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-109",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a slogan about paying bills before coffee; no trigger, amount or payee."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-110",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): sweeps a vault to safety when it sees ERC-20 transfers; sweeping a vault is not one send of a percentage or amount."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-111",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a household agreement enforced across chains; a whole product, not one rule."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-112",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R5 token and chain",
+          "rationale": "OUT_OF_SCOPE (R5 token and chain): auto-saves on every WETH payment; WETH is not USDC."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-113",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): cross-chain arbitrage; swaps."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-114",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI risk oracle moves a vault out of a crashing token; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-115",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): auto-DCA plus a circuit breaker; buying is a swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-116",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): 'The queue pays itself' names no trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-117",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a neural network halts AMM pool manipulation; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-118",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): Gemini AI and treasury defence; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-119",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): moves a Uniswap v4 position back into range; LP management is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-120",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: a personal recurring-payment vault: a schedule trigger with a fixed send (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      }
+    },
+    {
+      "id": "b2-121",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a limit order: a price trigger and a swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-122",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): FIFO settlement of a ticket waitlist; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-123",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a withdrawal queue settled when liquidity returns; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-124",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a liquidation shield and yield rebalancer; several features."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-125",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): an AI circuit breaker and automation engine; a platform."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-126",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a slogan ('Nothing claimed late. Nothing lost.'); no trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-127",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a rotating savings and credit protocol; pooled payouts among members are not one send."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-128",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): the picked line is a data-quality statement, not an automation."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-129",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI-scored circuit breaker; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-130",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): take-profit / limit orders; a price trigger and a swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-131",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-132",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: recurring payments that run themselves: a schedule trigger with a fixed send (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      }
+    },
+    {
+      "id": "b2-133",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI risk score moves vault funds to a safe bucket; not our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-134",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a circuit breaker for bridge exploits; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-135",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): buys the dip; a price trigger and a swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-136",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): locks withdrawals when the market crashes; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-137",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): cross-chain collateral and credit; lending."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-138",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an alarm when a stablecoin's reserves fall below supply; reserves are not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-139",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): cross-chain lending with liquidation; lending."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-140",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an off-chain model decides and a contract enforces on vaults; not our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-141",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-142",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a no-code builder with templates; a platform, not one rule."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-143",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): neural anomaly detection; not our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-144",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): oracle price events release vault funds (stop-loss / take-profit); price is not our trigger (and Ethereum Sepolia, R5)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-145",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): exits vault deposits to stable on a price threshold; price trigger and a swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-146",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): escrow judged by a model; not our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-147",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): protection, personal automations and a threat shield; several features."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-148",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a buy-the-bottom trading rule from RSI candles; swaps."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-149",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a rebalancing vault; rebalancing is a swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-150",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a liquidation shield; lending."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-151",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): freezes a vault under attack; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-152",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): keeps a loan's margin safe by repaying from a price; lending."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-153",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): an income waterfall with spending controls; several destinations."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-154",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-155",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a checkpoint automation experiment with no trigger or action named."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-156",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a cross-chain risk guard; not our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-157",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): 'an application of stakes to improve productivity'; no automation described."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-158",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI risk guardian; not our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-159",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: recurring payments: a schedule trigger with a fixed send (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      }
+    },
+    {
+      "id": "b2-160",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a dip buyer; a price trigger and a swap (and Ethereum Sepolia, R5)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-161",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI risk officer with verified inference; not our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-162",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a 'Due' event emitted by an origin contract pulls the payment; another contract's event is not our schedule trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-163",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI oracle guards a vault against manipulated pools; not our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-164",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): AI vault decisions authorised by post-quantum signatures; not our trigger (another event, QoreChain)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-165",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): sorts each payout into tax, savings and spending; three destinations."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-166",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): intent settlement for cross-chain orders; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-167",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): makes arbitrageurs pay LPs; a pool fee mechanism."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-168",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): tokenized stocks with market hours; a product, not a rule."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-169",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): auto-revokes dangerous approvals; approvals are not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-170",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a neural network scores swaps and raises the pool fee; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-171",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a self-running cross-chain ledger; no trigger or action named."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-172",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): the About line is 'Python only'."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-173",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): sweeps farming rewards to a cold wallet; claiming rewards is not one of our triggers or actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-174",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a dead man's switch; inactivity is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-175",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): rescues a vault position before liquidation; lending."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-176",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): 'Set it once. It pays forever.' names no trigger, amount or payee clearly enough to be one rule."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-177",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-178",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-179",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: configure a recurring payment once: a schedule trigger with a fixed send (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      }
+    },
+    {
+      "id": "b2-180",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): exits a Morpho market or claims a Lido withdrawal; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-181",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): redeems a deposit when a timelock change is queued; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-182",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI risk oracle freezes agent vaults; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-183",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a stablecoin paycheck splitter; several destinations."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-184",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-185",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R5 token and chain",
+          "rationale": "OUT_OF_SCOPE (R5 token and chain): recurring payments into a vault on Ethereum Sepolia; Ethereum Sepolia is not a supported chain."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-186",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a slogan ('Your money has a job'); no trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-187",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a stop-loss vault; price is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-188",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): scores ERC-20 approvals and opens cases; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-189",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a portfolio autopilot that rebalances and warns; several features."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-190",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a risk-protection protocol described in general terms."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-191",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): cross-chain arbitrage; swaps."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-192",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): GMX hedge settlement; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-193",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): raises a pool fee when its price goes stale; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-194",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): cross-chain two-leg settlement; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-195",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a stop-loss that sells WETH when the pool price drops; price trigger, swap, and WETH (R5)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-196",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): 'autonomous agent payment flows'; no trigger or action named."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-197",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): AI voting for DAOs; voting is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-198",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): recovers Sablier stream balances; stream events are not our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-199",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): exit protection for LayerZero OFT holders; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-200",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): one spending limit for an AI agent across chains; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-201",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): freezes and sweeps a vault on an over-cap transfer; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-202",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): pauses a vault on a withdrawal burst with an AI verdict; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-203",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): 'set-and-forget savings enforced by a Reactive contract' names no trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-204",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): freezes chains on a forged mint; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-205",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions (Uniswap V4)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-206",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: the title names set-and-forget recurring payments: a schedule trigger with a fixed send (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      }
+    },
+    {
+      "id": "b2-207",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): settles a lending vault's withdrawal queue; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-208",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a neural network freezes a vault on a drain; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-209",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a rotating savings circle that pays the pot when the last friend pays; other people's payments into a pool are not our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-210",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R5 token and chain",
+          "rationale": "OUT_OF_SCOPE (R5 token and chain): a native ETH payment on Base Sepolia releases escrow tokens on Unichain Sepolia; native ETH and escrow release are not ours (R3)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-211",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): a cross-chain credit history; not an automation."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-212",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): marks an invoice paid; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-213",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: recurring payments on autopilot to a Base Sepolia callback: a schedule trigger with a fixed send (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      }
+    },
+    {
+      "id": "b2-214",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): locks a savings jar when the goal is reached; a goal in a contract is not our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-215",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): an autonomous cross-chain wallet; no trigger or action named."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-216",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a limit order: a price threshold and a swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-217",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): cross-venue arbitrage; swaps."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-218",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): sweeps forgotten wallets; inactivity is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-219",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): a liquidity backstop for credit against assets on another chain; lending."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-220",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): the picked line lists target networks; not an automation."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-221",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a stop-loss that releases ETH from a vault at a stop price; price trigger (and ETH, R5)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-222",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a dead man's switch; inactivity is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-223",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): the title names a project ('Plain-English Automations'); no automation."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-224",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): divides incoming payments into several destinations; more than one action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-225",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): OCO stop-loss / take-profit orders; price trigger and swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-226",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): releases escrowed funds when a price is hit; price is not our trigger (and Ethereum Sepolia, R5)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-227",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): stop-loss / take-profit plus DCA; swaps."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-228",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): repays a tokenized-stock loan on a falling print; lending."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-229",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): pays a bounty winner when the chain proves the work and refunds on deadline; not our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-230",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI-guarded stop order; price trigger and swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-231",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI assessment watchdog; not our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-232",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a dead man's switch inheritance vault; inactivity is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-233",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): raises a Uniswap v4 pool fee after a price move; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-234",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): releases to an heir after the owner's silence; inactivity is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-235",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): stop-loss and AI rebalancer; price trigger and swaps."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-236",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): auto-saves part of every paycheck and pays recurring bills: two rules."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-237",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): an AI risk score auto-withdraws vault funds; not our trigger."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-238",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions (Uniswap V3)."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-239",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a large-transfer watchdog; watching other transfers in general is not the user's own wallet receiving, and no threshold is given."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-240",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): moves tokens to safety on a threat; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-241",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): sells a place in a withdrawal queue; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-242",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): recoverable spending commitments for AI procurement; not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-243",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-244",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a dead man's switch; inactivity is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-245",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-246",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a neural network trips a circuit breaker on price manipulation; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-247",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): price-gap arbitrage; swaps."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-248",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a stop-loss guardian; price is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-249",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-250",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): standing orders and auto-save: several rules."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-251",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a circuit breaker and stop-loss sentinel; not our trigger or action."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-252",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R1 one automation",
+          "rationale": "OUT_OF_SCOPE (R1 one automation): lets a person run one of several automations (buy on a schedule, forward part of a payment, ...); several kinds, not one rule."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-253",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): cross-chain arbitrage and stop-losses; swaps."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-254",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-255",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R3 action",
+          "rationale": "OUT_OF_SCOPE (R3 action): cross-pool arbitrage; swaps."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-256",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price floor triggers a vault rescue; price is not one of our triggers."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-257",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a price level crossing triggers a swap or exit (stop-loss / take-profit); price is not one of our triggers and a swap is not one of our actions."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-258",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): trailing stop-loss, take-profit and flash-crash shield; price trigger and swaps."
+        },
+        "human": null
+      },
+      "oracle": null
+    },
+    {
+      "id": "b2-259",
+      "set": "b2",
+      "labels": {
+        "agent": {
+          "label": "OUT_OF_SCOPE",
+          "clause": "R2 trigger",
+          "rationale": "OUT_OF_SCOPE (R2 trigger): a reactive stop-loss for DEX positions; price trigger and swap."
+        },
+        "human": null
+      },
+      "oracle": null
+    }
+  ]
+}
