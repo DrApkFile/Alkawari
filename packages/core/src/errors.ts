@@ -23,10 +23,22 @@ export const VERIFIER_CODES = [
 
 export type VerifierCode = (typeof VERIFIER_CODES)[number];
 
-export type NextAction = "rephrase" | "edit_fields" | "pick_recipient" | "contact_support";
+export const PLANNER_CODES = [
+  "PLANNER_NOT_CONFIGURED",
+  "PLANNER_BUSY",
+  "PLANNER_TIMEOUT",
+  "PLANNER_UNAVAILABLE",
+  "PLANNER_REQUEST_REJECTED",
+] as const;
+
+export type PlannerCode = (typeof PLANNER_CODES)[number];
+
+export type ErrorCode = VerifierCode | PlannerCode;
+
+export type NextAction = "rephrase" | "edit_fields" | "pick_recipient" | "contact_support" | "wait_and_retry";
 
 export interface AlkawariError {
-  readonly code: VerifierCode;
+  readonly code: ErrorCode;
   readonly message: string;
   readonly retryable: boolean;
   readonly nextAction: NextAction;
@@ -57,7 +69,22 @@ const DESCRIPTIONS: Readonly<Record<VerifierCode, Omit<AlkawariError, "code">>> 
   SCHEDULE_NEVER_RUNS: { message: "The rule would expire before its first scheduled run.", retryable: true, nextAction: "edit_fields" },
 };
 
-export function describeVerifierCode(code: VerifierCode): AlkawariError {
-  const description = DESCRIPTIONS[code];
+const PLANNER_DESCRIPTIONS: Readonly<Record<PlannerCode, Omit<AlkawariError, "code">>> = {
+  PLANNER_NOT_CONFIGURED: { message: "The planner has no API key configured on the server.", retryable: false, nextAction: "contact_support" },
+  PLANNER_BUSY: { message: "The planner's provider is rate-limiting requests.", retryable: true, nextAction: "wait_and_retry" },
+  PLANNER_TIMEOUT: { message: "The planner did not answer within 30 seconds.", retryable: true, nextAction: "wait_and_retry" },
+  PLANNER_UNAVAILABLE: { message: "The planner's provider could not be reached or returned a server error.", retryable: true, nextAction: "wait_and_retry" },
+  PLANNER_REQUEST_REJECTED: { message: "The planner's provider rejected the request.", retryable: false, nextAction: "contact_support" },
+};
+
+function withNothingChanged(code: ErrorCode, description: Omit<AlkawariError, "code">): AlkawariError {
   return { code, ...description, message: `${description.message} ${NOTHING_CHANGED}` };
+}
+
+export function describeVerifierCode(code: VerifierCode): AlkawariError {
+  return withNothingChanged(code, DESCRIPTIONS[code]);
+}
+
+export function describePlannerCode(code: PlannerCode): AlkawariError {
+  return withNothingChanged(code, PLANNER_DESCRIPTIONS[code]);
 }

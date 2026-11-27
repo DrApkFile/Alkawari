@@ -1,7 +1,14 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["eslint.config.ts", "vitest.config.ts", "eslint-rules"]
+  "include": [
+    "eslint.config.ts",
+    "vitest.config.ts",
+    "eslint-rules",
+    "scripts"
+  ]
 }

@@ -1,0 +1,29 @@
+import { createPublicClient, createTestClient, createWalletClient, http, type Address, type Hash } from "viem";
+import { baseSepolia } from "viem/chains";
+
+export function forkClients(rpcUrl: string) {
+  const transport = http(rpcUrl);
+  return {
+    pub: createPublicClient({ chain: baseSepolia, transport }),
+    test: createTestClient({ chain: baseSepolia, mode: "anvil", transport }),
+    wallet: createWalletClient({ chain: baseSepolia, transport }),
+  };
+}
+
+export type ForkClients = ReturnType<typeof forkClients>;
+
+export async function mined(clients: ForkClients, hash: Hash) {
+  const receipt = await clients.pub.waitForTransactionReceipt({ hash });
+  if (receipt.status !== "success") throw new Error(`transaction ${hash} reverted`);
+  return receipt;
+}
+
+export async function asImpersonated<T>(clients: ForkClients, account: Address, run: () => Promise<T>): Promise<T> {
+  await clients.test.impersonateAccount({ address: account });
+  await clients.test.setBalance({ address: account, value: 10n ** 18n });
+  try {
+    return await run();
+  } finally {
+    await clients.test.stopImpersonatingAccount({ address: account });
+  }
+}

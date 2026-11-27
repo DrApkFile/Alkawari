@@ -8,3 +8,5 @@ node_modules/
 app/.next/
 app/next-env.d.ts
 *.tsbuildinfo
+.env.local
+*.env.local

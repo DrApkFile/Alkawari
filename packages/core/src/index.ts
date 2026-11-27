@@ -4,8 +4,8 @@ export { encodeCreateRule, ruleInputTuple, CREATE_RULE_ABI, RULE_INPUT_COMPONENT
 export type { CreateRuleCall, RuleInputTuple } from "./encode/createRule.ts";
 export { encodeApprove } from "./encode/approve.ts";
 export type { ApproveCall } from "./encode/approve.ts";
-export { VERIFIER_CODES, describeVerifierCode } from "./errors.ts";
-export type { AlkawariError, NextAction, VerifierCode } from "./errors.ts";
+export { VERIFIER_CODES, PLANNER_CODES, describeVerifierCode, describePlannerCode } from "./errors.ts";
+export type { AlkawariError, ErrorCode, NextAction, PlannerCode, VerifierCode } from "./errors.ts";
 export { TESTNET_LIMITS, MAINNET_LIMITS, SHARED_LIMITS, APPROVAL_BUDGET_MAX_DAYS } from "./limits.ts";
 export type { EnvironmentLimits } from "./limits.ts";
 export { TESTNET_REGISTRY, buildTestnetRegistry } from "./registry.ts";
@@ -13,3 +13,4 @@ export type { ChainEntry, Registry, TokenEntry, TriggerPairing } from "./registr
 export { plannerOutputSchema, MODEL_REFUSAL_REASONS } from "./schema/plan.ts";
 export type { ModelRefusalReason, Plan, PlannerOutput } from "./schema/plan.ts";
 export type * from "./types.ts";
+export { ActionKind, TriggerKind, RefusalReason } from "./onchain.ts";

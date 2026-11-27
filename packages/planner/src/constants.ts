@@ -1,0 +1,14 @@
+export const GROQ_CHAT_COMPLETIONS_URL = "https://api.groq.com/openai/v1/chat/completions";
+export const PLANNER_PROVIDER = "groq";
+export const PLANNER_MODEL = "openai/gpt-oss-120b";
+export const PLANNER_TEMPERATURE = 0;
+export const PLANNER_REASONING_EFFORT = "low";
+export const PLANNER_MAX_COMPLETION_TOKENS = 4096;
+export const RESPONSE_SCHEMA_NAME = "alkawari_planner_output";
+export const STRUCTURED_OUTPUT_MODE = "json_schema_strict";
+export const REQUEST_TIMEOUT_MS = 30_000;
+export const MAX_RATE_LIMIT_RETRIES = 2;
+export const FIRST_BACKOFF_MS = 2_000;
+export const MAX_RETRY_AFTER_SECONDS = 30;
+export const MS_PER_SECOND = 1_000;
+export const RECORD_VERSION = 1;

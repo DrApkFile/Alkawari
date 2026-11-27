@@ -1,0 +1,41 @@
+import { createHash } from "node:crypto";
+import {
+  PLANNER_MAX_COMPLETION_TOKENS,
+  PLANNER_MODEL,
+  PLANNER_REASONING_EFFORT,
+  PLANNER_TEMPERATURE,
+  RESPONSE_SCHEMA_NAME,
+} from "./constants.ts";
+import { SYSTEM_PROMPT, userMessage, type PlannerInput } from "./prompt.ts";
+import { PLANNER_RESPONSE_SCHEMA } from "./responseSchema.ts";
+
+export function sha256(text: string): string {
+  return createHash("sha256").update(text).digest("hex");
+}
+
+export interface PlannerRequest {
+  readonly body: string;
+  readonly promptHash: string;
+}
+
+export const SYSTEM_PROMPT_HASH = sha256(SYSTEM_PROMPT);
+export const RESPONSE_SCHEMA_HASH = sha256(JSON.stringify(PLANNER_RESPONSE_SCHEMA));
+
+export function buildRequest(input: PlannerInput): PlannerRequest {
+  const body = JSON.stringify({
+    model: PLANNER_MODEL,
+    temperature: PLANNER_TEMPERATURE,
+    reasoning_effort: PLANNER_REASONING_EFFORT,
+    include_reasoning: false,
+    max_completion_tokens: PLANNER_MAX_COMPLETION_TOKENS,
+    messages: [
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: userMessage(input) },
+    ],
+    response_format: {
+      type: "json_schema",
+      json_schema: { name: RESPONSE_SCHEMA_NAME, strict: true, schema: PLANNER_RESPONSE_SCHEMA },
+    },
+  });
+  return { body, promptHash: sha256(body) };
+}
