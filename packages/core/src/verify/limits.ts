@@ -10,6 +10,7 @@ export interface ResolvedLimits {
   readonly perDay: bigint;
   readonly expiresAt: bigint;
   readonly maxRuns: number;
+  readonly expiryDays: bigint;
   readonly source: VerifiedPlan["limitsSource"];
 }
 
@@ -53,7 +54,11 @@ function notifyCaps(plan: Plan): Checked<{ perRun: Cap; perDay: Cap }> {
   return pass({ perRun: none, perDay: none });
 }
 
-function expiry(plan: Plan, now: bigint, limits: EnvironmentLimits): Checked<Cap> {
+interface Expiry extends Cap {
+  readonly days: bigint;
+}
+
+function expiry(plan: Plan, now: bigint, limits: EnvironmentLimits): Checked<Expiry> {
   const isSchedule = plan.trigger.type === "schedule";
   const defaultDays = isSchedule && limits.MAX_SCHEDULE_EXPIRY_DAYS < limits.DEFAULT_EXPIRY_DAYS
     ? limits.MAX_SCHEDULE_EXPIRY_DAYS
@@ -64,7 +69,7 @@ function expiry(plan: Plan, now: bigint, limits: EnvironmentLimits): Checked<Cap
   if (isSchedule && days > limits.MAX_SCHEDULE_EXPIRY_DAYS) return refuse("LIMIT_ABOVE_MAX", "limits.expiresInDays");
   const expiresAt = now + days * SECONDS_PER_DAY;
   if (expiresAt > UINT64_MAX) return refuse("LIMIT_ABOVE_MAX", "limits.expiresInDays");
-  return pass({ value: expiresAt, source: given === null ? "default" : "user" });
+  return pass({ value: expiresAt, days, source: given === null ? "default" : "user" });
 }
 
 function maxRuns(plan: Plan): Checked<Cap> {
@@ -96,6 +101,7 @@ export function resolveLimits(
     perDay: caps.value.perDay.value,
     expiresAt: expires.value.value,
     maxRuns: Number(runs.value.value),
+    expiryDays: expires.value.days,
     source: {
       perRun: caps.value.perRun.source,
       perDay: caps.value.perDay.source,

@@ -12,6 +12,23 @@
 | A8 | Griefing the engine (many rules) | Exhaust gas / REACT | `MAX_RULES_PER_SUBSCRIPTION`, `MAX_SCHEDULE_RULES`, `CapacityReached` | both |
 | A9 | Engine owner (or whoever holds its key) | `withdraw` the engine's whole lREACT balance (D14), which pays reaction fees, so rules stop firing until it is refunded | Can't move user funds: those stay in the user's wallet on the executor's chain, under the user's own approval to the executor and the executor's per-rule caps; the engine holds none | engine |
 
+## Guarded by the verifier only (no on-chain backstop)
+Three refusals exist only in `verifyPlan`. `createRule` accepts all three, so a
+direct `createRule` call (our app bypassed, or a wallet talking to the executor
+itself) gets past them:
+- `RECIPIENT_NOT_FROM_USER`: a recipient that is not the user, not in the user's
+  address book, and not an address the user typed. The chain accepts any recipient
+  except zero, the executor itself and its token (D16).
+- `RECIPIENT_INVALID` for the *other* chain's executor, the engine, the callback
+  proxies or the other chain's USDC: each executor checks only its own address and
+  its own token (D17).
+- `SCHEDULE_NEVER_RUNS`: a schedule whose first run falls at or after its expiry.
+  The chain stores it and it never runs (D17).
+The executor still enforces every cap on every run of such a rule: per-run, per-day,
+expiry, max runs, pause and cancel, the fixed recipient, and the owner's own
+allowance. Whoever calls `createRule` directly signs it from their own wallet, so
+these refusals protect the user from the model, not from themselves.
+
 ## Not defended against
 - A user who deliberately creates a rule sending to an attacker's address they typed themselves.
 - Cross-rule ping-pong between two users' rules (only per-rule caps bound it).

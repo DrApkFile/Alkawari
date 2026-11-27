@@ -51,6 +51,32 @@ describe("renderSummary turns a verified plan into the text the user signs", () 
   });
 });
 
+describe("renderSummary states the approval budget the user signs before createRule (PRD §3.3)", () => {
+  it("budgets the per-day cap for 30 days when the rule runs 30 days", () => {
+    const { plan, summary } = verified(percentPlan());
+    expect(plan.approval).toEqual({ token: plan.ruleInput.actionToken, amount: 6_000_000_000n, perDay: 200_000_000n, days: 30n });
+    expect(summary).toContain("up to 6,000 USDC from your wallet (200 USDC per day × 30 days)");
+  });
+
+  it("budgets only the days the rule can run when it expires sooner", () => {
+    const { plan, summary } = verified(fixedPlan({ action: { amount: "1" }, limits: { perDay: "3", expiresInDays: 10 } }));
+    expect(plan.approval.amount).toBe(30_000_000n);
+    expect(summary).toContain("up to 30 USDC from your wallet (3 USDC per day × 10 days)");
+  });
+
+  it("never budgets more than 30 days of the per-day cap", () => {
+    const { plan } = verified(fixedPlan({ limits: { expiresInDays: 365 } }));
+    expect(plan.approval.days).toBe(30n);
+    expect(plan.approval.amount).toBe(plan.ruleInput.perDay * 30n);
+  });
+
+  it("asks for no approval on a notify rule", () => {
+    const { plan, summary } = verified(notifyPlan());
+    expect(plan.approval.amount).toBe(0n);
+    expect(summary).toContain("You sign no token approval");
+  });
+});
+
 describe("summary formatting is exact and locale-free", () => {
   it.each([
     [0n, 6, "0"],

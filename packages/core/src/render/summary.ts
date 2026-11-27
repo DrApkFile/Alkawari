@@ -64,6 +64,15 @@ function capsSentence(plan: VerifiedPlan): string | null {
   return `At most ${perRun} and ${perDay}.`;
 }
 
+function approvalSentence(plan: VerifiedPlan): string {
+  const input = plan.ruleInput;
+  if (input.actionKind === ActionKind.NOTIFY) return "You sign no token approval: this rule moves no funds.";
+  const token = requireToken(plan.display.actionToken, "action");
+  const { amount, days } = plan.approval;
+  const span = days === 1n ? "1 day" : `${days.toString()} days`;
+  return `Before creating it, you approve the Alkawari executor on ${plan.display.actionChainName} to take up to ${amountText(amount, token)} from your wallet (${amountText(plan.approval.perDay, token)} per day × ${span}). The caps above still apply to every run.`;
+}
+
 function endSentence(plan: VerifiedPlan): string {
   const input = plan.ruleInput;
   const expiry = `${formatUtc(input.expiresAt)}${plan.limitsSource.expiry === "default" ? " (default)" : ""}`;
@@ -77,6 +86,7 @@ export function renderSummary(plan: VerifiedPlan): string {
     `${triggerSentence(plan)} ${actionSentence(plan)}`,
     capsSentence(plan),
     endSentence(plan),
+    approvalSentence(plan),
     `Network: ${plan.environment}. You can pause or delete the rule at any time.`,
   ];
   return lines.filter((line): line is string => line !== null).join("\n");

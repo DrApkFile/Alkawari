@@ -8,8 +8,9 @@ Goals
 - G1. A non-developer describes an automation in a sentence and gets a running,
   capped, cancellable reactive automation in under 2 minutes.
 - G2. Every run is a full Reactive loop on-chain (origin → reactive → callback).
-- G3. Demo the leash: model proposes, code refuses, chain enforces even with our
-  checker bypassed.
+- G3. Show the limits working: the model fills in a structured plan, the verifier
+  accepts or refuses it, and the executor enforces the caps on every run, including
+  runs of a rule created with the verifier bypassed.
 - G4. Publish an honest, preregistered evaluation (EVAL_DESIGN.md).
 
 Non-goals (refuse, don't approximate): swaps, bridging, lending, NFTs,
@@ -17,8 +18,10 @@ inheritance, multi-step workflows, ENS, off-chain notifications (email/Telegram)
 account abstraction, more than one token per rule, Uniswap v4.
 
 ## 2. Hook, loop, boundary
-See IDEA_CHECK.md. Boundary in one line: **the model fills a plan; code decides
-everything else; the executor contract enforces limits on every run.**
+See IDEA_CHECK.md. Boundary: the model fills in a structured plan (§3.1). The
+verifier (§6.1) accepts or refuses it, and only an accepted plan becomes a
+`createRule` call. The executor contract enforces the caps on every run (§6.3),
+whatever created the rule.
 
 ## 3. Flow and wire formats
 

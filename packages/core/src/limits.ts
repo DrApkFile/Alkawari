@@ -44,6 +44,8 @@ export const MAINNET_LIMITS: EnvironmentLimits = {
   MAX_SCHEDULE_EXPIRY_DAYS: 14n,
 };
 
+export const APPROVAL_BUDGET_MAX_DAYS = 30n;
+
 export const SHARED_LIMITS = {
   CALLBACK_GAS_LIMIT: 1_000_000n,
   MAX_EXPIRED_DROPS_PER_REACT: 4n,

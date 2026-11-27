@@ -1,10 +1,10 @@
 import { plannerOutputSchema, type Plan } from "../schema/plan.ts";
-import { TESTNET_LIMITS } from "../limits.ts";
+import { APPROVAL_BUDGET_MAX_DAYS, TESTNET_LIMITS } from "../limits.ts";
 import { ActionKind, TriggerKind } from "../onchain.ts";
 import { ZERO_ADDRESS } from "../solidity.ts";
 import { renderSummary } from "../render/summary.ts";
 import type { TokenEntry } from "../registry.ts";
-import type { DisplayToken, RuleInput, VerifiedPlan, VerifyContext, VerifyResult } from "../types.ts";
+import type { ApprovalBudget, DisplayToken, RuleInput, VerifiedPlan, VerifyContext, VerifyResult } from "../types.ts";
 import { checkCompatibility, resolveAmounts, type ResolvedAmounts } from "./amounts-step.ts";
 import { resolveChains, type ResolvedChains } from "./chains.ts";
 import { checkContext, type CheckedContext } from "./context.ts";
@@ -64,6 +64,13 @@ function displayToken(token: TokenEntry | null): DisplayToken | null {
   return token === null ? null : { symbol: token.symbol, decimals: token.decimals };
 }
 
+function approvalBudget(parts: Parts): ApprovalBudget {
+  const { chains, limits } = parts;
+  const days = limits.expiryDays < APPROVAL_BUDGET_MAX_DAYS ? limits.expiryDays : APPROVAL_BUDGET_MAX_DAYS;
+  const token = chains.actionToken === null ? ZERO_ADDRESS : chains.actionToken.address;
+  return { token, amount: limits.perDay * days, perDay: limits.perDay, days };
+}
+
 function toVerifiedPlan(parts: Parts, everySeconds: bigint): VerifiedPlan {
   const { chains, context } = parts;
   return {
@@ -74,6 +81,7 @@ function toVerifiedPlan(parts: Parts, everySeconds: bigint): VerifiedPlan {
     ruleInput: toRuleInput(parts, everySeconds),
     limitsSource: parts.limits.source,
     recipientSource: parts.recipient.source,
+    approval: approvalBudget(parts),
     display: {
       triggerChainName: chains.trigger === null ? null : chains.trigger.chain.name,
       triggerToken: displayToken(chains.trigger === null ? null : chains.trigger.token),

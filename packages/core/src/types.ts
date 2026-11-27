@@ -41,6 +41,13 @@ export interface PlanDisplay {
   readonly actionToken: DisplayToken | null;
 }
 
+export interface ApprovalBudget {
+  readonly token: Address;
+  readonly amount: bigint;
+  readonly perDay: bigint;
+  readonly days: bigint;
+}
+
 export interface VerifiedPlan {
   readonly environment: "testnet";
   readonly owner: Address;
@@ -54,6 +61,7 @@ export interface VerifiedPlan {
     readonly maxRuns: LimitSource;
   };
   readonly recipientSource: RecipientSource;
+  readonly approval: ApprovalBudget;
   readonly display: PlanDisplay;
 }
 
