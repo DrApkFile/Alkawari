@@ -109,7 +109,8 @@ abstract contract ExecutorRuleBook is ExecutorChecks {
             isSchedule ? 0 : uint256(uint160(msg.sender)),
             input_.minAmount,
             input_.everySeconds,
-            isSchedule ? uint64(block.timestamp) + input_.everySeconds : 0
+            isSchedule ? uint64(block.timestamp) + input_.everySeconds : 0,
+            input_.expiresAt
         );
     }
 }

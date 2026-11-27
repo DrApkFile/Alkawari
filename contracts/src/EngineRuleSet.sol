@@ -14,6 +14,7 @@ abstract contract EngineRuleSet is EngineRegistry {
         uint256 minAmount;
         uint256 everySeconds;
         uint256 firstRunAt;
+        uint256 expiresAt;
     }
 
     struct SubscriptionChange {
@@ -25,7 +26,7 @@ abstract contract EngineRuleSet is EngineRegistry {
         bytes32 subscriptionKey;
     }
 
-    uint256 internal constant RULE_CREATED_DATA_LENGTH = 256;
+    uint256 internal constant RULE_CREATED_DATA_LENGTH = 288;
     uint256 internal constant MAX_SCHEDULE_SECONDS = type(uint64).max;
 
     function _register(uint256 chainId_, address executor_, uint256 ruleId_, RuleCreatedData memory data_) internal {
@@ -33,7 +34,9 @@ abstract contract EngineRuleSet is EngineRegistry {
         if (_locations[refId].indexPlusOne != 0) return;
         SubscriptionChange memory opened;
         bool added = false;
-        if (data_.triggerKind == TriggerKind.TOKEN_RECEIVED) {
+        if (data_.expiresAt <= block.timestamp) {
+            added = false;
+        } else if (data_.triggerKind == TriggerKind.TOKEN_RECEIVED) {
             (added, opened) = _addTriggerRef(refId, chainId_, executor_, ruleId_, data_);
         } else if (data_.triggerKind == TriggerKind.SCHEDULE) {
             (added, opened) = _addScheduleRef(refId, chainId_, executor_, ruleId_, data_);
@@ -59,10 +62,28 @@ abstract contract EngineRuleSet is EngineRegistry {
             ? _removeTriggerRef(location.subscriptionKey, location.indexPlusOne - 1)
             : _removeScheduleRef(location.indexPlusOne - 1);
         emit RuleUnregistered(chainId_, executor_, ruleId_);
-        if (!closed.changed) return;
-        emit SubscriptionChanged(closed.subscriptionKey, false);
+        _closeSubscription(closed);
+    }
+
+    function _dropExpiredTriggerRef(bytes32 key_, uint256 index_) internal returns (SubscriptionChange memory) {
+        RuleRef memory ref = _subscriptions[key_].refs[index_];
+        delete _locations[_refId(ref.chainId, ref.executor, ref.ruleId)];
+        emit RuleUnregistered(ref.chainId, ref.executor, ref.ruleId);
+        return _removeTriggerRef(key_, index_);
+    }
+
+    function _dropExpiredScheduleRef(uint256 index_) internal returns (SubscriptionChange memory) {
+        ScheduleRef memory ref = _schedules[index_];
+        delete _locations[_refId(ref.chainId, ref.executor, ref.ruleId)];
+        emit RuleUnregistered(ref.chainId, ref.executor, ref.ruleId);
+        return _removeScheduleRef(index_);
+    }
+
+    function _closeSubscription(SubscriptionChange memory closed_) internal {
+        if (!closed_.changed) return;
+        emit SubscriptionChanged(closed_.subscriptionKey, false);
         SYSTEM.unsubscribe(
-            closed.chainId, closed.contractAddress, closed.topic0, REACTIVE_IGNORE, closed.topic2, REACTIVE_IGNORE
+            closed_.chainId, closed_.contractAddress, closed_.topic0, REACTIVE_IGNORE, closed_.topic2, REACTIVE_IGNORE
         );
     }
 
@@ -88,7 +109,15 @@ abstract contract EngineRuleSet is EngineRegistry {
             sub.ownerTopic = data_.topic2;
             opened_ = SubscriptionChange(true, data_.triggerChainId, token, TRANSFER_TOPIC0, data_.topic2, key);
         }
-        sub.refs.push(RuleRef({ chainId: chainId_, executor: executor_, ruleId: ruleId_, minAmount: data_.minAmount }));
+        sub.refs.push(
+            RuleRef({
+                chainId: chainId_,
+                executor: executor_,
+                ruleId: ruleId_,
+                minAmount: data_.minAmount,
+                expiresAt: data_.expiresAt
+            })
+        );
         _locations[refId_] = Location({ kind: TriggerKind.TOKEN_RECEIVED, indexPlusOne: uint32(size + 1), subscriptionKey: key });
         return (true, opened_);
     }
@@ -111,7 +140,8 @@ abstract contract EngineRuleSet is EngineRegistry {
                 executor: executor_,
                 everySeconds: data_.everySeconds,
                 nextRunAt: data_.firstRunAt,
-                ruleId: ruleId_
+                ruleId: ruleId_,
+                expiresAt: data_.expiresAt
             })
         );
         _locations[refId_] = Location({ kind: TriggerKind.SCHEDULE, indexPlusOne: uint32(size + 1), subscriptionKey: CRON_SUBSCRIPTION });

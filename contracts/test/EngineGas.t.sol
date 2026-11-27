@@ -52,6 +52,25 @@ contract EngineGasTest is AlkawariFixture {
         assertLt(cancelGas, REACT_GAS_CEILING);
     }
 
+    function test_D12_keepsReactGasUnder900kWhenEveryRefOnASubscriptionOrScheduleExpiresInOneReact() public {
+        AlkawariExecutor second = _addSecondExecutor();
+        for (uint256 i; i < MAX_RULES_PER_SUBSCRIPTION; ++i) {
+            _createAndRegister(_fixedRule(ONE_USDC));
+            _createAndRegisterOn(second, _fixedRule(ONE_USDC));
+            address scheduleOwner = _scheduleOwner(i);
+            _createAndRegisterAs(executor, scheduleOwner, _scheduleRule(EVERY, ONE_USDC));
+            _createAndRegisterAs(second, scheduleOwner, _scheduleRule(EVERY, ONE_USDC));
+        }
+        vm.warp(block.timestamp + THIRTY_DAYS);
+        uint256 fanOutGas = _measuredReact(_transferLog(BASE_SEPOLIA, triggerTokenOnBase, owner, 50 * ONE_USDC, 1));
+        uint256 cronGas = _measuredReact(_cronLog());
+        console2.log("react gas, 16 expired refs dropped + unsubscribe:", fanOutGas);
+        console2.log("react gas, 16 expired schedules dropped + unsubscribe:", cronGas);
+        assertEq(engine.scheduleCount(), 0);
+        assertLt(fanOutGas, REACT_GAS_CEILING);
+        assertLt(cronGas, REACT_GAS_CEILING);
+    }
+
     function _measuredReact(IReactive.LogRecord memory log_) private returns (uint256 used_) {
         vm.cool(address(engine));
         vm.cool(SYSTEM_ADDRESS);

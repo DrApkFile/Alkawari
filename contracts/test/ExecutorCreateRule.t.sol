@@ -15,7 +15,7 @@ contract ExecutorCreateRuleTest is AlkawariFixture, IAlkawariExecutorEvents {
         vm.expectEmit(address(executor));
         emit RuleCreated(
             1, owner, TriggerKind.TOKEN_RECEIVED, BASE_SEPOLIA, triggerTokenOnBase, REACTIVE_IGNORE_TOPIC,
-            uint256(uint160(owner)), ONE_USDC, 0, 0
+            uint256(uint160(owner)), ONE_USDC, 0, 0, input.expiresAt
         );
         uint256 ruleId = _create(input);
         Rule memory rule = executor.getRule(ruleId);
@@ -26,8 +26,11 @@ contract ExecutorCreateRuleTest is AlkawariFixture, IAlkawariExecutorEvents {
 
     function test_emitsFirstRunAtCreatePlusIntervalForScheduleRules() public {
         vm.expectEmit(address(executor));
-        emit RuleCreated(1, owner, TriggerKind.SCHEDULE, 0, address(0), 0, 0, 0, 600, uint64(block.timestamp) + 600);
-        _create(_scheduleRule(600, ONE_USDC));
+        RuleInput memory input = _scheduleRule(600, ONE_USDC);
+        emit RuleCreated(
+            1, owner, TriggerKind.SCHEDULE, 0, address(0), 0, 0, 0, 600, uint64(block.timestamp) + 600, input.expiresAt
+        );
+        _create(input);
     }
 
     function test_revertsCreateRuleWithLoopRiskWhenTheActionWouldReFireItsOwnTrigger() public {

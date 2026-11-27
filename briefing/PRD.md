@@ -63,7 +63,8 @@ expiresAt, maxRuns}, limitsSource: {perRun: "user"|"default", ...}, summary: str
 ```solidity
 event RuleCreated(uint256 indexed ruleId, address indexed owner, uint8 triggerKind,
     uint256 triggerChainId, address triggerContract, uint256 topic1, uint256 topic2,
-    uint256 minAmount, uint64 everySeconds, uint64 firstRunAt);
+    uint256 minAmount, uint64 everySeconds, uint64 firstRunAt, uint64 expiresAt);
+// data = 9 words (288 bytes); expiresAt added by D12 so the engine can drop expired rules
 event RuleCancelled(uint256 indexed ruleId);
 event RulePaused(uint256 indexed ruleId);          // executor-local; engine ignores
 event RuleResumed(uint256 indexed ruleId);         // executor-local; engine ignores
@@ -180,12 +181,20 @@ Anyone may cancel a rule that is expired or has used all its runs (frees capacit
 
 ### 6.4 Engine `react(log)` (onlySystem; never reverts on unexpected input)
 - From an executor (trusted list, `contractAddress` + `chainId`): `RuleCreated` →
-  add RuleRef to subscription key (subscribe if first) or to schedule list
-  (subscribe CRON if first); `RuleCancelled` → remove, unsubscribe at zero.
-- From CRON emitter: for each schedule rule (≤ MAX), if `block.timestamp ≥ nextRunAt`
-  → request callback, set `nextRunAt = block.timestamp + everySeconds` (no burst catch-up).
-- Otherwise: compute subscription key from the log; for each RuleRef (≤ MAX), if
-  `observed ≥ minAmount` → request callback.
+  add RuleRef (with `expiresAt`) to subscription key (subscribe if first) or to schedule list
+  (subscribe CRON if first); a `RuleCreated` whose `expiresAt ≤ block.timestamp` on arrival →
+  `RuleNotRegistered`; `RuleCancelled` → remove, unsubscribe at zero.
+- From CRON emitter: for each schedule rule (≤ ENGINE_SCHEDULE_RULES): if
+  `block.timestamp ≥ expiresAt` → no callback, remove it (`RuleUnregistered`); else if
+  `block.timestamp ≥ nextRunAt` → request callback, set `nextRunAt = block.timestamp + everySeconds`
+  (no burst catch-up). After the loop, unsubscribe CRON if the list is empty.
+- Otherwise: compute subscription key from the log; for each RuleRef (≤ ENGINE_RULES_PER_SUBSCRIPTION):
+  if `block.timestamp ≥ expiresAt` → no callback, remove it (`RuleUnregistered`); else if
+  `observed ≥ minAmount` → request callback. After the loop, unsubscribe if the key has no refs (D12).
+- Lists are walked from the end so swap-and-pop removal never skips or repeats a ref;
+  callbacks within one react are therefore requested in reverse registration order.
+- A later `RuleCancelled` for a ref the engine already dropped is a no-op. The executor still
+  counts an expired rule against its capacity until someone calls `cancelRule` (anyone may, §6.3).
 - Unknown source or wrong `opCode` → return.
 
 ## 7. State machines

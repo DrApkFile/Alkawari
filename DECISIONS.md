@@ -50,7 +50,7 @@ Fixed (warning gone):
 Kept, with the reason each is safe:
 | Warning | Where | Why it's safe |
 |---|---|---|
-| reentrancy-events | `AlkawariEngine._forward` (fan-out loop) | The emit follows the *previous iteration's* `SYSTEM.requestCallbackV_1_0`. The callee is the Reactive system contract (`0x8888…`, trusted; `react` is `onlySystem`). No engine state is read after a call in a way that a re-entry could change, and the loop is bounded by `ENGINE_RULES_PER_SUBSCRIPTION`/`ENGINE_SCHEDULE_RULES`. |
+| reentrancy-events | `AlkawariEngine._forward` (fan-out loop); since D12 also `EngineRuleSet._dropExpiredTriggerRef`, `_dropExpiredScheduleRef`, `_closeSubscription` (called in or after the same loops) | Each emit follows a `SYSTEM.requestCallbackV_1_0` made earlier in the loop. The callee is the Reactive system contract (`0x8888…`, trusted; `react` is `onlySystem`). No engine state is read after a call in a way that a re-entry could change, and the loop is bounded by `ENGINE_RULES_PER_SUBSCRIPTION`/`ENGINE_SCHEDULE_RULES`. |
 | reentrancy-events ×2 | `AlkawariExecutor.onTrigger` (`RuleRefused`), `_act` (`RuleExecuted`) | These events report the token call's result, so they must follow it. All state (usedTriggerKey, runs, dayIndex, spentInDay) is written **before** the call and rolled back on failure (PRD §6.3; tested in `ExecutorOrderingTest`). Re-entering `onTrigger` is impossible because it is gated by `onlyServiceProvider` (callback proxy). The token is from the executor's deploy-time allowlist. |
 | unsafe-typecast | `AlkawariExecutor._act`: `uint64(block.timestamp / 1 days)` | A day index fits in `uint64` for about 5×10^16 years. Widening it would cost a storage slot per rule. |
 | unsafe-typecast | `ExecutorRuleBook._emitCreated`: `uint64(block.timestamp)` | Can't truncate before the year ~5.8×10^11. The following `+ everySeconds` is checked arithmetic, so an absurd interval reverts `createRule` with a panic, and no state is written. The event field is `uint64` per PRD §3.4. |
@@ -74,3 +74,9 @@ Context: A1 sends percentBps of an amount observed on the trigger chain, in acti
 Decision: `TriggerTokenConfig.triggerDecimals`; the executor constructor reverts `DecimalsMismatch` unless it equals the paired action token's `decimals()`.
 Consequence: The executor can't read the trigger chain, so `triggerDecimals` is only as true as the deploy script's read. The deploy script must read `decimals()` on the trigger chain over RPC and refuse to deploy on a mismatch.
 Rejected: scaling amounts between decimals (more arithmetic in the money path for a case our token list doesn't have).
+
+## D12: The engine drops expired rules instead of forwarding them
+Context: An expired rule stayed in the engine until someone cancelled it on the executor, so every matching transfer or CRON tick still paid for a callback that the executor refused with RULE_EXPIRED, and the subscription stayed open.
+Decision: `RuleCreated` carries `expiresAt`. The engine stores it per ref; in `react` it requests no callback for a ref with `block.timestamp >= expiresAt`, removes the ref (`RuleUnregistered`), and unsubscribes when the list empties. A `RuleCreated` that is already expired on arrival is `RuleNotRegistered`.
+Consequence: Removal is lazy: it happens on the next matching transfer or CRON tick, not at the expiry instant. The executor's capacity counters still need `cancelRule` (anyone may call it on an expired rule).
+Measured on mocks: dropping all 16 refs in one react costs 702,613 gas (subscription) and 716,025 (CRON), against 345,378 / 428,865 for forwarding to 16. That is as close to 900k as the engine cap 32 that D9 rejected. Open (2026-11-27): whether to bound drops per react; not decided.

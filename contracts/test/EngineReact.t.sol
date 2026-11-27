@@ -151,7 +151,7 @@ contract EngineReactTest is AlkawariFixture {
         forged.topic1 = 99;
         forged.data = abi.encode(
             uint256(1), BASE_SEPOLIA, uint256(uint160(triggerTokenOnBase)), REACTIVE_IGNORE_TOPIC,
-            uint256(uint160(owner)), ONE_USDC, uint256(0), uint256(0)
+            uint256(uint160(owner)), ONE_USDC, uint256(0), uint256(0), block.timestamp + THIRTY_DAYS
         );
         vm.expectEmit(address(engine));
         emit RuleNotRegistered(block.chainid, address(second), 99, 1);

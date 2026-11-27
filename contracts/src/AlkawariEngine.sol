@@ -50,29 +50,43 @@ contract AlkawariEngine is EngineRuleSet {
     function _onTransfer(LogRecord calldata log_) private {
         if (log_.topic0 != TRANSFER_TOPIC0 || log_.opCode != TRANSFER_OP_CODE) return;
         if (log_.data.length != TRANSFER_DATA_LENGTH) return;
-        RuleRef[] storage refs = _subscriptions[subscriptionKeyFor(log_.chainId, log_.contractAddress, log_.topic2)].refs;
+        bytes32 key = subscriptionKeyFor(log_.chainId, log_.contractAddress, log_.topic2);
+        RuleRef[] storage refs = _subscriptions[key].refs;
         uint256 size = refs.length;
         if (size == 0) return;
         uint256 observed = abi.decode(log_.data, (uint256));
         if (observed == 0) return;
         bytes32 triggerKey = keccak256(abi.encode(log_.chainId, log_.txHash, log_.logIndex));
-        for (uint256 i; i < size; ++i) {
-            RuleRef storage ref = refs[i];
-            if (observed >= ref.minAmount) _forward(ref.chainId, ref.executor, ref.ruleId, observed, triggerKey);
+        SubscriptionChange memory closed;
+        for (uint256 i = size; i > 0; --i) {
+            RuleRef storage ref = refs[i - 1];
+            if (block.timestamp >= ref.expiresAt) {
+                SubscriptionChange memory dropped = _dropExpiredTriggerRef(key, i - 1);
+                if (dropped.changed) closed = dropped;
+            } else if (observed >= ref.minAmount) {
+                _forward(ref.chainId, ref.executor, ref.ruleId, observed, triggerKey);
+            }
         }
+        _closeSubscription(closed);
     }
 
     function _onCron(LogRecord calldata log_) private {
         if (log_.chainId != block.chainid || log_.topic0 != cronTopic0) return;
-        uint256 size = _schedules.length;
-        for (uint256 i; i < size; ++i) {
-            ScheduleRef storage schedule = _schedules[i];
+        SubscriptionChange memory closed;
+        for (uint256 i = _schedules.length; i > 0; --i) {
+            ScheduleRef storage schedule = _schedules[i - 1];
+            if (block.timestamp >= schedule.expiresAt) {
+                SubscriptionChange memory dropped = _dropExpiredScheduleRef(i - 1);
+                if (dropped.changed) closed = dropped;
+                continue;
+            }
             uint256 scheduledRunAt = schedule.nextRunAt;
             if (block.timestamp < scheduledRunAt) continue;
             schedule.nextRunAt = block.timestamp + schedule.everySeconds;
             bytes32 triggerKey = keccak256(abi.encode("cron", schedule.ruleId, scheduledRunAt));
             _forward(schedule.chainId, schedule.executor, schedule.ruleId, 0, triggerKey);
         }
+        _closeSubscription(closed);
     }
 
     function _forward(uint256 chainId_, address executor_, uint256 ruleId_, uint256 observed_, bytes32 triggerKey_)

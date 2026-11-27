@@ -15,6 +15,7 @@ abstract contract EngineRegistry is AbstractReactive {
         address executor;
         uint256 ruleId;
         uint256 minAmount;
+        uint256 expiresAt;
     }
 
     struct TriggerSubscription {
@@ -30,6 +31,7 @@ abstract contract EngineRegistry is AbstractReactive {
         uint256 everySeconds;
         uint256 nextRunAt;
         uint256 ruleId;
+        uint256 expiresAt;
     }
 
     struct Location {
@@ -54,7 +56,7 @@ abstract contract EngineRegistry is AbstractReactive {
     uint256 internal constant CRON1000_TOPIC0 = 0xe20b31294d84c3661ddc8f423abb9c70310d0cf172aa2714ead78029b325e3f4;
     uint256 internal constant TRANSFER_TOPIC0 = uint256(keccak256("Transfer(address,address,uint256)"));
     uint256 internal constant RULE_CREATED_TOPIC0 = uint256(
-        keccak256("RuleCreated(uint256,address,uint8,uint256,address,uint256,uint256,uint256,uint64,uint64)")
+        keccak256("RuleCreated(uint256,address,uint8,uint256,address,uint256,uint256,uint256,uint64,uint64,uint64)")
     );
     uint256 internal constant RULE_CANCELLED_TOPIC0 = uint256(keccak256("RuleCancelled(uint256)"));
     bytes32 internal constant CRON_SUBSCRIPTION = bytes32(0);

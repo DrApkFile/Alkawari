@@ -13,7 +13,8 @@ interface IAlkawariExecutorEvents {
         uint256 topic2,
         uint256 minAmount,
         uint64 everySeconds,
-        uint64 firstRunAt
+        uint64 firstRunAt,
+        uint64 expiresAt
     );
     /// @notice The rule is permanently stopped; the engine unregisters it.
     event RuleCancelled(uint256 indexed ruleId);
