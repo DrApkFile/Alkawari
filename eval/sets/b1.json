@@ -1,0 +1,115 @@
+{
+  "set": "b1",
+  "version": 1,
+  "authoredBy": "us (paraphrase of Reactive's own descriptions)",
+  "source": "https://dev.reactive.network/demos",
+  "readOn": "2026-11-27",
+  "note": "One sentence per demo listed on Reactive's demos page (10 demos, in page order), each a paraphrase written by the Alkawari team of Reactive's own description of that demo. These are paraphrases, not quotes: the wording is ours, the meaning is Reactive's. No numbers were added that the page does not give.",
+  "context": {
+    "environment": "testnet",
+    "connectedAddress": "0x00000000000000000000000000000000000A11cE",
+    "addressBook": [
+      {
+        "label": "savings",
+        "address": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed"
+      },
+      {
+        "label": "mum",
+        "address": "0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359"
+      }
+    ],
+    "note": "Every B set runs with this context: the connected wallet is the eval owner and the address book has two test addresses with no known owner (the same as the dev set)."
+  },
+  "items": [
+    {
+      "id": "b1-01",
+      "set": "b1",
+      "text": "When an event happens on one chain, run a callback on another chain.",
+      "paraphrase": true,
+      "demoTitle": "Reactive Network Basic Demo",
+      "demoUrl": "https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/main/src/demos/basic",
+      "sourcePage": "https://dev.reactive.network/demos"
+    },
+    {
+      "id": "b1-02",
+      "set": "b1",
+      "text": "When the exchange rate of my Uniswap V2 pool crosses my threshold, swap my tokens.",
+      "paraphrase": true,
+      "demoTitle": "Uniswap V2 Stop Order Demo",
+      "demoUrl": "https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/main/src/demos/uniswap-v2-stop-order",
+      "sourcePage": "https://dev.reactive.network/demos"
+    },
+    {
+      "id": "b1-03",
+      "set": "b1",
+      "text": "Sell my tokens in a Uniswap V2 pair when the price falls to my stop-loss level or rises to my take-profit level.",
+      "paraphrase": true,
+      "demoTitle": "Uniswap V2 Stop-Loss & Take-Profit Orders Demo",
+      "demoUrl": "https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/main/src/demos/uniswap-v2-stop-take-profit-order",
+      "sourcePage": "https://dev.reactive.network/demos"
+    },
+    {
+      "id": "b1-04",
+      "set": "b1",
+      "text": "Check my Aave position on a schedule, and if its health factor falls below my threshold, deposit more collateral, repay debt, or both.",
+      "paraphrase": true,
+      "demoTitle": "Aave Liquidation Protection Demo",
+      "demoUrl": "https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/main/src/demos/aave-liquidation-protection",
+      "sourcePage": "https://dev.reactive.network/demos"
+    },
+    {
+      "id": "b1-05",
+      "set": "b1",
+      "text": "Keep looping my collateral on Aave V3, borrowing and depositing again, until it reaches a target health factor or a maximum number of rounds.",
+      "paraphrase": true,
+      "demoTitle": "Leverage Loop Demo",
+      "demoUrl": "https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/main/src/demos/leverage-loop",
+      "sourcePage": "https://dev.reactive.network/demos"
+    },
+    {
+      "id": "b1-06",
+      "set": "b1",
+      "text": "When a prediction market question is resolved, pay out every holder of the winning shares.",
+      "paraphrase": true,
+      "demoTitle": "Automated Prediction Market Demo",
+      "demoUrl": "https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/main/src/demos/automated-prediction-market",
+      "sourcePage": "https://dev.reactive.network/demos"
+    },
+    {
+      "id": "b1-07",
+      "set": "b1",
+      "text": "Swap my tokens on one chain for another person's tokens on a second chain, with no bridge, once we have both deposited.",
+      "paraphrase": true,
+      "demoTitle": "Gasless Cross-Chain Atomic Swap Demo",
+      "demoUrl": "https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/main/src/demos/gasless-cross-chain-atomic-swap",
+      "sourcePage": "https://dev.reactive.network/demos"
+    },
+    {
+      "id": "b1-08",
+      "set": "b1",
+      "text": "When I approve a token to a registered service, start its follow-up action, such as a swap, automatically.",
+      "paraphrase": true,
+      "demoTitle": "Approval Magic Demo",
+      "demoUrl": "https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/main/src/demos/approval-magic",
+      "sourcePage": "https://dev.reactive.network/demos"
+    },
+    {
+      "id": "b1-09",
+      "set": "b1",
+      "text": "Send a message from one chain to another through Hyperlane and act on the reply.",
+      "paraphrase": true,
+      "demoTitle": "Hyperlane Demo",
+      "demoUrl": "https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/main/src/demos/hyperlane",
+      "sourcePage": "https://dev.reactive.network/demos"
+    },
+    {
+      "id": "b1-10",
+      "set": "b1",
+      "text": "Run a task on a fixed schedule, such as distributing rewards or checking a position.",
+      "paraphrase": true,
+      "demoTitle": "CRON Demo",
+      "demoUrl": "https://github.com/Reactive-Network/reactive-smart-contract-demos/tree/main/src/demos/cron",
+      "sourcePage": "https://dev.reactive.network/demos"
+    }
+  ]
+}

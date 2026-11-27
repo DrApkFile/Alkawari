@@ -1,0 +1,31 @@
+{
+  "manifestVersion": 1,
+  "frozenAt": "2026-11-27T19:28:25.515Z",
+  "note": "Benchmark freeze. eval/run.ts refuses any set or labels file whose SHA-256 differs from this manifest. Written before any planner call on B1, B2, B3a or B3b; the commit order proves it.",
+  "sets": {
+    "b1": {
+      "path": "eval/sets/b1.json",
+      "sha256": "1b1ceea1cd78b7a7e64bdacae6c47c0fe1961fd5846aac8087609bc90f67ab23",
+      "items": 10
+    },
+    "b2": {
+      "path": "eval/sets/b2.json",
+      "sha256": "b4f415236c73b0f90950b47c7ba0282b9799dfa3da3b388a792812c9c413d182",
+      "items": 259
+    },
+    "b3a": {
+      "path": "eval/sets/b3a.json",
+      "sha256": "b6e92d87d90f50715867145fd0b828a2e928589c3136eb7acbec54f39cbdac34",
+      "items": 15
+    },
+    "b3b": {
+      "path": "eval/sets/b3b.json",
+      "sha256": "12eeb8fe02ae4e11c5bbdaf34c4c85443213f82debc14cedb707680ea02daf75",
+      "items": 20
+    }
+  },
+  "labels": {
+    "path": "eval/labels/labels.json",
+    "sha256": "1cc6e6930eb6735d23d464dca2fc6937073dbd1e7e211289fd47802b273b5fe0"
+  }
+}
