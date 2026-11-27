@@ -1,0 +1,42 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`renderSummary turns a verified plan into the text the user signs > renders cross-chain 10% to a typed address with default limits 1`] = `
+"When you (0x00000000000000000000000000000000000A11cE) receive any amount of USDC on Base Sepolia, send 10% of that payment, rounded down, in USDC on Unichain Sepolia to 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed (the address you typed).
+At most 100 USDC per run (default limit) and 200 USDC per UTC day (default limit).
+Stops on 18 Dec 2026, 11:06 UTC (default). No limit on the number of runs before then.
+Network: testnet. You can pause or delete the rule at any time."
+`;
+
+exports[`renderSummary turns a verified plan into the text the user signs > renders daily schedule with a default expiry 1`] = `
+"Every day, starting 1 day after you create the rule, send 5 USDC on Base Sepolia to 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed (the address you typed).
+At most 100 USDC per run (default limit) and 200 USDC per UTC day (default limit).
+Stops on 25 Nov 2026, 11:06 UTC (default). No limit on the number of runs before then.
+Network: testnet. You can pause or delete the rule at any time."
+`;
+
+exports[`renderSummary turns a verified plan into the text the user signs > renders fixed amount with user limits, a minimum and a run limit 1`] = `
+"When you (0x00000000000000000000000000000000000A11cE) receive at least 2.5 USDC on Base Sepolia, send 1.25 USDC on Base Sepolia to "friend" from your address book (0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359).
+At most 1.25 USDC per run and 3 USDC per UTC day.
+Stops on 28 Nov 2026, 11:06 UTC or after 4 runs, whichever comes first.
+Network: testnet. You can pause or delete the rule at any time."
+`;
+
+exports[`renderSummary turns a verified plan into the text the user signs > renders notify on a payment 1`] = `
+"When you (0x00000000000000000000000000000000000A11cE) receive at least 1,000 USDC on Base Sepolia, record an alert on Base Sepolia. No funds move.
+Stops on 18 Dec 2026, 11:06 UTC (default). No limit on the number of runs before then.
+Network: testnet. You can pause or delete the rule at any time."
+`;
+
+exports[`renderSummary turns a verified plan into the text the user signs > renders percent to self across chains 1`] = `
+"When you (0x00000000000000000000000000000000000A11cE) receive any amount of USDC on Base Sepolia, send 12.5% of that payment, rounded down, in USDC on Unichain Sepolia to yourself (0x00000000000000000000000000000000000A11cE).
+At most 100 USDC per run (default limit) and 200 USDC per UTC day (default limit).
+Stops on 18 Dec 2026, 11:06 UTC (default). No limit on the number of runs before then.
+Network: testnet. You can pause or delete the rule at any time."
+`;
+
+exports[`renderSummary turns a verified plan into the text the user signs > renders two-minute schedule paying the address book 1`] = `
+"Every 2 minutes, starting 2 minutes after you create the rule, send 5 USDC on Base Sepolia to "friend" from your address book (0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359).
+At most 100 USDC per run (default limit) and 200 USDC per UTC day (default limit).
+Stops on 25 Nov 2026, 11:06 UTC (default) or after 1 run, whichever comes first.
+Network: testnet. You can pause or delete the rule at any time."
+`;

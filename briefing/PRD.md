@@ -156,6 +156,8 @@ Named constants (one file each side: `contracts/src/AlkawariLimits.sol`, `packag
 10. V10 schedule: everySeconds < MIN_SCHEDULE_SECONDS → `SCHEDULE_TOO_FREQUENT`
 11. Render summary; return `VerifiedRule`.
 
+As built (2026-11-27): the closed code list, its on-chain counterparts and the changes from the steps above are in DECISIONS D16–D18 (`TOKEN_AMBIGUOUS` and `MIXED_NETWORKS` dropped; `TOKEN_NOT_ALLOWED`, `DECIMALS_MISMATCH`, `PERCENT_INVALID`, `LIMIT_INVALID`, `PER_RUN_ABOVE_PER_DAY`, `PER_RUN_CAP`, `EXPIRY_INVALID`, `SCHEDULE_NEVER_RUNS`, `CONTEXT_INVALID` added). Decimals are pinned from the deploy script, not read from the chain, so the core stays pure. `now` must be the chain's latest block timestamp.
+
 ### 6.2 Executor `createRule` (user tx; reverts with custom errors)
 Reverts: `TokenNotAllowed`, `RecipientInvalid` (zero, executor, token), `LimitAboveMax`,
 `PercentInvalid`, `ScheduleTooFrequent`, `LoopRisk` (same check as V9), `CapacityReached`.

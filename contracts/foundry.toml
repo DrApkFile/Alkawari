@@ -6,7 +6,7 @@ libs = ["lib"]
 solc_version = "0.8.30"
 optimizer = true
 optimizer_runs = 200
-fs_permissions = [{ access = "read", path = "./src" }]
+fs_permissions = [{ access = "read", path = "./src" }, { access = "read", path = "./test/fixtures" }]
 
 [rpc_endpoints]
 base_sepolia = "${BASE_SEPOLIA_RPC}"

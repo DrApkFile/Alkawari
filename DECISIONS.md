@@ -96,3 +96,59 @@ Context: the first engine stranded 0.0726 lREACT. After its rules were dropped a
 Decision: `AlkawariEngine.withdraw(address payable to, uint256 amount)`, `onlyOwner`. Reverts `NotOwner` for anyone else, `InsufficientFunds(amount, balance)` above the balance, `WithdrawToZeroAddress` for `to == 0`, `TransferFailed` if the send fails. Emits `Withdrawn(to, amount)` before the send. Tested in `test/EngineWithdraw.t.sol`, including that a rule still registers, is forwarded and executes after a withdraw.
 Consequence: The owner key can drain the engine's reaction-fee balance, which stops rules firing until it is refunded. It can't touch user funds (THREAT_MODEL A9). Only future engines get this; the first engine's balance stays stranded.
 Rejected: withdraw-all only (no way to leave a working balance); letting anyone send to the owner (no gain over owner-only).
+
+## D15: JS workspace and toolchain
+Context: PRD §4 puts the core in `packages/core/` and the app in `app/` (Next.js). The gate must run typecheck, lint, unit tests, `forge build` and `forge test`, and fail if any step fails.
+Decision: npm workspaces (`packages/core`, `app`) with exact pins and a committed lockfile. Next.js 16.4.6 + React 19.3.1 (the app is an empty shell: one page that says the flow is not built), Zod 4.6.7, viem 2.58.8, Vitest 5.1.2, fast-check 4.11.0, ESLint 10.16.0 + typescript-eslint 8.74.0 (`strictTypeChecked`). **TypeScript 6.0.3, not 7.0.2**: typescript-eslint 8.74 requires `typescript <6.1.0`. A local ESLint rule `alkawari/no-comments` reports every comment, and `linterOptions.noInlineConfig` stops inline disables. `npm run gate` chains the steps with `&&`, so the first failing step fails it (checked by adding a failing test: exit 1).
+Not built yet: `scripts/check-claims.ts` and the secret scan, which CLAUDE.md lists in the gate. Until they exist, the gate does not check README claims or scan `evidence/`.
+
+## D16: Verifier refusal codes are a closed list named after the on-chain checks
+Context: PRD §6.1 listed codes before the contracts existed. Two of them can't happen with the pinned registry, and several on-chain reverts had no verifier code.
+Decision: `packages/core/src/errors.ts` defines 20 codes. Where the meaning is the same as an on-chain name, the code uses that name.
+| Code | On-chain counterpart in `createRule` |
+|---|---|
+| MODEL_OUTPUT_INVALID, MODEL_REFUSED, CONTEXT_INVALID | — (model or app input) |
+| CHAIN_UNSUPPORTED | no executor on that chain |
+| TOKEN_UNKNOWN | `TokenNotAllowed` (a token the model names that isn't pinned) |
+| TOKEN_NOT_ALLOWED | `TokenNotAllowed` (trigger token not paired on the action executor) |
+| DECIMALS_MISMATCH | `DecimalsMismatch` at executor deployment (D11) |
+| RECIPIENT_NOT_FROM_USER | none: the chain accepts any recipient, so only the verifier guards this |
+| RECIPIENT_INVALID | `RecipientInvalid` (zero, this executor, this token); the verifier is stricter (D17) |
+| INCOMPATIBLE_BLOCKS | `IncompatibleBlocks` |
+| AMOUNT_INVALID | `AmountInvalid` |
+| PERCENT_INVALID | `PercentInvalid` |
+| LIMIT_INVALID | `LimitInvalid` |
+| LIMIT_ABOVE_MAX | `LimitAboveMax` |
+| PER_RUN_ABOVE_PER_DAY | `LimitAboveMax` (per-run > per-day) |
+| PER_RUN_CAP | `LimitAboveMax` (fixed amount > per-run); named after `RefusalReason.PER_RUN_CAP`, which means the same at run time |
+| EXPIRY_INVALID | `ExpiryInvalid` |
+| LOOP_RISK | `LoopRisk` |
+| SCHEDULE_TOO_FREQUENT | `ScheduleTooFrequent` |
+| SCHEDULE_NEVER_RUNS | none (D17) |
+Changed from PRD §6.1: `TOKEN_AMBIGUOUS` dropped (the registry keys tokens by symbol per chain, so two matches can't happen); `MIXED_NETWORKS` dropped (network names are the same in both environments, and the environment is a context field, not model output); fixed amount > per-run is `PER_RUN_CAP`, not `LIMIT_ABOVE_MAX`; percent outside 1..10000 is `PERCENT_INVALID`, not `AMOUNT_INVALID`. A refusal returns `{ ok: false, reason, field }` (plus `modelReason` for MODEL_REFUSED). It never carries model text, and `describeVerifierCode` gives `{ code, message, retryable, nextAction }` with "Nothing was created and no funds moved."
+Rejected: a free-form reason string (not testable as a closed set).
+
+## D17: Defaults and checks where the verifier is stricter than the executor
+Decision:
+- The default per-run cap is `min(DEFAULT_PER_RUN, perDay)`. A smaller user per-day cap lowers it; nothing ever raises a default. A user per-run above the default per-day cap is refused (PER_RUN_ABOVE_PER_DAY), not met by raising per-day.
+- A recipient may not be any address in the registry (both executors, the engine, both callback proxies, both USDC tokens). The executor checks only its own address and its own token.
+- A schedule whose first run (`now + everySeconds`) is at or after `expiresAt` is refused as SCHEDULE_NEVER_RUNS. The executor accepts it, and it would never run.
+- `minAmount: "0"` is refused (AMOUNT_INVALID); `null` means any amount.
+- `maxRuns: null` means no run limit (0 on chain) and the summary says so. `maxRuns` must be 1..2^32−1.
+- The notify `label` is validated (≤ 40 chars) and then dropped. `RuleInput` has no field for it, and rendering it would put model text in the summary.
+- A recipient written as `0x…` must appear in the user's text as a whole 40-hex-digit token (not inside a longer hex string such as a tx hash). A mixed-case address must carry a valid EIP-55 checksum; all-lowercase is accepted and returned checksummed.
+Consequence: the verifier refuses some plans the chain would accept. Those cases are in the fixture with `onchain: "accepts"`, so the difference is on record.
+
+## D18: The verifier is testnet-only, with tokens and pairings pinned from addresses.json and the deploy script
+Context: Only Base Sepolia and Unichain Sepolia executors exist. PRD §6.1 has the verifier read decimals from the chain through `ctx.readDecimals`, but `packages/core` must stay pure.
+Decision: `TESTNET_REGISTRY` is built from `contracts/addresses.json` (executor, engine, proxy, USDC per chain) and parsed with Zod. USDC decimals are pinned at 6; a parity test reads `USDC_DECIMALS` from `Deploy.s.sol`, which refuses to deploy on any other value. Trigger pairings mirror `Deploy._triggerTokens`: each executor watches its own USDC, and the Unichain executor also watches Base Sepolia USDC. A `mainnet` context gets CHAIN_UNSUPPORTED. The registry is a required context field, so tests can inject one (used for the DECIMALS_MISMATCH fixture); the model never touches it.
+Consequence: `ctx.now` must be the action chain's latest block timestamp, not the wall clock. `createRule` measures the schedule expiry window from the mining block's `block.timestamp`. If `now` runs ahead of chain time, a 7-day schedule expiry can exceed `block.timestamp + 7 days` and revert `LimitAboveMax`.
+Rejected: reading decimals over RPC inside the verifier (breaks purity, invariant 7).
+
+## D19: Anything the verifier accepts is replayed against createRule
+Decision: `npm run fixture:createrule` samples 3,000 random plans (fast-check, seed 20261127, biased about 6:1 towards valid values), runs them through `verifyPlan`, and writes the accepted ones' calldata to `contracts/test/fixtures/verified-plans.json`. It also writes 16 bypass cases: a plan the verifier refuses, next to the calldata the chain would get if the verifier were skipped, and the expected on-chain result. `VerifierFixtureTest` deploys both executors through `Deploy.deployExecutor`, with mock USDC and proxies etched at the real addresses. It calls `createRule` as the fixture owner at the fixture's `now` and expects every accepted plan to succeed and every bypass case to revert with its recorded error, or to succeed where only the verifier guards (D16/D17). A Vitest test fails if the committed fixture differs from a fresh build. `foundry.toml` now grants read access to `./test/fixtures`.
+Consequence: this tests "verifier accepts ⇒ createRule accepts" on a sample, from an empty executor. It does not cover capacity (`CapacityReached` depends on chain state the pure verifier can't see: MAX_RULES_PER_SUBSCRIPTION, MAX_SCHEDULE_RULES, MAX_SCHEDULE_RULES_PER_OWNER). It does not cover the real executor addresses either, because the forge executors are deployed at fresh addresses.
+
+## D20: The summary is plain text built only from the verified plan
+Decision: `renderSummary(plan)` reads only `VerifiedPlan` (rule input, limit sources, recipient source, chain and token names from the registry). It prints full checksummed addresses (never shortened: shortened addresses help address-poisoning attacks), exact amounts from base units, percentages from bps, and the expiry as a UTC date and time to the minute. The date is computed with integer calendar arithmetic, with no `Date` and no locale. Address-book labels are the user's own data and are shown in quotes. No model text reaches it: the notify label is dropped (D17), and a model-written `summary` field fails the strict schema. It is snapshot-tested; determinism is tested by re-rendering clones.
+Not built yet: the approval budget line (`perDay × min(expiryDays, 30)`, PRD §3.3).

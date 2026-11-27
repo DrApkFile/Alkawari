@@ -1,0 +1,83 @@
+import { ActionKind, TriggerKind } from "../onchain.ts";
+import type { DisplayToken, LimitSource, RecipientSource, VerifiedPlan } from "../types.ts";
+import { formatEvery, formatInterval, formatPercent, formatUnits, formatUtc } from "./format.ts";
+
+function amountText(value: bigint, token: DisplayToken): string {
+  return `${formatUnits(value, token.decimals)} ${token.symbol}`;
+}
+
+function defaultTag(source: LimitSource): string {
+  return source === "default" ? " (default limit)" : "";
+}
+
+function recipientText(address: string, source: RecipientSource, owner: string): string {
+  switch (source.kind) {
+    case "self":
+      return `yourself (${owner})`;
+    case "address_book":
+      return `"${source.label}" from your address book (${address})`;
+    case "user_text":
+      return `${address} (the address you typed)`;
+    case "none":
+      return "nobody";
+  }
+}
+
+function requireToken(token: DisplayToken | null, role: string): DisplayToken {
+  if (token === null) throw new Error(`renderSummary: plan has no ${role} token`);
+  return token;
+}
+
+function triggerSentence(plan: VerifiedPlan): string {
+  const input = plan.ruleInput;
+  if (input.triggerKind === TriggerKind.SCHEDULE) {
+    const every = formatEvery(input.everySeconds);
+    const first = formatInterval(input.everySeconds);
+    return `${every.charAt(0).toUpperCase()}${every.slice(1)}, starting ${first} after you create the rule,`;
+  }
+  const token = requireToken(plan.display.triggerToken, "trigger");
+  const chain = plan.display.triggerChainName ?? "";
+  const received = input.minAmount === 0n
+    ? `any amount of ${token.symbol}`
+    : `at least ${amountText(input.minAmount, token)}`;
+  return `When you (${plan.owner}) receive ${received} on ${chain},`;
+}
+
+function actionSentence(plan: VerifiedPlan): string {
+  const input = plan.ruleInput;
+  const chain = plan.display.actionChainName;
+  if (input.actionKind === ActionKind.NOTIFY) return `record an alert on ${chain}. No funds move.`;
+  const token = requireToken(plan.display.actionToken, "action");
+  const to = recipientText(input.recipient, plan.recipientSource, plan.owner);
+  if (input.actionKind === ActionKind.SEND_PERCENT) {
+    return `send ${formatPercent(input.percentBps)} of that payment, rounded down, in ${token.symbol} on ${chain} to ${to}.`;
+  }
+  return `send ${amountText(input.amount, token)} on ${chain} to ${to}.`;
+}
+
+function capsSentence(plan: VerifiedPlan): string | null {
+  const input = plan.ruleInput;
+  if (input.actionKind === ActionKind.NOTIFY) return null;
+  const token = requireToken(plan.display.actionToken, "action");
+  const perRun = `${amountText(input.perRun, token)} per run${defaultTag(plan.limitsSource.perRun)}`;
+  const perDay = `${amountText(input.perDay, token)} per UTC day${defaultTag(plan.limitsSource.perDay)}`;
+  return `At most ${perRun} and ${perDay}.`;
+}
+
+function endSentence(plan: VerifiedPlan): string {
+  const input = plan.ruleInput;
+  const expiry = `${formatUtc(input.expiresAt)}${plan.limitsSource.expiry === "default" ? " (default)" : ""}`;
+  if (input.maxRuns === 0) return `Stops on ${expiry}. No limit on the number of runs before then.`;
+  const runs = input.maxRuns === 1 ? "1 run" : `${input.maxRuns.toLocaleString("en-US")} runs`;
+  return `Stops on ${expiry} or after ${runs}, whichever comes first.`;
+}
+
+export function renderSummary(plan: VerifiedPlan): string {
+  const lines = [
+    `${triggerSentence(plan)} ${actionSentence(plan)}`,
+    capsSentence(plan),
+    endSentence(plan),
+    `Network: ${plan.environment}. You can pause or delete the rule at any time.`,
+  ];
+  return lines.filter((line): line is string => line !== null).join("\n");
+}
