@@ -67,8 +67,19 @@ abstract contract AlkawariFixture is Test, RuleInputs {
     }
 
     function _create(RuleInput memory input_) internal returns (uint256) {
+        return _createOn(executor, input_);
+    }
+
+    function _createOn(AlkawariExecutor executor_, RuleInput memory input_) internal returns (uint256) {
         vm.prank(owner);
-        return executor.createRule(input_);
+        return executor_.createRule(input_);
+    }
+
+    function _addSecondExecutor() internal returns (AlkawariExecutor second_) {
+        second_ = _deployExecutor();
+        engine.addExecutor(block.chainid, address(second_));
+        vm.prank(owner);
+        usdc.approve(address(second_), type(uint256).max);
     }
 
     function _deliver(uint256 ruleId_, uint256 observed_, bytes32 triggerKey_) internal {
@@ -94,9 +105,16 @@ abstract contract AlkawariFixture is Test, RuleInputs {
         record_.txHash = uint256(keccak256(abi.encode("tx", log_.emitter, log_.data, log_.topics)));
     }
 
-    function _createAndRegister(RuleInput memory input_) internal returns (uint256 ruleId_) {
+    function _createAndRegister(RuleInput memory input_) internal returns (uint256) {
+        return _createAndRegisterOn(executor, input_);
+    }
+
+    function _createAndRegisterOn(AlkawariExecutor executor_, RuleInput memory input_)
+        internal
+        returns (uint256 ruleId_)
+    {
         vm.recordLogs();
-        ruleId_ = _create(input_);
+        ruleId_ = _createOn(executor_, input_);
         _relayExecutorLogs(vm.getRecordedLogs());
     }
 

@@ -119,7 +119,9 @@ Named constants (one file each side: `contracts/src/AlkawariLimits.sol`, `packag
 | PRODUCT_MAX_PER_DAY | 1000 | 25 |
 | DEFAULT_EXPIRY_DAYS | 30 | 14 |
 | MIN_SCHEDULE_SECONDS | 120 | 3600 |
-| MAX_RULES_PER_SUBSCRIPTION | 8 | 8 |
+| MAX_RULES_PER_SUBSCRIPTION (per executor) | 8 | 8 |
+| MAX_EXECUTORS | 2 | 2 |
+| ENGINE_RULES_PER_SUBSCRIPTION (= per-executor × MAX_EXECUTORS, so the engine can never be fuller than the executors allow) | 16 | 16 |
 | MAX_SCHEDULE_RULES | 16 | 16 |
 | CALLBACK_GAS_LIMIT | 300000 | 300000 |
 
@@ -134,7 +136,7 @@ Named constants (one file each side: `contracts/src/AlkawariLimits.sol`, `packag
 5. V5 recipient: `"self"` → connected address; `"book:<label>"` → exactly one address-book entry; `0x…` → must be a valid checksummable address **and appear verbatim (case-insensitive) in `userText`** → `RECIPIENT_NOT_FROM_USER` / `RECIPIENT_INVALID`
 6. V6 compatibility: `send_percent` requires `token_received`; percent token must equal trigger token → `INCOMPATIBLE_BLOCKS`
 7. V7 amounts: `^(0|[1-9]\d*)(\.\d+)?$`, fraction digits ≤ token decimals (read from chain), > 0; percentBps 1..10000 → `AMOUNT_INVALID`
-8. V8 limits: fill nulls from named defaults and mark `limitsSource = "default"`; any limit > PRODUCT_MAX → `LIMIT_ABOVE_MAX`; fixed amount > perRun → `LIMIT_ABOVE_MAX`
+8. V8 limits: for money actions, fill nulls from named defaults and mark `limitsSource = "default"`; for `notify`, perRun and perDay must be 0 and are never filled (executor rejects non-zero caps on notify with `LimitInvalid`); any limit > PRODUCT_MAX → `LIMIT_ABOVE_MAX`; fixed amount > perRun → `LIMIT_ABOVE_MAX`
 9. V9 loop: trigger is `token_received` of token T by owner on chain X **and** action sends T on chain X to owner → `LOOP_RISK`
 10. V10 schedule: everySeconds < MIN_SCHEDULE_SECONDS → `SCHEDULE_TOO_FREQUENT`
 11. Render summary; return `VerifiedRule`.
@@ -156,6 +158,11 @@ These duplicate V3–V10 on purpose: the chain must not depend on our TypeScript
 9. `try` safeTransferFrom(owner → recipient) → on failure `TRANSFER_FAILED`
 10. update runs, spentToday; emit `RuleExecuted`
 Every refusal emits `RuleRefused(ruleId, triggerKey, reason)` and returns.
+Reason codes 1–12 are defined once in `contracts/src/AlkawariTypes.sol` (`RefusalReason`, incl. 12 = `AMOUNT_ZERO`, a percent that rounds to nothing) and mirrored in `packages/core/src/errors.ts`; the parity test covers them.
+Order inside `onTrigger`: all state writes (usedTriggerKey, runs, spentToday) happen before the token call; on `TRANSFER_FAILED` the run and spend are rolled back but the trigger key stays used (no automatic retry; documented).
+Schedule triggerKey = `keccak256(abi.encode("cron", ruleId, scheduledRunAt))` with "cron" ABI-encoded as a string.
+A1 across chains: the trigger token on the trigger chain maps to its counterpart on the action chain via a pairing fixed at executor deployment; A1 requires a pair.
+Anyone may cancel a rule that is expired or has used all its runs (frees capacity; engine unsubscribes).
 
 ### 6.4 Engine `react(log)` (onlySystem; never reverts on unexpected input)
 - From an executor (trusted list, `contractAddress` + `chainId`): `RuleCreated` →

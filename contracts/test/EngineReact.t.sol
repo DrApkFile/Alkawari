@@ -10,7 +10,7 @@ import { IAlkawariExecutorEvents } from "../src/IAlkawari.sol";
 import { REACTIVE_IGNORE_TOPIC } from "../src/AlkawariTypes.sol";
 
 contract EngineReactTest is AlkawariFixture {
-    event RuleNotRegistered(uint256 indexed chainId, address indexed executor, uint256 indexed ruleId, uint8 triggerKind);
+    event RuleNotRegistered(uint256 indexed chainId, address indexed executor, uint256 indexed ruleId, uint256 triggerKind);
 
     bytes32 internal triggerSubscription;
     bytes32 internal transferSubscriptionId;
@@ -132,19 +132,31 @@ contract EngineReactTest is AlkawariFixture {
         assertEq(engine.subscriptionSize(triggerSubscription), 1);
     }
 
-    function test_refusesToRegisterBeyondMaxRulesPerSubscriptionAcrossExecutors() public {
+    function test_refusesAThirdExecutorBeyondMaxExecutors() public {
+        _addSecondExecutor();
+        vm.expectRevert(EngineRegistry.ExecutorLimitReached.selector);
+        engine.addExecutor(1301, makeAddr("thirdExecutor"));
+    }
+
+    function test_stillRefusesASeventeenthRuleOnOneSubscriptionFromAFaultyTrustedExecutor() public {
+        AlkawariExecutor second = _addSecondExecutor();
         for (uint256 i; i < 8; ++i) {
             _createAndRegister(_fixedRule(ONE_USDC));
+            _createAndRegisterOn(second, _fixedRule(ONE_USDC));
         }
-        AlkawariExecutor second = _deployExecutor();
-        engine.addExecutor(block.chainid, address(second));
+        assertEq(engine.subscriptionSize(triggerSubscription), 16);
         vm.recordLogs();
-        vm.prank(owner);
-        second.createRule(_fixedRule(ONE_USDC));
+        _createOn(second, _scheduleRule(600, ONE_USDC));
+        IReactive.LogRecord memory forged = _toRecord(vm.getRecordedLogs()[0]);
+        forged.topic1 = 99;
+        forged.data = abi.encode(
+            uint256(1), BASE_SEPOLIA, uint256(uint160(triggerTokenOnBase)), REACTIVE_IGNORE_TOPIC,
+            uint256(uint160(owner)), ONE_USDC, uint256(0), uint256(0)
+        );
         vm.expectEmit(address(engine));
-        emit RuleNotRegistered(block.chainid, address(second), 1, 1);
-        _react(_toRecord(vm.getRecordedLogs()[0]));
-        assertEq(engine.subscriptionSize(triggerSubscription), 8);
+        emit RuleNotRegistered(block.chainid, address(second), 99, 1);
+        _react(forged);
+        assertEq(engine.subscriptionSize(triggerSubscription), 16);
     }
 
     function _decodePayload(bytes memory payload_) internal pure returns (address, uint256, uint256, bytes32) {

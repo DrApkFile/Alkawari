@@ -16,3 +16,9 @@ Recorded the first time each was hit. Installed versions are the source of truth
 - `vm.cool(address)` exists: marks an account's storage cold so gas measurements inside
   one test transaction aren't flattered by warm slots.
 - `vm.readFile` needs `fs_permissions` in `foundry.toml` (we grant read on `./src` only).
+- `[lint] exclude_lints = ["block-timestamp"]` in `foundry.toml` works in 1.10.0. Once it's
+  excluded, a separate `environment-read-across-mutation` lint still flags tests that read
+  `block.timestamp` after `vm.warp` (intended in tests).
+- The `reentrancy-events` lint is interprocedural and loop-aware: an emit inside a loop
+  is flagged when an earlier iteration made an external call, even if each iteration
+  emits before its own call.

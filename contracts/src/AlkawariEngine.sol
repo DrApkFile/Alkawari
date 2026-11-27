@@ -69,7 +69,7 @@ contract AlkawariEngine is EngineRuleSet {
             ScheduleRef storage schedule = _schedules[i];
             uint256 scheduledRunAt = schedule.nextRunAt;
             if (block.timestamp < scheduledRunAt) continue;
-            schedule.nextRunAt = uint64(block.timestamp + schedule.everySeconds);
+            schedule.nextRunAt = block.timestamp + schedule.everySeconds;
             bytes32 triggerKey = keccak256(abi.encode("cron", schedule.ruleId, scheduledRunAt));
             _forward(schedule.chainId, schedule.executor, schedule.ruleId, 0, triggerKey);
         }
@@ -78,6 +78,7 @@ contract AlkawariEngine is EngineRuleSet {
     function _forward(uint256 chainId_, address executor_, uint256 ruleId_, uint256 observed_, bytes32 triggerKey_)
         private
     {
+        emit TriggerForwarded(chainId_, executor_, ruleId_, triggerKey_, observed_);
         SYSTEM.requestCallbackV_1_0(
             ISystemContract.CallbackConfiguration_V_1_0({
                 chainId: chainId_,
@@ -86,6 +87,5 @@ contract AlkawariEngine is EngineRuleSet {
                 payload: abi.encodeCall(IAlkawariCallback.onTrigger, (address(0), ruleId_, observed_, triggerKey_))
             })
         );
-        emit TriggerForwarded(chainId_, executor_, ruleId_, triggerKey_, observed_);
     }
 }

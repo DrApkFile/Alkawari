@@ -30,3 +30,31 @@ Rejected: automatic fallback to another model (irreproducible, and hides failure
 ## D6: UTC-day buckets for daily caps
 Decision: `block.timestamp / 1 days`. Simpler and testable; shown as "per UTC day".
 Rejected: rolling 24 h windows (more storage and edge cases).
+
+## D7: Engine capacity can't be exceeded by executors
+Context: Each executor capped rules per subscription at 8 on its own; two executors could push one subscription to 16 and the engine would emit RuleNotRegistered while the executor shows the rule active (silent failure).
+Decision: Engine cap per subscription = per-executor cap × MAX_EXECUTORS (2) = 16. RuleNotRegistered stays as a defence and the app shows such a rule as "not watching".
+Rejected: cross-chain capacity coordination (impossible without another round trip).
+
+## D8: Lint config, not inline suppressions
+Context: No-comments rule blocks inline lint suppressions.
+Decision: Exclude `block-timestamp` globally in foundry.toml (timestamps are required by A06). Keep reentrancy and unsafe-typecast warnings visible until each is reviewed; fix or record each in this file.
+
+### D8 review (2026-11-27, forge 1.10.0 lint, after `block-timestamp` excluded)
+Fixed (warning gone):
+- Engine `reentrancy-no-eth` ×3 and most `reentrancy-events`: `_register`/`_unregister` now write all state and emit all events, then call `SYSTEM.subscribe`/`unsubscribe` last. `addExecutor` emits before subscribing.
+- `ScheduleRef.everySeconds`/`nextRunAt` widened to `uint256`. This removes three `uint64` casts and a real edge case: `uint64(block.timestamp + everySeconds)` could wrap for a huge interval, making the rule due on every tick.
+- Engine event `triggerKind` and kind comparisons use `uint256`, so there is no `uint8` cast of decoded data.
+- `_pull` reads the token's return word with `abi.decode(returned, (uint256))` instead of `bytes32(bytes)` truncation.
+
+Kept, with the reason each is safe:
+| Warning | Where | Why it's safe |
+|---|---|---|
+| reentrancy-events | `AlkawariEngine._forward` (fan-out loop) | The emit follows the *previous iteration's* `SYSTEM.requestCallbackV_1_0`. The callee is the Reactive system contract (`0x8888…`, trusted; `react` is `onlySystem`). No engine state is read after a call in a way that a re-entry could change, and the loop is bounded by `ENGINE_RULES_PER_SUBSCRIPTION`/`MAX_SCHEDULE_RULES`. |
+| reentrancy-events ×2 | `AlkawariExecutor.onTrigger` (`RuleRefused`), `_act` (`RuleExecuted`) | These events report the token call's result, so they must follow it. All state (usedTriggerKey, runs, dayIndex, spentInDay) is written **before** the call and rolled back on failure (PRD §6.3; tested in `ExecutorOrderingTest`). Re-entering `onTrigger` is impossible because it is gated by `onlyServiceProvider` (callback proxy). The token is from the executor's deploy-time allowlist. |
+| unsafe-typecast | `AlkawariExecutor._act`: `uint64(block.timestamp / 1 days)` | A day index fits in `uint64` for about 5×10^16 years. Widening it would cost a storage slot per rule. |
+| unsafe-typecast | `ExecutorRuleBook._emitCreated`: `uint64(block.timestamp)` | Can't truncate before the year ~5.8×10^11. The following `+ everySeconds` is checked arithmetic, so an absurd interval reverts `createRule` with a panic, and no state is written. The event field is `uint64` per PRD §3.4. |
+| unsafe-typecast | `EngineRuleSet._addTriggerRef`: `address(uint160(data_.triggerContract))` | Guarded by `triggerContract > type(uint160).max → not registered` immediately above. The data is decoded as `uint256` on purpose, so a dirty address never makes `react` revert. |
+| unsafe-typecast ×4 | `EngineRuleSet`: `uint32(size + 1)`, `uint32(index_ + 1)` | `size`/`index_` are bounded by `ENGINE_RULES_PER_SUBSCRIPTION` (16) and `MAX_SCHEDULE_RULES` (16), checked before the push. `uint32` keeps `Location` in 2 slots. |
+
+Other lints left visible (not reentrancy/typecast): `calls-loop` in the bounded fan-out and the constructor's `decimals()` reads; `require-revert-in-loop` in constructor allowlist validation (deploy-time, intended); `divide-before-multiply` in `_percentOf`, which is the intended overflow-safe exact floor `(q·B + r)·p / B = q·p + ⌊r·p / B⌋`.

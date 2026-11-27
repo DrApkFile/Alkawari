@@ -16,20 +16,38 @@ abstract contract EngineRuleSet is EngineRegistry {
         uint256 firstRunAt;
     }
 
+    struct SubscriptionChange {
+        bool changed;
+        uint256 chainId;
+        address contractAddress;
+        uint256 topic0;
+        uint256 topic2;
+        bytes32 subscriptionKey;
+    }
+
     uint256 internal constant RULE_CREATED_DATA_LENGTH = 256;
+    uint256 internal constant MAX_SCHEDULE_SECONDS = type(uint64).max;
 
     function _register(uint256 chainId_, address executor_, uint256 ruleId_, RuleCreatedData memory data_) internal {
         bytes32 refId = _refId(chainId_, executor_, ruleId_);
         if (_locations[refId].indexPlusOne != 0) return;
-        uint8 kind = data_.triggerKind <= type(uint8).max ? uint8(data_.triggerKind) : 0;
+        SubscriptionChange memory opened;
         bool added = false;
-        if (kind == TriggerKind.TOKEN_RECEIVED) added = _addTriggerRef(refId, chainId_, executor_, ruleId_, data_);
-        if (kind == TriggerKind.SCHEDULE) added = _addScheduleRef(refId, chainId_, executor_, ruleId_, data_);
-        if (added) {
-            emit RuleRegistered(chainId_, executor_, ruleId_, kind);
-        } else {
-            emit RuleNotRegistered(chainId_, executor_, ruleId_, kind);
+        if (data_.triggerKind == TriggerKind.TOKEN_RECEIVED) {
+            (added, opened) = _addTriggerRef(refId, chainId_, executor_, ruleId_, data_);
+        } else if (data_.triggerKind == TriggerKind.SCHEDULE) {
+            (added, opened) = _addScheduleRef(refId, chainId_, executor_, ruleId_, data_);
         }
+        if (!added) {
+            emit RuleNotRegistered(chainId_, executor_, ruleId_, data_.triggerKind);
+            return;
+        }
+        emit RuleRegistered(chainId_, executor_, ruleId_, data_.triggerKind);
+        if (!opened.changed) return;
+        emit SubscriptionChanged(opened.subscriptionKey, true);
+        SYSTEM.subscribe(
+            opened.chainId, opened.contractAddress, opened.topic0, REACTIVE_IGNORE, opened.topic2, REACTIVE_IGNORE
+        );
     }
 
     function _unregister(uint256 chainId_, address executor_, uint256 ruleId_) internal {
@@ -37,12 +55,15 @@ abstract contract EngineRuleSet is EngineRegistry {
         Location memory location = _locations[refId];
         if (location.indexPlusOne == 0) return;
         delete _locations[refId];
-        if (location.kind == TriggerKind.TOKEN_RECEIVED) {
-            _removeTriggerRef(location.subscriptionKey, location.indexPlusOne - 1);
-        } else {
-            _removeScheduleRef(location.indexPlusOne - 1);
-        }
+        SubscriptionChange memory closed = location.kind == TriggerKind.TOKEN_RECEIVED
+            ? _removeTriggerRef(location.subscriptionKey, location.indexPlusOne - 1)
+            : _removeScheduleRef(location.indexPlusOne - 1);
         emit RuleUnregistered(chainId_, executor_, ruleId_);
+        if (!closed.changed) return;
+        emit SubscriptionChanged(closed.subscriptionKey, false);
+        SYSTEM.unsubscribe(
+            closed.chainId, closed.contractAddress, closed.topic0, REACTIVE_IGNORE, closed.topic2, REACTIVE_IGNORE
+        );
     }
 
     function _addTriggerRef(
@@ -51,26 +72,25 @@ abstract contract EngineRuleSet is EngineRegistry {
         address executor_,
         uint256 ruleId_,
         RuleCreatedData memory data_
-    ) private returns (bool) {
+    ) private returns (bool added_, SubscriptionChange memory opened_) {
         if (data_.triggerChainId == 0 || data_.triggerContract == 0 || data_.triggerContract > type(uint160).max) {
-            return false;
+            return (false, opened_);
         }
-        if (data_.topic2 == 0 || data_.topic2 > type(uint160).max) return false;
+        if (data_.topic2 == 0 || data_.topic2 > type(uint160).max) return (false, opened_);
         address token = address(uint160(data_.triggerContract));
         bytes32 key = subscriptionKeyFor(data_.triggerChainId, token, data_.topic2);
         TriggerSubscription storage sub = _subscriptions[key];
         uint256 size = sub.refs.length;
-        if (size >= maxRulesPerSubscription) return false;
+        if (size >= engineRulesPerSubscription) return (false, opened_);
         if (size == 0) {
             sub.chainId = data_.triggerChainId;
             sub.token = token;
             sub.ownerTopic = data_.topic2;
-            SYSTEM.subscribe(data_.triggerChainId, token, TRANSFER_TOPIC0, REACTIVE_IGNORE, data_.topic2, REACTIVE_IGNORE);
-            emit SubscriptionChanged(key, true);
+            opened_ = SubscriptionChange(true, data_.triggerChainId, token, TRANSFER_TOPIC0, data_.topic2, key);
         }
         sub.refs.push(RuleRef({ chainId: chainId_, executor: executor_, ruleId: ruleId_, minAmount: data_.minAmount }));
         _locations[refId_] = Location({ kind: TriggerKind.TOKEN_RECEIVED, indexPlusOne: uint32(size + 1), subscriptionKey: key });
-        return true;
+        return (true, opened_);
     }
 
     function _addScheduleRef(
@@ -79,29 +99,26 @@ abstract contract EngineRuleSet is EngineRegistry {
         address executor_,
         uint256 ruleId_,
         RuleCreatedData memory data_
-    ) private returns (bool) {
+    ) private returns (bool added_, SubscriptionChange memory opened_) {
         uint256 size = _schedules.length;
-        if (size >= maxScheduleRules) return false;
-        if (data_.everySeconds == 0 || data_.everySeconds > type(uint64).max) return false;
-        if (data_.firstRunAt > type(uint64).max) return false;
-        if (size == 0) {
-            SYSTEM.subscribe(block.chainid, CRON_EMITTER, cronTopic0, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
-            emit SubscriptionChanged(CRON_SUBSCRIPTION, true);
-        }
+        if (size >= maxScheduleRules) return (false, opened_);
+        if (data_.everySeconds == 0 || data_.everySeconds > MAX_SCHEDULE_SECONDS) return (false, opened_);
+        if (data_.firstRunAt > MAX_SCHEDULE_SECONDS) return (false, opened_);
+        if (size == 0) opened_ = _cronSubscription();
         _schedules.push(
             ScheduleRef({
                 chainId: chainId_,
                 executor: executor_,
-                everySeconds: uint64(data_.everySeconds),
-                nextRunAt: uint64(data_.firstRunAt),
+                everySeconds: data_.everySeconds,
+                nextRunAt: data_.firstRunAt,
                 ruleId: ruleId_
             })
         );
         _locations[refId_] = Location({ kind: TriggerKind.SCHEDULE, indexPlusOne: uint32(size + 1), subscriptionKey: CRON_SUBSCRIPTION });
-        return true;
+        return (true, opened_);
     }
 
-    function _removeTriggerRef(bytes32 key_, uint256 index_) private {
+    function _removeTriggerRef(bytes32 key_, uint256 index_) private returns (SubscriptionChange memory closed_) {
         TriggerSubscription storage sub = _subscriptions[key_];
         uint256 last = sub.refs.length - 1;
         if (index_ != last) {
@@ -110,13 +127,12 @@ abstract contract EngineRuleSet is EngineRegistry {
             _locations[_refId(moved.chainId, moved.executor, moved.ruleId)].indexPlusOne = uint32(index_ + 1);
         }
         sub.refs.pop();
-        if (last != 0) return;
-        SYSTEM.unsubscribe(sub.chainId, sub.token, TRANSFER_TOPIC0, REACTIVE_IGNORE, sub.ownerTopic, REACTIVE_IGNORE);
+        if (last != 0) return closed_;
+        closed_ = SubscriptionChange(true, sub.chainId, sub.token, TRANSFER_TOPIC0, sub.ownerTopic, key_);
         delete _subscriptions[key_];
-        emit SubscriptionChanged(key_, false);
     }
 
-    function _removeScheduleRef(uint256 index_) private {
+    function _removeScheduleRef(uint256 index_) private returns (SubscriptionChange memory closed_) {
         uint256 last = _schedules.length - 1;
         if (index_ != last) {
             ScheduleRef memory moved = _schedules[last];
@@ -124,8 +140,10 @@ abstract contract EngineRuleSet is EngineRegistry {
             _locations[_refId(moved.chainId, moved.executor, moved.ruleId)].indexPlusOne = uint32(index_ + 1);
         }
         _schedules.pop();
-        if (last != 0) return;
-        SYSTEM.unsubscribe(block.chainid, CRON_EMITTER, cronTopic0, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
-        emit SubscriptionChanged(CRON_SUBSCRIPTION, false);
+        if (last == 0) closed_ = _cronSubscription();
+    }
+
+    function _cronSubscription() private view returns (SubscriptionChange memory) {
+        return SubscriptionChange(true, block.chainid, CRON_EMITTER, cronTopic0, REACTIVE_IGNORE, CRON_SUBSCRIPTION);
     }
 }

@@ -10,6 +10,8 @@ struct LimitValues {
     uint256 productMaxPerDayWholeTokens;
     uint256 minScheduleSeconds;
     uint256 maxRulesPerSubscription;
+    uint256 maxExecutors;
+    uint256 engineRulesPerSubscription;
     uint256 maxScheduleRules;
 }
 
@@ -20,6 +22,9 @@ library AlkawariLimits {
     uint256 internal constant TESTNET_DEFAULT_EXPIRY_DAYS = 30;
     uint256 internal constant TESTNET_MIN_SCHEDULE_SECONDS = 120;
     uint256 internal constant TESTNET_MAX_RULES_PER_SUBSCRIPTION = 8;
+    uint256 internal constant TESTNET_MAX_EXECUTORS = 2;
+    uint256 internal constant TESTNET_ENGINE_RULES_PER_SUBSCRIPTION =
+        TESTNET_MAX_RULES_PER_SUBSCRIPTION * TESTNET_MAX_EXECUTORS;
     uint256 internal constant TESTNET_MAX_SCHEDULE_RULES = 16;
 
     uint256 internal constant MAINNET_DEFAULT_PER_RUN = 5;
@@ -28,6 +33,9 @@ library AlkawariLimits {
     uint256 internal constant MAINNET_DEFAULT_EXPIRY_DAYS = 14;
     uint256 internal constant MAINNET_MIN_SCHEDULE_SECONDS = 3600;
     uint256 internal constant MAINNET_MAX_RULES_PER_SUBSCRIPTION = 8;
+    uint256 internal constant MAINNET_MAX_EXECUTORS = 2;
+    uint256 internal constant MAINNET_ENGINE_RULES_PER_SUBSCRIPTION =
+        MAINNET_MAX_RULES_PER_SUBSCRIPTION * MAINNET_MAX_EXECUTORS;
     uint256 internal constant MAINNET_MAX_SCHEDULE_RULES = 16;
 
     uint64 internal constant CALLBACK_GAS_LIMIT = 300_000;
@@ -39,6 +47,8 @@ library AlkawariLimits {
                 productMaxPerDayWholeTokens: MAINNET_PRODUCT_MAX_PER_DAY,
                 minScheduleSeconds: MAINNET_MIN_SCHEDULE_SECONDS,
                 maxRulesPerSubscription: MAINNET_MAX_RULES_PER_SUBSCRIPTION,
+                maxExecutors: MAINNET_MAX_EXECUTORS,
+                engineRulesPerSubscription: MAINNET_ENGINE_RULES_PER_SUBSCRIPTION,
                 maxScheduleRules: MAINNET_MAX_SCHEDULE_RULES
             });
         }
@@ -46,6 +56,8 @@ library AlkawariLimits {
             productMaxPerDayWholeTokens: TESTNET_PRODUCT_MAX_PER_DAY,
             minScheduleSeconds: TESTNET_MIN_SCHEDULE_SECONDS,
             maxRulesPerSubscription: TESTNET_MAX_RULES_PER_SUBSCRIPTION,
+            maxExecutors: TESTNET_MAX_EXECUTORS,
+            engineRulesPerSubscription: TESTNET_ENGINE_RULES_PER_SUBSCRIPTION,
             maxScheduleRules: TESTNET_MAX_SCHEDULE_RULES
         });
     }

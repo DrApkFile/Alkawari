@@ -9,6 +9,12 @@ import { ExecutorConfig } from "./ExecutorConfig.sol";
 import { ExecutorRuleBook } from "./ExecutorRuleBook.sol";
 
 contract AlkawariExecutor is ExecutorRuleBook {
+    struct SpendSnapshot {
+        uint32 runs;
+        uint64 dayIndex;
+        uint256 spentInDay;
+    }
+
     mapping(uint256 ruleId => mapping(bytes32 triggerKey => bool used)) public usedTriggerKey;
 
     constructor(
@@ -64,10 +70,16 @@ contract AlkawariExecutor is ExecutorRuleBook {
         if (spent + amount > rule.perDay) return RefusalReason.DAILY_CAP;
         uint8 fundsReason = _checkFunds(rule, amount);
         if (fundsReason != RefusalReason.NONE) return fundsReason;
-        if (!_pull(rule, amount)) return RefusalReason.TRANSFER_FAILED;
-        rule.runs += 1;
+        SpendSnapshot memory before = SpendSnapshot(rule.runs, rule.dayIndex, rule.spentInDay);
+        rule.runs = before.runs + 1;
         rule.dayIndex = today;
         rule.spentInDay = spent + amount;
+        if (!_pull(rule, amount)) {
+            rule.runs = before.runs;
+            rule.dayIndex = before.dayIndex;
+            rule.spentInDay = before.spentInDay;
+            return RefusalReason.TRANSFER_FAILED;
+        }
         emit RuleExecuted(ruleId_, triggerKey_, amount);
         return RefusalReason.NONE;
     }
@@ -90,6 +102,6 @@ contract AlkawariExecutor is ExecutorRuleBook {
             token.call(abi.encodeCall(IERC20Minimal.transferFrom, (rule_.owner, rule_.recipient, amount_)));
         if (!ok) return false;
         if (returned.length == 0) return token.code.length != 0;
-        return returned.length >= 32 && uint256(bytes32(returned)) == 1;
+        return returned.length >= 32 && abi.decode(returned, (uint256)) == 1;
     }
 }

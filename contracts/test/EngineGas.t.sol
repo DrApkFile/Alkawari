@@ -4,17 +4,23 @@ pragma solidity ^0.8.29;
 import { console2 } from "forge-std/console2.sol";
 import { IReactive } from "@reactive/src/interfaces/IReactive.sol";
 import { AlkawariFixture } from "./AlkawariFixture.sol";
+import { AlkawariExecutor } from "../src/AlkawariExecutor.sol";
 
 contract EngineGasTest is AlkawariFixture {
     uint256 internal constant REACT_GAS_CEILING = 900_000;
     uint256 internal constant MAX_RULES_PER_SUBSCRIPTION = 8;
+    uint256 internal constant ENGINE_RULES_PER_SUBSCRIPTION = 16;
     uint256 internal constant MAX_SCHEDULE_RULES = 16;
     uint64 internal constant EVERY = 600;
 
-    function test_keepsReactGasUnder900kAtMaxRulesPerSubscriptionAndMaxScheduleRules() public {
+    function test_keepsReactGasUnder900kAtEngineRulesPerSubscriptionAndMaxScheduleRules() public {
+        AlkawariExecutor second = _addSecondExecutor();
         for (uint256 i; i < MAX_RULES_PER_SUBSCRIPTION; ++i) {
             _createAndRegister(_fixedRule(ONE_USDC));
+            _createAndRegisterOn(second, _fixedRule(ONE_USDC));
         }
+        bytes32 key = engine.subscriptionKeyFor(BASE_SEPOLIA, triggerTokenOnBase, uint256(uint160(owner)));
+        assertEq(engine.subscriptionSize(key), ENGINE_RULES_PER_SUBSCRIPTION);
         for (uint256 i; i < MAX_SCHEDULE_RULES; ++i) {
             _createAndRegister(_scheduleRule(EVERY, ONE_USDC));
         }
@@ -22,7 +28,7 @@ contract EngineGasTest is AlkawariFixture {
         uint256 fanOutGas = _measuredReact(transfer);
         vm.warp(block.timestamp + EVERY);
         uint256 cronGas = _measuredReact(_cronLog());
-        console2.log("react gas, transfer fan-out to 8 rules:", fanOutGas);
+        console2.log("react gas, transfer fan-out to 16 rules:", fanOutGas);
         console2.log("react gas, cron tick with 16 due rules:", cronGas);
         assertLt(fanOutGas, REACT_GAS_CEILING);
         assertLt(cronGas, REACT_GAS_CEILING);

@@ -8,6 +8,7 @@ abstract contract EngineRegistry is AbstractReactive {
     error NotOwner();
     error ExecutorAlreadyAdded();
     error ExecutorInvalid();
+    error ExecutorLimitReached();
 
     struct RuleRef {
         uint256 chainId;
@@ -26,8 +27,8 @@ abstract contract EngineRegistry is AbstractReactive {
     struct ScheduleRef {
         uint256 chainId;
         address executor;
-        uint64 everySeconds;
-        uint64 nextRunAt;
+        uint256 everySeconds;
+        uint256 nextRunAt;
         uint256 ruleId;
     }
 
@@ -40,9 +41,9 @@ abstract contract EngineRegistry is AbstractReactive {
     /// @notice An executor's RuleCreated/RuleCancelled logs are now trusted and subscribed.
     event ExecutorAdded(uint256 indexed chainId, address indexed executor);
     /// @notice The engine watches this rule's trigger.
-    event RuleRegistered(uint256 indexed chainId, address indexed executor, uint256 indexed ruleId, uint8 triggerKind);
+    event RuleRegistered(uint256 indexed chainId, address indexed executor, uint256 indexed ruleId, uint256 triggerKind);
     /// @notice The engine could not watch this rule (capacity or malformed trigger); it will never fire.
-    event RuleNotRegistered(uint256 indexed chainId, address indexed executor, uint256 indexed ruleId, uint8 triggerKind);
+    event RuleNotRegistered(uint256 indexed chainId, address indexed executor, uint256 indexed ruleId, uint256 triggerKind);
     /// @notice The engine stopped watching this rule.
     event RuleUnregistered(uint256 indexed chainId, address indexed executor, uint256 indexed ruleId);
     /// @notice A trigger subscription was opened (first rule) or closed (last rule); key zero is the CRON subscription.
@@ -60,8 +61,10 @@ abstract contract EngineRegistry is AbstractReactive {
 
     address public immutable owner;
     uint256 public immutable cronTopic0;
-    uint256 public immutable maxRulesPerSubscription;
+    uint256 public immutable engineRulesPerSubscription;
+    uint256 public immutable maxExecutors;
     uint256 public immutable maxScheduleRules;
+    uint256 public executorCount;
 
     mapping(uint256 chainId => mapping(address executor => bool trusted)) public isExecutor;
     mapping(bytes32 subscriptionKey => TriggerSubscription) internal _subscriptions;
@@ -76,19 +79,22 @@ abstract contract EngineRegistry is AbstractReactive {
     constructor(Environment env_) {
         owner = msg.sender;
         LimitValues memory limits = AlkawariLimits.forEnvironment(env_);
-        maxRulesPerSubscription = limits.maxRulesPerSubscription;
+        engineRulesPerSubscription = limits.engineRulesPerSubscription;
+        maxExecutors = limits.maxExecutors;
         maxScheduleRules = limits.maxScheduleRules;
         cronTopic0 = env_ == Environment.Mainnet ? CRON1000_TOPIC0 : CRON100_TOPIC0;
     }
 
-    /// @notice Trust an executor and subscribe to its rule lifecycle events. Owner only; cannot be undone.
+    /// @notice Trust an executor and subscribe to its rule lifecycle events. Owner only; at most maxExecutors; cannot be undone.
     function addExecutor(uint256 chainId_, address executor_) external onlyOwner {
         if (chainId_ == 0 || executor_ == address(0)) revert ExecutorInvalid();
         if (isExecutor[chainId_][executor_]) revert ExecutorAlreadyAdded();
+        if (executorCount >= maxExecutors) revert ExecutorLimitReached();
+        executorCount += 1;
         isExecutor[chainId_][executor_] = true;
+        emit ExecutorAdded(chainId_, executor_);
         SYSTEM.subscribe(chainId_, executor_, RULE_CREATED_TOPIC0, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
         SYSTEM.subscribe(chainId_, executor_, RULE_CANCELLED_TOPIC0, REACTIVE_IGNORE, REACTIVE_IGNORE, REACTIVE_IGNORE);
-        emit ExecutorAdded(chainId_, executor_);
     }
 
     /// @notice Number of rules watching one token-received subscription.
