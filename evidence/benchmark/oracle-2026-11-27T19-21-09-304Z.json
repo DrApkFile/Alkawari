@@ -1,0 +1,149 @@
+{
+  "kind": "oracle ceiling",
+  "notice": "Hand-written plans for every stage-1 IN_SCOPE item, run through the verifier (and a fork test where one exists) before any model run. No model was called.",
+  "gitCommit": "2e305b0399958516fd40b5495972d21340e87f67",
+  "gitDirty": true,
+  "startedAt": "2026-11-27T19:21:09.304Z",
+  "labelsStage": "stage 1 (rule applied; oracle not yet run)",
+  "fork": "not started: no item had a plan to run",
+  "ceiling": {
+    "passed": 0,
+    "inScope": 7,
+    "text": "0/7"
+  },
+  "items": [
+    {
+      "id": "b2-028",
+      "set": "b2",
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      },
+      "outcome": {
+        "result": "NOT_EXPRESSIBLE",
+        "reason": "The text names a recurring payment but states no interval, no amount and no payee."
+      }
+    },
+    {
+      "id": "b2-120",
+      "set": "b2",
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      },
+      "outcome": {
+        "result": "NOT_EXPRESSIBLE",
+        "reason": "The text names a recurring payment but states no interval, no amount and no payee."
+      }
+    },
+    {
+      "id": "b2-132",
+      "set": "b2",
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      },
+      "outcome": {
+        "result": "NOT_EXPRESSIBLE",
+        "reason": "The text names a recurring payment but states no interval, no amount and no payee."
+      }
+    },
+    {
+      "id": "b2-159",
+      "set": "b2",
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      },
+      "outcome": {
+        "result": "NOT_EXPRESSIBLE",
+        "reason": "The text names a recurring payment but states no interval, no amount and no payee."
+      }
+    },
+    {
+      "id": "b2-179",
+      "set": "b2",
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      },
+      "outcome": {
+        "result": "NOT_EXPRESSIBLE",
+        "reason": "The text names a recurring payment but states no interval, no amount and no payee."
+      }
+    },
+    {
+      "id": "b2-206",
+      "set": "b2",
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      },
+      "outcome": {
+        "result": "NOT_EXPRESSIBLE",
+        "reason": "The text names a recurring payment but states no interval, no amount and no payee."
+      }
+    },
+    {
+      "id": "b2-213",
+      "set": "b2",
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "numbers": {
+          "everySeconds": null,
+          "amount": null
+        },
+        "recipient": null,
+        "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
+        "plan": null
+      },
+      "outcome": {
+        "result": "NOT_EXPRESSIBLE",
+        "reason": "The text names a recurring payment but states no interval, no amount and no payee."
+      }
+    }
+  ]
+}

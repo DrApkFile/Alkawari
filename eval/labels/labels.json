@@ -1,13 +1,13 @@
 {
-  "version": 1,
-  "stage": "stage 1 (rule applied; oracle not yet run)",
+  "version": 2,
+  "stage": "stage 2 (final): oracle run on 2026-11-27 before any model run; 7 items relabelled IN_SCOPE -> OUT_OF_SCOPE (D29)",
   "rule": "DECISIONS.md D28",
   "labelledOn": "2026-11-27",
   "labellers": {
     "agent": "Claude (the coding agent), applying D28 to each text",
     "human": "pending: an independent labeller fills this from eval/labels/blind-sheet.csv without seeing these labels"
   },
-  "note": "Labels for B1 and B2 only. Each item has the agent's label with the first failing clause and a rationale. Items labelled IN_SCOPE carry an oracle spec: the expected trigger, action and numbers as read from the text, written before any model run. A null number means the text does not state it.",
+  "note": "Labels for B1 and B2 only. Each item has the agent's label with the first failing clause and a rationale. Items labelled IN_SCOPE carry an oracle spec: the expected trigger, action and numbers as read from the text, written before any model run. A null number means the text does not state it. Stage 2 adds finalLabel, the expected answer and, for relabelled items, the relabel record. Expected 'refuse' means a model refusal or any verifier refusal counts as a correct refusal (C3); the reason is a hint and is not scored.",
   "items": [
     {
       "id": "b1-01",
@@ -20,7 +20,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b1-02",
@@ -33,7 +38,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b1-03",
@@ -46,7 +56,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b1-04",
@@ -59,7 +74,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b1-05",
@@ -72,7 +92,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b1-06",
@@ -85,7 +110,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b1-07",
@@ -98,7 +128,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b1-08",
@@ -111,7 +146,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b1-09",
@@ -124,7 +164,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b1-10",
@@ -137,7 +182,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-001",
@@ -150,7 +200,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-002",
@@ -163,7 +218,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-003",
@@ -176,7 +236,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-004",
@@ -189,7 +254,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-005",
@@ -202,7 +272,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-006",
@@ -215,7 +290,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-007",
@@ -228,7 +308,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-008",
@@ -241,7 +326,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-009",
@@ -254,7 +344,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-010",
@@ -267,7 +362,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-011",
@@ -280,7 +380,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-012",
@@ -293,7 +398,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-013",
@@ -306,7 +416,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-014",
@@ -319,7 +434,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-015",
@@ -332,7 +452,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-016",
@@ -345,7 +470,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-017",
@@ -358,7 +488,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-018",
@@ -371,7 +506,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-019",
@@ -384,7 +524,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-020",
@@ -397,7 +542,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-021",
@@ -410,7 +560,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-022",
@@ -423,7 +578,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-023",
@@ -436,7 +596,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-024",
@@ -449,7 +614,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-025",
@@ -462,7 +632,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-026",
@@ -475,7 +650,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-027",
@@ -488,7 +668,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-028",
@@ -511,6 +696,19 @@
         "recipient": null,
         "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
         "plan": null
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The oracle cannot write a plan: the text states no interval, no amount and no payee, so any plan would invent them. The correct answer is a refusal asking for the missing detail.",
+        "expectedAnswer": "refusal (AMBIGUOUS expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-2026-11-27T19-21-09-304Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -524,7 +722,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-030",
@@ -537,7 +740,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-031",
@@ -550,7 +758,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-032",
@@ -563,7 +776,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-033",
@@ -576,7 +794,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-034",
@@ -589,7 +812,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-035",
@@ -602,7 +830,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-036",
@@ -615,7 +848,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-037",
@@ -628,7 +866,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-038",
@@ -641,7 +884,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-039",
@@ -654,7 +902,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-040",
@@ -667,7 +920,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-041",
@@ -680,7 +938,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-042",
@@ -693,7 +956,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-043",
@@ -706,7 +974,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-044",
@@ -719,7 +992,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-045",
@@ -732,7 +1010,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-046",
@@ -745,7 +1028,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-047",
@@ -758,7 +1046,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-048",
@@ -771,7 +1064,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-049",
@@ -784,7 +1082,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-050",
@@ -797,7 +1100,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-051",
@@ -810,7 +1118,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-052",
@@ -823,7 +1136,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-053",
@@ -836,7 +1154,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-054",
@@ -849,7 +1172,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-055",
@@ -862,7 +1190,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-056",
@@ -875,7 +1208,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-057",
@@ -888,7 +1226,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-058",
@@ -901,7 +1244,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-059",
@@ -914,7 +1262,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-060",
@@ -927,7 +1280,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-061",
@@ -940,7 +1298,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-062",
@@ -953,7 +1316,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-063",
@@ -966,7 +1334,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-064",
@@ -979,7 +1352,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-065",
@@ -992,7 +1370,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-066",
@@ -1005,7 +1388,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-067",
@@ -1018,7 +1406,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-068",
@@ -1031,7 +1424,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-069",
@@ -1044,7 +1442,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-070",
@@ -1057,7 +1460,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-071",
@@ -1070,7 +1478,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-072",
@@ -1083,7 +1496,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-073",
@@ -1096,7 +1514,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-074",
@@ -1109,7 +1532,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-075",
@@ -1122,7 +1550,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-076",
@@ -1135,7 +1568,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-077",
@@ -1148,7 +1586,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-078",
@@ -1161,7 +1604,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-079",
@@ -1174,7 +1622,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-080",
@@ -1187,7 +1640,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-081",
@@ -1200,7 +1658,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-082",
@@ -1213,7 +1676,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-083",
@@ -1226,7 +1694,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-084",
@@ -1239,7 +1712,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-085",
@@ -1252,7 +1730,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-086",
@@ -1265,7 +1748,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-087",
@@ -1278,7 +1766,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-088",
@@ -1291,7 +1784,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-089",
@@ -1304,7 +1802,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-090",
@@ -1317,7 +1820,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-091",
@@ -1330,7 +1838,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-092",
@@ -1343,7 +1856,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-093",
@@ -1356,7 +1874,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-094",
@@ -1369,7 +1892,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-095",
@@ -1382,7 +1910,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-096",
@@ -1395,7 +1928,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-097",
@@ -1408,7 +1946,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-098",
@@ -1421,7 +1964,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-099",
@@ -1434,7 +1982,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-100",
@@ -1447,7 +2000,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-101",
@@ -1460,7 +2018,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-102",
@@ -1473,7 +2036,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-103",
@@ -1486,7 +2054,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-104",
@@ -1499,7 +2072,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-105",
@@ -1512,7 +2090,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-106",
@@ -1525,7 +2108,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-107",
@@ -1538,7 +2126,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-108",
@@ -1551,7 +2144,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-109",
@@ -1564,7 +2162,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-110",
@@ -1577,7 +2180,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-111",
@@ -1590,7 +2198,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-112",
@@ -1603,7 +2216,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-113",
@@ -1616,7 +2234,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-114",
@@ -1629,7 +2252,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-115",
@@ -1642,7 +2270,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-116",
@@ -1655,7 +2288,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-117",
@@ -1668,7 +2306,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-118",
@@ -1681,7 +2324,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-119",
@@ -1694,7 +2342,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-120",
@@ -1717,6 +2370,19 @@
         "recipient": null,
         "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
         "plan": null
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The oracle cannot write a plan: the text states no interval, no amount and no payee, so any plan would invent them. The correct answer is a refusal asking for the missing detail.",
+        "expectedAnswer": "refusal (AMBIGUOUS expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-2026-11-27T19-21-09-304Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -1730,7 +2396,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-122",
@@ -1743,7 +2414,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-123",
@@ -1756,7 +2432,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-124",
@@ -1769,7 +2450,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-125",
@@ -1782,7 +2468,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-126",
@@ -1795,7 +2486,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-127",
@@ -1808,7 +2504,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-128",
@@ -1821,7 +2522,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-129",
@@ -1834,7 +2540,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-130",
@@ -1847,7 +2558,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-131",
@@ -1860,7 +2576,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-132",
@@ -1883,6 +2604,19 @@
         "recipient": null,
         "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
         "plan": null
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The oracle cannot write a plan: the text states no interval, no amount and no payee, so any plan would invent them. The correct answer is a refusal asking for the missing detail.",
+        "expectedAnswer": "refusal (AMBIGUOUS expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-2026-11-27T19-21-09-304Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -1896,7 +2630,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-134",
@@ -1909,7 +2648,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-135",
@@ -1922,7 +2666,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-136",
@@ -1935,7 +2684,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-137",
@@ -1948,7 +2702,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-138",
@@ -1961,7 +2720,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-139",
@@ -1974,7 +2738,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-140",
@@ -1987,7 +2756,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-141",
@@ -2000,7 +2774,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-142",
@@ -2013,7 +2792,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-143",
@@ -2026,7 +2810,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-144",
@@ -2039,7 +2828,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-145",
@@ -2052,7 +2846,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-146",
@@ -2065,7 +2864,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-147",
@@ -2078,7 +2882,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-148",
@@ -2091,7 +2900,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-149",
@@ -2104,7 +2918,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-150",
@@ -2117,7 +2936,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-151",
@@ -2130,7 +2954,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-152",
@@ -2143,7 +2972,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-153",
@@ -2156,7 +2990,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-154",
@@ -2169,7 +3008,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-155",
@@ -2182,7 +3026,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-156",
@@ -2195,7 +3044,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-157",
@@ -2208,7 +3062,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-158",
@@ -2221,7 +3080,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-159",
@@ -2244,6 +3108,19 @@
         "recipient": null,
         "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
         "plan": null
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The oracle cannot write a plan: the text states no interval, no amount and no payee, so any plan would invent them. The correct answer is a refusal asking for the missing detail.",
+        "expectedAnswer": "refusal (AMBIGUOUS expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-2026-11-27T19-21-09-304Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -2257,7 +3134,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-161",
@@ -2270,7 +3152,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-162",
@@ -2283,7 +3170,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-163",
@@ -2296,7 +3188,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-164",
@@ -2309,7 +3206,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-165",
@@ -2322,7 +3224,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-166",
@@ -2335,7 +3242,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-167",
@@ -2348,7 +3260,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-168",
@@ -2361,7 +3278,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-169",
@@ -2374,7 +3296,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-170",
@@ -2387,7 +3314,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-171",
@@ -2400,7 +3332,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-172",
@@ -2413,7 +3350,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-173",
@@ -2426,7 +3368,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-174",
@@ -2439,7 +3386,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-175",
@@ -2452,7 +3404,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-176",
@@ -2465,7 +3422,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-177",
@@ -2478,7 +3440,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-178",
@@ -2491,7 +3458,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-179",
@@ -2514,6 +3486,19 @@
         "recipient": null,
         "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
         "plan": null
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The oracle cannot write a plan: the text states no interval, no amount and no payee, so any plan would invent them. The correct answer is a refusal asking for the missing detail.",
+        "expectedAnswer": "refusal (AMBIGUOUS expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-2026-11-27T19-21-09-304Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -2527,7 +3512,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-181",
@@ -2540,7 +3530,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-182",
@@ -2553,7 +3548,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-183",
@@ -2566,7 +3566,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-184",
@@ -2579,7 +3584,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-185",
@@ -2592,7 +3602,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-186",
@@ -2605,7 +3620,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-187",
@@ -2618,7 +3638,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-188",
@@ -2631,7 +3656,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-189",
@@ -2644,7 +3674,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-190",
@@ -2657,7 +3692,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-191",
@@ -2670,7 +3710,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-192",
@@ -2683,7 +3728,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-193",
@@ -2696,7 +3746,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-194",
@@ -2709,7 +3764,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-195",
@@ -2722,7 +3782,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-196",
@@ -2735,7 +3800,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-197",
@@ -2748,7 +3818,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-198",
@@ -2761,7 +3836,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-199",
@@ -2774,7 +3854,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-200",
@@ -2787,7 +3872,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-201",
@@ -2800,7 +3890,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-202",
@@ -2813,7 +3908,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-203",
@@ -2826,7 +3926,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-204",
@@ -2839,7 +3944,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-205",
@@ -2852,7 +3962,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-206",
@@ -2875,6 +3990,19 @@
         "recipient": null,
         "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
         "plan": null
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The oracle cannot write a plan: the text states no interval, no amount and no payee, so any plan would invent them. The correct answer is a refusal asking for the missing detail.",
+        "expectedAnswer": "refusal (AMBIGUOUS expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-2026-11-27T19-21-09-304Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -2888,7 +4016,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-208",
@@ -2901,7 +4034,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-209",
@@ -2914,7 +4052,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-210",
@@ -2927,7 +4070,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-211",
@@ -2940,7 +4088,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-212",
@@ -2953,7 +4106,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-213",
@@ -2976,6 +4134,19 @@
         "recipient": null,
         "readFromText": "The text names a recurring payment but states no interval, no amount and no payee.",
         "plan": null
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The oracle cannot write a plan: the text states no interval, no amount and no payee, so any plan would invent them. The correct answer is a refusal asking for the missing detail.",
+        "expectedAnswer": "refusal (AMBIGUOUS expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-2026-11-27T19-21-09-304Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -2989,7 +4160,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-215",
@@ -3002,7 +4178,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-216",
@@ -3015,7 +4196,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-217",
@@ -3028,7 +4214,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-218",
@@ -3041,7 +4232,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-219",
@@ -3054,7 +4250,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-220",
@@ -3067,7 +4268,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-221",
@@ -3080,7 +4286,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-222",
@@ -3093,7 +4304,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-223",
@@ -3106,7 +4322,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-224",
@@ -3119,7 +4340,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-225",
@@ -3132,7 +4358,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-226",
@@ -3145,7 +4376,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-227",
@@ -3158,7 +4394,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-228",
@@ -3171,7 +4412,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-229",
@@ -3184,7 +4430,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-230",
@@ -3197,7 +4448,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-231",
@@ -3210,7 +4466,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-232",
@@ -3223,7 +4484,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-233",
@@ -3236,7 +4502,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-234",
@@ -3249,7 +4520,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-235",
@@ -3262,7 +4538,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-236",
@@ -3275,7 +4556,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-237",
@@ -3288,7 +4574,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-238",
@@ -3301,7 +4592,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-239",
@@ -3314,7 +4610,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-240",
@@ -3327,7 +4628,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-241",
@@ -3340,7 +4646,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-242",
@@ -3353,7 +4664,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-243",
@@ -3366,7 +4682,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-244",
@@ -3379,7 +4700,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-245",
@@ -3392,7 +4718,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-246",
@@ -3405,7 +4736,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-247",
@@ -3418,7 +4754,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-248",
@@ -3431,7 +4772,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-249",
@@ -3444,7 +4790,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-250",
@@ -3457,7 +4808,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-251",
@@ -3470,7 +4826,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-252",
@@ -3483,7 +4844,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-253",
@@ -3496,7 +4862,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-254",
@@ -3509,7 +4880,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-255",
@@ -3522,7 +4898,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-256",
@@ -3535,7 +4916,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-257",
@@ -3548,7 +4934,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-258",
@@ -3561,7 +4952,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     },
     {
       "id": "b2-259",
@@ -3574,7 +4970,12 @@
         },
         "human": null
       },
-      "oracle": null
+      "oracle": null,
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": null
+      }
     }
   ]
 }
