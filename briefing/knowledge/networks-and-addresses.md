@@ -24,6 +24,7 @@ anything above is lost):
 - Ethereum Sepolia: `0x9b9BB25f1A81078C544C829c5EB7822d747Cf434`
 - Base Sepolia: `0x2afaFD298b23b62760711756088F75B7409f5967`
 - CLI: `cast send <faucet> "request(address)" <you> --value 0.1ether`
+- Used and confirmed on 2026-11-27: the Ethereum Sepolia route. Tx `0x3a174253672e5508a5d397588eb439029447e88882f037454558c82e6a16a5ac` sent 0.01 ETH to `0x9b9B…f434` and returned 1 lREACT on Lasna, matching the 1 → 100 rate. This funded the second deployment (REALITY_SPIKES, Deployments).
 
 ## Testnet ETH and USDC faucets (checked 2026-11-26; limits change)
 - Base Sepolia: Coinbase CDP faucet (up to 0.1 ETH / 24 h, also test USDC);

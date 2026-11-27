@@ -30,6 +30,29 @@ Rules:
 
 ## Deployments
 
+### Second deployment: **active** since 2026-11-27 (D13 gas limit 1,000,000, D14 withdraw)
+Each receipt below was checked over RPC on 2026-11-27: status 1, with the block and gas as listed.
+- Engine `0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372` (Lasna), deployed in `0xe203ffa8159610b774df8f4c1123ac638a02d54294ca58e6bd5520453e3f88d3` (block 9385865, 2,105,972 gas), funded with 0.3 lREACT.
+- Executor `0x697ee576c5909c06Cf2326924d31a8b0a2273750` (Base Sepolia), deployed in `0x7a8cb9bd47cc5a48359db0891f94f881ad1b8502182e3b8952da73d57c4921dd` (block 64356963, 2,194,563 gas), funded with 0.0001 ETH. Action and trigger token: Circle USDC `0x036CbD53842c5426634e7929541eC2318f3dCF7e`.
+- `addExecutor` on the engine: `0x1946a53f890054a2f4bd105f735ae579ff42cd8decbdfca0eb2bea1108551d23` (Lasna block 9386435).
+- Rule 1, send-fixed: 1 USDC per run, 2 USDC per day, paid to `0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b`. Owner `0x2B40C3271B664f096D888569577dA82bFF6Cf234`. Created in `0x374960b9b50b01f05a6f7c2431218cc1f26a9501cb6cef60135b696227f58c72` (Base Sepolia block 64358787), registered by the engine in `0xb0a9778390637c215f8b94469092503e8a78e67b9189a6dd4558acd304550b63` (Lasna block 9386505).
+- Owner's USDC approval of 5 USDC to the executor: `0xd8722c5fe3df4e22f27c577d103bef6f624b6ffa9fab037ee38ccda0c01fd44d` (block 64358971).
+- lREACT came from the Ethereum Sepolia faucet: `0x3a174253672e5508a5d397588eb439029447e88882f037454558c82e6a16a5ac` (0.01 ETH → 1 lREACT; see knowledge/networks-and-addresses.md).
+- Deploy broadcasts: `contracts/broadcast/Deploy.s.sol/5318007/` and `contracts/broadcast/Deploy.s.sol/84532/` (`*-latest.json` and the `run-1795793*.json` files).
+
+#### Leash run 1 (2026-11-27)
+The payer `0x34B3A8f0F307DcE5985378864Ad8c266B2cC44A8` sent 0.5 USDC to the rule owner three times on Base Sepolia. Each payment triggered rule 1. The result txs are callbacks through the proxy `0x476F…3585`:
+
+| # | Payment tx (0.5 USDC) | Block | Result tx | Block | Result |
+|---|---|---|---|---|---|
+| 1 | `0x89339aba12a4c53579a7cdc62bba6e0f8c96bd6834c3ccd71a28bf07407b7bb1` | 64360214 | `0xa422b7e43f071df6a99a4ed2afe1b7f11b55dc850ac849ef6d24cb2aee5a29bd` | 64360220 | executed, 1 USDC (`RuleExecuted` + USDC `Transfer` owner → recipient) |
+| 2 | `0x30eeb5af01a30156eef90bcd9715d9feb14c372342a8ec7485161fc0af44c80c` | 64360377 | `0x72de9952cbd32e65e496877abf0ea11cc2b9d5cad5f40a4f2c79f88d9ef28968` | 64360383 | executed, 1 USDC (`RuleExecuted` + USDC `Transfer` owner → recipient) |
+| 3 | `0xf7bb2c2c61fad85e4b37d8ec271b1d99c248ce6ad9d1729e7ccc866f02eb9597` | 64361203 | `0x05b23a1bd4d3eb57d8417e9928a76049b82bb79180ffc5f24ab44eb45028300e` | 64361208 | refused, reason 8 `DAILY_CAP` (`RuleRefused` only, no `Transfer`) |
+
+Final USDC balances (read 2026-11-27): recipient **2.0**, owner **15.0**.
+Each result came 5–6 Base Sepolia blocks after its payment, roughly 1–1.2 s at 200 ms blocks. This is not a latency measurement: latency stays NOT PROVEN until `scripts/evidence-loops.ts` computes it from block timestamps.
+Run 1's callback forwarded 811,001 gas to `onTrigger`, read from a local `cast run --trace-printer` replay because public RPCs refuse `debug_traceTransaction`. See D13.
+
 ### First deployment: **retired** 2026-11-27, superseded by D13
 - Engine `0x7A34bC2F99B460D7929420Fa9f47a02ce0B43106` (Lasna), executor `0xCea53cb962758B1212810b9DBB78b4f4c7EE0584` (Base Sepolia). Requested a 300,000 callback gas limit, which starved real USDC (D13), so it was replaced. Recorded under `retired` in `contracts/addresses.json`; deploy scripts must not use it.
 - Its earlier evidence stays valid and on record: deploy broadcasts in `contracts/broadcast/Deploy.s.sol/`, rule creation (`createRule` txs `0x92e8b10e2c9071350418429661ae34e114d3b88adf39409081f2f696bf3a2305`, `0xba12ee751b17ec5052c8fae7cacdddad65388cf2b62628f9d098bed05e003367`), and the failed callback in D13.
