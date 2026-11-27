@@ -138,6 +138,7 @@ Named constants (one file each side: `contracts/src/AlkawariLimits.sol`, `packag
 | MAX_SCHEDULE_RULES_PER_OWNER (per executor) | 2 | 2 |
 | MAX_SCHEDULE_EXPIRY_DAYS | 7 | 14 |
 | CALLBACK_GAS_LIMIT | 300000 | 300000 |
+| MAX_EXPIRED_DROPS_PER_REACT | 4 | 4 |
 
 ## 6. Core engines as ordered steps (first failure returns)
 
@@ -191,6 +192,8 @@ Anyone may cancel a rule that is expired or has used all its runs (frees capacit
 - Otherwise: compute subscription key from the log; for each RuleRef (≤ ENGINE_RULES_PER_SUBSCRIPTION):
   if `block.timestamp ≥ expiresAt` → no callback, remove it (`RuleUnregistered`); else if
   `observed ≥ minAmount` → request callback. After the loop, unsubscribe if the key has no refs (D12).
+- At most MAX_EXPIRED_DROPS_PER_REACT (4) expired refs are removed per react, per path; further
+  expired refs get no callback and are removed on later events (D12).
 - Lists are walked from the end so swap-and-pop removal never skips or repeats a ref;
   callbacks within one react are therefore requested in reverse registration order.
 - A later `RuleCancelled` for a ref the engine already dropped is a no-op. The executor still

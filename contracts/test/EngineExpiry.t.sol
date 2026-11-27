@@ -106,6 +106,34 @@ contract EngineExpiryTest is AlkawariFixture {
         assertEq(executor.activeOnSubscription(executor.getRule(ruleId).subscriptionKey), 0);
     }
 
+    function test_D12_dropsAtMostFourExpiredTriggerRefsPerReactWithNoCallbacksAndTheRestOnTheNextTransfer() public {
+        RuleInput memory shortLived = _fixedRule(ONE_USDC);
+        shortLived.expiresAt = uint64(block.timestamp + 1 days);
+        for (uint256 i; i < 6; ++i) {
+            _createAndRegister(shortLived);
+        }
+        vm.warp(block.timestamp + 1 days);
+        assertEq(_reactCountingCallbacks(_transferLog(BASE_SEPOLIA, triggerTokenOnBase, owner, 5 * ONE_USDC, 1)).length, 0);
+        assertEq(engine.subscriptionSize(triggerSubscription), 2);
+        assertTrue(system.isSubscribed(transferSubscriptionId));
+        assertEq(_reactCountingCallbacks(_transferLog(BASE_SEPOLIA, triggerTokenOnBase, owner, 5 * ONE_USDC, 2)).length, 0);
+        assertEq(engine.subscriptionSize(triggerSubscription), 0);
+        assertFalse(system.isSubscribed(transferSubscriptionId));
+    }
+
+    function test_D12_dropsAtMostFourExpiredScheduleRefsPerTickWithNoCallbacksAndTheRestOnTheNextTick() public {
+        for (uint256 i; i < 6; ++i) {
+            _createAndRegisterAs(executor, _scheduleOwner(i / 2), _scheduleRule(EVERY, ONE_USDC));
+        }
+        vm.warp(block.timestamp + SEVEN_DAYS);
+        assertEq(_reactCountingCallbacks(_cronLog()).length, 0);
+        assertEq(engine.scheduleCount(), 2);
+        assertTrue(system.isSubscribed(cronSubscriptionId));
+        assertEq(_reactCountingCallbacks(_cronLog()).length, 0);
+        assertEq(engine.scheduleCount(), 0);
+        assertFalse(system.isSubscribed(cronSubscriptionId));
+    }
+
     function _key(uint256 txHash_) private pure returns (bytes32) {
         return keccak256(abi.encode(BASE_SEPOLIA, txHash_, uint256(1)));
     }

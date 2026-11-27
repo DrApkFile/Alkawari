@@ -48,6 +48,7 @@ library AlkawariLimits {
     uint256 internal constant MAINNET_MAX_SCHEDULE_EXPIRY_DAYS = 14;
 
     uint64 internal constant CALLBACK_GAS_LIMIT = 300_000;
+    uint256 internal constant MAX_EXPIRED_DROPS_PER_REACT = 4;
     uint256 internal constant BPS_DENOMINATOR = 10_000;
 
     function forEnvironment(Environment env_) internal pure returns (LimitValues memory) {

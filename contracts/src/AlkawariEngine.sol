@@ -58,9 +58,12 @@ contract AlkawariEngine is EngineRuleSet {
         if (observed == 0) return;
         bytes32 triggerKey = keccak256(abi.encode(log_.chainId, log_.txHash, log_.logIndex));
         SubscriptionChange memory closed;
+        uint256 drops;
         for (uint256 i = size; i > 0; --i) {
             RuleRef storage ref = refs[i - 1];
             if (block.timestamp >= ref.expiresAt) {
+                if (drops == AlkawariLimits.MAX_EXPIRED_DROPS_PER_REACT) continue;
+                ++drops;
                 SubscriptionChange memory dropped = _dropExpiredTriggerRef(key, i - 1);
                 if (dropped.changed) closed = dropped;
             } else if (observed >= ref.minAmount) {
@@ -73,9 +76,12 @@ contract AlkawariEngine is EngineRuleSet {
     function _onCron(LogRecord calldata log_) private {
         if (log_.chainId != block.chainid || log_.topic0 != cronTopic0) return;
         SubscriptionChange memory closed;
+        uint256 drops;
         for (uint256 i = _schedules.length; i > 0; --i) {
             ScheduleRef storage schedule = _schedules[i - 1];
             if (block.timestamp >= schedule.expiresAt) {
+                if (drops == AlkawariLimits.MAX_EXPIRED_DROPS_PER_REACT) continue;
+                ++drops;
                 SubscriptionChange memory dropped = _dropExpiredScheduleRef(i - 1);
                 if (dropped.changed) closed = dropped;
                 continue;
