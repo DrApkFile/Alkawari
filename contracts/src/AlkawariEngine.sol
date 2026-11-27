@@ -12,6 +12,10 @@ contract AlkawariEngine is EngineRuleSet {
     event TriggerForwarded(
         uint256 indexed chainId, address indexed executor, uint256 indexed ruleId, bytes32 triggerKey, uint256 observedAmount
     );
+    /// @notice The owner moved amount of this engine's reaction-fee balance to recipient.
+    event Withdrawn(address indexed recipient, uint256 amount);
+
+    error WithdrawToZeroAddress();
 
     uint256 internal constant TRANSFER_DATA_LENGTH = 32;
     uint256 internal constant TRANSFER_OP_CODE = 3;
@@ -23,6 +27,16 @@ contract AlkawariEngine is EngineRuleSet {
     /// @notice Pay outstanding Reactive debt from this contract's balance.
     function coverDebt() external {
         _coverDebt();
+    }
+
+    /// @notice Owner only: send amount_ of the engine's lREACT (reaction-fee balance) to to_. Holds no user funds.
+    function withdraw(address payable to_, uint256 amount_) external onlyOwner {
+        if (to_ == address(0)) revert WithdrawToZeroAddress();
+        uint256 available = address(this).balance;
+        if (amount_ > available) revert InsufficientFunds(amount_, available);
+        emit Withdrawn(to_, amount_);
+        (bool sent,) = to_.call{ value: amount_ }("");
+        if (!sent) revert TransferFailed();
     }
 
     /// @notice Entry point for subscribed logs; returns without reverting on anything it does not recognise.

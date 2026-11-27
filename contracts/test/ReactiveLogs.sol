@@ -75,4 +75,12 @@ abstract contract ReactiveLogs is Test {
             });
         }
     }
+
+    function _decodePayload(bytes memory payload_) internal pure returns (address, uint256, uint256, bytes32) {
+        bytes memory args = new bytes(payload_.length - 4);
+        for (uint256 i; i < args.length; ++i) {
+            args[i] = payload_[i + 4];
+        }
+        return abi.decode(args, (address, uint256, uint256, bytes32));
+    }
 }

@@ -10,6 +10,7 @@
 | A6 | Malicious RuleCreated from a non-Alkawari contract | Make the engine subscribe to junk | Engine accepts rule events only from its owner-set executor list | engine |
 | A7 | Our server compromised | Change plans shown to users | User still sees and signs the on-chain `createRule` params in the wallet; executor maxima cap damage; server is not on the execution path | app, executor |
 | A8 | Griefing the engine (many rules) | Exhaust gas / REACT | `MAX_RULES_PER_SUBSCRIPTION`, `MAX_SCHEDULE_RULES`, `CapacityReached` | both |
+| A9 | Engine owner (or whoever holds its key) | `withdraw` the engine's whole lREACT balance (D14), which pays reaction fees, so rules stop firing until it is refunded | Can't move user funds: those stay in the user's wallet on the executor's chain, under the user's own approval to the executor and the executor's per-rule caps; the engine holds none | engine |
 
 ## Not defended against
 - A user who deliberately creates a rule sending to an attacker's address they typed themselves.
