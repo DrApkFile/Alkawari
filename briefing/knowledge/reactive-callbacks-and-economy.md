@@ -64,7 +64,7 @@ contract Executor is AbstractCallback {
 - Callbacks: minimum 100,000 gas limit; lower requests are ignored. No documented max.
 - The proxy reserves `_extraGas + _maxChargeGas` before calling; too little left ⇒
   `InsufficientGas`.
-- **Observed (D13, Base Sepolia, tx `0x330d32be…dda4`):** the reserve comes out of the
+- **Observed (D13, Base Sepolia, tx `0x330d32beed736f7853d96a04a04118aaf413d78c528ea67685c9c32f022dbda4`):** the reserve comes out of the
   requested limit, it isn't added on top. With `gasLimit` 300,000 the callee got ~122k.
   Size the limit for callee work + reserve. Real USDC `onTrigger` to a fresh recipient
   used 149,004 gas on a fork.

@@ -14,6 +14,7 @@ interface IApprove {
 
 contract RealUsdcGasTest is Test {
     uint256 internal constant BASE_SEPOLIA = 84532;
+    uint256 internal constant PINNED_FORK_BLOCK = 64_130_906;
     address internal constant USDC = 0x036CbD53842c5426634e7929541eC2318f3dCF7e;
     address internal constant CALLBACK_PROXY = 0x476F44b11F5C942c58f4c8E3d0300E5710743585;
     uint8 internal constant USDC_DECIMALS = 6;
@@ -35,6 +36,7 @@ contract RealUsdcGasTest is Test {
             vm.skip(true);
             return;
         }
+        vm.rollFork(PINNED_FORK_BLOCK);
         address[] memory actionTokens = new address[](1);
         actionTokens[0] = USDC;
         TriggerTokenConfig[] memory triggerTokens = new TriggerTokenConfig[](1);
