@@ -78,7 +78,7 @@ block counts, for any timer, cooldown, daily cap window or deadline.
 | Chain | Token | Address | Decimals | Checked on chain |
 |---|---|---|---|---|
 | Base Sepolia 84532 | Circle USDC | `0x036CbD53842c5426634e7929541eC2318f3dCF7e` | 6 | yes: read by `deployExecutor` before the second deployment, and live transfers in leash run 1 |
-| Unichain Sepolia 1301 | Circle USDC | `0x31d0220469e10c4E71834a79b1f276d740d3768F` | 6 (given, not read yet) | **no**: read `decimals()` on Unichain Sepolia before marking it checked |
+| Unichain Sepolia 1301 | Circle USDC | `0x31d0220469e10c4E71834a79b1f276d740d3768F` | 6 | yes: 2026-11-27, `symbol()` = "USDC", `decimals()` = 6 |
 
 Do not let the model supply any address. Pin a per-chain token list
 (`app/src/tokens/<chainId>.ts`) with symbol, address, decimals, each verified by
