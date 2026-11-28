@@ -17,11 +17,16 @@
     "forge:build": "cd contracts && forge build",
     "forge:test": "cd contracts && forge test",
     "fixture:createrule": "tsx packages/core/scripts/write-createrule-fixture.ts",
-    "gate": "npm run typecheck && npm run lint && npm run test && npm run forge:build && npm run forge:test && npm run scan:secrets",
-    "scan:secrets": "tsx scripts/scan-secrets.ts"
+    "gate": "npm run typecheck && npm run lint && npm run test && npm run forge:build && npm run forge:test && npm run app:build && npm run test:bundle && npm run test:e2e && npm run scan:secrets",
+    "scan:secrets": "tsx scripts/scan-secrets.ts",
+    "app:build": "npm run build -w @alkawari/app",
+    "test:bundle": "vitest run --config app/vitest.bundle.config.ts --root .",
+    "test:e2e": "cd app && playwright test",
+    "proof:build": "tsx scripts/build-proof.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
     "@types/node": "26.6.11",
     "eslint": "10.16.0",
     "fast-check": "4.11.0",

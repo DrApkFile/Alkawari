@@ -1,8 +1,18 @@
+import { Composer } from "../components/Composer.tsx";
+import { MyRules } from "../components/MyRules.tsx";
+
 export default function HomePage() {
   return (
     <main>
-      <h1>Alkawari</h1>
-      <p>The app flow is not built yet. Nothing on this page reads or writes a chain.</p>
+      <header className="masthead">
+        <h1>Alkawari</h1>
+        <p className="lede">
+          <em>Alkawari</em> is Hausa for &ldquo;promise&rdquo;. Write a money rule in one sentence, read exactly what it will do, then sign it.
+          It runs on chain with its limits, and you can cancel it at any time.
+        </p>
+      </header>
+      <Composer />
+      <MyRules />
     </main>
   );
 }

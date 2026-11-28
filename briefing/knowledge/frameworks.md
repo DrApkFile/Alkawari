@@ -51,3 +51,11 @@ Recorded the first time each was hit. Installed versions are the source of truth
   with a drift test against `z.toJSONSchema(plannerOutputSchema)`.
 - Node 24 has `process.loadEnvFile(path)` (we use it in the eval scripts) and
   `AbortSignal.timeout(ms)`, which rejects `fetch` with a `TimeoutError`.
+
+## Next.js 16.4.6 (Turbopack), React 19.3.1, viem 2.58.8, Playwright 1.65.1
+- Checked: 2026-11-28. `next build` uses Turbopack by default. It found the workspace root from the root lockfile, so `@alkawari/core` (which imports `../../../contracts/addresses.json` with `with { type: "json" }`) built with only `transpilePackages`; no `turbopack.root` was needed.
+- `node_modules/next/AGENTS.md` says to read `node_modules/next/dist/docs/` first. Page `params` and `searchParams` are Promises (`await params`); bigint props pass from a server component to a client component.
+- `next build` rewrites `app/tsconfig.json` formatting (arrays one item per line) but kept our options.
+- viem `isAddress(x, { strict: true })` accepts an all-lowercase address; only mixed case is checksum-checked. `decodeErrorResult`'s return type names only the errors in the ABI you pass, so the app ABI lists `Error(string)` and `Panic(uint256)` explicitly.
+- TS 6 infers a type predicate from `array.find((e) => e.name === "X")`, so a later `e.name === "X"` check is flagged by `no-unnecessary-condition`.
+- Playwright 1.65.1 uses chromium build 1255; its TS loader imported `@alkawari/core` (JSON import attributes and `.ts` paths) in a spec without config.

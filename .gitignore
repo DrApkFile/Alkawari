@@ -10,3 +10,6 @@ app/next-env.d.ts
 *.tsbuildinfo
 .env.local
 *.env.local
+app/.planner-calls/
+app/test-results/
+app/playwright-report/

@@ -1,0 +1,71 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { preflightClient } from "../lib/clients.ts";
+import { chainInfo } from "../lib/chains.ts";
+import { formatChainTime } from "../lib/time.ts";
+import { preflightPasses, runPreflight, type PreflightReport, type StepResult } from "../lib/preflight.ts";
+import type { VerifiedResponse } from "../lib/planApi.ts";
+import { Dash } from "./TxLink.tsx";
+
+interface Props {
+  readonly plan: VerifiedResponse;
+  readonly onReport: (passes: boolean) => void;
+}
+
+function StepLine({ title, result }: { readonly title: string; readonly result: StepResult | null }) {
+  if (result === null) return <li><span className="label">{title}</span> not needed (this rule moves no funds)</li>;
+  if (result.kind === "passes") return <li><span className="label">{title}</span> <span className="ok">would succeed</span></li>;
+  if (result.kind === "unchecked") return <li><span className="label">{title}</span> <span className="stale">not checked</span> {result.message}</li>;
+  return (
+    <li>
+      <span className="label">{title}</span> <span className="bad">would revert: <code>{result.name}</code></span> {result.message}
+    </li>
+  );
+}
+
+export function Preflight({ plan, onReport }: Props) {
+  const [report, setReport] = useState<PreflightReport | null>(null);
+  const [running, setRunning] = useState(false);
+  const chainName = chainInfo(plan.actionChainId)?.name ?? `chain ${plan.actionChainId}`;
+
+  const run = useCallback(async () => {
+    setRunning(true);
+    onReport(false);
+    const result = await runPreflight(preflightClient(plan.actionChainId), plan.owner, plan.approve, plan.createRule);
+    setReport(result);
+    setRunning(false);
+    onReport(preflightPasses(result));
+  }, [plan, onReport]);
+
+  useEffect(() => {
+    void run();
+  }, [run]);
+
+  return (
+    <section className="panel" aria-labelledby="preflight-title">
+      <h2 id="preflight-title">Pre-flight on {chainName}</h2>
+      <p className="muted">
+        Before any signature, Alkawari simulates both transactions from your wallet against the latest block. The plan was checked with the
+        chain&rsquo;s own time, {formatChainTime(BigInt(plan.now))}.
+      </p>
+      {report === null ? (
+        <p>{running ? "Simulating…" : <Dash />}</p>
+      ) : (
+        <>
+          <p className="muted small">
+            Block {report.blockNumber === null ? <Dash /> : report.blockNumber.toString()}, time{" "}
+            {report.blockTimestamp === null ? <Dash /> : formatChainTime(report.blockTimestamp)}
+          </p>
+          <ul className="ledger">
+            <StepLine title="1. Approve" result={report.approve} />
+            <StepLine title="2. Create rule" result={report.createRule} />
+          </ul>
+        </>
+      )}
+      <button type="button" className="secondary" disabled={running} onClick={() => { void run(); }}>
+        Check again
+      </button>
+    </section>
+  );
+}
