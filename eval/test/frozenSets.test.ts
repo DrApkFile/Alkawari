@@ -101,4 +101,9 @@ describe("the committed benchmark freeze", () => {
     const root = fileURLToPath(new URL("../../", import.meta.url));
     for (const name of SETS) expect(loadFrozenSet(root, name).name).toBe(name);
   });
+
+  it("F11 the committed v2a sets B5 and B2-sample and their labels match the manifest's v2 section", () => {
+    const root = fileURLToPath(new URL("../../", import.meta.url));
+    expect(["b5", "b2-sample"].map((name) => loadFrozenSet(root, name).freezeId)).toEqual(["v2a", "v2a"]);
+  });
 });
