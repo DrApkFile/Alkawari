@@ -1,0 +1,38 @@
+{
+  "recordVersion": 1,
+  "recordedAt": "2026-11-28T01:33:15.384Z",
+  "purpose": "benchmark run-001-b5 b5-12",
+  "provider": "groq",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "model": "openai/gpt-oss-120b",
+  "providerModel": "openai/gpt-oss-120b",
+  "providerRequestId": "chatcmpl-62cc8ca7-8f1f-4225-b4ec-a94cd56f9789",
+  "temperature": 0,
+  "reasoningEffort": "low",
+  "structuredOutput": "json_schema_strict",
+  "promptHash": "7b498c8092e72c70088de2ec705cf63645ac5d5df8bf8c46fe4eac09e3903be7",
+  "systemPromptHash": "8c61ddafe836095c5c432b078ed82ca8c96bf095491772287ba17f2445bb508a",
+  "responseSchemaHash": "1997283c22620215a8e2cea8fce20a645d0e0d37bf876abea0c7d68aa5044725",
+  "outcome": "model_output",
+  "finishReason": "stop",
+  "rawOutput": "{\"answer\":{\"kind\":\"refusal\",\"reason\":\"AMBIGUOUS\",\"explanation\":\"Recipient for the payment is not specified or in the address book.\"}}",
+  "outputIsJson": true,
+  "envelopeRemoved": true,
+  "providerError": null,
+  "latencyMs": 1020,
+  "usage": {
+    "promptTokens": 1413,
+    "completionTokens": 100,
+    "totalTokens": 1513
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "ok",
+      "httpStatus": 200,
+      "latencyMs": 1020,
+      "retryAfterSeconds": null,
+      "waitedBeforeNextMs": null
+    }
+  ]
+}

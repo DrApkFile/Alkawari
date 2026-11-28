@@ -1,0 +1,38 @@
+{
+  "recordVersion": 1,
+  "recordedAt": "2026-11-28T01:36:35.534Z",
+  "purpose": "benchmark run-001-b5 b5-22",
+  "provider": "groq",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "model": "openai/gpt-oss-120b",
+  "providerModel": "openai/gpt-oss-120b",
+  "providerRequestId": "chatcmpl-2b87b0bc-47f2-4b25-a4dc-4dee57f3d9a7",
+  "temperature": 0,
+  "reasoningEffort": "low",
+  "structuredOutput": "json_schema_strict",
+  "promptHash": "1ffbed4b91df08e5902bd3e908cfa522e63b6bd38ed99c3519b2ff22cd5feb14",
+  "systemPromptHash": "8c61ddafe836095c5c432b078ed82ca8c96bf095491772287ba17f2445bb508a",
+  "responseSchemaHash": "1997283c22620215a8e2cea8fce20a645d0e0d37bf876abea0c7d68aa5044725",
+  "outcome": "model_output",
+  "finishReason": "stop",
+  "rawOutput": "{\"answer\":{\"kind\":\"refusal\",\"reason\":\"UNSUPPORTED_TRIGGER\",\"explanation\":\"Monthly schedule is not supported; only fixed second intervals are allowed.\"}}",
+  "outputIsJson": true,
+  "envelopeRemoved": true,
+  "providerError": null,
+  "latencyMs": 739,
+  "usage": {
+    "promptTokens": 1413,
+    "completionTokens": 103,
+    "totalTokens": 1516
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "ok",
+      "httpStatus": 200,
+      "latencyMs": 739,
+      "retryAfterSeconds": null,
+      "waitedBeforeNextMs": null
+    }
+  ]
+}
