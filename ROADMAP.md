@@ -13,3 +13,7 @@
 - Human labels for B1/B2 from `eval/labels/blind-sheet.csv` (the `labels.human` field is null; filling it is a new labels version and a new manifest).
 - Address book for relationships: 21 of 30 B5 requests name a payee by relationship ("my landlord", "my friend Sam") that the benchmark address book (savings, mum) can't resolve, so they are refusals (D34). A larger benchmark address book would be a new, separately frozen context, not an edit to B5.
 - Challenger through the identical planner pipeline: `packages/planner` calls Groq only; an OpenRouter planner transport for the challenger runs in EVAL_DESIGN is not built.
+- App: pause and resume buttons on the status page (it shows the state from `RulePaused`/`RuleResumed`, but has no button).
+- App: DEMO wallet mode on testnet (PRD §11 P0), labelled DEMO everywhere.
+- App: edit fields on the review screen (PRD §11 "compose → review/edit fields"); today the user rephrases the sentence.
+- App: a wallet's rules read from `RuleCreated` logs by owner; today the home page lists only rules made in this browser.

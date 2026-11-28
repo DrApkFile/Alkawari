@@ -1,0 +1,74 @@
+import { defineChain, type Address, type Chain } from "viem";
+import { baseSepolia, unichainSepolia } from "viem/chains";
+import { TESTNET_REGISTRY } from "@alkawari/core";
+import addresses from "../../../contracts/addresses.json" with { type: "json" };
+
+export const LASNA_CHAIN_ID = 5318007;
+export const BASE_SEPOLIA_LOG_RANGE = 200n;
+export const UNICHAIN_SEPOLIA_LOG_RANGE = 1_000n;
+export const LASNA_LOG_RANGE = 10_000n;
+
+export const lasna = defineChain({
+  id: LASNA_CHAIN_ID,
+  name: "Reactive Lasna",
+  nativeCurrency: { name: "lREACT", symbol: "lREACT", decimals: 18 },
+  rpcUrls: { default: { http: ["https://lasna-rpc.rnk.dev/"] } },
+  blockExplorers: { default: { name: "Reactscan", url: "https://lasna.reactscan.net" } },
+  testnet: true,
+});
+
+export interface ChainInfo {
+  readonly chain: Chain;
+  readonly name: string;
+  readonly rpcUrl: string;
+  readonly explorer: string;
+  readonly logRange: bigint;
+}
+
+function info(chain: Chain, logRange: bigint): ChainInfo {
+  const rpcUrl = chain.rpcUrls.default.http[0];
+  const explorer = chain.blockExplorers?.default.url;
+  if (rpcUrl === undefined || explorer === undefined) throw new Error(`chain ${chain.id} has no RPC or explorer`);
+  return { chain, name: chain.name, rpcUrl, explorer, logRange };
+}
+
+export const CHAINS: Readonly<Record<number, ChainInfo>> = {
+  [baseSepolia.id]: info(baseSepolia, BASE_SEPOLIA_LOG_RANGE),
+  [unichainSepolia.id]: info(unichainSepolia, UNICHAIN_SEPOLIA_LOG_RANGE),
+  [LASNA_CHAIN_ID]: info(lasna, LASNA_LOG_RANGE),
+};
+
+export const ACTION_CHAIN_IDS: readonly number[] = TESTNET_REGISTRY.chains.map((chain) => chain.chainId);
+
+export function chainInfo(chainId: number): ChainInfo | null {
+  return CHAINS[chainId] ?? null;
+}
+
+export function txUrl(chainId: number, hash: string): string | null {
+  const found = chainInfo(chainId);
+  return found === null ? null : `${found.explorer}/tx/${hash}`;
+}
+
+export interface Deployment {
+  readonly chainId: number;
+  readonly executor: Address;
+  readonly callbackProxy: Address;
+  readonly engine: Address;
+  readonly deployBlock: bigint;
+}
+
+const DEPLOY_BLOCKS: Readonly<Record<number, number>> = {
+  [baseSepolia.id]: addresses["84532"].deployBlock,
+  [unichainSepolia.id]: addresses["1301"].deployBlock,
+};
+
+export function deploymentFor(chainId: number): Deployment | null {
+  const entry = TESTNET_REGISTRY.chains.find((chain) => chain.chainId === chainId);
+  const deployBlock = DEPLOY_BLOCKS[chainId];
+  if (entry === undefined || deployBlock === undefined) return null;
+  return { chainId, executor: entry.executor, callbackProxy: entry.callbackProxy, engine: entry.engine, deployBlock: BigInt(deployBlock) };
+}
+
+export function lasnaDeployBlock(): bigint {
+  return BigInt(addresses["5318007"].deployBlock);
+}

@@ -1,14 +1,24 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
+import "./globals.css";
 
 export const metadata = {
   title: "Alkawari",
   description: "Describe an automation in a sentence; review the capped rule before you sign it.",
 };
 
+export const viewport = { width: "device-width", initialScale: 1 };
+
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <nav className="topnav" aria-label="Main">
+          <Link href="/">Write a rule</Link>
+          <Link href="/proof">For judges: proof</Link>
+        </nav>
+        {children}
+      </body>
     </html>
   );
 }
