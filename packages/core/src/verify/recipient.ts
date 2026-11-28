@@ -34,17 +34,24 @@ function fromBook(label: string, book: readonly AddressBookEntry[]): Checked<Res
   return pass({ address: getAddress(only.address), source: { kind: "address_book", label: only.label } });
 }
 
-function fromText(text: string, userText: string): Checked<ResolvedRecipient> {
+function knownSource(address: Address, inputs: RecipientInputs): RecipientSource {
+  if (address === inputs.owner) return { kind: "self" };
+  const entry = inputs.addressBook.find((candidate) => candidate.address.toLowerCase() === address.toLowerCase());
+  return entry === undefined ? { kind: "user_text" } : { kind: "address_book", label: entry.label };
+}
+
+function fromText(text: string, inputs: RecipientInputs): Checked<ResolvedRecipient> {
   if (!/^0x[0-9a-fA-F]{40}$/.test(text)) return refuse("RECIPIENT_INVALID", FIELD);
-  if (!addressesInText(userText).has(text.toLowerCase())) return refuse("RECIPIENT_NOT_FROM_USER", FIELD);
+  if (!addressesInText(inputs.userText).has(text.toLowerCase())) return refuse("RECIPIENT_NOT_FROM_USER", FIELD);
   if (!isAddress(text, { strict: true })) return refuse("RECIPIENT_INVALID", FIELD);
-  return pass({ address: getAddress(text), source: { kind: "user_text" } });
+  const address = getAddress(text);
+  return pass({ address, source: knownSource(address, inputs) });
 }
 
 function choose(text: string, inputs: RecipientInputs): Checked<ResolvedRecipient> {
   if (text === "self") return pass({ address: inputs.owner, source: { kind: "self" } });
   if (text.startsWith(BOOK_PREFIX)) return fromBook(text.slice(BOOK_PREFIX.length), inputs.addressBook);
-  return fromText(text, inputs.userText);
+  return fromText(text, inputs);
 }
 
 export function resolveRecipient(action: PlanAction, inputs: RecipientInputs): Checked<ResolvedRecipient> {

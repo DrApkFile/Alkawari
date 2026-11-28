@@ -30,7 +30,7 @@ allowance. Whoever calls `createRule` directly signs it from their own wallet, s
 these refusals protect the user from the model, not from themselves.
 
 ## Not defended against
-- A user who deliberately creates a rule sending to an attacker's address they typed themselves.
+- A user who creates a rule sending to an attacker's address they typed or pasted themselves. A typed address is the user's responsibility: the verifier only checks that it appears verbatim in their text. The code-rendered summary makes that visible: every recipient not in the address book (and not the user's own wallet) is shown in full with a `NEW ADDRESS` warning to check every character before approving (D33). This is a warning, not a block.
 - Cross-rule ping-pong between two users' rules (only per-rule caps bound it).
 - Origin-chain re-orgs after Reactive observed the log (Reactive treats observed events as canonical).
 - Reactive Network validator or callback-proxy compromise.
