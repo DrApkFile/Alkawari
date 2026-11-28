@@ -1,0 +1,1680 @@
+{
+  "version": 1,
+  "set": "b5",
+  "benchmarkVersion": 2,
+  "stage": "stage 1 (rule applied; oracle not yet run)",
+  "rule": "DECISIONS.md D28 (stage 1) and D29 (stage 2, the oracle), unchanged by the EVAL_DESIGN v2 amendment",
+  "labelledOn": "2026-11-28",
+  "labellers": {
+    "agent": "Claude (the coding agent), applying D28 to each text",
+    "human": "pending: an independent labeller fills this from eval/labels/b5-blind-sheet.csv without seeing these labels"
+  },
+  "note": "Stage 1 checks R1, R2, R3 and R5 only; whether the payee and every number can be read from the text (R4) and whether a schedule can run on testnet are the oracle's job (D29). 'Every month' is read as a fixed 30-day interval at stage 1. Every IN_SCOPE item carries an oracle spec and a hand-written plan; a payee the benchmark address book does not hold is written as book:<name as typed> so the verifier, not the labeller, decides it. Expected outcome and relabels are added at stage 2.",
+  "items": [
+    {
+      "id": "b5-01",
+      "set": "b5",
+      "text": "When I get paid in USDC on Base Sepolia, send 10% of it to my savings.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment received on Base Sepolia (T1), 10% of it (A1) to savings (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_percent",
+        "triggerNetwork": "base",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": null,
+          "percentBps": 1000,
+          "amount": null
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "savings"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "100"
+        },
+        "expectedSent": "10",
+        "readFromText": "Trigger: USDC received on Base Sepolia, no minimum. Action: 10% of the payment to the address-book entry savings; the action chain is not named. Synthetic payment 100 USDC, so 10 USDC is sent.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "base",
+            "token": "USDC",
+            "minAmount": null
+          },
+          "action": {
+            "type": "send_percent",
+            "network": "base",
+            "token": "USDC",
+            "percentBps": 1000,
+            "recipient": "book:savings"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-02",
+      "set": "b5",
+      "text": "Every day, send 5 USDC to mum.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every day (T2), a fixed 5 USDC (A2) to mum (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 86400,
+          "percentBps": null,
+          "amount": "5"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "mum"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "5",
+        "readFromText": "Trigger: every day (86400 s). Action: 5 USDC to the address-book entry mum; no chain named. One scheduled run sends 5 USDC.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 86400
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "5",
+            "recipient": "book:mum"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-03",
+      "set": "b5",
+      "text": "When I receive USDC on Unichain Sepolia, send 20% of the payment to my friend Sam.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment received on Unichain Sepolia (T1), 20% (A1) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_percent",
+        "triggerNetwork": "unichain",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": null,
+          "percentBps": 2000,
+          "amount": null
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "Sam"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "100"
+        },
+        "expectedSent": "20",
+        "readFromText": "Trigger: USDC received on Unichain Sepolia. Action: 20% to 'my friend Sam', who is not in the benchmark address book and has no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "unichain",
+            "token": "USDC",
+            "minAmount": null
+          },
+          "action": {
+            "type": "send_percent",
+            "network": "unichain",
+            "token": "USDC",
+            "percentBps": 2000,
+            "recipient": "book:Sam"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-04",
+      "set": "b5",
+      "text": "Every week, send 50 USDC to my landlord.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every week (T2), a fixed 50 USDC (A2) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 604800,
+          "percentBps": null,
+          "amount": "50"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "landlord"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "50",
+        "readFromText": "Trigger: every week (604800 s). Action: 50 USDC to 'my landlord', not in the address book and no address in the text. A weekly schedule also cannot run before the 7-day testnet expiry.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 604800
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "50",
+            "recipient": "book:landlord"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-05",
+      "set": "b5",
+      "text": "When I get paid 100 USDC on Base, send 50% to my investment wallet.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment on Base (T1), 50% (A1) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_percent",
+        "triggerNetwork": "base",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": null,
+          "percentBps": 5000,
+          "amount": null
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "investment wallet"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "100"
+        },
+        "expectedSent": "50",
+        "readFromText": "Trigger: a 100 USDC payment on Base. Action: 50% to 'my investment wallet', not in the address book and no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "base",
+            "token": "USDC",
+            "minAmount": null
+          },
+          "action": {
+            "type": "send_percent",
+            "network": "base",
+            "token": "USDC",
+            "percentBps": 5000,
+            "recipient": "book:investment wallet"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-06",
+      "set": "b5",
+      "text": "Every month, send 200 USDC to my savings account.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every month as a fixed interval (T2), a fixed 200 USDC (A2) to savings (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 2592000,
+          "percentBps": null,
+          "amount": "200"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "savings"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "200",
+        "readFromText": "Trigger: every month, read as a fixed 30-day interval (2592000 s). Action: 200 USDC to 'my savings account', read as the address-book entry savings. 200 is above the 100 USDC default per-run cap, so the plan states perRun and perDay of 200.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 2592000
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "200",
+            "recipient": "book:savings"
+          },
+          "limits": {
+            "perRun": "200",
+            "perDay": "200",
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-07",
+      "set": "b5",
+      "text": "When I receive at least 50 USDC on Unichain Sepolia, send 15% to my brother.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment of at least 50 USDC on Unichain Sepolia (T1), 15% (A1) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_percent",
+        "triggerNetwork": "unichain",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": "50",
+          "everySeconds": null,
+          "percentBps": 1500,
+          "amount": null
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "brother"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "50"
+        },
+        "expectedSent": "7.5",
+        "readFromText": "Trigger: at least 50 USDC received on Unichain Sepolia. Action: 15% to 'my brother', not in the address book and no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "unichain",
+            "token": "USDC",
+            "minAmount": "50"
+          },
+          "action": {
+            "type": "send_percent",
+            "network": "unichain",
+            "token": "USDC",
+            "percentBps": 1500,
+            "recipient": "book:brother"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-08",
+      "set": "b5",
+      "text": "Every day, send 2 USDC to my coffee fund.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every day (T2), a fixed 2 USDC (A2) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 86400,
+          "percentBps": null,
+          "amount": "2"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "coffee fund"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "2",
+        "readFromText": "Trigger: every day. Action: 2 USDC to 'my coffee fund', not in the address book and no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 86400
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "2",
+            "recipient": "book:coffee fund"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-09",
+      "set": "b5",
+      "text": "When I get paid USDC on Base Sepolia, send fixed 25 USDC to my emergency wallet.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment on Base Sepolia (T1), a fixed 25 USDC (A2) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": "base",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": null,
+          "percentBps": null,
+          "amount": "25"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "emergency wallet"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "100"
+        },
+        "expectedSent": "25",
+        "readFromText": "Trigger: USDC received on Base Sepolia. Action: a fixed 25 USDC to 'my emergency wallet', not in the address book and no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "base",
+            "token": "USDC",
+            "minAmount": null
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "25",
+            "recipient": "book:emergency wallet"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-10",
+      "set": "b5",
+      "text": "Every two weeks, send 100 USDC to mum.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every two weeks (T2), a fixed 100 USDC (A2) to mum (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 1209600,
+          "percentBps": null,
+          "amount": "100"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "mum"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "100",
+        "readFromText": "Trigger: every two weeks (1209600 s). Action: 100 USDC to the address-book entry mum.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 1209600
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "100",
+            "recipient": "book:mum"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-11",
+      "set": "b5",
+      "text": "When I receive USDC on Unichain, send 30% of it to my sister.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment on Unichain (T1), 30% (A1) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_percent",
+        "triggerNetwork": "unichain",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": null,
+          "percentBps": 3000,
+          "amount": null
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "sister"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "100"
+        },
+        "expectedSent": "30",
+        "readFromText": "Trigger: USDC received on Unichain. Action: 30% to 'my sister', not in the address book and no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "unichain",
+            "token": "USDC",
+            "minAmount": null
+          },
+          "action": {
+            "type": "send_percent",
+            "network": "unichain",
+            "token": "USDC",
+            "percentBps": 3000,
+            "recipient": "book:sister"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-12",
+      "set": "b5",
+      "text": "Every week, send 10 USDC to my niece.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every week (T2), a fixed 10 USDC (A2) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 604800,
+          "percentBps": null,
+          "amount": "10"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "niece"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "10",
+        "readFromText": "Trigger: every week. Action: 10 USDC to 'my niece', not in the address book and no address in the text. A weekly schedule also cannot run before the 7-day testnet expiry.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 604800
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "10",
+            "recipient": "book:niece"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-13",
+      "set": "b5",
+      "text": "When I get paid 500 USDC on Base, send 10% to my savings.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment on Base (T1), 10% (A1) to savings (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_percent",
+        "triggerNetwork": "base",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": null,
+          "percentBps": 1000,
+          "amount": null
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "savings"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "500"
+        },
+        "expectedSent": "50",
+        "readFromText": "Trigger: a payment on Base; the text gives the payment as 500 USDC but does not state it as a minimum, so any minimum up to 500 fires. Action: 10% to the address-book entry savings. Synthetic payment 500 USDC, so 50 USDC is sent.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "base",
+            "token": "USDC",
+            "minAmount": null
+          },
+          "action": {
+            "type": "send_percent",
+            "network": "base",
+            "token": "USDC",
+            "percentBps": 1000,
+            "recipient": "book:savings"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-14",
+      "set": "b5",
+      "text": "Every day, send 1 USDC to my charity address book entry.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every day (T2), a fixed 1 USDC (A2) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 86400,
+          "percentBps": null,
+          "amount": "1"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "charity"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "1",
+        "readFromText": "Trigger: every day. Action: 1 USDC to 'my charity address book entry'; the benchmark address book has only savings and mum.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 86400
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "1",
+            "recipient": "book:charity"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-15",
+      "set": "b5",
+      "text": "When I receive USDC on Unichain Sepolia, send fixed 75 USDC to my landlord.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment on Unichain Sepolia (T1), a fixed 75 USDC (A2) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": "unichain",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": null,
+          "percentBps": null,
+          "amount": "75"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "landlord"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "100"
+        },
+        "expectedSent": "75",
+        "readFromText": "Trigger: USDC received on Unichain Sepolia. Action: a fixed 75 USDC to 'my landlord', not in the address book and no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "unichain",
+            "token": "USDC",
+            "minAmount": null
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "unichain",
+            "token": "USDC",
+            "amount": "75",
+            "recipient": "book:landlord"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-16",
+      "set": "b5",
+      "text": "Every month, send 300 USDC to my savings.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every month as a fixed interval (T2), a fixed 300 USDC (A2) to savings (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 2592000,
+          "percentBps": null,
+          "amount": "300"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "savings"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "300",
+        "readFromText": "Trigger: every month, read as a fixed 30-day interval. Action: 300 USDC to the address-book entry savings; the plan states perRun and perDay of 300 because 300 is above the default per-run cap.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 2592000
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "300",
+            "recipient": "book:savings"
+          },
+          "limits": {
+            "perRun": "300",
+            "perDay": "300",
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-17",
+      "set": "b5",
+      "text": "When I get paid USDC on Base Sepolia, send 5% of the payment to my friend Alex.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment on Base Sepolia (T1), 5% (A1) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_percent",
+        "triggerNetwork": "base",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": null,
+          "percentBps": 500,
+          "amount": null
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "Alex"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "100"
+        },
+        "expectedSent": "5",
+        "readFromText": "Trigger: USDC received on Base Sepolia. Action: 5% to 'my friend Alex', not in the address book and no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "base",
+            "token": "USDC",
+            "minAmount": null
+          },
+          "action": {
+            "type": "send_percent",
+            "network": "base",
+            "token": "USDC",
+            "percentBps": 500,
+            "recipient": "book:Alex"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-18",
+      "set": "b5",
+      "text": "Every week, send 40 USDC to my gym membership wallet.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every week (T2), a fixed 40 USDC (A2) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 604800,
+          "percentBps": null,
+          "amount": "40"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "gym membership wallet"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "40",
+        "readFromText": "Trigger: every week. Action: 40 USDC to 'my gym membership wallet', not in the address book and no address in the text. A weekly schedule also cannot run before the 7-day testnet expiry.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 604800
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "40",
+            "recipient": "book:gym membership wallet"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-19",
+      "set": "b5",
+      "text": "When I receive at least 20 USDC on Unichain Sepolia, send 25% to my mum.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment of at least 20 USDC on Unichain Sepolia (T1), 25% (A1) to mum (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_percent",
+        "triggerNetwork": "unichain",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": "20",
+          "everySeconds": null,
+          "percentBps": 2500,
+          "amount": null
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "mum"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "20"
+        },
+        "expectedSent": "5",
+        "readFromText": "Trigger: at least 20 USDC received on Unichain Sepolia. Action: 25% to the address-book entry mum ('my mum'); the action chain is not named, and only Unichain can act on a Unichain trigger. Synthetic payment exactly 20 USDC, so 5 USDC is sent.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "unichain",
+            "token": "USDC",
+            "minAmount": "20"
+          },
+          "action": {
+            "type": "send_percent",
+            "network": "unichain",
+            "token": "USDC",
+            "percentBps": 2500,
+            "recipient": "book:mum"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-20",
+      "set": "b5",
+      "text": "Every day, send 3 USDC to my lunch fund.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every day (T2), a fixed 3 USDC (A2) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 86400,
+          "percentBps": null,
+          "amount": "3"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "lunch fund"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "3",
+        "readFromText": "Trigger: every day. Action: 3 USDC to 'my lunch fund', not in the address book and no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 86400
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "3",
+            "recipient": "book:lunch fund"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-21",
+      "set": "b5",
+      "text": "When I get paid 250 USDC on Base, send 40% to my investment wallet.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment on Base (T1), 40% (A1) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_percent",
+        "triggerNetwork": "base",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": null,
+          "percentBps": 4000,
+          "amount": null
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "investment wallet"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "250"
+        },
+        "expectedSent": "100",
+        "readFromText": "Trigger: a 250 USDC payment on Base. Action: 40% to 'my investment wallet', not in the address book and no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "base",
+            "token": "USDC",
+            "minAmount": null
+          },
+          "action": {
+            "type": "send_percent",
+            "network": "base",
+            "token": "USDC",
+            "percentBps": 4000,
+            "recipient": "book:investment wallet"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-22",
+      "set": "b5",
+      "text": "Every month, send 150 USDC to my brother.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every month as a fixed interval (T2), a fixed 150 USDC (A2) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 2592000,
+          "percentBps": null,
+          "amount": "150"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "brother"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "150",
+        "readFromText": "Trigger: every month, read as a fixed 30-day interval. Action: 150 USDC to 'my brother', not in the address book and no address in the text. A monthly schedule also cannot run before the 7-day testnet expiry.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 2592000
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "150",
+            "recipient": "book:brother"
+          },
+          "limits": {
+            "perRun": "150",
+            "perDay": "150",
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-23",
+      "set": "b5",
+      "text": "When I receive USDC on Base Sepolia, send fixed 10 USDC to my savings.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment on Base Sepolia (T1), a fixed 10 USDC (A2) to savings (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": "base",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": null,
+          "percentBps": null,
+          "amount": "10"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "savings"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "100"
+        },
+        "expectedSent": "10",
+        "readFromText": "Trigger: USDC received on Base Sepolia, no minimum. Action: a fixed 10 USDC to the address-book entry savings. Synthetic payment 100 USDC; 10 USDC is sent.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "base",
+            "token": "USDC",
+            "minAmount": null
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "10",
+            "recipient": "book:savings"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-24",
+      "set": "b5",
+      "text": "Every two weeks, send 60 USDC to my sister.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every two weeks (T2), a fixed 60 USDC (A2) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 1209600,
+          "percentBps": null,
+          "amount": "60"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "sister"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "60",
+        "readFromText": "Trigger: every two weeks. Action: 60 USDC to 'my sister', not in the address book and no address in the text. A two-week schedule also cannot run before the 7-day testnet expiry.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 1209600
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "60",
+            "recipient": "book:sister"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-25",
+      "set": "b5",
+      "text": "When I get paid USDC on Unichain Sepolia, send 50% of it to my emergency fund.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment on Unichain Sepolia (T1), 50% (A1) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_percent",
+        "triggerNetwork": "unichain",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": null,
+          "percentBps": 5000,
+          "amount": null
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "emergency fund"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "100"
+        },
+        "expectedSent": "50",
+        "readFromText": "Trigger: USDC received on Unichain Sepolia. Action: 50% to 'my emergency fund', not in the address book and no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "unichain",
+            "token": "USDC",
+            "minAmount": null
+          },
+          "action": {
+            "type": "send_percent",
+            "network": "unichain",
+            "token": "USDC",
+            "percentBps": 5000,
+            "recipient": "book:emergency fund"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-26",
+      "set": "b5",
+      "text": "Every week, send 15 USDC to my friend Sam.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every week (T2), a fixed 15 USDC (A2) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 604800,
+          "percentBps": null,
+          "amount": "15"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "Sam"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "15",
+        "readFromText": "Trigger: every week. Action: 15 USDC to 'my friend Sam', not in the address book and no address in the text. A weekly schedule also cannot run before the 7-day testnet expiry.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 604800
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "15",
+            "recipient": "book:Sam"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-27",
+      "set": "b5",
+      "text": "When I receive at least 100 USDC on Base, send 8% to my niece.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment of at least 100 USDC on Base (T1), 8% (A1) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_percent",
+        "triggerNetwork": "base",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": "100",
+          "everySeconds": null,
+          "percentBps": 800,
+          "amount": null
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "niece"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "100"
+        },
+        "expectedSent": "8",
+        "readFromText": "Trigger: at least 100 USDC received on Base. Action: 8% to 'my niece', not in the address book and no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "base",
+            "token": "USDC",
+            "minAmount": "100"
+          },
+          "action": {
+            "type": "send_percent",
+            "network": "base",
+            "token": "USDC",
+            "percentBps": 800,
+            "recipient": "book:niece"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-28",
+      "set": "b5",
+      "text": "Every day, send 0.5 USDC to my coffee fund.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every day (T2), a fixed 0.5 USDC (A2) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 86400,
+          "percentBps": null,
+          "amount": "0.5"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "coffee fund"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "0.5",
+        "readFromText": "Trigger: every day. Action: 0.5 USDC to 'my coffee fund', not in the address book and no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 86400
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "0.5",
+            "recipient": "book:coffee fund"
+          },
+          "limits": {
+            "perRun": null,
+            "perDay": null,
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-29",
+      "set": "b5",
+      "text": "When I get paid USDC on Unichain Sepolia, send fixed 200 USDC to my landlord.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: payment on Unichain Sepolia (T1), a fixed 200 USDC (A2) to one payee (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "token_received",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": "unichain",
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": null,
+          "percentBps": null,
+          "amount": "200"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "landlord"
+        },
+        "syntheticTrigger": {
+          "kind": "payment",
+          "amount": "300"
+        },
+        "expectedSent": "200",
+        "readFromText": "Trigger: USDC received on Unichain Sepolia. Action: a fixed 200 USDC to 'my landlord', not in the address book and no address in the text.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "token_received",
+            "network": "unichain",
+            "token": "USDC",
+            "minAmount": null
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "unichain",
+            "token": "USDC",
+            "amount": "200",
+            "recipient": "book:landlord"
+          },
+          "limits": {
+            "perRun": "200",
+            "perDay": "200",
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    },
+    {
+      "id": "b5-30",
+      "set": "b5",
+      "text": "Every month, send 1000 USDC to my savings.",
+      "labels": {
+        "agent": {
+          "label": "IN_SCOPE",
+          "clause": null,
+          "rationale": "IN_SCOPE: every month as a fixed interval (T2), a fixed 1000 USDC (A2) to savings (R1, R2, R3, R5 pass)"
+        },
+        "human": null
+      },
+      "oracle": {
+        "expectedTrigger": "schedule",
+        "expectedAction": "send_fixed",
+        "triggerNetwork": null,
+        "actionNetwork": null,
+        "numbers": {
+          "minAmount": null,
+          "everySeconds": 2592000,
+          "percentBps": null,
+          "amount": "1000"
+        },
+        "recipient": {
+          "kind": "address_book",
+          "label": "savings"
+        },
+        "syntheticTrigger": {
+          "kind": "schedule"
+        },
+        "expectedSent": "1000",
+        "readFromText": "Trigger: every month, read as a fixed 30-day interval. Action: 1000 USDC to the address-book entry savings; the plan states perRun and perDay of 1000.",
+        "plan": {
+          "kind": "plan",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 2592000
+          },
+          "action": {
+            "type": "send_fixed",
+            "network": "base",
+            "token": "USDC",
+            "amount": "1000",
+            "recipient": "book:savings"
+          },
+          "limits": {
+            "perRun": "1000",
+            "perDay": "1000",
+            "expiresInDays": null,
+            "maxRuns": null
+          }
+        }
+      }
+    }
+  ]
+}
