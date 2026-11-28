@@ -1,7 +1,8 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`renderSummary turns a verified plan into the text the user signs > renders cross-chain 10% to a typed address with default limits 1`] = `
-"When you (0x00000000000000000000000000000000000A11cE) receive any amount of USDC on Base Sepolia, send 10% of that payment, rounded down, in USDC on Unichain Sepolia to 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed (the address you typed).
+"When you (0x00000000000000000000000000000000000A11cE) receive any amount of USDC on Base Sepolia, send 10% of that payment, rounded down, in USDC on Unichain Sepolia to 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed (a new address you typed).
+NEW ADDRESS: 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed is not in your address book. Alkawari only checked that you typed it; check every character before you approve, because funds sent to it can't be recovered.
 At most 100 USDC per run (default limit) and 200 USDC per UTC day (default limit).
 Stops on 18 Dec 2026, 11:06 UTC (default). No limit on the number of runs before then.
 Before creating it, you approve the Alkawari executor on Unichain Sepolia to take up to 6,000 USDC from your wallet (200 USDC per day × 30 days). The caps above still apply to every run.
@@ -9,7 +10,8 @@ Network: testnet. You can pause or delete the rule at any time."
 `;
 
 exports[`renderSummary turns a verified plan into the text the user signs > renders daily schedule with a default expiry 1`] = `
-"Every day, starting 1 day after you create the rule, send 5 USDC on Base Sepolia to 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed (the address you typed).
+"Every day, starting 1 day after you create the rule, send 5 USDC on Base Sepolia to 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed (a new address you typed).
+NEW ADDRESS: 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed is not in your address book. Alkawari only checked that you typed it; check every character before you approve, because funds sent to it can't be recovered.
 At most 100 USDC per run (default limit) and 200 USDC per UTC day (default limit).
 Stops on 25 Nov 2026, 11:06 UTC (default). No limit on the number of runs before then.
 Before creating it, you approve the Alkawari executor on Base Sepolia to take up to 1,400 USDC from your wallet (200 USDC per day × 7 days). The caps above still apply to every run.

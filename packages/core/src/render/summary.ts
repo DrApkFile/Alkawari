@@ -17,7 +17,7 @@ function recipientText(address: string, source: RecipientSource, owner: string):
     case "address_book":
       return `"${source.label}" from your address book (${address})`;
     case "user_text":
-      return `${address} (the address you typed)`;
+      return `${address} (a new address you typed)`;
     case "none":
       return "nobody";
   }
@@ -81,9 +81,15 @@ function endSentence(plan: VerifiedPlan): string {
   return `Stops on ${expiry} or after ${runs}, whichever comes first.`;
 }
 
+function newAddressWarning(plan: VerifiedPlan): string | null {
+  if (plan.recipientSource.kind !== "user_text") return null;
+  return `NEW ADDRESS: ${plan.ruleInput.recipient} is not in your address book. Alkawari only checked that you typed it; check every character before you approve, because funds sent to it can't be recovered.`;
+}
+
 export function renderSummary(plan: VerifiedPlan): string {
   const lines = [
     `${triggerSentence(plan)} ${actionSentence(plan)}`,
+    newAddressWarning(plan),
     capsSentence(plan),
     endSentence(plan),
     approvalSentence(plan),
