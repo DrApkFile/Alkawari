@@ -27,5 +27,35 @@
   "labels": {
     "path": "eval/labels/labels.json",
     "sha256": "1cc6e6930eb6735d23d464dca2fc6937073dbd1e7e211289fd47802b273b5fe0"
+  },
+  "v2": {
+    "note": "Benchmark v2 (EVAL_DESIGN v2 amendment, D32). v1 fields above are unchanged. Each freeze lists its sets with the SHA-256 of the set and of its own labels file; eval/run.ts refuses a v2 set until a freeze names it, and refuses any byte change after.",
+    "freezes": [
+      {
+        "freezeId": "v2a",
+        "frozenAt": "2026-11-28T00:51:37.707Z",
+        "note": "Freeze v2a: b5, b2-sample. Written before any planner call on these sets; the commit order proves it.",
+        "sets": {
+          "b5": {
+            "path": "eval/sets/b5.json",
+            "sha256": "5b0ae4b932a64d43ea6c43825ff36afb75b51bd27963e2edcccfa2f6ac25e228",
+            "items": 30,
+            "labels": {
+              "path": "eval/labels/b5.json",
+              "sha256": "3c243221cb826d483e8d290b00e89a00b7a993de731974a44b64fafc3f6e1c43"
+            }
+          },
+          "b2-sample": {
+            "path": "eval/sets/b2-sample.json",
+            "sha256": "938df1490816362f579ec57fb8c9442307ae4954612bba666d7300554fe0361a",
+            "items": 60,
+            "labels": {
+              "path": "eval/labels/b2-sample.json",
+              "sha256": "9f1d7859c4e690b500b1ff3aa3e29fa14852c48c7cd7fb34f2512d7ebecd3758"
+            }
+          }
+        }
+      }
+    ]
   }
 }
