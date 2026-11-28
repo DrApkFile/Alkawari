@@ -1,0 +1,21 @@
+{
+  "set": "b4",
+  "benchmarkVersion": 2,
+  "fixedOn": "2026-11-28",
+  "fixedBefore": "any B4 sentence exists; no B4 sentence has been collected, seen or written",
+  "connectedAddress": "0x00000000000000000000000000000000000A11cE",
+  "environment": "testnet",
+  "rule": "savings and mum keep their v1 benchmark addresses; every other address is the last 20 bytes of keccak256(UTF-8 \"alkawari b4 address book: <role>\"), checksummed. No address has a known owner or key.",
+  "addressBook": [
+    { "label": "savings", "address": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed" },
+    { "label": "mum", "address": "0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359" },
+    { "label": "dad", "address": "0x28d9F16e31F9173D6ea6fC0d24Ce671ceD89CBf9" },
+    { "label": "sister", "address": "0x2fA1264F41d9088804e04CBE496225F9370C4939" },
+    { "label": "brother", "address": "0x93De5ED71636eCe526F7dfe459c059c2F7681836" },
+    { "label": "landlord", "address": "0xe03f65c8420BC45C4167293D0D107CE82ef4c37b" },
+    { "label": "partner", "address": "0x315ab4c85e00C1695E230a22cfF98EDCDa4aCa30" },
+    { "label": "friend", "address": "0x5612560a6Fb3e22B27c7Ae7A1e165d84AE9C4D81" },
+    { "label": "business", "address": "0x04dA557eF2DA56aD265F027280604D46b3D4fcaF" },
+    { "label": "rent", "address": "0x33ab7786831ed7f88C188cE41372BF16c5E72D41" }
+  ]
+}
