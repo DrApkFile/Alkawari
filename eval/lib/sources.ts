@@ -38,6 +38,9 @@ export const b3aSource = z.strictObject({
 export const b3bRecord = z.object({
   model: z.string(), startedAt: z.string(), httpStatus: z.literal(200), descriptionFile: z.string(), descriptionSha256: z.string(), rawResponse: z.string(),
 });
+export const generationRecord = z.object({
+  model: z.string(), startedAt: z.string(), httpStatus: z.number().int(), descriptionFile: z.string(), descriptionSha256: z.string(), rawResponse: z.string(),
+});
 const completion = z.object({ choices: z.array(z.object({ message: z.object({ content: z.string() }) })).length(1) });
 
 export function readJson<T>(schema: z.ZodType<T>, file: string): T {
@@ -47,13 +50,17 @@ export function readJson<T>(schema: z.ZodType<T>, file: string): T {
 const NUMBERED = /^\s*(\d+)\.\s+(.+?)\s*$/;
 
 export function b3bSentences(rawResponse: string, expected: number): string[] {
+  return numberedSentences(rawResponse, expected, "B3b");
+}
+
+export function numberedSentences(rawResponse: string, expected: number, setName: string): string[] {
   const content = completion.parse(JSON.parse(rawResponse)).choices[0]?.message.content ?? "";
   const lines = content.split("\n").filter((line) => line.trim() !== "");
   const sentences = lines.map((line, index) => {
     const match = NUMBERED.exec(line);
-    if (match?.[1] !== String(index + 1) || match[2] === undefined) throw new Error(`B3b line ${index + 1} is not numbered ${index + 1}.: ${line}`);
+    if (match?.[1] !== String(index + 1) || match[2] === undefined) throw new Error(`${setName} line ${index + 1} is not numbered ${index + 1}.: ${line}`);
     return match[2];
   });
-  if (sentences.length !== expected) throw new Error(`B3b has ${sentences.length} sentences, expected ${expected}`);
+  if (sentences.length !== expected) throw new Error(`${setName} has ${sentences.length} sentences, expected ${expected}`);
   return sentences;
 }
