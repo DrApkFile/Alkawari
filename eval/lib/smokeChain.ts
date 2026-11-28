@@ -3,7 +3,7 @@ import { encodeApprove, encodeCreateRule, type VerifiedPlan } from "@alkawari/co
 import { asImpersonated, mined, type ForkClients } from "./forkClients.ts";
 import { setUsdcBalance, usdcBalance } from "./usdc.ts";
 
-const EXECUTOR_ABI = parseAbi([
+export const EXECUTOR_ABI = parseAbi([
   "event RuleCreated(uint256 indexed ruleId, address indexed owner, uint8 triggerKind, uint256 triggerChainId, address triggerContract, uint256 topic1, uint256 topic2, uint256 minAmount, uint64 everySeconds, uint64 firstRunAt, uint64 expiresAt)",
   "event RuleExecuted(uint256 indexed ruleId, bytes32 indexed triggerKey, uint256 amount)",
   "event RuleRefused(uint256 indexed ruleId, bytes32 indexed triggerKey, uint8 reason)",

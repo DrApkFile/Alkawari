@@ -1,12 +1,12 @@
-import { createPublicClient, createTestClient, createWalletClient, http, type Address, type Hash } from "viem";
+import { createPublicClient, createTestClient, createWalletClient, http, type Address, type Chain, type Hash } from "viem";
 import { baseSepolia } from "viem/chains";
 
-export function forkClients(rpcUrl: string) {
+export function forkClients(rpcUrl: string, chain: Chain = baseSepolia) {
   const transport = http(rpcUrl);
   return {
-    pub: createPublicClient({ chain: baseSepolia, transport }),
-    test: createTestClient({ chain: baseSepolia, mode: "anvil", transport }),
-    wallet: createWalletClient({ chain: baseSepolia, transport }),
+    pub: createPublicClient({ chain, transport }),
+    test: createTestClient({ chain, mode: "anvil", transport }),
+    wallet: createWalletClient({ chain, transport }),
   };
 }
 
