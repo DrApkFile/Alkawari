@@ -10,3 +10,4 @@ export type { AddressBookView, PlannerInput } from "./prompt.ts";
 export { PLANNER_RESPONSE_SCHEMA } from "./responseSchema.ts";
 export { buildRequest, sha256 } from "./request.ts";
 export * from "./constants.ts";
+export { modelOutput } from "./completion.ts";

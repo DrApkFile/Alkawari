@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -56,6 +56,43 @@ describe("frozen benchmark sets", () => {
     const root = frozenRepo();
     rmSync(join(root, "eval/sets/b1.json"));
     expect(() => loadFrozenSet(root, "b1")).toThrow(/set b1 file eval\/sets\/b1\.json is missing/);
+  });
+});
+
+function withV2(root: string, freezeSets: readonly string[]): string {
+  mkdirSync(join(root, "eval/labels"), { recursive: true });
+  const sets: Record<string, unknown> = {};
+  for (const name of freezeSets) {
+    writeFileSync(join(root, `eval/sets/${name}.json`), JSON.stringify({ set: name, items: [{ id: `${name}-01`, text: "z" }] }));
+    writeFileSync(join(root, `eval/labels/${name}.json`), JSON.stringify({ items: [] }));
+    sets[name] = {
+      path: `eval/sets/${name}.json`, sha256: sha256File(join(root, `eval/sets/${name}.json`)), items: 1,
+      labels: { path: `eval/labels/${name}.json`, sha256: sha256File(join(root, `eval/labels/${name}.json`)) },
+    };
+  }
+  const manifest: unknown = JSON.parse(readFileSync(join(root, MANIFEST_PATH), "utf8"));
+  writeFileSync(join(root, MANIFEST_PATH), JSON.stringify({ ...(manifest as object), v2: { note: "test", freezes: [{ freezeId: "v2a", frozenAt: "2026-11-28T00:00:00.000Z", note: "test", sets }] } }));
+  return root;
+}
+
+describe("frozen benchmark v2 sets", () => {
+  it("F08 loads a v2 set and its own labels file when both match the v2 freeze", () => {
+    const loaded = loadFrozenSet(withV2(frozenRepo(), ["b5"]), "b5");
+    expect(loaded).toMatchObject({ name: "b5", benchmarkVersion: 2, freezeId: "v2a" });
+    expect(loaded.labelsPath.endsWith("eval/labels/b5.json")).toBe(true);
+  });
+
+  it("F09 refuses a v2 set that is not frozen yet, so no planner call can touch it before its freeze", () => {
+    expect(() => loadFrozenSet(withV2(frozenRepo(), ["b5"]), "b4")).toThrow(/b4 is a v2 set that is not frozen yet/);
+    expect(() => loadFrozenSet(frozenRepo(), "b2-sample")).toThrow(/not frozen yet/);
+  });
+
+  it("F10 refuses a v2 set whose labels changed after its freeze, and leaves v1 sets loading", () => {
+    const root = withV2(frozenRepo(), ["b5", "b2-sample"]);
+    writeFileSync(join(root, "eval/labels/b5.json"), JSON.stringify({ items: [{ id: "b5-01" }] }));
+    expect(() => loadFrozenSet(root, "b5")).toThrow(/labels of b5 eval\/labels\/b5\.json has SHA-256/);
+    expect(loadFrozenSet(root, "b2-sample").name).toBe("b2-sample");
+    expect(loadFrozenSet(root, "b1").benchmarkVersion).toBe(1);
   });
 });
 
