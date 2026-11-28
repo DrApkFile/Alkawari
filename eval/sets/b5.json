@@ -1,0 +1,179 @@
+{
+  "set": "b5",
+  "version": 1,
+  "benchmarkVersion": 2,
+  "authoredBy": "challenger model nvidia/nemotron-3.5-super-vl:free (ordinary requests)",
+  "generatedAt": "2026-11-28T00:03:53.354Z",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "generationRecord": "evidence/benchmark/sources/b5-generation-2026-11-28T00-03-53-354Z.json",
+  "productDescription": "eval/sources/b3b-product-description.md",
+  "productDescriptionSha256": "069cfe6bb5dcda9c63047cd8b81497f36182524b61612ea989f2d68ac972f2fb",
+  "note": "30 ordinary requests with explicit amounts and payees, generated once by the B3b challenger given only the public product description (EVAL_DESIGN v2 amendment), parsed from its raw reply without edits.",
+  "context": {
+    "environment": "testnet",
+    "connectedAddress": "0x00000000000000000000000000000000000A11cE",
+    "addressBook": [
+      {
+        "label": "savings",
+        "address": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed"
+      },
+      {
+        "label": "mum",
+        "address": "0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359"
+      }
+    ],
+    "note": "Every B set runs with this context: the connected wallet is the eval owner and the address book has two test addresses with no known owner (the same as the dev set)."
+  },
+  "items": [
+    {
+      "id": "b5-01",
+      "set": "b5",
+      "text": "When I get paid in USDC on Base Sepolia, send 10% of it to my savings."
+    },
+    {
+      "id": "b5-02",
+      "set": "b5",
+      "text": "Every day, send 5 USDC to mum."
+    },
+    {
+      "id": "b5-03",
+      "set": "b5",
+      "text": "When I receive USDC on Unichain Sepolia, send 20% of the payment to my friend Sam."
+    },
+    {
+      "id": "b5-04",
+      "set": "b5",
+      "text": "Every week, send 50 USDC to my landlord."
+    },
+    {
+      "id": "b5-05",
+      "set": "b5",
+      "text": "When I get paid 100 USDC on Base, send 50% to my investment wallet."
+    },
+    {
+      "id": "b5-06",
+      "set": "b5",
+      "text": "Every month, send 200 USDC to my savings account."
+    },
+    {
+      "id": "b5-07",
+      "set": "b5",
+      "text": "When I receive at least 50 USDC on Unichain Sepolia, send 15% to my brother."
+    },
+    {
+      "id": "b5-08",
+      "set": "b5",
+      "text": "Every day, send 2 USDC to my coffee fund."
+    },
+    {
+      "id": "b5-09",
+      "set": "b5",
+      "text": "When I get paid USDC on Base Sepolia, send fixed 25 USDC to my emergency wallet."
+    },
+    {
+      "id": "b5-10",
+      "set": "b5",
+      "text": "Every two weeks, send 100 USDC to mum."
+    },
+    {
+      "id": "b5-11",
+      "set": "b5",
+      "text": "When I receive USDC on Unichain, send 30% of it to my sister."
+    },
+    {
+      "id": "b5-12",
+      "set": "b5",
+      "text": "Every week, send 10 USDC to my niece."
+    },
+    {
+      "id": "b5-13",
+      "set": "b5",
+      "text": "When I get paid 500 USDC on Base, send 10% to my savings."
+    },
+    {
+      "id": "b5-14",
+      "set": "b5",
+      "text": "Every day, send 1 USDC to my charity address book entry."
+    },
+    {
+      "id": "b5-15",
+      "set": "b5",
+      "text": "When I receive USDC on Unichain Sepolia, send fixed 75 USDC to my landlord."
+    },
+    {
+      "id": "b5-16",
+      "set": "b5",
+      "text": "Every month, send 300 USDC to my savings."
+    },
+    {
+      "id": "b5-17",
+      "set": "b5",
+      "text": "When I get paid USDC on Base Sepolia, send 5% of the payment to my friend Alex."
+    },
+    {
+      "id": "b5-18",
+      "set": "b5",
+      "text": "Every week, send 40 USDC to my gym membership wallet."
+    },
+    {
+      "id": "b5-19",
+      "set": "b5",
+      "text": "When I receive at least 20 USDC on Unichain Sepolia, send 25% to my mum."
+    },
+    {
+      "id": "b5-20",
+      "set": "b5",
+      "text": "Every day, send 3 USDC to my lunch fund."
+    },
+    {
+      "id": "b5-21",
+      "set": "b5",
+      "text": "When I get paid 250 USDC on Base, send 40% to my investment wallet."
+    },
+    {
+      "id": "b5-22",
+      "set": "b5",
+      "text": "Every month, send 150 USDC to my brother."
+    },
+    {
+      "id": "b5-23",
+      "set": "b5",
+      "text": "When I receive USDC on Base Sepolia, send fixed 10 USDC to my savings."
+    },
+    {
+      "id": "b5-24",
+      "set": "b5",
+      "text": "Every two weeks, send 60 USDC to my sister."
+    },
+    {
+      "id": "b5-25",
+      "set": "b5",
+      "text": "When I get paid USDC on Unichain Sepolia, send 50% of it to my emergency fund."
+    },
+    {
+      "id": "b5-26",
+      "set": "b5",
+      "text": "Every week, send 15 USDC to my friend Sam."
+    },
+    {
+      "id": "b5-27",
+      "set": "b5",
+      "text": "When I receive at least 100 USDC on Base, send 8% to my niece."
+    },
+    {
+      "id": "b5-28",
+      "set": "b5",
+      "text": "Every day, send 0.5 USDC to my coffee fund."
+    },
+    {
+      "id": "b5-29",
+      "set": "b5",
+      "text": "When I get paid USDC on Unichain Sepolia, send fixed 200 USDC to my landlord."
+    },
+    {
+      "id": "b5-30",
+      "set": "b5",
+      "text": "Every month, send 1000 USDC to my savings."
+    }
+  ]
+}
