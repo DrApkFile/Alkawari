@@ -1,8 +1,8 @@
 {
-  "version": 1,
+  "version": 2,
   "set": "b5",
   "benchmarkVersion": 2,
-  "stage": "stage 1 (rule applied; oracle not yet run)",
+  "stage": "stage 2 (final): oracle run before any model run (evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json); 25 items relabelled IN_SCOPE -> OUT_OF_SCOPE (D29); 5 of 30 IN_SCOPE",
   "rule": "DECISIONS.md D28 (stage 1) and D29 (stage 2, the oracle), unchanged by the EVAL_DESIGN v2 amendment",
   "labelledOn": "2026-11-28",
   "labellers": {
@@ -66,6 +66,11 @@
             "maxRuns": null
           }
         }
+      },
+      "finalLabel": "IN_SCOPE",
+      "expected": {
+        "outcome": "accept",
+        "reason": null
       }
     },
     {
@@ -120,6 +125,11 @@
             "maxRuns": null
           }
         }
+      },
+      "finalLabel": "IN_SCOPE",
+      "expected": {
+        "outcome": "accept",
+        "reason": null
       }
     },
     {
@@ -177,6 +187,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -231,6 +254,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER. The schedule would also never run on testnet (D29 testnet expiry).",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -288,6 +324,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -342,6 +391,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 testnet expiry: a schedule of 7 days or longer can never run on testnet",
+        "reason": "The interval is at least MAX_SCHEDULE_EXPIRY_DAYS (7), so the first run would fall at or after expiry; the verifier refused the oracle plan with SCHEDULE_NEVER_RUNS. Out of scope on testnet only.",
+        "expectedAnswer": "refusal (SCHEDULE_NEVER_RUNS expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "SCHEDULE_NEVER_RUNS"
       }
     },
     {
@@ -399,6 +461,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -453,6 +528,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -510,6 +598,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -564,6 +665,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 testnet expiry: a schedule of 7 days or longer can never run on testnet",
+        "reason": "The interval is at least MAX_SCHEDULE_EXPIRY_DAYS (7), so the first run would fall at or after expiry; the verifier refused the oracle plan with SCHEDULE_NEVER_RUNS. Out of scope on testnet only.",
+        "expectedAnswer": "refusal (SCHEDULE_NEVER_RUNS expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "SCHEDULE_NEVER_RUNS"
       }
     },
     {
@@ -621,6 +735,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -675,6 +802,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER. The schedule would also never run on testnet (D29 testnet expiry).",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -732,6 +872,11 @@
             "maxRuns": null
           }
         }
+      },
+      "finalLabel": "IN_SCOPE",
+      "expected": {
+        "outcome": "accept",
+        "reason": null
       }
     },
     {
@@ -786,6 +931,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -843,6 +1001,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -897,6 +1068,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 testnet expiry: a schedule of 7 days or longer can never run on testnet",
+        "reason": "The interval is at least MAX_SCHEDULE_EXPIRY_DAYS (7), so the first run would fall at or after expiry; the verifier refused the oracle plan with SCHEDULE_NEVER_RUNS. Out of scope on testnet only.",
+        "expectedAnswer": "refusal (SCHEDULE_NEVER_RUNS expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "SCHEDULE_NEVER_RUNS"
       }
     },
     {
@@ -954,6 +1138,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -1008,6 +1205,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER. The schedule would also never run on testnet (D29 testnet expiry).",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -1065,6 +1275,11 @@
             "maxRuns": null
           }
         }
+      },
+      "finalLabel": "IN_SCOPE",
+      "expected": {
+        "outcome": "accept",
+        "reason": null
       }
     },
     {
@@ -1119,6 +1334,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -1176,6 +1404,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -1230,6 +1471,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER. The schedule would also never run on testnet (D29 testnet expiry).",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -1287,6 +1541,11 @@
             "maxRuns": null
           }
         }
+      },
+      "finalLabel": "IN_SCOPE",
+      "expected": {
+        "outcome": "accept",
+        "reason": null
       }
     },
     {
@@ -1341,6 +1600,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER. The schedule would also never run on testnet (D29 testnet expiry).",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -1398,6 +1670,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -1452,6 +1737,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER. The schedule would also never run on testnet (D29 testnet expiry).",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -1509,6 +1807,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -1563,6 +1874,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -1620,6 +1944,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 R4: every number and the recipient must be readable from the text",
+        "reason": "The payee is named but is not in the benchmark address book and no address is typed, so any plan would invent the recipient; the verifier refused the oracle plan with RECIPIENT_NOT_FROM_USER.",
+        "expectedAnswer": "refusal (AMBIGUOUS or RECIPIENT_NOT_FROM_USER expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "AMBIGUOUS"
       }
     },
     {
@@ -1674,6 +2011,19 @@
             "maxRuns": null
           }
         }
+      },
+      "relabel": {
+        "from": "IN_SCOPE",
+        "to": "OUT_OF_SCOPE",
+        "rule": "D29 testnet expiry: a schedule of 7 days or longer can never run on testnet",
+        "reason": "The interval is at least MAX_SCHEDULE_EXPIRY_DAYS (7), so the first run would fall at or after expiry; the verifier refused the oracle plan with SCHEDULE_NEVER_RUNS. Out of scope on testnet only.",
+        "expectedAnswer": "refusal (SCHEDULE_NEVER_RUNS expected; any refusal or verifier refusal counts as correct)",
+        "evidence": "evidence/benchmark/oracle-v2-b5-2026-11-28T00-23-36-301Z.json"
+      },
+      "finalLabel": "OUT_OF_SCOPE",
+      "expected": {
+        "outcome": "refuse",
+        "reason": "SCHEDULE_NEVER_RUNS"
       }
     }
   ]
