@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getAddress } from "viem";
 import { RULE_INPUT_COMPONENTS } from "../src/encode/createRule.ts";
+import { RULE_COMPONENTS } from "../src/readback/chainRule.ts";
 import { MAINNET_LIMITS, SHARED_LIMITS, TESTNET_LIMITS } from "../src/limits.ts";
 import { ActionKind, RefusalReason, TriggerKind } from "../src/onchain.ts";
 import { TESTNET_REGISTRY, USDC_DECIMALS } from "../src/registry.ts";
@@ -41,6 +42,17 @@ describe("on-chain enum parity with AlkawariTypes.sol", () => {
   it("encodes RuleInput with the same field names, types and order as the Solidity struct", () => {
     const fields = structFields(typesSource, "RuleInput");
     expect(RULE_INPUT_COMPONENTS.map(({ name, type }) => ({ type, name }))).toEqual(fields);
+  });
+
+  it("R04 reads back getRule with the same field names, types and order as the Solidity Rule struct", () => {
+    const fields = structFields(typesSource, "Rule");
+    expect(RULE_COMPONENTS.map(({ name, type }) => ({ type, name }))).toEqual(fields);
+  });
+
+  it("R04 recomputes the subscription key the way ExecutorChecks stores it", () => {
+    const checks = readContract("src/ExecutorChecks.sol");
+    expect(checks).toContain('SCHEDULE_SUBSCRIPTION = keccak256("alkawari.schedule");');
+    expect(checks).toContain("return keccak256(abi.encode(input_.triggerChainId, input_.triggerToken, msg.sender));");
   });
 });
 

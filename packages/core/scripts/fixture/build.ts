@@ -39,7 +39,7 @@ export interface CreateRuleFixture {
   readonly rejected: readonly RejectedEntry[];
 }
 
-function sampledPlans(): readonly unknown[] {
+export function sampledPlans(): readonly unknown[] {
   return fc.sample(randomPlan, { seed: FIXTURE_SEED, numRuns: FIXTURE_SAMPLES });
 }
 

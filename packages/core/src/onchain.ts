@@ -28,3 +28,14 @@ export const RefusalReason = {
 export type TriggerKindValue = (typeof TriggerKind)[keyof typeof TriggerKind];
 export type ActionKindValue = (typeof ActionKind)[keyof typeof ActionKind];
 export type RefusalReasonName = keyof typeof RefusalReason;
+
+const TRIGGER_KIND_VALUES: readonly number[] = Object.values(TriggerKind);
+const ACTION_KIND_VALUES: readonly number[] = Object.values(ActionKind);
+
+export function isTriggerKind(value: number): value is TriggerKindValue {
+  return TRIGGER_KIND_VALUES.includes(value);
+}
+
+export function isActionKind(value: number): value is ActionKindValue {
+  return ACTION_KIND_VALUES.includes(value);
+}
