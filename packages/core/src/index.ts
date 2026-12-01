@@ -10,7 +10,7 @@ export { TESTNET_LIMITS, MAINNET_LIMITS, SHARED_LIMITS, APPROVAL_BUDGET_MAX_DAYS
 export type { EnvironmentLimits } from "./limits.ts";
 export { TESTNET_REGISTRY, buildTestnetRegistry } from "./registry.ts";
 export type { ChainEntry, Registry, TokenEntry, TriggerPairing } from "./registry.ts";
-export { plannerOutputSchema, MODEL_REFUSAL_REASONS } from "./schema/plan.ts";
+export { plannerOutputSchema, planSchema, MODEL_REFUSAL_REASONS } from "./schema/plan.ts";
 export type { ModelRefusalReason, Plan, PlannerOutput } from "./schema/plan.ts";
 export type * from "./types.ts";
 export { ActionKind, TriggerKind, RefusalReason } from "./onchain.ts";

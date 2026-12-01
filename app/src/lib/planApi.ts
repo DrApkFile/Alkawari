@@ -1,6 +1,6 @@
 import { isAddress, isHex, type Address, type Hex } from "viem";
 import { z } from "zod";
-import { MODEL_REFUSAL_REASONS, PLANNER_CODES, VERIFIER_CODES } from "@alkawari/core";
+import { MODEL_REFUSAL_REASONS, PLANNER_CODES, VERIFIER_CODES, planSchema } from "@alkawari/core";
 import { MAX_ENTRIES, MAX_LABEL_CHARS } from "./addressBook.ts";
 
 export const MAX_SENTENCE_CHARS = 1_000;
@@ -15,11 +15,21 @@ export const planRequestSchema = z.strictObject({
   sentence: z.string().trim().min(1).max(MAX_SENTENCE_CHARS),
   connectedAddress: address,
   addressBook: z.array(z.strictObject({ label: z.string().min(1).max(MAX_LABEL_CHARS), address: z.string() })).max(MAX_ENTRIES),
+  currentRule: planSchema.optional(),
 });
 
 export type PlanRequest = z.infer<typeof planRequestSchema>;
 
 const txSchema = z.strictObject({ chainId: z.number().int(), to: address, data: hex });
+
+const limitSource = z.enum(["user", "default", "none"]);
+
+export const signingNotesSchema = z.strictObject({
+  limitsSource: z.strictObject({ perRun: limitSource, perDay: limitSource, expiry: limitSource, maxRuns: limitSource }),
+  approvalDays: uint,
+});
+
+export type SigningNotesWire = z.infer<typeof signingNotesSchema>;
 
 export const verifiedResponseSchema = z.strictObject({
   status: z.literal("verified"),
@@ -33,6 +43,7 @@ export const verifiedResponseSchema = z.strictObject({
   approval: z.strictObject({ token: address, amount: uint, symbol: z.string(), decimals: z.number().int() }).nullable(),
   approve: txSchema.nullable(),
   createRule: txSchema,
+  notes: signingNotesSchema,
   aiSaid: z.string().nullable(),
 });
 

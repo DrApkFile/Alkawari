@@ -60,6 +60,7 @@ describe("approve amount equals the summary's approval budget", () => {
       approval: { token: usdc, amount: "6000000000", symbol: "USDC", decimals: 6 },
       approve: { chainId: 84532, to: usdc, data: encodeFunctionData({ abi: erc20Abi, functionName: "approve", args: [spender, amount] }) },
       createRule: { chainId: 84532, to: executor, data: "0x78a52267" },
+      notes: { limitsSource: { perRun: "default", perDay: "default", expiry: "default", maxRuns: "none" }, approvalDays: "30" },
       aiSaid: null,
     });
     if (parsed.status !== "verified") throw new Error("fixture");

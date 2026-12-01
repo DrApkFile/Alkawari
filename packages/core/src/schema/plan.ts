@@ -76,6 +76,8 @@ const refusal = z.strictObject({
   explanation: z.string().max(MAX_EXPLANATION_CHARS),
 });
 
+export const planSchema = plan;
+
 export const plannerOutputSchema = z.discriminatedUnion("kind", [plan, refusal]);
 
 export type PlannerOutput = z.infer<typeof plannerOutputSchema>;
