@@ -59,3 +59,8 @@ Recorded the first time each was hit. Installed versions are the source of truth
 - viem `isAddress(x, { strict: true })` accepts an all-lowercase address; only mixed case is checksum-checked. `decodeErrorResult`'s return type names only the errors in the ABI you pass, so the app ABI lists `Error(string)` and `Panic(uint256)` explicitly.
 - TS 6 infers a type predicate from `array.find((e) => e.name === "X")`, so a later `e.name === "X"` check is flagged by `no-unnecessary-condition`.
 - Playwright 1.65.1 uses chromium build 1255; its TS loader imported `@alkawari/core` (JSON import attributes and `.ts` paths) in a spec without config.
+
+## viem 2.58.8 `simulateCalls`, Zod 4.6.7 unions (checked 2026-12-01)
+- `simulateCalls(client, { account, blockNumber, calls })` sends `eth_simulateV1` with one block whose calls are `[...calls, { to: zeroAddress }]`, and drops the last result. A mock RPC must answer one result per call it is sent, or viem returns fewer results than calls. Both public testnet RPCs (sepolia.base.org, sepolia.unichain.org) answered `eth_simulateV1` on 2026-12-01, and state carries from call to call (a second `cancelRule` of the same rule reverted `RuleIsCancelled`).
+- A failed call's `result.data` is the raw revert data; `decodeErrorResult` decodes it with the executor's error ABI.
+- `z.discriminatedUnion` throws `Duplicate discriminator value` at first parse when two branches share a literal; use `z.union` for that case.

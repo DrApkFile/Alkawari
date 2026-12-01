@@ -7,10 +7,11 @@ interface Props {
   readonly review: Review;
   readonly plan: VerifiedResponse;
   readonly chosen: bigint | null | undefined;
+  readonly paused: boolean;
   readonly onChoose: (startAt: bigint | null) => void;
 }
 
-export function ChangeReviewView({ review, plan, chosen, onChoose }: Props) {
+export function ChangeReviewView({ review, plan, chosen, paused, onChoose }: Props) {
   const carry = review.carryOver;
   const exceeds = carry.kind === "exceeds";
   return (
@@ -30,6 +31,7 @@ export function ChangeReviewView({ review, plan, chosen, onChoose }: Props) {
             ))}
           </ul>
         )}
+        {paused && <p className="notice">The current rule is paused. The new rule starts active as soon as it is created.</p>}
         <p className="muted small">Compared field by field: the current rule as read from the chain, and the new rule&rsquo;s createRule call. Fields not listed stay the same.</p>
       </section>
       <VerifiedSummary plan={plan} />

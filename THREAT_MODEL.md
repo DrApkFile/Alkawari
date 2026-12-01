@@ -12,6 +12,11 @@
 | A8 | Griefing the engine (many rules) | Exhaust gas / REACT | `MAX_RULES_PER_SUBSCRIPTION`, `MAX_SCHEDULE_RULES`, `CapacityReached` | both |
 | A9 | Engine owner (or whoever holds its key) | `withdraw` the engine's whole lREACT balance (D14), which pays reaction fees, so rules stop firing until it is refunded | Can't move user funds: those stay in the user's wallet on the executor's chain, under the user's own approval to the executor and the executor's per-rule caps; the engine holds none | engine |
 
+## Found and handled
+- **Cap carry-over when a rule is changed (D40).** Changing a rule cancels it and creates a new one, and the new rule's daily count starts at 0. Mid-day, that lets more leave today than the old daily cap: with 2 USDC already sent under a 2/day rule, a new 3/day rule could send 3 more (5 in total). Each executor cap is still enforced per rule; the gap is between rules. Handled in the app: before any signature, today's spend (`spentInDay` for the current UTC `dayIndex`) is read from the chain, the total is stated in plain words, and "Start tomorrow (UTC)" cancels now and creates the new rule only after 00:00 UTC by chain time (a client-side prompt, no server). Not enforced on chain: a user who chooses "Change now anyway", or who calls `cancelRule` and `createRule` directly, gets both days' worth. Tests B02 (UTC midnight edges), B07, B10.
+- **Between cancel and create, no rule runs (D40).** Triggers in that gap are not handled by either rule. The page states this before signing, pre-flights every step in order with `eth_simulateV1`, and shows "Old rule cancelled, new rule not created." whenever the second step does not confirm.
+- **Change requests carry the current rule's recipient (D40).** The verifier counts the current rule's 0x recipient as user text. The browser supplies it, so it is no stronger than the sentence, which can already contain any address. A different address is still `RECIPIENT_NOT_FROM_USER`.
+
 ## Guarded by the verifier only (no on-chain backstop)
 Three refusals exist only in `verifyPlan`. `createRule` accepts all three, so a
 direct `createRule` call (our app bypassed, or a wallet talking to the executor
