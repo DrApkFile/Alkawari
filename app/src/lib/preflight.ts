@@ -40,13 +40,16 @@ const REVERT_MESSAGES: Readonly<Record<string, string>> = {
   AmountInvalid: "The executor does not accept this amount.",
   ExpiryInvalid: "The executor does not accept this expiry.",
   DecimalsMismatch: "The trigger and action tokens have different decimals.",
+  RuleNotFound: "The executor has no rule with this number.",
+  NotRuleOwner: "Only the wallet that created the rule can cancel it.",
+  RuleIsCancelled: "The rule is already cancelled.",
   ERC20InvalidSpender: "The token refused the executor as a spender.",
   ERC20InvalidApprover: "The token refused your wallet as the approver.",
   Error: "The token contract refused the call.",
   Panic: "The contract stopped with an internal error.",
 };
 
-const NOTHING_SENT = "Nothing was sent; no signature was asked for.";
+export const NOTHING_SENT = "Nothing was sent; no signature was asked for.";
 
 function hexData(value: unknown): Hex | null {
   return isHex(value) && value.length > 2 ? value : null;
@@ -69,18 +72,21 @@ function looksLikeRevert(error: unknown): boolean {
   return /revert/i.test(error.message);
 }
 
+export function revertResult(data: Hex | null): StepResult {
+  if (data === null) return { kind: "reverts", name: "reverted without a reason", message: `The call reverted and gave no reason. ${NOTHING_SENT}` };
+  try {
+    const decoded = decodeErrorResult({ abi: PREFLIGHT_ABI, data });
+    const name = decoded.errorName;
+    const detail = name === "Error" ? `${REVERT_MESSAGES["Error"] ?? ""} (${decoded.args[0]})` : REVERT_MESSAGES[name] ?? "";
+    return { kind: "reverts", name, message: `${detail} ${NOTHING_SENT}`.trim() };
+  } catch {
+    return { kind: "reverts", name: `unknown error ${data.slice(0, 10)}`, message: `The call reverted with an error Alkawari does not know. ${NOTHING_SENT}` };
+  }
+}
+
 export function mapPreflightError(error: unknown): StepResult {
   const data = findRevertData(error);
-  if (data !== null) {
-    try {
-      const decoded = decodeErrorResult({ abi: PREFLIGHT_ABI, data });
-      const name = decoded.errorName;
-      const detail = name === "Error" ? `${REVERT_MESSAGES["Error"] ?? ""} (${decoded.args[0]})` : REVERT_MESSAGES[name] ?? "";
-      return { kind: "reverts", name, message: `${detail} ${NOTHING_SENT}`.trim() };
-    } catch {
-      return { kind: "reverts", name: `unknown error ${data.slice(0, 10)}`, message: `The call reverted with an error Alkawari does not know. ${NOTHING_SENT}` };
-    }
-  }
+  if (data !== null) return revertResult(data);
   if (looksLikeRevert(error)) return { kind: "reverts", name: "reverted without a reason", message: `The call reverted and gave no reason. ${NOTHING_SENT}` };
   return { kind: "unchecked", message: `Could not reach the network to check this step, so it was not checked. ${NOTHING_SENT}` };
 }
