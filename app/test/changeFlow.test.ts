@@ -119,4 +119,12 @@ describe("B09 'Start tomorrow' kept in this browser, with no server", () => {
     expect(clearPending(store, 84532, 3n)).toBe(true);
     expect(findPending(store, 84532, 3n)).toBeNull();
   });
+
+  it("B09 a 'Change now' whose create never confirmed is kept too, due at once, so a revisit still shows the partial change", async () => {
+    const store = memory();
+    savePending(store, { chainId: 84532, oldRuleId: "4", startAt: "0", plan: await newPlan("3") });
+    const pending = findPending(store, 84532, 4n);
+    if (pending === null || pending === "unreadable") throw new Error("not saved");
+    expect(isDue(pending, NOW)).toBe(true);
+  });
 });

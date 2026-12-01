@@ -14,6 +14,7 @@ import { sendTx, switchToChain, type TxRequest } from "../../lib/wallet.ts";
 
 export const DUE_POLL_MS = 30_000;
 const RECHECK_MS = 5_000;
+export const SIGN_NOW = 0n;
 
 export interface ChangeTarget {
   readonly chainId: number;
@@ -130,11 +131,8 @@ export function useChangeSigning(given: ChangeTarget, wallet: Wallet, onCreated:
   async function start() {
     const cancelled = await send(cancelTx, setCancel);
     if (cancelled?.state !== "Confirmed") return;
-    if (target.startAt !== null) {
-      savePending(browserStore(), { chainId: target.chainId, oldRuleId: target.oldRuleId.toString(), startAt: target.startAt.toString(), plan });
-      return;
-    }
-    await signNewRule();
+    savePending(browserStore(), { chainId: target.chainId, oldRuleId: target.oldRuleId.toString(), startAt: (target.startAt ?? SIGN_NOW).toString(), plan });
+    if (target.startAt === null) await signNewRule();
   }
 
   async function recheck(step: "cancel" | "approve" | "create", state: TxState) {

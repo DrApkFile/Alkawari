@@ -12,6 +12,7 @@ import { useWallet } from "../useWallet.ts";
 import { ChangeReviewView } from "./ChangeReview.tsx";
 import { ChangeSigning } from "./ChangeSigning.tsx";
 import { useCurrentRule } from "./useCurrentRule.ts";
+import { SIGN_NOW } from "./useChangeSigning.ts";
 
 interface Props {
   readonly chainId: number;
@@ -41,7 +42,8 @@ export function ChangeRule({ chainId, executor, ruleId, createTx, lifecycle }: P
 
   if (pending !== null && pending !== "unreadable") {
     if (lifecycle !== "Cancelled") return <section className="panel"><h2>Change in progress</h2><p className="muted">A change was started in this browser. Waiting for the chain to show the old rule cancelled (now: {lifecycle ?? "—"}).</p></section>;
-    const target = { chainId, executor, oldRuleId: ruleId, plan: pending.plan, startAt: BigInt(pending.startAt), cancelledEarlier: true };
+    const startAt = BigInt(pending.startAt);
+    const target = { chainId, executor, oldRuleId: ruleId, plan: pending.plan, startAt: startAt === SIGN_NOW ? null : startAt, cancelledEarlier: true };
     return <ChangeSigning target={target} wallet={wallet} />;
   }
   const started = chosen !== undefined;
