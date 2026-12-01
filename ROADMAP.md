@@ -17,3 +17,8 @@
 - App: DEMO wallet mode on testnet (PRD §11 P0), labelled DEMO everywhere.
 - App: edit fields on the review screen (PRD §11 "compose → review/edit fields"); today the user rephrases the sentence.
 - App: a wallet's rules read from `RuleCreated` logs by owner; today the home page lists only rules made in this browser.
+- Portable receipts: the signed summary and its notes live only in the browser that signed (D39). Checking from another device would need the summary hash stored on chain (a contract change).
+- A getter for a rule's trigger fields (`triggerChainId`, `triggerToken`, `minAmount`, `everySeconds`): the read-back takes them from the `RuleCreated` log (D39). Only a contract change can add one.
+- Change a rule in one transaction (e.g. `replaceRule`) so there is no gap between cancel and create, and the daily count can carry over on chain (D40). Contract change.
+- "Start tomorrow" reminders outside the open page (browser notifications or a calendar file); today the page must be open or revisited (D40).
+- Run `eval/sets/dev-change.json` against the planner and record the results (D40); it has not been run.

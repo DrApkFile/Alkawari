@@ -91,7 +91,7 @@ export function ChangeRule({ chainId, executor, ruleId, createTx, lifecycle }: P
       {response?.status === "refused" && <RefusalView refusal={response} />}
       {response?.status === "error" && <ErrorView error={response} />}
       {review !== null && !review.ok && <section className="panel refusal" role="alert"><p>{review.message}</p></section>}
-      {verified !== null && review?.ok === true && <ChangeReviewView review={review.review} plan={verified} chosen={chosen} onChoose={setChosen} />}
+      {verified !== null && review?.ok === true && <ChangeReviewView review={review.review} plan={verified} chosen={chosen} paused={lifecycle === "Paused"} onChoose={setChosen} />}
       {verified !== null && review?.ok === true && chosen !== undefined && review.review.changes.length > 0 && (
         <ChangeSigning target={{ chainId, executor, oldRuleId: ruleId, plan: verified, startAt: chosen, cancelledEarlier: false }} wallet={wallet} />
       )}
