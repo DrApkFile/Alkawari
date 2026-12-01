@@ -13,7 +13,7 @@ import {
 } from "./constants.ts";
 import type { PlannerInput } from "./prompt.ts";
 import type { PlannerCallRecord, Recorder } from "./record.ts";
-import { buildRequest, RESPONSE_SCHEMA_HASH, SYSTEM_PROMPT_HASH } from "./request.ts";
+import { buildRequest, RESPONSE_SCHEMA_HASH } from "./request.ts";
 import { postWithRetry, type FetchLike, type TransportOutcome } from "./transport.ts";
 
 const SERVER_ERROR_FLOOR = 500;
@@ -88,7 +88,7 @@ export async function runPlanner(call: PlannerCall, deps: PlannerDeps): Promise<
     reasoningEffort: PLANNER_REASONING_EFFORT,
     structuredOutput: STRUCTURED_OUTPUT_MODE,
     promptHash: request.promptHash,
-    systemPromptHash: SYSTEM_PROMPT_HASH,
+    systemPromptHash: request.systemPromptHash,
     responseSchemaHash: RESPONSE_SCHEMA_HASH,
     outcome: code ?? "model_output",
     finishReason: completion?.finishReason ?? null,

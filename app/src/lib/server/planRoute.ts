@@ -23,7 +23,11 @@ import {
 export type PlannerOutcome = { readonly ok: true; readonly output: unknown } | { readonly ok: false; readonly code: PlannerCode };
 
 export interface PlanRouteDeps {
-  readonly plan: (input: { readonly sentence: string; readonly addressBook: PlanRequest["addressBook"] }) => Promise<PlannerOutcome>;
+  readonly plan: (input: {
+    readonly sentence: string;
+    readonly addressBook: PlanRequest["addressBook"];
+    readonly currentRule?: PlanRequest["currentRule"];
+  }) => Promise<PlannerOutcome>;
   readonly chainNow: (chainId: number) => Promise<bigint | null>;
   readonly registry: Registry;
   readonly firstChainId: number;
@@ -85,6 +89,7 @@ function verified(result: VerifyAccepted, now: bigint, output: unknown): Verifie
     approval: approve === null || token === null ? null : { token: approve.to, amount: approve.amount.toString(), symbol: token.symbol, decimals: token.decimals },
     approve: approve === null ? null : { chainId: approve.chainId, to: approve.to, data: approve.data },
     createRule: { chainId: create.chainId, to: create.to, data: create.data },
+    notes: { limitsSource: plan.limitsSource, approvalDays: plan.approval.days.toString() },
     aiSaid: aiSaid(output),
   };
 }
@@ -102,9 +107,15 @@ function refused(result: Exclude<VerifyResult, VerifyAccepted>, output: unknown)
   };
 }
 
+export function verifierText(request: PlanRequest): string {
+  const current = request.currentRule?.action;
+  if (current === undefined || current.type === "notify" || !current.recipient.startsWith("0x")) return request.sentence;
+  return `${request.sentence}\n${current.recipient}`;
+}
+
 async function verifyOnActionChain(output: unknown, request: PlanRequest, deps: PlanRouteDeps): Promise<RouteReply> {
   const context = (now: bigint) => ({
-    userText: request.sentence,
+    userText: verifierText(request),
     connectedAddress: request.connectedAddress,
     addressBook: request.addressBook,
     environment: "testnet" as const,
@@ -126,7 +137,8 @@ async function verifyOnActionChain(output: unknown, request: PlanRequest, deps: 
 export async function handlePlan(body: unknown, deps: PlanRouteDeps): Promise<RouteReply> {
   const request = planRequestSchema.safeParse(body);
   if (!request.success) return errorReply(HTTP_BAD_REQUEST, REQUEST_INVALID);
-  const planned = await deps.plan({ sentence: request.data.sentence, addressBook: request.data.addressBook });
+  const { sentence, addressBook, currentRule } = request.data;
+  const planned = await deps.plan(currentRule === undefined ? { sentence, addressBook } : { sentence, addressBook, currentRule });
   if (!planned.ok) {
     const { message, retryable, nextAction } = describePlannerCode(planned.code);
     const httpStatus = planned.code === "PLANNER_NOT_CONFIGURED" ? HTTP_UNAVAILABLE : HTTP_BAD_GATEWAY;
