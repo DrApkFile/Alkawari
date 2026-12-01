@@ -1,0 +1,60 @@
+import { isHex, type Hex } from "viem";
+import { z } from "zod";
+import { browserStore, type KeyValueStore } from "./addressBook.ts";
+import { signingNotesSchema } from "./planApi.ts";
+
+export const SIGNED_RULES_KEY = "alkawari.signedRules.v1";
+const MAX_SIGNED = 50;
+
+const uint = z.string().regex(/^(0|[1-9]\d*)$/);
+const hex = z.custom<Hex>((value) => isHex(value, { strict: true }), "not hex");
+
+const recordSchema = z.strictObject({
+  chainId: z.number().int(),
+  ruleId: uint,
+  summary: z.string().min(1),
+  createRuleData: hex,
+  notes: signingNotesSchema,
+  createTxHash: hex,
+  createdBlock: uint,
+});
+
+const listSchema = z.array(recordSchema).max(MAX_SIGNED);
+
+export type SignedRecord = z.infer<typeof recordSchema>;
+
+export type SignedRead = { readonly ok: true; readonly records: readonly SignedRecord[] } | { readonly ok: false };
+
+export function readSigned(store: KeyValueStore | null): SignedRead {
+  if (store === null) return { ok: false };
+  try {
+    const text = store.getItem(SIGNED_RULES_KEY);
+    if (text === null) return { ok: true, records: [] };
+    const parsed = listSchema.safeParse(JSON.parse(text));
+    return parsed.success ? { ok: true, records: parsed.data } : { ok: false };
+  } catch {
+    return { ok: false };
+  }
+}
+
+export function findSigned(store: KeyValueStore | null, chainId: number, ruleId: bigint): SignedRecord | null | "unreadable" {
+  const read = readSigned(store);
+  if (!read.ok) return "unreadable";
+  return read.records.find((record) => record.chainId === chainId && record.ruleId === ruleId.toString()) ?? null;
+}
+
+export function rememberSigned(store: KeyValueStore | null, record: SignedRecord): boolean {
+  const read = readSigned(store);
+  if (store === null || !read.ok) return false;
+  const others = read.records.filter((item) => item.chainId !== record.chainId || item.ruleId !== record.ruleId);
+  try {
+    store.setItem(SIGNED_RULES_KEY, JSON.stringify([record, ...others].slice(0, MAX_SIGNED)));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function signedStore(): KeyValueStore | null {
+  return browserStore();
+}

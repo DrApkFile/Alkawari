@@ -9,6 +9,8 @@ import { tokenAmount } from "../lib/format.ts";
 import type { VerifiedResponse } from "../lib/planApi.ts";
 import { createdRuleId, readReceipt, RECEIPT_TIMEOUT_MS, type TxState } from "../lib/receipts.ts";
 import { rememberRule } from "../lib/myRules.ts";
+import { rememberSigned, signedStore, type SignedRecord } from "../lib/signedRules.ts";
+import { ReadBackCheck } from "./receipt/ReadBackCheck.tsx";
 import { sendTx, switchToChain, type TxRequest } from "../lib/wallet.ts";
 import { TxView } from "./TxView.tsx";
 
@@ -27,6 +29,7 @@ export function SignFlow({ plan, provider, account, preflightPassed }: Props) {
   const [approve, setApprove] = useState<Step>({ phase: "idle" });
   const [create, setCreate] = useState<Step>({ phase: "idle" });
   const [message, setMessage] = useState<string | null>(null);
+  const [signed, setSigned] = useState<{ readonly record: SignedRecord; readonly saved: boolean } | null>(null);
   const budget = approveMatchesBudget(plan);
   const approveDone = plan.approve === null || (approve.phase === "done" && approve.tx.state === "Confirmed");
   const createTx = create.phase === "done" ? create.tx : null;
@@ -63,7 +66,18 @@ export function SignFlow({ plan, provider, account, preflightPassed }: Props) {
   function remember(state: TxState) {
     if (state.state !== "Confirmed") return;
     const created = createdRuleId(state.receipt, plan.executor, plan.owner);
-    if (created !== null) rememberRule({ chainId: plan.actionChainId, ruleId: created.toString(), fromBlock: state.blockNumber.toString() });
+    if (created === null) return;
+    rememberRule({ chainId: plan.actionChainId, ruleId: created.toString(), fromBlock: state.blockNumber.toString() });
+    const record: SignedRecord = {
+      chainId: plan.actionChainId,
+      ruleId: created.toString(),
+      summary: plan.summary,
+      createRuleData: plan.createRule.data,
+      notes: plan.notes,
+      createTxHash: state.hash,
+      createdBlock: state.blockNumber.toString(),
+    };
+    setSigned({ record, saved: rememberSigned(signedStore(), record) });
   }
 
   async function recheck(state: TxState, setStep: (step: Step) => void) {
@@ -104,6 +118,13 @@ export function SignFlow({ plan, provider, account, preflightPassed }: Props) {
         </p>
       )}
       {createTx?.state === "Confirmed" && ruleId === null && <p className="error">The transaction confirmed but carried no RuleCreated event for your wallet.</p>}
+      {signed !== null && !signed.saved && (
+        <p className="notice">This browser could not save the signed summary, so the receipt page will have nothing to compare. The check below still runs now.</p>
+      )}
+      {signed !== null && <ReadBackCheck executor={plan.executor} record={signed.record} />}
+      {signed !== null && (
+        <p><Link href={`/rule/${signed.record.chainId}/${signed.record.ruleId}/receipt?from=${signed.record.createdBlock}`}>Open the receipt</Link></p>
+      )}
     </section>
   );
 }

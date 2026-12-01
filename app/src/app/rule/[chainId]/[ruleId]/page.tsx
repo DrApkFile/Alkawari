@@ -1,7 +1,6 @@
+import Link from "next/link";
 import { RuleStatusView } from "../../../../components/rule/RuleStatusView.tsx";
-import { ACTION_CHAIN_IDS } from "../../../../lib/chains.ts";
-
-const UINT = /^(0|[1-9]\d{0,76})$/;
+import { parseRuleParams } from "../../../../lib/ruleParams.ts";
 
 interface Props {
   readonly params: Promise<{ readonly chainId: string; readonly ruleId: string }>;
@@ -10,20 +9,24 @@ interface Props {
 
 export default async function RulePage({ params, searchParams }: Props) {
   const { chainId, ruleId } = await params;
-  const query = await searchParams;
-  const from = query["from"];
-  const chain = UINT.test(chainId) ? Number(chainId) : null;
-  const valid = chain !== null && ACTION_CHAIN_IDS.includes(chain) && UINT.test(ruleId) && ruleId !== "0";
+  const parsed = parseRuleParams(chainId, ruleId, (await searchParams)["from"]);
   return (
     <main>
       <header className="masthead">
         <h1>Your rule</h1>
         <p className="lede">A live record read from the chains: what the executor did, and what the Reactive engine saw.</p>
       </header>
-      {valid ? (
-        <RuleStatusView chainId={chain} ruleId={BigInt(ruleId)} fromHint={typeof from === "string" && UINT.test(from) ? BigInt(from) : null} />
-      ) : (
+      {parsed === null ? (
         <p className="error">This link does not name an Alkawari testnet chain and a rule number.</p>
+      ) : (
+        <>
+          <p>
+            <Link href={`/rule/${parsed.chainId}/${parsed.ruleId.toString()}/receipt${parsed.fromHint === null ? "" : `?from=${parsed.fromHint.toString()}`}`}>
+              Receipt: what you signed, read back from the chain
+            </Link>
+          </p>
+          <RuleStatusView chainId={parsed.chainId} ruleId={parsed.ruleId} fromHint={parsed.fromHint} />
+        </>
       )}
     </main>
   );
