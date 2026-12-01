@@ -6,6 +6,7 @@ import type { ChainCursor } from "../../lib/status/ruleScanner.ts";
 import { executorComplete } from "../../lib/status/ruleScanner.ts";
 import { formatChainTime } from "../../lib/time.ts";
 import { Dash } from "../TxLink.tsx";
+import { ChangeRule } from "../change/ChangeRule.tsx";
 import { CancelRule } from "./CancelRule.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { useRuleStatus } from "./useRuleStatus.ts";
@@ -30,6 +31,7 @@ export function RuleStatusView({ chainId, ruleId, fromHint }: Props) {
   if (deployment === null) return <p className="error">Alkawari has no executor on chain {chainId}. Nothing to show.</p>;
   const status = view.status;
   const complete = view.scanner === null ? false : executorComplete(view.scanner);
+  const createdTx = view.scanner?.events.find((event) => event.name === "RuleCreated")?.txHash ?? null;
 
   return (
     <>
@@ -61,6 +63,7 @@ export function RuleStatusView({ chainId, ruleId, fromHint }: Props) {
       </section>
       <Timeline title={`On ${chainName}`} rows={status?.executorTimeline ?? null} />
       <Timeline title={`On ${chainInfo(LASNA_CHAIN_ID)?.name ?? "Reactive Lasna"} (the engine)`} rows={status?.engineTimeline ?? null} />
+      <ChangeRule chainId={chainId} executor={deployment.executor} ruleId={ruleId} createTx={createdTx} lifecycle={status?.lifecycle ?? null} />
       <CancelRule chainId={chainId} executor={deployment.executor} ruleId={ruleId} cancelled={status?.lifecycle === "Cancelled"} />
     </>
   );
