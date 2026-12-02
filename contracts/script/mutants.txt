@@ -1,0 +1,57 @@
+C01|||src/ExecutorChecks.sol|||if (input_.everySeconds != 0) revert TriggerInvalid();|||if (false) revert TriggerInvalid();|||drop: token-received trigger with an interval
+C02|||src/ExecutorChecks.sol|||if (triggerEquivalent[input_.triggerChainId][input_.triggerToken] == address(0)) revert TokenNotAllowed();|||if (false) revert TokenNotAllowed();|||drop: unknown trigger token
+C03|||src/ExecutorChecks.sol|||if (input_.triggerChainId != 0 || input_.triggerToken != address(0) || input_.minAmount != 0) {|||if (input_.triggerChainId != 0 && input_.triggerToken != address(0) || input_.minAmount != 0) {|||swap || to &&: schedule with trigger fields
+C04|||src/ExecutorChecks.sol|||if (input_.everySeconds < minScheduleSeconds) revert ScheduleTooFrequent();|||if (input_.everySeconds <= minScheduleSeconds) revert ScheduleTooFrequent();|||flip < to <=: minimum schedule interval
+C05|||src/ExecutorChecks.sol|||input_.actionToken != address(0) || input_.recipient != address(0) || input_.amount != 0|||input_.actionToken != address(0) && input_.recipient != address(0) || input_.amount != 0|||swap || to &&: notify with send fields
+C06|||src/ExecutorChecks.sol|||if (tokenUnit[input_.actionToken] == 0) revert TokenNotAllowed();|||if (false) revert TokenNotAllowed();|||drop: unknown action token
+C07|||src/ExecutorChecks.sol|||recipient_ == address(0) || recipient_ == address(this) || recipient_ == token_|||recipient_ == address(0) || recipient_ == token_|||drop: recipient is the executor
+C08|||src/ExecutorChecks.sol|||recipient_ == address(0) || recipient_ == address(this) || recipient_ == token_|||recipient_ == address(0) || recipient_ == address(this)|||drop: recipient is the token
+C09|||src/ExecutorChecks.sol|||if (input_.triggerKind != TriggerKind.TOKEN_RECEIVED) revert IncompatibleBlocks();|||if (false) revert IncompatibleBlocks();|||drop: percent needs a payment trigger
+C10|||src/ExecutorChecks.sol|||input_.percentBps > AlkawariLimits.BPS_DENOMINATOR|||input_.percentBps >= AlkawariLimits.BPS_DENOMINATOR|||flip > to >=: 100% allowed
+C11|||src/ExecutorChecks.sol|||if (input_.percentBps == 0 || input_.percentBps > AlkawariLimits.BPS_DENOMINATOR) revert PercentInvalid();|||if (input_.percentBps > AlkawariLimits.BPS_DENOMINATOR) revert PercentInvalid();|||drop: zero percent
+C12|||src/ExecutorChecks.sol|||if (input_.amount == 0) revert AmountInvalid();|||if (false) revert AmountInvalid();|||drop: zero fixed amount
+C13|||src/ExecutorChecks.sol|||if (input_.expiresAt <= block.timestamp) revert ExpiryInvalid();|||if (input_.expiresAt < block.timestamp) revert ExpiryInvalid();|||flip <= to <: expiry now
+C14|||src/ExecutorChecks.sol|||input_.expiresAt > block.timestamp + maxScheduleExpirySeconds|||input_.expiresAt >= block.timestamp + maxScheduleExpirySeconds|||flip > to >=: schedule expiry at the maximum
+C15|||src/ExecutorChecks.sol|||if (input_.perRun > input_.perDay) revert LimitAboveMax();|||if (input_.perRun >= input_.perDay) revert LimitAboveMax();|||flip > to >=: perRun equal to perDay
+C16|||src/ExecutorChecks.sol|||if (input_.actionKind == ActionKind.SEND_FIXED && input_.amount > input_.perRun) revert LimitAboveMax();|||if (input_.actionKind == ActionKind.SEND_FIXED && input_.amount >= input_.perRun) revert LimitAboveMax();|||flip > to >=: fixed amount equal to perRun
+C17|||src/ExecutorChecks.sol|||if (input_.perDay > productMaxPerDayWholeTokens * tokenUnit[input_.actionToken]) revert LimitAboveMax();|||if (false) revert LimitAboveMax();|||drop: product maximum per day
+C18|||src/ExecutorChecks.sol|||if (input_.perRun == 0 || input_.perDay == 0) revert LimitInvalid();|||if (input_.perRun == 0 && input_.perDay == 0) revert LimitInvalid();|||swap || to &&: zero caps
+C19|||src/ExecutorChecks.sol|||&& input_.recipient == msg.sender|||\|\| input_.recipient == msg.sender|||swap && to ||: loop check
+C20|||src/ExecutorChecks.sol|||) revert LoopRisk();|||) return;|||drop: loop refusal
+C21|||src/ExecutorChecks.sol|||if (input_.perDay > productMaxPerDayWholeTokens * tokenUnit[input_.actionToken]) revert LimitAboveMax();|||if (input_.perDay >= productMaxPerDayWholeTokens * tokenUnit[input_.actionToken]) revert LimitAboveMax();|||flip > to >=: perDay equal to the product maximum
+R01|||src/ExecutorRuleBook.sol|||if (rule.paused) revert RuleStateUnchanged();|||if (false) revert RuleStateUnchanged();|||drop: pause an already paused rule
+R02|||src/ExecutorRuleBook.sol|||if (msg.sender != rule.owner && !_isFinished(rule)) revert NotRuleOwner();|||if (msg.sender != rule.owner \|\| !_isFinished(rule)) revert NotRuleOwner();|||swap && to ||: who may cancel
+R03|||src/ExecutorRuleBook.sol|||if (rule_.owner != msg.sender) revert NotRuleOwner();|||if (false) revert NotRuleOwner();|||drop: owner check on pause and resume
+R04|||src/ExecutorRuleBook.sol|||        if (rule_.cancelled) revert RuleIsCancelled();\n    }|||        if (false) revert RuleIsCancelled();\n    }|||drop: pause or resume a cancelled rule
+R05|||src/ExecutorRuleBook.sol|||return block.timestamp >= rule_.expiresAt|||return block.timestamp > rule_.expiresAt|||flip >= to >: finished at expiry
+R06|||src/ExecutorRuleBook.sol|||if (activeOnSubscription[subscriptionKey_] >= cap) revert CapacityReached();|||if (activeOnSubscription[subscriptionKey_] > cap) revert CapacityReached();|||flip >= to >: subscription capacity
+R07|||src/ExecutorRuleBook.sol|||if (activeSchedulesByOwner[msg.sender] >= maxScheduleRulesPerOwner) revert CapacityReached();|||if (activeSchedulesByOwner[msg.sender] > maxScheduleRulesPerOwner) revert CapacityReached();|||flip >= to >: schedule rules per owner
+R08|||src/ExecutorRuleBook.sol|||activeOnSubscription[rule.subscriptionKey] -= 1;|||activeOnSubscription[rule.subscriptionKey] -= 0;|||skip: free the slot on cancel
+R09|||src/ExecutorRuleBook.sol|||rule.perDay = input_.perDay;|||rule.perDay = input_.perRun;|||store perRun as perDay
+R10|||src/ExecutorRuleBook.sol|||if (rule.cancelled) revert RuleIsCancelled();|||if (false) revert RuleIsCancelled();|||drop: cancel twice
+E01|||src/AlkawariExecutor.sol|||if (rule.cancelled) return RefusalReason.RULE_CANCELLED;|||if (false) return RefusalReason.RULE_CANCELLED;|||drop: cancelled rule refusal
+E02|||src/AlkawariExecutor.sol|||if (rule.paused) return RefusalReason.RULE_PAUSED;|||if (false) return RefusalReason.RULE_PAUSED;|||drop: paused rule refusal
+E03|||src/AlkawariExecutor.sol|||if (block.timestamp >= rule.expiresAt) return RefusalReason.RULE_EXPIRED;|||if (block.timestamp > rule.expiresAt) return RefusalReason.RULE_EXPIRED;|||flip >= to >: run at the expiry second
+E04|||src/AlkawariExecutor.sol|||usedTriggerKey[ruleId_][triggerKey_] = true;|||usedTriggerKey[ruleId_][triggerKey_] = false;|||skip the replay mark
+E05|||src/AlkawariExecutor.sol|||if (usedTriggerKey[ruleId_][triggerKey_]) return RefusalReason.REPLAYED_TRIGGER;|||if (false) return RefusalReason.REPLAYED_TRIGGER;|||drop: replay check
+E06|||src/AlkawariExecutor.sol|||rule.runs >= rule.maxRuns|||rule.runs > rule.maxRuns|||flip >= to >: run limit
+E07|||src/AlkawariExecutor.sol|||if (rule.maxRuns != 0 && rule.runs >= rule.maxRuns) return RefusalReason.RUN_LIMIT;|||if (rule.maxRuns != 0 \|\| rule.runs >= rule.maxRuns) return RefusalReason.RUN_LIMIT;|||swap && to ||: run limit
+E08|||src/AlkawariExecutor.sol|||if (amount > rule.perRun) return RefusalReason.PER_RUN_CAP;|||if (amount >= rule.perRun) return RefusalReason.PER_RUN_CAP;|||flip > to >=: per-run cap
+E09|||src/AlkawariExecutor.sol|||if (amount > rule.perRun) return RefusalReason.PER_RUN_CAP;|||if (false) return RefusalReason.PER_RUN_CAP;|||drop: per-run cap
+E10|||src/AlkawariExecutor.sol|||if (spent + amount > rule.perDay) return RefusalReason.DAILY_CAP;|||if (spent + amount >= rule.perDay) return RefusalReason.DAILY_CAP;|||flip > to >=: daily cap
+E11|||src/AlkawariExecutor.sol|||if (spent + amount > rule.perDay) return RefusalReason.DAILY_CAP;|||if (false) return RefusalReason.DAILY_CAP;|||drop: daily cap
+E12|||src/AlkawariExecutor.sol|||uint256 spent = rule.dayIndex == today ? rule.spentInDay : 0;|||uint256 spent = rule.dayIndex != today ? rule.spentInDay : 0;|||flip ==: same UTC day
+E13|||src/AlkawariExecutor.sol|||rule.spentInDay = spent + amount;|||rule.spentInDay = amount;|||skip: accumulate today's spend
+E14|||src/AlkawariExecutor.sol|||uint64 today = uint64(block.timestamp / 1 days);|||uint64 today = uint64(block.timestamp / 1 hours);|||UTC hour instead of UTC day
+E15|||src/AlkawariExecutor.sol|||            rule.spentInDay = before.spentInDay;\n|||\n|||skip: roll back spend after a failed transfer
+E16|||src/AlkawariExecutor.sol|||if (token.allowance(rule_.owner, address(this)) < amount_) return RefusalReason.INSUFFICIENT_ALLOWANCE;|||if (token.allowance(rule_.owner, address(this)) <= amount_) return RefusalReason.INSUFFICIENT_ALLOWANCE;|||flip < to <=: allowance check
+E17|||src/AlkawariExecutor.sol|||if (token.balanceOf(rule_.owner) < amount_) return RefusalReason.INSUFFICIENT_BALANCE;|||if (token.balanceOf(rule_.owner) <= amount_) return RefusalReason.INSUFFICIENT_BALANCE;|||flip < to <=: balance check
+E18|||src/AlkawariExecutor.sol|||if (!ok) return false;|||if (false) return false;|||drop: failed transferFrom call
+E19|||src/AlkawariExecutor.sol|||if (returned.length == 0) return token.code.length != 0;|||if (returned.length == 0) return true;|||drop: empty return from a non-contract
+E20|||src/AlkawariExecutor.sol|||return returned.length >= 32 && abi.decode(returned, (uint256)) == 1;|||return returned.length >= 32 \|\| abi.decode(returned, (uint256)) == 1;|||swap && to ||: transfer returned false
+E21|||src/AlkawariExecutor.sol|||if (amount == 0) return RefusalReason.AMOUNT_ZERO;|||if (false) return RefusalReason.AMOUNT_ZERO;|||drop: zero amount
+E22|||src/AlkawariExecutor.sol|||(observed_ / denominator) * bps_ + ((observed_ % denominator) * bps_) / denominator|||(observed_ / denominator) * bps_|||drop: remainder in the percentage
+E23|||src/AlkawariExecutor.sol|||        onlyServiceProvider\n|||\n|||drop: onlyServiceProvider
+E24|||src/AlkawariExecutor.sol|||        onlyCallbackSender(reactive_)\n|||\n|||drop: onlyCallbackSender
+E25|||src/AlkawariExecutor.sol|||if (reason == RefusalReason.NONE) reason = _act(ruleId_, observedAmount_, triggerKey_);|||if (reason != RefusalReason.NONE) reason = _act(ruleId_, observedAmount_, triggerKey_);|||flip == to !=: act only when admitted
+E26|||src/AlkawariExecutor.sol|||            rule.runs += 1;\n            emit Alert|||            emit Alert|||skip: count a notify run

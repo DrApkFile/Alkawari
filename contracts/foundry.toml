@@ -15,3 +15,13 @@ lasna = "https://lasna-rpc.rnk.dev/"
 
 [lint]
 exclude_lints = ["block-timestamp"]
+
+[invariant]
+runs = 64
+depth = 100
+fail_on_revert = true
+
+[profile.deep.invariant]
+runs = 512
+depth = 200
+fail_on_revert = true
