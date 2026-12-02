@@ -1,0 +1,16 @@
+Mutation run 2026-12-02T02-35-01Z
+git commit: ed248ee928c1adbafc125e47f9ea020186cc695a
+contracts/src, test, script and foundry.toml clean at that commit: yes (checked before the run)
+forge: forge Version: 1.10.0
+command per mutant: forge test (whole suite, default profile; --fail-fast is not used: forge 1.10.0 exited 0 with 0 failures after cancelling suites on a failure)
+a mutant is KILLED when forge test fails, SURVIVED when it passes, STILLBORN when it does not compile
+
+baseline: forge test passes, 95 tests
+C01 SURVIVED (src/ExecutorChecks.sol): drop: token-received trigger with an interval
+C02 KILLED (src/ExecutorChecks.sol): drop: unknown trigger token | first failure: [FAIL: next call did not revert as expected] test_revertsTokenNotAllowedForUnlistedActionOrTriggerToken() (gas: 290122)
+C03 SURVIVED (src/ExecutorChecks.sol): swap || to &&: schedule with trigger fields
+C04 KILLED (src/ExecutorChecks.sol): flip < to <=: minimum schedule interval | first failure: [FAIL: ScheduleTooFrequent()] test_revertsScheduleTooFrequentBelowTestnetMinimum() (gas: 74938)
+C05 SURVIVED (src/ExecutorChecks.sol): swap || to &&: notify with send fields
+C06 KILLED (src/ExecutorChecks.sol): drop: unknown action token | first failure: [FAIL: Error != expected error: LimitAboveMax() != TokenNotAllowed()] test_revertsTokenNotAllowedForUnlistedActionOrTriggerToken() (gas: 51708)
+C07 KILLED (src/ExecutorChecks.sol): drop: recipient is the executor | first failure: [FAIL: next call did not revert as expected] test_revertsRecipientInvalidForZeroExecutorOrTokenAddress() (gas: 295748)
+C08 KILLED (src/ExecutorChecks.sol): drop: recipient is the token | first failure: [FAIL: next call did not revert as expected] test_revertsRecipientInvalidForZeroExecutorOrTokenAddress() (gas: 331234)

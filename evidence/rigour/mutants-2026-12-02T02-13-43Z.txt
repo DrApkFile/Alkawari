@@ -1,0 +1,27 @@
+Mutation run 2026-12-02T02-13-43Z
+git commit: a9b80a3a7bcf65d80bbfb79d845493a2dd857e72
+contracts/src, test, script and foundry.toml clean at that commit: yes (checked before the run)
+forge: forge Version: 1.10.0
+command per mutant: forge test --fail-fast (whole suite, default profile)
+a mutant is KILLED when forge test fails, SURVIVED when it passes, STILLBORN when it does not compile
+
+baseline: forge test passes
+C01 SURVIVED (src/ExecutorChecks.sol): drop: token-received trigger with an interval
+C02 SURVIVED (src/ExecutorChecks.sol): drop: unknown trigger token
+C03 SURVIVED (src/ExecutorChecks.sol): swap || to &&: schedule with trigger fields
+C04 KILLED (src/ExecutorChecks.sol): flip < to <=: minimum schedule interval | first failure: [FAIL: ScheduleTooFrequent()] test_revertsScheduleTooFrequentBelowTestnetMinimum() (gas: 74938)
+C05 SURVIVED (src/ExecutorChecks.sol): swap || to &&: notify with send fields
+C06 SURVIVED (src/ExecutorChecks.sol): drop: unknown action token
+C07 KILLED (src/ExecutorChecks.sol): drop: recipient is the executor | first failure: [FAIL: next call did not revert as expected] test_revertsRecipientInvalidForZeroExecutorOrTokenAddress() (gas: 295748)
+C08 KILLED (src/ExecutorChecks.sol): drop: recipient is the token | first failure: [FAIL: next call did not revert as expected] test_revertsRecipientInvalidForZeroExecutorOrTokenAddress() (gas: 331234)
+C09 SURVIVED (src/ExecutorChecks.sol): drop: percent needs a payment trigger
+C10 KILLED (src/ExecutorChecks.sol): flip > to >=: 100% allowed | first failure: [FAIL: PercentInvalid(); counterexample: calldata=0x068a637e0000000000000000000000002e234dae75c793f67a35089c9d99245e1c58470b000000000000000000000000000000000000
+C11 KILLED (src/ExecutorChecks.sol): drop: zero percent | first failure: [FAIL: next call did not revert as expected] test_revertsPercentInvalidOutsideOneToTenThousandBps() (gas: 239269)
+C12 SURVIVED (src/ExecutorChecks.sol): drop: zero fixed amount
+C13 KILLED (src/ExecutorChecks.sol): flip <= to <: expiry now | first failure: [FAIL: next call did not revert as expected] test_revertsExpiryInvalidForAnExpiryNotInTheFuture() (gas: 258451)
+C14 KILLED (src/ExecutorChecks.sol): flip > to >=: schedule expiry at the maximum | first failure: [FAIL: LimitAboveMax()] test_D10_freesAnOwnersScheduleSlotWhenOneOfTheirScheduleRulesIsCancelled() (gas: 44706)
+C15 SURVIVED (src/ExecutorChecks.sol): flip > to >=: perRun equal to perDay
+C16 KILLED (src/ExecutorChecks.sol): flip > to >=: fixed amount equal to perRun | first failure: [FAIL: LimitAboveMax()] test_createsTheCrossChainRuleOnTheUnichainExecutorAndTheEngineAcceptsIt() (gas: 4221888)
+C17 KILLED (src/ExecutorChecks.sol): drop: product maximum per day | first failure: [FAIL: next call did not revert as expected] test_revertsLimitAboveMaxAbovePerDayMaxOrPerRunAbovePerDayOrFixedAbovePerRun() (gas: 258159)
+C18 KILLED (src/ExecutorChecks.sol): swap || to &&: zero caps | first failure: [FAIL: Error != expected error: LimitAboveMax() != LimitInvalid()] test_revertsLimitInvalidForZeroCapsOnMoneyRulesAndNonZeroCapsOnNotify() (gas: 50858)
+C19 KILLED (src/ExecutorChecks.sol): swap && to ||: loop check | first failure: [FAIL: LoopRisk()] test_allowsSameChainSameTokenTriggerWhenRecipientIsNotTheOwner() (gas: 53545)
