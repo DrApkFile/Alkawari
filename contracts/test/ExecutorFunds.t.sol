@@ -52,6 +52,16 @@ contract ExecutorFundsTest is AlkawariFixture, IAlkawariExecutorEvents {
         assertEq(executor.getRule(ruleId).spentInDay, 0);
     }
 
+    function test_refusesWithTransferFailedWhenTransferFromRevertsWithEmptyDataAndCountsNoRun() public {
+        uint256 ruleId = _create(_fixedRule(ONE_USDC));
+        usdc.setRevertTransfersSilently(true);
+        _expectRefusal(ruleId, keccak256("a"), RefusalReason.TRANSFER_FAILED);
+        _deliver(ruleId, 0, keccak256("a"));
+        assertEq(executor.getRule(ruleId).runs, 0);
+        assertEq(executor.getRule(ruleId).spentInDay, 0);
+        assertEq(usdc.balanceOf(savings), 0);
+    }
+
     function test_refusesWithAmountZeroWhenThePercentRoundsToNothing() public {
         uint256 ruleId = _create(_percentRule(1));
         _expectRefusal(ruleId, keccak256("a"), RefusalReason.AMOUNT_ZERO);

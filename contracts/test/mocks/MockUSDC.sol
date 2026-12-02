@@ -21,6 +21,7 @@ contract MockUSDC {
 
     uint8 public constant decimals = 6;
     bool public failTransfers;
+    bool public revertTransfersSilently;
     mapping(address account => uint256) public balanceOf;
     mapping(address owner => mapping(address spender => uint256)) public allowance;
 
@@ -31,6 +32,10 @@ contract MockUSDC {
 
     function setFailTransfers(bool fail_) external {
         failTransfers = fail_;
+    }
+
+    function setRevertTransfersSilently(bool revert_) external {
+        revertTransfersSilently = revert_;
     }
 
     function probeDuringTransferFrom(IExecutorState executor_, uint256 ruleId_, bytes32 triggerKey_) external {
@@ -62,6 +67,7 @@ contract MockUSDC {
     function transferFrom(address from_, address to_, uint256 amount_) external returns (bool) {
         _takeReading();
         if (failTransfers) return false;
+        if (revertTransfersSilently) revert();
         allowance[from_][msg.sender] -= amount_;
         return _move(from_, to_, amount_);
     }
