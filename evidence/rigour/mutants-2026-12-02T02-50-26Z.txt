@@ -1,0 +1,68 @@
+Mutation run 2026-12-02T02-50-26Z
+git commit: 29ffc7af1bcf9e85253fd41810d0389536111ec5
+contracts/src, test, script and foundry.toml clean at that commit: yes (checked before the run)
+forge: forge Version: 1.10.0
+command per mutant: forge test (whole suite, default profile; --fail-fast is not used: forge 1.10.0 exited 0 with 0 failures after cancelling suites on a failure)
+a mutant is KILLED when forge test fails, SURVIVED when it passes, STILLBORN when it does not compile
+
+baseline: forge test passes, 109 tests
+C01 KILLED (src/ExecutorChecks.sol): drop: token-received trigger with an interval | first failure: [FAIL: next call did not revert as expected] test_revertsTriggerInvalidForAPaymentTriggerThatAlsoHasAnInterval() (gas: 258270)
+C02 KILLED (src/ExecutorChecks.sol): drop: unknown trigger token | first failure: [FAIL: next call did not revert as expected] test_revertsTokenNotAllowedForUnlistedActionOrTriggerToken() (gas: 290122)
+C03 KILLED (src/ExecutorChecks.sol): swap || to &&: schedule with trigger fields | first failure: [FAIL: next call did not revert as expected] test_revertsTriggerInvalidForAScheduleCarryingAnyOnePaymentTriggerField() (gas: 276093)
+C04 KILLED (src/ExecutorChecks.sol): flip < to <=: minimum schedule interval | first failure: [FAIL: ScheduleTooFrequent()] test_revertsScheduleTooFrequentBelowTestnetMinimum() (gas: 74938)
+C05 KILLED (src/ExecutorChecks.sol): swap || to &&: notify with send fields | first failure: [FAIL: next call did not revert as expected] test_revertsActionInvalidForANotifyRuleCarryingAnyOneSendField() (gas: 172483)
+C06 KILLED (src/ExecutorChecks.sol): drop: unknown action token | first failure: [FAIL: Error != expected error: LimitAboveMax() != TokenNotAllowed()] test_revertsTokenNotAllowedForUnlistedActionOrTriggerToken() (gas: 51708)
+C07 KILLED (src/ExecutorChecks.sol): drop: recipient is the executor | first failure: [FAIL: next call did not revert as expected] test_revertsRecipientInvalidForZeroExecutorOrTokenAddress() (gas: 295748)
+C08 KILLED (src/ExecutorChecks.sol): drop: recipient is the token | first failure: [FAIL: next call did not revert as expected] test_revertsRecipientInvalidForZeroExecutorOrTokenAddress() (gas: 331234)
+C09 SURVIVED (src/ExecutorChecks.sol): drop: percent needs a payment trigger
+C10 KILLED (src/ExecutorChecks.sol): flip > to >=: 100% allowed | first failure: [FAIL: PercentInvalid()] test_acceptsCapsExactlyAtTheirBounds() (gas: 293188)
+C11 KILLED (src/ExecutorChecks.sol): drop: zero percent | first failure: [FAIL: next call did not revert as expected] test_revertsPercentInvalidOutsideOneToTenThousandBps() (gas: 239269)
+C12 KILLED (src/ExecutorChecks.sol): drop: zero fixed amount | first failure: [FAIL: next call did not revert as expected] test_revertsAmountInvalidForAFixedSendOfZero() (gas: 238434)
+C13 KILLED (src/ExecutorChecks.sol): flip <= to <: expiry now | first failure: [FAIL: next call did not revert as expected] test_revertsExpiryInvalidForAnExpiryNotInTheFuture() (gas: 258451)
+C14 KILLED (src/ExecutorChecks.sol): flip > to >=: schedule expiry at the maximum | first failure: [FAIL: LimitAboveMax()] test_D12_dropsAnExpiredScheduleRuleWithoutACallbackAndUnsubscribesFromCronWhenItWasTheLast() (gas: 45043)
+C15 KILLED (src/ExecutorChecks.sol): flip > to >=: perRun equal to perDay | first failure: [FAIL: LimitAboveMax()] test_acceptsCapsExactlyAtTheirBounds() (gas: 50380)
+C16 KILLED (src/ExecutorChecks.sol): flip > to >=: fixed amount equal to perRun | first failure: [FAIL: LimitAboveMax()] test_createsTheCrossChainRuleOnTheUnichainExecutorAndTheEngineAcceptsIt() (gas: 4221888)
+C17 KILLED (src/ExecutorChecks.sol): drop: product maximum per day | first failure: [FAIL: next call did not revert as expected] test_revertsLimitAboveMaxAbovePerDayMaxOrPerRunAbovePerDayOrFixedAbovePerRun() (gas: 258159)
+C18 KILLED (src/ExecutorChecks.sol): swap || to &&: zero caps | first failure: [FAIL: Error != expected error: LimitAboveMax() != LimitInvalid()] test_revertsLimitInvalidForZeroCapsOnMoneyRulesAndNonZeroCapsOnNotify() (gas: 50858)
+C19 KILLED (src/ExecutorChecks.sol): swap && to ||: loop check | first failure: [FAIL: LoopRisk()] test_deploysEngineAndExecutorThenCreatesNotifyAndSendFixedRules() (gas: 4420930)
+C20 KILLED (src/ExecutorChecks.sol): drop: loop refusal | first failure: [FAIL: next call did not revert as expected] test_revertsCreateRuleWithLoopRiskWhenTheActionWouldReFireItsOwnTrigger() (gas: 261228)
+C21 KILLED (src/ExecutorChecks.sol): flip > to >=: perDay equal to the product maximum | first failure: [FAIL: LimitAboveMax()] test_acceptsCapsExactlyAtTheirBounds() (gas: 50336)
+R01 KILLED (src/ExecutorRuleBook.sol): drop: pause an already paused rule | first failure: [FAIL: next call did not revert as expected] test_revertsRuleStateUnchangedWhenPausingAPausedRuleOrResumingAnActiveOne() (gas: 338811)
+R02 KILLED (src/ExecutorRuleBook.sol): swap && to ||: who may cancel | first failure: [FAIL: NotRuleOwner()] test_forwardsToTheRemainingRuleAfterAnotherRuleOnTheSameSubscriptionIsCancelled() (gas: 1057299)
+R03 KILLED (src/ExecutorRuleBook.sol): drop: owner check on pause and resume | first failure: [FAIL: next call did not revert as expected] test_onlyTheOwnerCanPauseOrCancelALiveRule() (gas: 289112)
+R04 KILLED (src/ExecutorRuleBook.sol): drop: pause or resume a cancelled rule | first failure: [FAIL: next call did not revert as expected] test_refusesWithRuleCancelledAndAllowsNoTransitionOutOfCancelled() (gas: 324005)
+R05 KILLED (src/ExecutorRuleBook.sol): flip >= to >: finished at expiry | first failure: [FAIL: NotRuleOwner()] test_D12_ignoresALaterRuleCancelledForARuleTheEngineAlreadyDroppedOnExpiry() (gas: 734326)
+R06 KILLED (src/ExecutorRuleBook.sol): flip >= to >: subscription capacity | first failure: [FAIL: next call did not revert as expected] test_revertsCapacityReachedOnTheNinthRuleForOneSubscriptionAndFreesASlotOnCancel() (gas: 1929174)
+R07 KILLED (src/ExecutorRuleBook.sol): flip >= to >: schedule rules per owner | first failure: [FAIL: next call did not revert as expected] test_D10_revertsCapacityReachedOnAThirdScheduleRuleFromOneOwnerWhileASecondOwnerCanStillCreate() (gas: 698898)
+R08 KILLED (src/ExecutorRuleBook.sol): skip: free the slot on cancel | first failure: [FAIL: assertion failed: 1 != 0] test_strangerCannotCancelALiveRuleButTheOwnerCan() (gas: 350433)
+R09 KILLED (src/ExecutorRuleBook.sol): store perRun as perDay | first failure: [FAIL: RuleRefused != expected RuleExecuted] test_executesARunExactlyAtThePerRunCapAndRunsThatFillTheDailyCapExactly() (gas: 459401)
+R10 KILLED (src/ExecutorRuleBook.sol): drop: cancel twice | first failure: [FAIL: Error != expected error: panic: arithmetic underflow or overflow (0x11) != RuleIsCancelled()] test_refusesWithRuleCancelledAndAllowsNoTransitionOutOfCanc
+E01 KILLED (src/AlkawariExecutor.sol): drop: cancelled rule refusal | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_refusesWithRuleCancelledAndAllowsNoTransitionOutOfCancelled() (gas: 495445)
+E02 KILLED (src/AlkawariExecutor.sol): drop: paused rule refusal | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_refusesWithRulePausedAfterPauseAndExecutesAgainAfterResume() (gas: 437997)
+E03 KILLED (src/AlkawariExecutor.sol): flip >= to >: run at the expiry second | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_A06_refusesWithRuleExpiredOnceBlockTimestampReachesExpiryAndAnyoneMayThenCancel() (gas: 530854)
+E04 KILLED (src/AlkawariExecutor.sol): skip the replay mark | first failure: [FAIL: assertion failed] test_rollsBackRunsAndSpendOnTransferFailedButKeepsTheTriggerKeyUsed() (gas: 741990)
+E05 KILLED (src/AlkawariExecutor.sol): drop: replay check | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_refusesATriggerReplayedForTheSameRule() (gas: 493566)
+E06 KILLED (src/AlkawariExecutor.sol): flip >= to >: run limit | first failure: [FAIL: Alert != expected RuleRefused] test_countsNotifyRunsAgainstMaxRuns() (gas: 335185)
+E07 KILLED (src/AlkawariExecutor.sol): swap && to ||: run limit | first failure: [FAIL: RuleRefused param mismatch at reason: expected=11, got=6] test_rollsBackRunsAndSpendOnTransferFailedButKeepsTheTriggerKeyUsed() (gas: 560740)
+E08 KILLED (src/AlkawariExecutor.sol): flip > to >=: per-run cap | first failure: [FAIL: RuleRefused != expected RuleExecuted] test_executesARunExactlyAtThePerRunCapAndRunsThatFillTheDailyCapExactly() (gas: 309796)
+E09 KILLED (src/AlkawariExecutor.sol): drop: per-run cap | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_refusesAndRecordsPerRunCapWhenTheComputedAmountExceedsThePerRunCap() (gas: 386262)
+E10 KILLED (src/AlkawariExecutor.sol): flip > to >=: daily cap | first failure: [FAIL: RuleRefused != expected RuleExecuted] test_executesARunExactlyAtThePerRunCapAndRunsThatFillTheDailyCapExactly() (gas: 459401)
+E11 KILLED (src/AlkawariExecutor.sol): drop: daily cap | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_executesARunExactlyAtThePerRunCapAndRunsThatFillTheDailyCapExactly() (gas: 626266)
+E12 KILLED (src/AlkawariExecutor.sol): flip ==: same UTC day | first failure: [FAIL: spend not written before the failing call: 2000000 != 4000000] test_rollsBackRunsAndSpendOnTransferFailedButKeepsTheTriggerKeyUsed() (gas: 765649)
+E13 KILLED (src/AlkawariExecutor.sol): skip: accumulate today's spend | first failure: [FAIL: spend not written before the failing call: 2000000 != 4000000] test_rollsBackRunsAndSpendOnTransferFailedButKeepsTheTriggerKeyUsed() (gas: 765511)
+E14 KILLED (src/AlkawariExecutor.sol): UTC hour instead of UTC day | first failure: [FAIL: assertion failed: 498611 != 20775] test_rollsBackToThePreviousDayBucketWhenTheFirstRunOfANewDayFails() (gas: 569382)
+E15 KILLED (src/AlkawariExecutor.sol): skip: roll back spend after a failed transfer | first failure: [FAIL: assertion failed: 4000000 != 2000000] test_rollsBackRunsAndSpendOnTransferFailedButKeepsTheTriggerKeyUsed() (gas: 793859)
+E16 KILLED (src/AlkawariExecutor.sol): flip < to <=: allowance check | first failure: [FAIL: RuleRefused != expected RuleExecuted] test_executesWhenAllowanceAndBalanceEqualTheAmountExactly() (gas: 429188)
+E17 KILLED (src/AlkawariExecutor.sol): flip < to <=: balance check | first failure: [FAIL: RuleRefused != expected RuleExecuted] test_executesWhenAllowanceAndBalanceEqualTheAmountExactly() (gas: 432191)
+E18 SURVIVED (src/AlkawariExecutor.sol): drop: failed transferFrom call
+E19 SURVIVED (src/AlkawariExecutor.sol): drop: empty return from a non-contract
+E20 KILLED (src/AlkawariExecutor.sol): swap && to ||: transfer returned false | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_rollsBackRunsAndSpendOnTransferFailedButKeepsTheTriggerKeyUsed() (gas: 755904)
+E21 KILLED (src/AlkawariExecutor.sol): drop: zero amount | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_refusesWithAmountZeroWhenThePercentRoundsToNothing() (gas: 342877)
+E22 KILLED (src/AlkawariExecutor.sol): drop: remainder in the percentage | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_refusesAndRecordsPerRunCapWhenTheComputedAmountExceedsThePerRunCap() (gas: 388098)
+E23 KILLED (src/AlkawariExecutor.sol): drop: onlyServiceProvider | first failure: [FAIL: next call did not revert as expected] test_rejectsACallbackWithTheRightReactiveAddressFromACallerThatIsNotTheProxy() (gas: 380825)
+E24 KILLED (src/AlkawariExecutor.sol): drop: onlyCallbackSender | first failure: [FAIL: next call did not revert as expected] test_rejectsACallbackFromTheProxyCarryingAnotherReactiveContractsAddress() (gas: 380815)
+E25 KILLED (src/AlkawariExecutor.sol): flip == to !=: act only when admitted | first failure: [FAIL: assertion failed: 0 != 16] test_registersAndCallsBackSixteenRulesFromTwoExecutorsAtEightEachOnOneSubscription() (gas: 10931245)
+E26 KILLED (src/AlkawariExecutor.sol): skip: count a notify run | first failure: [FAIL: assertion failed: 0 != 1] test_countsNotifyRunsAgainstMaxRuns() (gas: 259333)
+
+score: 54 killed out of 57 compiled mutants (57 applied, 0 stillborn)
+survivors: C09 E18 E19

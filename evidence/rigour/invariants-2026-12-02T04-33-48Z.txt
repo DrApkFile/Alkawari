@@ -1,0 +1,59 @@
+Invariant run 2026-12-02T04-33-48Z
+git commit: 59bb88494e6985ab1f6cc43ce23b19b92dfa6ee9
+forge: forge Version: 1.10.0
+command: FOUNDRY_PROFILE=deep forge test --match-path 'test/invariant/*' -vv
+
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 2.37s
+Compiler run successful!
+Ran 1 test for test/invariant/ExecutorInvariant.t.sol:ExecutorInvariantTest
+[PASS]
+ExecutorInvariantTest invariants:
+[PASS] invariant_authenticatedCallbacksNeverRevert
+[PASS] invariant_nothingIsPulledForACancelledPausedOrExpiredRule
+[PASS] invariant_pulledPerRulePerUtcDayNeverExceedsPerDay
+[PASS] invariant_pulledPerRunNeverExceedsPerRun
+[PASS] invariant_refusalsNeverMoveTokens
+[PASS] invariant_theSameTriggerKeyNeverPaysTwice
+[PASS] invariant_tokensAreConserved
+ ExecutorInvariantTest invariants (runs: 512, calls: 102400, reverts: 0)
+╭-----------------+-------------+-------+---------+----------╮
+| Contract        | Selector    | Calls | Reverts | Discards |
++============================================================+
+| ExecutorHandler | cancel      | 12914 | 0       | 0        |
+|-----------------+-------------+-------+---------+----------|
+| ExecutorHandler | createRule  | 12864 | 0       | 0        |
+|-----------------+-------------+-------+---------+----------|
+| ExecutorHandler | fire        | 12820 | 0       | 0        |
+|-----------------+-------------+-------+---------+----------|
+| ExecutorHandler | fireNewest  | 12799 | 0       | 0        |
+|-----------------+-------------+-------+---------+----------|
+| ExecutorHandler | fireReplay  | 12841 | 0       | 0        |
+|-----------------+-------------+-------+---------+----------|
+| ExecutorHandler | stressFunds | 12649 | 0       | 0        |
+|-----------------+-------------+-------+---------+----------|
+| ExecutorHandler | togglePause | 12879 | 0       | 0        |
+|-----------------+-------------+-------+---------+----------|
+| ExecutorHandler | warp        | 12634 | 0       | 0        |
+╰-----------------+-------------+-------+---------+----------╯
+Logs:
+  handler calls: created 29 create reverted 8
+  fired 57 executed 8
+  notified 0 paused 11
+  resumed 5 cancelled 5
+  UTC days crossed 13 pulled total (base units) 8377829
+  replays fired 11 allowance changes 9
+  refused reason 1 0
+  refused reason 2 11
+  refused reason 3 11
+  refused reason 4 19
+  refused reason 5 2
+  refused reason 6 0
+  refused reason 7 2
+  refused reason 8 0
+  refused reason 9 0
+  refused reason 10 0
+  refused reason 11 1
+  refused reason 12 3
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1396.55s (1396.49s CPU time)
+Ran 1 test suite in 1396.59s (1396.55s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
