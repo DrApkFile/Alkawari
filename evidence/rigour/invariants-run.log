@@ -1,0 +1,12 @@
+[PASS]
+[PASS] invariant_authenticatedCallbacksNeverRevert
+[PASS] invariant_nothingIsPulledForACancelledPausedOrExpiredRule
+[PASS] invariant_pulledPerRulePerUtcDayNeverExceedsPerDay
+[PASS] invariant_pulledPerRunNeverExceedsPerRun
+[PASS] invariant_refusalsNeverMoveTokens
+[PASS] invariant_theSameTriggerKeyNeverPaysTwice
+[PASS] invariant_tokensAreConserved
+ ExecutorInvariantTest invariants (runs: 512, calls: 102400, reverts: 0)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1396.55s (1396.49s CPU time)
+written: evidence/rigour/invariants-2026-12-02T04-33-48Z.txt
+DONE

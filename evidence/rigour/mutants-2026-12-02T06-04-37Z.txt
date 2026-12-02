@@ -1,0 +1,12 @@
+Mutation run 2026-12-02T06-04-37Z
+git commit: 98b57aee3c9362389458e3dc6df2f12e039431e9
+contracts/src, test, script and foundry.toml clean at that commit: yes (checked before the run)
+forge: forge Version: 1.10.0
+command per mutant: forge test (whole suite, default profile; --fail-fast is not used: forge 1.10.0 exited 0 with 0 failures after cancelling suites on a failure)
+a mutant is KILLED when forge test fails, SURVIVED when it passes, STILLBORN when it does not compile
+
+baseline: forge test passes, 110 tests
+E18 KILLED (src/AlkawariExecutor.sol): drop: failed transferFrom call | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_refusesWithTransferFailedWhenTransferFromRevertsWithEmptyDataAndCountsNoRun() (gas: 426738)
+
+score: 1 killed out of 1 compiled mutants (1 applied, 0 stillborn)
+survivors: none

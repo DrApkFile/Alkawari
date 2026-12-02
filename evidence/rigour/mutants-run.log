@@ -1,0 +1,392 @@
+warning[uninitialized-local]: local variable is read before being initialized
+   ╭▸ src/AlkawariEngine.sol:79:21
+   │
+79 │                 if (drops == AlkawariLimits.MAX_EXPIRED_DROPS_PER_REACT) continue;
+   │                     ━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/AlkawariEngine.sol:116:9
+    │
+116 │ ┏         SYSTEM.requestCallbackV_1_0(
+117 │ ┃             ISystemContract.CallbackConfiguration_V_1_0({
+118 │ ┃                 chainId: chainId_,
+119 │ ┃                 recipient: executor_,
+    ‡ ┃
+122 │ ┃             })
+123 │ ┃         );
+    │ ┗━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/EngineRuleSet.sol:71:9
+   │
+71 │         emit RuleUnregistered(ref.chainId, ref.executor, ref.ruleId);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AlkawariEngine.sol:115:9
+    │
+115 │         emit TriggerForwarded(chainId_, executor_, ruleId_, triggerKey_, observed_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/EngineRuleSet.sol:84:9
+   │
+84 │         emit SubscriptionChanged(closed_.subscriptionKey, false);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[uninitialized-local]: local variable is read before being initialized
+   ╭▸ src/AlkawariEngine.sol:97:21
+   │
+97 │                 if (drops == AlkawariLimits.MAX_EXPIRED_DROPS_PER_REACT) continue;
+   │                     ━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/EngineRuleSet.sol:78:9
+   │
+78 │         emit RuleUnregistered(ref.chainId, ref.executor, ref.ruleId);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/AlkawariExecutor.sol:41:43
+   │
+41 │         if (reason != RefusalReason.NONE) emit RuleRefused(ruleId_, triggerKey_, reason);
+   │                                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/AlkawariExecutor.sol:83:9
+   │
+83 │         emit RuleExecuted(ruleId_, triggerKey_, amount);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/AlkawariExecutor.sol:68:24
+   │
+68 │         uint64 today = uint64(block.timestamp / 1 days);
+   │                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[divide-before-multiply]: division before multiplication may lose precision
+   ╭▸ src/AlkawariExecutor.sol:89:16
+   │
+89 │         return (observed_ / denominator) * bps_ + ((observed_ % denominator) * bps_) / denominator;
+   │                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[calls-loop]: external call inside a loop
+   ╭▸ src/ExecutorConfig.sol:52:30
+   │
+52 │             uint8 decimals = IERC20Minimal(actionTokens_[i]).decimals();
+   │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/ExecutorConfig.sol:59:17
+   │
+59 │                 revert TokenNotAllowed();
+   │                 ━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/ExecutorConfig.sol:62:59
+   │
+62 │             if (config.triggerDecimals != actionDecimals) revert DecimalsMismatch(config.triggerDecimals, actionDecimals);
+   │                                                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/EngineRuleSet.sol:101:33
+    │
+101 │         address token = address(uint160(data_.triggerContract));
+    │                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint160' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/EngineRuleSet.sol:121:89
+    │
+121 │         _locations[refId_] = Location({ kind: TriggerKind.TOKEN_RECEIVED, indexPlusOne: uint32(size + 1), subscriptionKey: key });
+    │                                                                                         ━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint32' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/EngineRuleSet.sol:147:83
+    │
+147 │ …     _locations[refId_] = Location({ kind: TriggerKind.SCHEDULE, indexPlusOne: uint32(size + 1), subscriptionKey: CRON_SUBSCRIPTION …
+    │                                                                                 ━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint32' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/EngineRuleSet.sol:157:92
+    │
+157 │             _locations[_refId(moved.chainId, moved.executor, moved.ruleId)].indexPlusOne = uint32(index_ + 1);
+    │                                                                                            ━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint32' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/EngineRuleSet.sol:170:92
+    │
+170 │             _locations[_refId(moved.chainId, moved.executor, moved.ruleId)].indexPlusOne = uint32(index_ + 1);
+    │                                                                                            ━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint32' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/ExecutorRuleBook.sol:112:26
+    │
+112 │             isSchedule ? uint64(block.timestamp) + input_.everySeconds : 0,
+    │                          ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+   ╭▸ test/EngineExpiry.t.sol:71:25
+   │
+71 │         uint256 start = block.timestamp;
+   │                         ━━━━━━━━━━━━━━━
+72 │         _createAndRegister(_scheduleRule(EVERY, ONE_USDC));
+73 │         vm.warp(start + 3 days);
+   │         ─────────────────────── `vm.warp` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockTimestamp()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+   ╭▸ test/RuleInputs.sol:62:35
+   │
+62 │         input_.expiresAt = uint64(block.timestamp) + THIRTY_DAYS;
+   │                                   ━━━━━━━━━━━━━━━
+   │
+   ⸬  test/EngineExpiry.t.sol:73:9
+   │
+73 │         vm.warp(start + 3 days);
+   │         ─────────────────────── `vm.warp` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockTimestamp()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+   ╭▸ test/RuleInputs.sol:43:35
+   │
+43 │         input_.expiresAt = uint64(block.timestamp) + SEVEN_DAYS;
+   │                                   ━━━━━━━━━━━━━━━
+   │
+   ⸬  test/EngineExpiry.t.sol:73:9
+   │
+73 │         vm.warp(start + 3 days);
+   │         ─────────────────────── `vm.warp` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockTimestamp()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.number` may be reused across `vm.roll`
+   ╭▸ test/ReactiveLogs.sol:31:31
+   │
+31 │         record_.blockNumber = block.number;
+   │                               ━━━━━━━━━━━━
+   │
+   ⸬  test/EngineSchedule.t.sol:25:9
+   │
+25 │         vm.roll(block.number + 10_000_000);
+   │         ────────────────────────────────── `vm.roll` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockNumber()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.number` may be reused across `vm.roll`
+   ╭▸ test/EngineSchedule.t.sol:25:17
+   │
+25 │         vm.roll(block.number + 10_000_000);
+   │         ────────━━━━━━━━━━━━────────────── `vm.roll` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockNumber()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+   ╭▸ test/EngineSchedule.t.sol:22:27
+   │
+22 │         uint256 created = block.timestamp;
+   │                           ━━━━━━━━━━━━━━━
+   ‡
+26 │         vm.warp(created + EVERY - 1);
+   │         ──────────────────────────── `vm.warp` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockTimestamp()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+   ╭▸ test/EngineSchedule.t.sol:41:27
+   │
+41 │         uint256 created = block.timestamp;
+   │                           ━━━━━━━━━━━━━━━
+42 │         _createAndRegister(_scheduleRule(EVERY, ONE_USDC));
+43 │         vm.warp(created + 10 * EVERY + 7);
+   │         ───────────────────────────────── `vm.warp` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockTimestamp()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+   ╭▸ test/ExecutorFunds.t.sol:16:29
+   │
+16 │         uint256 dayStart = (block.timestamp / 1 days) * 1 days;
+   │                             ━━━━━━━━━━━━━━━
+17 │         vm.warp(dayStart + 1 hours);
+   │         ─────────────────────────── `vm.warp` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockTimestamp()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/invariant/ExecutorHandler.sol:136:37
+    │
+136 │             uint256 nextMidnight = (block.timestamp / 1 days + 1) * 1 days;
+    │                                     ━━━━━━━━━━━━━━━
+    ‡
+238 │         vm.warp(timestamp_);
+    │         ─────────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/invariant/ExecutorHandler.sol:139:21
+    │
+139 │             _warpTo(block.timestamp + bound(secondsSeed_ >> 1, 1, MAX_WARP));
+    │                     ━━━━━━━━━━━━━━━
+    ‡
+238 │         vm.warp(timestamp_);
+    │         ─────────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+C01 KILLED (src/ExecutorChecks.sol): drop: token-received trigger with an interval | first failure: [FAIL: next call did not revert as expected] test_revertsTriggerInvalidForAPaymentTriggerThatAlsoHasAnInterval() (gas: 258270)
+C02 KILLED (src/ExecutorChecks.sol): drop: unknown trigger token | first failure: [FAIL: next call did not revert as expected] test_revertsTokenNotAllowedForUnlistedActionOrTriggerToken() (gas: 290122)
+C03 KILLED (src/ExecutorChecks.sol): swap || to &&: schedule with trigger fields | first failure: [FAIL: next call did not revert as expected] test_revertsTriggerInvalidForAScheduleCarryingAnyOnePaymentTriggerField() (gas: 276093)
+C04 KILLED (src/ExecutorChecks.sol): flip < to <=: minimum schedule interval | first failure: [FAIL: ScheduleTooFrequent()] test_revertsScheduleTooFrequentBelowTestnetMinimum() (gas: 74938)
+C05 KILLED (src/ExecutorChecks.sol): swap || to &&: notify with send fields | first failure: [FAIL: next call did not revert as expected] test_revertsActionInvalidForANotifyRuleCarryingAnyOneSendField() (gas: 172483)
+C06 KILLED (src/ExecutorChecks.sol): drop: unknown action token | first failure: [FAIL: Error != expected error: LimitAboveMax() != TokenNotAllowed()] test_revertsTokenNotAllowedForUnlistedActionOrTriggerToken() (gas: 51708)
+C07 KILLED (src/ExecutorChecks.sol): drop: recipient is the executor | first failure: [FAIL: next call did not revert as expected] test_revertsRecipientInvalidForZeroExecutorOrTokenAddress() (gas: 295748)
+C08 KILLED (src/ExecutorChecks.sol): drop: recipient is the token | first failure: [FAIL: next call did not revert as expected] test_revertsRecipientInvalidForZeroExecutorOrTokenAddress() (gas: 331234)
+C09 SURVIVED (src/ExecutorChecks.sol): drop: percent needs a payment trigger
+C10 KILLED (src/ExecutorChecks.sol): flip > to >=: 100% allowed | first failure: [FAIL: PercentInvalid()] test_acceptsCapsExactlyAtTheirBounds() (gas: 293188)
+C11 KILLED (src/ExecutorChecks.sol): drop: zero percent | first failure: [FAIL: next call did not revert as expected] test_revertsPercentInvalidOutsideOneToTenThousandBps() (gas: 239269)
+C12 KILLED (src/ExecutorChecks.sol): drop: zero fixed amount | first failure: [FAIL: next call did not revert as expected] test_revertsAmountInvalidForAFixedSendOfZero() (gas: 238434)
+C13 KILLED (src/ExecutorChecks.sol): flip <= to <: expiry now | first failure: [FAIL: next call did not revert as expected] test_revertsExpiryInvalidForAnExpiryNotInTheFuture() (gas: 258451)
+C14 KILLED (src/ExecutorChecks.sol): flip > to >=: schedule expiry at the maximum | first failure: [FAIL: LimitAboveMax()] test_registersAndRunsSixteenScheduleRulesFromTwoExecutorsOnOneCronTickAndRefusesANinthPerExecutor() (gas: 2626057)
+C15 KILLED (src/ExecutorChecks.sol): flip > to >=: perRun equal to perDay | first failure: [FAIL: LimitAboveMax()] test_acceptsCapsExactlyAtTheirBounds() (gas: 50380)
+C16 KILLED (src/ExecutorChecks.sol): flip > to >=: fixed amount equal to perRun | first failure: [FAIL: LimitAboveMax()] test_createsTheCrossChainRuleOnTheUnichainExecutorAndTheEngineAcceptsIt() (gas: 4221888)
+C17 KILLED (src/ExecutorChecks.sol): drop: product maximum per day | first failure: [FAIL: next call did not revert as expected] test_revertsLimitAboveMaxAbovePerDayMaxOrPerRunAbovePerDayOrFixedAbovePerRun() (gas: 258159)
+C18 KILLED (src/ExecutorChecks.sol): swap || to &&: zero caps | first failure: [FAIL: Error != expected error: LimitAboveMax() != LimitInvalid()] test_revertsLimitInvalidForZeroCapsOnMoneyRulesAndNonZeroCapsOnNotify() (gas: 50858)
+C19 KILLED (src/ExecutorChecks.sol): swap && to ||: loop check | first failure: [FAIL: LoopRisk()] test_deploysEngineAndExecutorThenCreatesNotifyAndSendFixedRules() (gas: 4420930)
+C20 KILLED (src/ExecutorChecks.sol): drop: loop refusal | first failure: [FAIL: next call did not revert as expected] test_revertsCreateRuleWithLoopRiskWhenTheActionWouldReFireItsOwnTrigger() (gas: 261228)
+C21 KILLED (src/ExecutorChecks.sol): flip > to >=: perDay equal to the product maximum | first failure: [FAIL: LimitAboveMax()] test_acceptsCapsExactlyAtTheirBounds() (gas: 50336)
+R01 KILLED (src/ExecutorRuleBook.sol): drop: pause an already paused rule | first failure: [FAIL: next call did not revert as expected] test_revertsRuleStateUnchangedWhenPausingAPausedRuleOrResumingAnActiveOne() (gas: 338811)
+R02 KILLED (src/ExecutorRuleBook.sol): swap && to ||: who may cancel | first failure: [FAIL: NotRuleOwner()] test_forwardsToTheRemainingRuleAfterAnotherRuleOnTheSameSubscriptionIsCancelled() (gas: 1057299)
+R03 KILLED (src/ExecutorRuleBook.sol): drop: owner check on pause and resume | first failure: [FAIL: next call did not revert as expected] test_onlyTheOwnerCanPauseOrCancelALiveRule() (gas: 289112)
+R04 KILLED (src/ExecutorRuleBook.sol): drop: pause or resume a cancelled rule | first failure: [FAIL: next call did not revert as expected] test_refusesWithRuleCancelledAndAllowsNoTransitionOutOfCancelled() (gas: 324005)
+R05 KILLED (src/ExecutorRuleBook.sol): flip >= to >: finished at expiry | first failure: [FAIL: NotRuleOwner()] test_D12_ignoresALaterRuleCancelledForARuleTheEngineAlreadyDroppedOnExpiry() (gas: 734326)
+R06 KILLED (src/ExecutorRuleBook.sol): flip >= to >: subscription capacity | first failure: [FAIL: next call did not revert as expected] test_registersAndRunsSixteenScheduleRulesFromTwoExecutorsOnOneCronTickAndRefusesANinthPerExecutor() (gas: 11328423)
+R07 KILLED (src/ExecutorRuleBook.sol): flip >= to >: schedule rules per owner | first failure: [FAIL: next call did not revert as expected] test_D10_revertsCapacityReachedOnAThirdScheduleRuleFromOneOwnerWhileASecondOwnerCanStillCreate() (gas: 698898)
+R08 KILLED (src/ExecutorRuleBook.sol): skip: free the slot on cancel | first failure: [FAIL: assertion failed: 1 != 0] test_D12_ignoresALaterRuleCancelledForARuleTheEngineAlreadyDroppedOnExpiry() (gas: 829667)
+R09 KILLED (src/ExecutorRuleBook.sol): store perRun as perDay | first failure: [FAIL: RuleRefused != expected RuleExecuted] test_executesARunExactlyAtThePerRunCapAndRunsThatFillTheDailyCapExactly() (gas: 459604)
+R10 KILLED (src/ExecutorRuleBook.sol): drop: cancel twice | first failure: [FAIL: Error != expected error: panic: arithmetic underflow or overflow (0x11) != RuleIsCancelled()] test_refusesWithRuleCancelledAndAllowsNoTransitionOutOfCanc
+E01 KILLED (src/AlkawariExecutor.sol): drop: cancelled rule refusal | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_refusesWithRuleCancelledAndAllowsNoTransitionOutOfCancelled() (gas: 495648)
+E02 KILLED (src/AlkawariExecutor.sol): drop: paused rule refusal | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_refusesWithRulePausedAfterPauseAndExecutesAgainAfterResume() (gas: 438200)
+E03 KILLED (src/AlkawariExecutor.sol): flip >= to >: run at the expiry second | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_A06_refusesWithRuleExpiredOnceBlockTimestampReachesExpiryAndAnyoneMayThenCancel() (gas: 531371)
+E04 KILLED (src/AlkawariExecutor.sol): skip the replay mark | first failure: [FAIL: assertion failed] test_rollsBackRunsAndSpendOnTransferFailedButKeepsTheTriggerKeyUsed() (gas: 742239)
+E05 KILLED (src/AlkawariExecutor.sol): drop: replay check | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_rollsBackRunsAndSpendOnTransferFailedButKeepsTheTriggerKeyUsed() (gas: 947804)
+E06 KILLED (src/AlkawariExecutor.sol): flip >= to >: run limit | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_refusesWithRunLimitAfterMaxRuns() (gas: 514951)
+E07 KILLED (src/AlkawariExecutor.sol): swap && to ||: run limit | first failure: [FAIL: RuleRefused param mismatch at reason: expected=11, got=6] test_rollsBackRunsAndSpendOnTransferFailedButKeepsTheTriggerKeyUsed() (gas: 560741)
+E08 KILLED (src/AlkawariExecutor.sol): flip > to >=: per-run cap | first failure: [FAIL: RuleRefused != expected RuleExecuted] test_executesARunExactlyAtThePerRunCapAndRunsThatFillTheDailyCapExactly() (gas: 309796)
+E09 KILLED (src/AlkawariExecutor.sol): drop: per-run cap | first failure: [FAIL: RuleRefused param mismatch at reason: expected=7, got=8] test_runsCreateRuleThroughEngineAndProxyToAPercentTransferThenRefusesOverCap() (gas: 931836)
+E10 KILLED (src/AlkawariExecutor.sol): flip > to >=: daily cap | first failure: [FAIL: RuleRefused != expected RuleExecuted] test_executesARunExactlyAtThePerRunCapAndRunsThatFillTheDailyCapExactly() (gas: 459604)
+E11 KILLED (src/AlkawariExecutor.sol): drop: daily cap | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_executesARunExactlyAtThePerRunCapAndRunsThatFillTheDailyCapExactly() (gas: 626875)
+E12 KILLED (src/AlkawariExecutor.sol): flip ==: same UTC day | first failure: [FAIL: assertion failed: 50000000 != 100000000] test_executesARunExactlyAtThePerRunCapAndRunsThatFillTheDailyCapExactly() (gas: 516724)
+E13 KILLED (src/AlkawariExecutor.sol): skip: accumulate today's spend | first failure: [FAIL: spend not written before the failing call: 2000000 != 4000000] test_rollsBackRunsAndSpendOnTransferFailedButKeepsTheTriggerKeyUsed() (gas: 765760)
+E14 KILLED (src/AlkawariExecutor.sol): UTC hour instead of UTC day | first failure: [FAIL: assertion failed: 498611 != 20775] test_rollsBackToThePreviousDayBucketWhenTheFirstRunOfANewDayFails() (gas: 569652)
+E15 KILLED (src/AlkawariExecutor.sol): skip: roll back spend after a failed transfer | first failure: [FAIL: assertion failed: 4000000 != 2000000] test_rollsBackRunsAndSpendOnTransferFailedButKeepsTheTriggerKeyUsed() (gas: 794108)
+E16 KILLED (src/AlkawariExecutor.sol): flip < to <=: allowance check | first failure: [FAIL: RuleRefused != expected RuleExecuted] test_executesWhenAllowanceAndBalanceEqualTheAmountExactly() (gas: 429145)
+E17 KILLED (src/AlkawariExecutor.sol): flip < to <=: balance check | first failure: [FAIL: RuleRefused != expected RuleExecuted] test_executesWhenAllowanceAndBalanceEqualTheAmountExactly() (gas: 432259)
+E18 KILLED (src/AlkawariExecutor.sol): drop: failed transferFrom call | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_refusesWithTransferFailedWhenTransferFromRevertsWithEmptyDataAndCountsNoRun() (gas: 426738)
+E19 SURVIVED (src/AlkawariExecutor.sol): drop: empty return from a non-contract
+E20 KILLED (src/AlkawariExecutor.sol): swap && to ||: transfer returned false | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_rollsBackRunsAndSpendOnTransferFailedButKeepsTheTriggerKeyUsed() (gas: 756175)
+E21 KILLED (src/AlkawariExecutor.sol): drop: zero amount | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_refusesWithAmountZeroWhenThePercentRoundsToNothing() (gas: 343080)
+E22 KILLED (src/AlkawariExecutor.sol): drop: remainder in the percentage | first failure: [FAIL: RuleExecuted != expected RuleRefused] test_refusesAndRecordsPerRunCapWhenTheComputedAmountExceedsThePerRunCap() (gas: 388301)
+E23 KILLED (src/AlkawariExecutor.sol): drop: onlyServiceProvider | first failure: [FAIL: next call did not revert as expected] test_rejectsACallbackWithTheRightReactiveAddressFromACallerThatIsNotTheProxy() (gas: 381028)
+E24 KILLED (src/AlkawariExecutor.sol): drop: onlyCallbackSender | first failure: [FAIL: next call did not revert as expected] test_rejectsACallbackFromTheProxyCarryingAnotherReactiveContractsAddress() (gas: 381018)
+E25 KILLED (src/AlkawariExecutor.sol): flip == to !=: act only when admitted | first failure: [FAIL: assertion failed: 0 != 16] test_registersAndCallsBackSixteenRulesFromTwoExecutorsAtEightEachOnOneSubscription() (gas: 10931245)
+E26 KILLED (src/AlkawariExecutor.sol): skip: count a notify run | first failure: [FAIL: assertion failed: 0 != 1] test_countsNotifyRunsAgainstMaxRuns() (gas: 259333)
+
+score: 55 killed out of 57 compiled mutants (57 applied, 0 stillborn)
+survivors: C09 E19
+written: evidence/rigour/mutants-2026-12-02T06-07-42Z.txt
+EXIT 0
