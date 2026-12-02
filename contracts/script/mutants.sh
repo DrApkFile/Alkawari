@@ -19,6 +19,7 @@ fi
 for file in "${FILES[@]}"; do cp "$file" "$WORK/$(basename "$file")"; done
 
 restore() {
+  local file
   for file in "${FILES[@]}"; do cp "$WORK/$(basename "$file")" "$file"; done
 }
 trap 'restore; rm -rf "$WORK"' EXIT
