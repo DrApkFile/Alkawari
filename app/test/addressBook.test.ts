@@ -62,6 +62,7 @@ describe("approve amount equals the summary's approval budget", () => {
       createRule: { chainId: 84532, to: executor, data: "0x78a52267" },
       notes: { limitsSource: { perRun: "default", perDay: "default", expiry: "default", maxRuns: "none" }, approvalDays: "30" },
       aiSaid: null,
+      plannerRecord: { status: "recorded" },
     });
     if (parsed.status !== "verified") throw new Error("fixture");
     return parsed;

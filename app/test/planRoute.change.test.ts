@@ -19,7 +19,7 @@ function deps(output: unknown, seen: unknown[]): PlanRouteDeps {
   return {
     plan: (input) => {
       seen.push(input);
-      const outcome: PlannerOutcome = { ok: true, output };
+      const outcome: PlannerOutcome = { ok: true, record: { status: "recorded" }, output };
       return Promise.resolve(outcome);
     },
     chainNow: () => Promise.resolve(NOW),

@@ -31,6 +31,20 @@ export const signingNotesSchema = z.strictObject({
 
 export type SigningNotesWire = z.infer<typeof signingNotesSchema>;
 
+export const NOT_RECORDED_WHEN_OFF = "Not recorded: planner-call records are off on this server (ALKAWARI_PLANNER_RECORDS=off).";
+export const NOT_RECORDED_NO_CALL = "Not recorded: no planner call was made.";
+
+export const plannerRecordSchema = z.discriminatedUnion("status", [
+  z.strictObject({ status: z.literal("recorded") }),
+  z.strictObject({ status: z.literal("not_recorded"), reason: z.string() }),
+  z.strictObject({ status: z.literal("record_failed"), reason: z.string() }),
+  z.strictObject({ status: z.literal("unknown"), reason: z.string() }),
+]);
+
+export const RECORD_UNKNOWN_SAVED_EARLIER = { status: "unknown", reason: "Unknown: this plan was saved in this browser before the server reported whether planner calls are recorded." } as const;
+
+export type PlannerRecordStatus = z.infer<typeof plannerRecordSchema>;
+
 export const verifiedResponseSchema = z.strictObject({
   status: z.literal("verified"),
   summary: z.string().min(1),
@@ -45,6 +59,7 @@ export const verifiedResponseSchema = z.strictObject({
   createRule: txSchema,
   notes: signingNotesSchema,
   aiSaid: z.string().nullable(),
+  plannerRecord: plannerRecordSchema,
 });
 
 export const refusedResponseSchema = z.strictObject({
@@ -55,14 +70,16 @@ export const refusedResponseSchema = z.strictObject({
   field: z.string(),
   modelReason: z.enum(MODEL_REFUSAL_REASONS).nullable(),
   aiSaid: z.string().nullable(),
+  plannerRecord: plannerRecordSchema,
 });
 
 export const errorResponseSchema = z.strictObject({
   status: z.literal("error"),
-  code: z.union([z.enum(PLANNER_CODES), z.literal("REQUEST_INVALID"), z.literal("CHAIN_TIME_UNAVAILABLE")]),
+  code: z.union([z.enum(PLANNER_CODES), z.literal("REQUEST_INVALID"), z.literal("CHAIN_TIME_UNAVAILABLE"), z.literal("RECORDING_MISCONFIGURED")]),
   message: z.string(),
   retryable: z.boolean(),
   nextAction,
+  plannerRecord: plannerRecordSchema.nullable(),
 });
 
 export const planResponseSchema = z.discriminatedUnion("status", [verifiedResponseSchema, refusedResponseSchema, errorResponseSchema]);

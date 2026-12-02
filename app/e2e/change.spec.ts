@@ -51,7 +51,7 @@ test("B10 change at 390 px: the read-back rule goes to the planner, the diff and
     const reply = await handlePlan(route.request().postDataJSON(), {
       plan: (input) => {
         plannerInputs.push(input);
-        return Promise.resolve({ ok: true, output: fixedPlan("3") });
+        return Promise.resolve({ ok: true, record: { status: "recorded" }, output: fixedPlan("3") });
       },
       chainNow: () => Promise.resolve(CHAIN_NOW),
       registry: TESTNET_REGISTRY,

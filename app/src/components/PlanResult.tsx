@@ -1,5 +1,5 @@
 import type { ModelRefusalReason } from "@alkawari/core";
-import type { ErrorResponse, RefusedResponse, VerifiedResponse } from "../lib/planApi.ts";
+import type { ErrorResponse, PlannerRecordStatus, RefusedResponse, VerifiedResponse } from "../lib/planApi.ts";
 
 const MODEL_REASON_TEXT: Readonly<Record<ModelRefusalReason, string>> = {
   UNSUPPORTED_TRIGGER: "Alkawari can only start a rule when you receive USDC or on a fixed interval.",
@@ -18,6 +18,12 @@ const NEXT_STEP: Readonly<Record<RefusedResponse["nextAction"], string>> = {
   contact_support: "This is a problem on our side.",
   wait_and_retry: "Wait a moment and try again.",
 };
+
+function RecordNote({ record }: { readonly record: PlannerRecordStatus | null }) {
+  if (record === null) return null;
+  const text = record.status === "recorded" ? "This planner call was recorded on the server." : record.reason;
+  return <p className={`small ${record.status === "record_failed" ? "stale" : "muted"}`} data-testid="planner-record">{text}</p>;
+}
 
 function AiSaid({ text }: { readonly text: string | null }) {
   if (text === null) return null;
@@ -42,6 +48,7 @@ export function VerifiedSummary({ plan }: { readonly plan: VerifiedResponse }) {
       <p className="summary">{plan.summary}</p>
       <p className="muted small">This text is written by Alkawari&rsquo;s code from the checked plan, not by the AI.</p>
       <AiSaid text={plan.aiSaid} />
+      <RecordNote record={plan.plannerRecord} />
     </section>
   );
 }
@@ -58,6 +65,7 @@ export function RefusalView({ refusal }: { readonly refusal: RefusedResponse }) 
         Check: <code>{refusal.code}</code> on <code>{refusal.field}</code>
       </p>
       <AiSaid text={refusal.aiSaid} />
+      <RecordNote record={refusal.plannerRecord} />
     </section>
   );
 }
@@ -68,6 +76,7 @@ export function ErrorView({ error }: { readonly error: ErrorResponse }) {
       <h2>Could not plan: {error.code}</h2>
       <p>{error.message}</p>
       {error.retryable && <p className="muted">{NEXT_STEP[error.nextAction]}</p>}
+      <RecordNote record={error.plannerRecord} />
     </section>
   );
 }

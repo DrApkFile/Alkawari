@@ -36,7 +36,7 @@ function currentRule(spentInDay: bigint, dayIndex: bigint): CurrentRule {
 async function newPlan(perDay: string, owner: Address = OWNER): Promise<VerifiedResponse> {
   const reply = await handlePlan(
     { sentence: "make it 3 a day", connectedAddress: owner, addressBook: BOOK },
-    { plan: () => Promise.resolve({ ok: true, output: fixed(perDay) }), chainNow: () => Promise.resolve(NOW + 60n), registry: TESTNET_REGISTRY, firstChainId: 84532 },
+    { plan: () => Promise.resolve({ ok: true, record: { status: "recorded" }, output: fixed(perDay) }), chainNow: () => Promise.resolve(NOW + 60n), registry: TESTNET_REGISTRY, firstChainId: 84532 },
   );
   const body = planResponseSchema.parse(reply.body);
   if (body.status !== "verified") throw new Error(body.status);

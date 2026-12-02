@@ -1,22 +1,22 @@
 import { z } from "zod";
 import type { KeyValueStore } from "../addressBook.ts";
-import { verifiedResponseSchema } from "../planApi.ts";
+import { plannerRecordSchema, RECORD_UNKNOWN_SAVED_EARLIER, verifiedResponseSchema } from "../planApi.ts";
 
 export const PENDING_CHANGES_KEY = "alkawari.pendingChanges.v1";
 const MAX_PENDING = 20;
 
 const uint = z.string().regex(/^(0|[1-9]\d*)$/);
 
-const pendingSchema = z.strictObject({
+export const pendingChangeSchema = z.strictObject({
   chainId: z.number().int(),
   oldRuleId: uint,
   startAt: uint,
-  plan: verifiedResponseSchema,
+  plan: verifiedResponseSchema.extend({ plannerRecord: plannerRecordSchema.default(RECORD_UNKNOWN_SAVED_EARLIER) }),
 });
 
-const listSchema = z.array(pendingSchema).max(MAX_PENDING);
+const listSchema = z.array(pendingChangeSchema).max(MAX_PENDING);
 
-export type PendingChange = z.infer<typeof pendingSchema>;
+export type PendingChange = z.infer<typeof pendingChangeSchema>;
 
 function readAll(store: KeyValueStore): PendingChange[] | null {
   try {
