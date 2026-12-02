@@ -14,13 +14,17 @@ import {
   newAddressWarnings,
   planRequestSchema,
   type ErrorResponse,
+  type PlannerRecordStatus,
   type PlanRequest,
   type PlanResponse,
   type RefusedResponse,
   type VerifiedResponse,
 } from "../planApi.ts";
+import { RECORDS_ENV } from "./recording.ts";
 
-export type PlannerOutcome = { readonly ok: true; readonly output: unknown } | { readonly ok: false; readonly code: PlannerCode };
+export type PlannerOutcome =
+  | { readonly ok: true; readonly output: unknown; readonly record: PlannerRecordStatus }
+  | { readonly ok: false; readonly code: PlannerCode | "RECORDING_MISCONFIGURED"; readonly record: PlannerRecordStatus };
 
 export interface PlanRouteDeps {
   readonly plan: (input: {
@@ -58,7 +62,7 @@ function errorReply(httpStatus: number, body: ErrorResponse): RouteReply {
   return { httpStatus, body };
 }
 
-const REQUEST_INVALID: ErrorResponse = {
+const REQUEST_INVALID: Omit<ErrorResponse, "plannerRecord"> = {
   status: "error",
   code: "REQUEST_INVALID",
   message: "The request was missing a sentence, a connected wallet or a valid address book. Nothing was created and no funds moved.",
@@ -66,7 +70,7 @@ const REQUEST_INVALID: ErrorResponse = {
   nextAction: "rephrase",
 };
 
-const CHAIN_TIME_UNAVAILABLE: ErrorResponse = {
+const CHAIN_TIME_UNAVAILABLE: Omit<ErrorResponse, "plannerRecord"> = {
   status: "error",
   code: "CHAIN_TIME_UNAVAILABLE",
   message: "Could not read the latest block time from the testnet, so the plan was not checked. Nothing was created and no funds moved.",
@@ -74,7 +78,15 @@ const CHAIN_TIME_UNAVAILABLE: ErrorResponse = {
   nextAction: "wait_and_retry",
 };
 
-function verified(result: VerifyAccepted, now: bigint, output: unknown): VerifiedResponse {
+const RECORDING_MISCONFIGURED: Omit<ErrorResponse, "plannerRecord"> = {
+  status: "error",
+  code: "RECORDING_MISCONFIGURED",
+  message: `The server setting ${RECORDS_ENV} must be "on" or "off", so the planner was not called. Nothing was created and no funds moved.`,
+  retryable: false,
+  nextAction: "contact_support",
+};
+
+function verified(result: VerifyAccepted, now: bigint, output: unknown, record: PlannerRecordStatus): VerifiedResponse {
   const plan = result.plan;
   const approve = encodeApprove(plan);
   const create = encodeCreateRule(plan);
@@ -93,10 +105,11 @@ function verified(result: VerifyAccepted, now: bigint, output: unknown): Verifie
     createRule: { chainId: create.chainId, to: create.to, data: create.data },
     notes: { limitsSource: plan.limitsSource, approvalDays: plan.approval.days.toString() },
     aiSaid: aiSaid(output),
+    plannerRecord: record,
   };
 }
 
-function refused(result: Exclude<VerifyResult, VerifyAccepted>, output: unknown): RefusedResponse {
+function refused(result: Exclude<VerifyResult, VerifyAccepted>, output: unknown, record: PlannerRecordStatus): RefusedResponse {
   const description = describeVerifierCode(result.reason);
   return {
     status: "refused",
@@ -106,6 +119,7 @@ function refused(result: Exclude<VerifyResult, VerifyAccepted>, output: unknown)
     field: result.field,
     modelReason: result.modelReason ?? null,
     aiSaid: aiSaid(output),
+    plannerRecord: record,
   };
 }
 
@@ -115,7 +129,7 @@ export function verifierText(request: PlanRequest): string {
   return `${request.sentence}\n${current.recipient}`;
 }
 
-export async function verifyOnActionChain(output: unknown, request: PlanRequest, deps: ChainDeps): Promise<RouteReply> {
+export async function verifyOnActionChain(output: unknown, request: PlanRequest, deps: ChainDeps, record: PlannerRecordStatus): Promise<RouteReply> {
   const context = (now: bigint) => ({
     userText: verifierText(request),
     connectedAddress: request.connectedAddress,
@@ -125,26 +139,27 @@ export async function verifyOnActionChain(output: unknown, request: PlanRequest,
     registry: deps.registry,
   });
   const firstNow = await deps.chainNow(deps.firstChainId);
-  if (firstNow === null) return errorReply(HTTP_UNAVAILABLE, CHAIN_TIME_UNAVAILABLE);
+  if (firstNow === null) return errorReply(HTTP_UNAVAILABLE, { ...CHAIN_TIME_UNAVAILABLE, plannerRecord: record });
   const first = verifyPlan(output, context(firstNow));
-  if (!first.ok) return { httpStatus: HTTP_OK, body: refused(first, output) };
-  if (first.plan.actionChainId === deps.firstChainId) return { httpStatus: HTTP_OK, body: verified(first, firstNow, output) };
+  if (!first.ok) return { httpStatus: HTTP_OK, body: refused(first, output, record) };
+  if (first.plan.actionChainId === deps.firstChainId) return { httpStatus: HTTP_OK, body: verified(first, firstNow, output, record) };
   const actionNow = await deps.chainNow(first.plan.actionChainId);
-  if (actionNow === null) return errorReply(HTTP_UNAVAILABLE, CHAIN_TIME_UNAVAILABLE);
+  if (actionNow === null) return errorReply(HTTP_UNAVAILABLE, { ...CHAIN_TIME_UNAVAILABLE, plannerRecord: record });
   const second = verifyPlan(output, context(actionNow));
-  if (!second.ok) return { httpStatus: HTTP_OK, body: refused(second, output) };
-  return { httpStatus: HTTP_OK, body: verified(second, actionNow, output) };
+  if (!second.ok) return { httpStatus: HTTP_OK, body: refused(second, output, record) };
+  return { httpStatus: HTTP_OK, body: verified(second, actionNow, output, record) };
 }
 
 export async function handlePlan(body: unknown, deps: PlanRouteDeps): Promise<RouteReply> {
   const request = planRequestSchema.safeParse(body);
-  if (!request.success) return errorReply(HTTP_BAD_REQUEST, REQUEST_INVALID);
+  if (!request.success) return errorReply(HTTP_BAD_REQUEST, { ...REQUEST_INVALID, plannerRecord: null });
   const { sentence, addressBook, currentRule } = request.data;
   const planned = await deps.plan(currentRule === undefined ? { sentence, addressBook } : { sentence, addressBook, currentRule });
   if (!planned.ok) {
+    if (planned.code === "RECORDING_MISCONFIGURED") return errorReply(HTTP_UNAVAILABLE, { ...RECORDING_MISCONFIGURED, plannerRecord: planned.record });
     const { message, retryable, nextAction } = describePlannerCode(planned.code);
     const httpStatus = planned.code === "PLANNER_NOT_CONFIGURED" ? HTTP_UNAVAILABLE : HTTP_BAD_GATEWAY;
-    return errorReply(httpStatus, { status: "error", code: planned.code, message, retryable, nextAction });
+    return errorReply(httpStatus, { status: "error", code: planned.code, message, retryable, nextAction, plannerRecord: planned.record });
   }
-  return verifyOnActionChain(planned.output, request.data, deps);
+  return verifyOnActionChain(planned.output, request.data, deps, planned.record);
 }

@@ -53,7 +53,7 @@ test("plan to summary: a sentence becomes the code-rendered summary, and pre-fli
     const reply = await handlePlan(route.request().postDataJSON(), {
       plan: (input) => {
         plannerInputs.push(input);
-        return Promise.resolve({ ok: true, output: MODEL_OUTPUT });
+        return Promise.resolve({ ok: true, record: { status: "recorded" }, output: MODEL_OUTPUT });
       },
       chainNow: () => Promise.resolve(CHAIN_NOW),
       registry: TESTNET_REGISTRY,

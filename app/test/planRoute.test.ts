@@ -49,7 +49,7 @@ const request = (sentence: string) => ({ sentence, connectedAddress: OWNER, addr
 
 describe("/api/plan handler (mocked planner, real verifier and renderer)", () => {
   it("returns the verified plan, the code-rendered summary and both transactions for an address-book recipient", async () => {
-    const harness = fake({ ok: true, output: percentPlan("base", "book:savings") });
+    const harness = fake({ ok: true, record: { status: "recorded" }, output: percentPlan("base", "book:savings") });
     const reply = await handlePlan(request("When I get paid in USDC on Base, send 10% to savings."), harness.deps);
     expect(reply.httpStatus).toBe(200);
     const body = planResponseSchema.parse(reply.body);
@@ -68,7 +68,7 @@ describe("/api/plan handler (mocked planner, real verifier and renderer)", () =>
   });
 
   it("re-verifies with the action chain's own latest block time when the action is on Unichain (D18)", async () => {
-    const harness = fake({ ok: true, output: percentPlan("unichain", "book:savings") });
+    const harness = fake({ ok: true, record: { status: "recorded" }, output: percentPlan("unichain", "book:savings") });
     const reply = await handlePlan(request("When I get paid on Base, send 10% to savings on Unichain."), harness.deps);
     const body = planResponseSchema.parse(reply.body);
     if (body.status !== "verified") throw new Error(`expected verified, got ${body.status}`);
@@ -79,7 +79,7 @@ describe("/api/plan handler (mocked planner, real verifier and renderer)", () =>
 
   it("lifts every NEW ADDRESS line of the summary into the warnings for a typed recipient", async () => {
     const sentence = `When I get paid in USDC on Base, send 10% to ${TYPED}.`;
-    const body = planResponseSchema.parse((await handlePlan(request(sentence), fake({ ok: true, output: percentPlan("base", TYPED) }).deps)).body);
+    const body = planResponseSchema.parse((await handlePlan(request(sentence), fake({ ok: true, record: { status: "recorded" }, output: percentPlan("base", TYPED) }).deps)).body);
     if (body.status !== "verified") throw new Error(`expected verified, got ${body.status}`);
     expect(body.newAddressWarnings).toHaveLength(1);
     expect(body.newAddressWarnings[0]).toMatch(/^NEW ADDRESS: 0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359 is not in your address book/);
@@ -87,14 +87,14 @@ describe("/api/plan handler (mocked planner, real verifier and renderer)", () =>
   });
 
   it("refuses an address the model invented with RECIPIENT_NOT_FROM_USER and creates no transactions", async () => {
-    const body = planResponseSchema.parse((await handlePlan(request("Send 10% of each payment to my brother."), fake({ ok: true, output: percentPlan("base", TYPED) }).deps)).body);
+    const body = planResponseSchema.parse((await handlePlan(request("Send 10% of each payment to my brother."), fake({ ok: true, record: { status: "recorded" }, output: percentPlan("base", TYPED) }).deps)).body);
     expect(body).toMatchObject({ status: "refused", code: "RECIPIENT_NOT_FROM_USER", nextAction: "pick_recipient", modelReason: null });
     expect(JSON.stringify(body)).not.toContain("createRule");
   });
 
   it("passes a model refusal through as MODEL_REFUSED with its reason, and keeps the model's words only under aiSaid", async () => {
     const explanation = "The recipient is not specified.";
-    const reply = await handlePlan(request("Send money to my friend Sam."), fake({ ok: true, output: { kind: "refusal", reason: "AMBIGUOUS", explanation } }).deps);
+    const reply = await handlePlan(request("Send money to my friend Sam."), fake({ ok: true, record: { status: "recorded" }, output: { kind: "refusal", reason: "AMBIGUOUS", explanation } }).deps);
     const body = planResponseSchema.parse(reply.body);
     expect(body).toMatchObject({ status: "refused", code: "MODEL_REFUSED", modelReason: "AMBIGUOUS", aiSaid: explanation });
     if (body.status !== "refused") throw new Error("expected refused");
@@ -103,14 +103,14 @@ describe("/api/plan handler (mocked planner, real verifier and renderer)", () =>
   });
 
   it("refuses malformed model output with MODEL_OUTPUT_INVALID instead of repairing it", async () => {
-    const body = planResponseSchema.parse((await handlePlan(request("Send 5 USDC to savings every day."), fake({ ok: true, output: "{not json" }).deps)).body);
+    const body = planResponseSchema.parse((await handlePlan(request("Send 5 USDC to savings every day."), fake({ ok: true, record: { status: "recorded" }, output: "{not json" }).deps)).body);
     expect(body).toMatchObject({ status: "refused", code: "MODEL_OUTPUT_INVALID" });
   });
 
   it.each<PlannerCode>(["PLANNER_NOT_CONFIGURED", "PLANNER_BUSY", "PLANNER_TIMEOUT", "PLANNER_UNAVAILABLE", "PLANNER_REQUEST_REJECTED"])(
     "returns planner failure %s by name with no plan and no fallback",
     async (code) => {
-      const harness = fake({ ok: false, code });
+      const harness = fake({ ok: false, code, record: { status: "recorded" } });
       const reply = await handlePlan(request("Send 5 USDC to savings every day."), harness.deps);
       const body = planResponseSchema.parse(reply.body);
       expect(body).toMatchObject({ status: "error", code });
@@ -120,7 +120,7 @@ describe("/api/plan handler (mocked planner, real verifier and renderer)", () =>
   );
 
   it("refuses to check a plan when the chain time can't be read", async () => {
-    const reply = await handlePlan(request("Send 10% to savings."), fake({ ok: true, output: percentPlan("base", "book:savings") }, { 84532: null }).deps);
+    const reply = await handlePlan(request("Send 10% to savings."), fake({ ok: true, record: { status: "recorded" }, output: percentPlan("base", "book:savings") }, { 84532: null }).deps);
     expect(reply.httpStatus).toBe(503);
     expect(reply.body).toMatchObject({ status: "error", code: "CHAIN_TIME_UNAVAILABLE", retryable: true });
   });
@@ -132,7 +132,7 @@ describe("/api/plan handler (mocked planner, real verifier and renderer)", () =>
     ["an extra field", { sentence: "x", connectedAddress: OWNER, addressBook: [], apiKey: "x" }],
     ["a body that is not an object", "send 10%"],
   ])("rejects a request with %s before calling the planner", async (_name, body) => {
-    const harness = fake({ ok: true, output: percentPlan("base", "book:savings") });
+    const harness = fake({ ok: true, record: { status: "recorded" }, output: percentPlan("base", "book:savings") });
     const reply = await handlePlan(body, harness.deps);
     expect(reply.httpStatus).toBe(400);
     expect(reply.body).toMatchObject({ status: "error", code: "REQUEST_INVALID" });

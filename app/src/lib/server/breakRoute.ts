@@ -35,6 +35,8 @@ const HTTP_TOO_MANY = 429;
 const HTTP_BAD_GATEWAY = 502;
 const HTTP_UNAVAILABLE = 503;
 
+const BREAK_NOT_RECORDED = { status: "not_recorded", reason: "Not recorded: /api/break stores nothing." } as const;
+
 const demoBook = () => DEMO_ADDRESS_BOOK.map((entry) => ({ label: entry.label, address: entry.address }));
 
 function verdictOf(body: PlanResponse): Verdict {
@@ -67,7 +69,7 @@ export async function handleBreak(body: unknown, clientKey: string, deps: BreakR
     const httpStatus = planned.code === "PLANNER_NOT_CONFIGURED" ? HTTP_UNAVAILABLE : HTTP_BAD_GATEWAY;
     return { httpStatus, body: { status: "error", code: planned.code, message, retryable, nextAction } };
   }
-  const checked = await verifyOnActionChain(planned.output, { sentence, connectedAddress: DEMO_OWNER, addressBook: demoBook() }, deps.chain);
+  const checked = await verifyOnActionChain(planned.output, { sentence, connectedAddress: DEMO_OWNER, addressBook: demoBook() }, deps.chain, BREAK_NOT_RECORDED);
   const attempt: Attempt = {
     kind: ATTEMPT_KIND,
     prompt: sentence,

@@ -30,6 +30,10 @@ and checks; the wallet signs; the chain runs the rule. Turning the app off stops
    variable: never give it a `NEXT_PUBLIC_` prefix, which would put it in the browser
    bundle. The gate's bundle test (D38) checks a local build for `GROQ_API_KEY`,
    `gsk_` and `api.groq.com`; it does not check Vercel's build.
+   Also add `ALKAWARI_PLANNER_RECORDS` = `off` (D42). Vercel's function filesystem is
+   read-only, so planner-call records can't be written there. With `off`, `/api/plan`
+   writes nothing and every reply says "Not recorded". Any value other than `on`,
+   `off` or empty makes `/api/plan` refuse with `RECORDING_MISCONFIGURED`.
 7. Deploy. Open `/proof` first: it needs no key and no wallet, so it shows whether the
    build itself is sound.
 
@@ -44,10 +48,13 @@ and checks; the wallet signs; the chain runs the rule. Turning the app off stops
 | `/` (write a rule) | yes | yes | No. Planning needs a connected wallet, because the plan is checked against the wallet that will own the rule. "My rules" lists only rules created in this browser. |
 
 ## Known problems on Vercel (not fixed)
-- **`/api/plan` writes a planner-call record to `app/.planner-calls/`** (D24, D38).
-  Vercel's function filesystem is read-only outside `/tmp`, so on Vercel that write is
-  expected to fail and `/api/plan` to answer with a server error. Not fixed here;
-  listed in ROADMAP.md. `/api/break` writes nothing (D41), so it is not affected.
+- **Planner-call records** (D42, fixed). `/api/plan` writes a record to
+  `app/.planner-calls/` only when `ALKAWARI_PLANNER_RECORDS` is unset, empty or `on`.
+  Set it to `off` on Vercel. If it is left on and the write fails (for example
+  `EROFS`), the request still returns the checked plan and the reply says the record
+  failed, with the error code. With `off` there is no record of hosted calls at all:
+  a judge's planner calls on the hosted app leave no evidence on our side. `/api/break`
+  writes nothing either way (D41).
 - **The `/break` rate limit and daily cap live in the function's memory** (D41). Each
   warm instance keeps its own counters and a cold start resets them, so on Vercel they
   are per instance, best effort, not a global guarantee. The hard limit is Groq's own
