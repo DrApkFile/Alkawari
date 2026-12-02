@@ -45,14 +45,19 @@ mkdir -p "$OUT_DIR"
   echo "git commit: $(git -C "$ROOT" rev-parse HEAD)"
   echo "contracts/src, test, script and foundry.toml clean at that commit: yes (checked before the run)"
   echo "forge: $(forge --version | head -1)"
-  echo "command per mutant: forge test --fail-fast (whole suite, default profile)"
+  echo "command per mutant: forge test (whole suite, default profile; --fail-fast is not used: forge 1.10.0 exited 0 with 0 failures after cancelling suites on a failure)"
   echo "a mutant is KILLED when forge test fails, SURVIVED when it passes, STILLBORN when it does not compile"
   echo
 } > "$OUT"
 
+tests_run() {
+  grep -E '^Ran [0-9]+ test suites' "$1" | sed -E 's/.*\(([0-9]+) total tests\).*/\1/'
+}
+
 forge build >/dev/null
-forge test >/dev/null || { echo "baseline forge test fails; not running mutants" | tee -a "$OUT" >&2; exit 4; }
-echo "baseline: forge test passes" >> "$OUT"
+forge test >"$WORK/baseline.log" 2>&1 || { echo "baseline forge test fails; not running mutants" | tee -a "$OUT" >&2; exit 4; }
+baseline_tests="$(tests_run "$WORK/baseline.log")"
+echo "baseline: forge test passes, $baseline_tests tests" >> "$OUT"
 
 total=0; killed=0; survived=0; stillborn=0
 survivors=()
@@ -74,7 +79,12 @@ while IFS= read -r line; do
     echo "$id STILLBORN ($file): $description" | tee -a "$OUT"
     continue
   fi
-  if forge test --fail-fast >"$WORK/test.log" 2>&1; then
+  if forge test >"$WORK/test.log" 2>&1; then
+    ran="$(tests_run "$WORK/test.log")"
+    if [[ "$ran" != "$baseline_tests" ]]; then
+      echo "$id INCOMPLETE ($file): forge test passed but ran ${ran:-?} of $baseline_tests tests; stopping" | tee -a "$OUT"
+      exit 6
+    fi
     survived=$((survived + 1))
     survivors+=("$id")
     echo "$id SURVIVED ($file): $description" | tee -a "$OUT"
