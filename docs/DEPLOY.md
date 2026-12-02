@@ -1,0 +1,63 @@
+# Hosting the app on Vercel's free tier
+
+Status: **written, not tried.** Nothing here has been deployed. The steps follow
+Vercel's documented settings for a monorepo with npm workspaces; check each setting
+name in the dashboard on the day, because Vercel changes them.
+
+## What gets deployed
+Only the Next.js app in `app/`. It imports `@alkawari/core` and `@alkawari/planner`
+from `packages/` (npm workspaces) and reads committed files outside `app/`:
+`contracts/addresses.json`, `evidence/proof.json` and `evidence/break-recorded.json`.
+The contracts are already deployed on testnets and are not part of this.
+
+Our server is never on a rule's execution path (invariant 6). The deployed app plans
+and checks; the wallet signs; the chain runs the rule. Turning the app off stops no rule.
+
+## Steps
+1. Push the repository to GitHub (or GitLab or Bitbucket). Vercel deploys from a Git
+   repository.
+2. In Vercel, **Add New → Project**, import the repository.
+3. **Root Directory**: `app`. Leave **Include files outside the root directory in the
+   Build Step** switched on: the app needs `packages/`, `contracts/addresses.json` and
+   `evidence/`.
+4. **Framework preset**: Next.js. **Build command**: `next build` (the default).
+   **Install command**: `npm ci --prefix ..`, so the root lockfile and the workspaces
+   are installed (exact pins, committed lockfile).
+5. **Node.js version**: 24.x (`package.json` has `"engines": { "node": ">=24" }`). If
+   24.x is not offered, do not deploy on an older Node: the planner uses Node 24 APIs.
+6. **Environment variables**: add `GROQ_API_KEY` with your Groq key, for Production
+   (and Preview only if you want previews to spend the same quota). It is a server
+   variable: never give it a `NEXT_PUBLIC_` prefix, which would put it in the browser
+   bundle. The gate's bundle test (D38) checks a local build for `GROQ_API_KEY`,
+   `gsk_` and `api.groq.com`; it does not check Vercel's build.
+7. Deploy. Open `/proof` first: it needs no key and no wallet, so it shows whether the
+   build itself is sound.
+
+## Pages and what they need
+
+| Page | Wallet | `GROQ_API_KEY` | Works read-only? |
+|---|---|---|---|
+| `/proof` | no | no | Yes. Renders `evidence/proof.json`; transaction links go to public explorers. |
+| `/break` | no | yes | Yes. Uses the DEMO wallet and address book; signs nothing. Without the key every attempt returns `PLANNER_NOT_CONFIGURED`. |
+| `/rule/<chainId>/<ruleId>` | no | no | Yes for status: it reads executor, proxy and engine events over public RPC. Cancel and "Change this rule" need the owner's wallet. |
+| `/rule/<chainId>/<ruleId>/receipt` | no | no | Partly. The on-chain read-back works anywhere; the signed summary exists only in the browser that signed, so another browser shows "no record". |
+| `/` (write a rule) | yes | yes | No. Planning needs a connected wallet, because the plan is checked against the wallet that will own the rule. "My rules" lists only rules created in this browser. |
+
+## Known problems on Vercel (not fixed)
+- **`/api/plan` writes a planner-call record to `app/.planner-calls/`** (D24, D38).
+  Vercel's function filesystem is read-only outside `/tmp`, so on Vercel that write is
+  expected to fail and `/api/plan` to answer with a server error. Not fixed here;
+  listed in ROADMAP.md. `/api/break` writes nothing (D41), so it is not affected.
+- **The `/break` rate limit and daily cap live in the function's memory** (D41). Each
+  warm instance keeps its own counters and a cold start resets them, so on Vercel they
+  are per instance, best effort, not a global guarantee. The hard limit is Groq's own
+  free-tier quota: when Groq answers 429 the page shows `PLANNER_BUSY` and the recorded
+  attempts, never a made-up answer. A shared counter (Vercel KV, Upstash) would make
+  the cap global; not built.
+- **Function duration.** A planner call may take up to 30 s per attempt and retries
+  a 429 up to twice (D23). If the plan's default function timeout is shorter, set a
+  longer one in the project settings or with `export const maxDuration` in the two
+  route files; neither is done here.
+- **Public RPC limits.** Chain time and the rule pages use public RPC endpoints
+  (Base Sepolia, Unichain Sepolia, Lasna). Under load they rate-limit; the app then
+  shows `CHAIN_TIME_UNAVAILABLE` or "not checked", never a guessed value.

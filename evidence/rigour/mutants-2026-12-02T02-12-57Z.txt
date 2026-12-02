@@ -1,0 +1,12 @@
+Mutation run 2026-12-02T02-12-57Z
+git commit: a9b80a3a7bcf65d80bbfb79d845493a2dd857e72
+contracts/src, test, script and foundry.toml clean at that commit: yes (checked before the run)
+forge: forge Version: 1.10.0
+command per mutant: forge test --fail-fast (whole suite, default profile)
+a mutant is KILLED when forge test fails, SURVIVED when it passes, STILLBORN when it does not compile
+
+baseline: forge test passes
+C01 SURVIVED (src/ExecutorChecks.sol): drop: token-received trigger with an interval
+
+score: 0 killed out of 1 compiled mutants (1 applied, 0 stillborn)
+survivors: C01

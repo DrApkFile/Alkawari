@@ -33,6 +33,8 @@ export interface PlanRouteDeps {
   readonly firstChainId: number;
 }
 
+export type ChainDeps = Omit<PlanRouteDeps, "plan">;
+
 export interface RouteReply {
   readonly httpStatus: number;
   readonly body: PlanResponse;
@@ -113,7 +115,7 @@ export function verifierText(request: PlanRequest): string {
   return `${request.sentence}\n${current.recipient}`;
 }
 
-async function verifyOnActionChain(output: unknown, request: PlanRequest, deps: PlanRouteDeps): Promise<RouteReply> {
+export async function verifyOnActionChain(output: unknown, request: PlanRequest, deps: ChainDeps): Promise<RouteReply> {
   const context = (now: bigint) => ({
     userText: verifierText(request),
     connectedAddress: request.connectedAddress,

@@ -25,7 +25,7 @@ async function plan(input: Parameters<PlanRouteDeps["plan"]>[0]): Promise<Planne
   return { ok: false, code };
 }
 
-async function chainNow(chainId: number): Promise<bigint | null> {
+export async function chainNow(chainId: number): Promise<bigint | null> {
   const found = chainInfo(chainId);
   if (found === null) return null;
   try {
