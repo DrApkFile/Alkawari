@@ -1,0 +1,20 @@
+name = "alkawari-hosted-bot"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+APP_ORIGIN = "http://localhost:3000"
+BOT_USERNAME = "set-me"
+ALKAWARI_DEPLOYMENT = "3"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "alkawari-hosted-bot"
+database_id = "set-me-after-wrangler-d1-create"
+
+[observability]
+enabled = false

@@ -14,3 +14,5 @@ app/.planner-calls/
 app/test-results/
 app/playwright-report/
 packages/notifier/.notifier/
+packages/hosted-bot/dist/
+packages/hosted-bot/.wrangler/

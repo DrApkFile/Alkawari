@@ -60,10 +60,6 @@ export function saveLink(path: string, link: LinkFile): void {
   writeAtomic(path, link);
 }
 
-export function eventKey(chainId: number, txHash: string, logIndex: number): string {
-  return `${chainId}:${txHash.toLowerCase()}:${logIndex}`;
-}
-
 export function ruleKey(chainId: number, ruleId: bigint): string {
   return `${chainId}:${ruleId.toString()}`;
 }

@@ -1,9 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { TESTNET_REGISTRY, TriggerKind } from "@alkawari/core";
+import { alertMessage as messageFor, decodeAlertLogs as decodeLogs, reasonText, TESTNET_REGISTRY, TriggerKind } from "@alkawari/core";
 import { readConfig, redact } from "../src/config.ts";
-import { decodeLogs } from "../src/events.ts";
 import { waitForCode, LINK_WAIT_MS } from "../src/link.ts";
-import { messageFor, reasonText } from "../src/messages.ts";
 import { telegramApi, type FetchLike } from "../src/telegram.ts";
 import { BASE, CHAINS, CHAT, EXECUTOR, executorLog, failureLog, fakeTelegram, KEY, NFT, onTriggerPayload, onWatchPayload, ORIGIN, OWNER, PROXY, SPENDER, STRANGER, TOKEN, USDC } from "./fakes.ts";
 

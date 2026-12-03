@@ -6,13 +6,14 @@
     "packages/core",
     "packages/planner",
     "packages/notifier",
+    "packages/hosted-bot",
     "app"
   ],
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p packages/core --noEmit && tsc -p packages/planner --noEmit && tsc -p packages/notifier --noEmit && tsc -p eval --noEmit && tsc -p app --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p packages/core --noEmit && tsc -p packages/planner --noEmit && tsc -p packages/notifier --noEmit && tsc -p packages/hosted-bot --noEmit && tsc -p eval --noEmit && tsc -p app --noEmit",
     "lint": "NODE_OPTIONS=--max-old-space-size=3584 eslint --max-warnings 0 .",
     "test": "vitest run",
     "forge:build": "cd contracts && forge build",
@@ -29,7 +30,8 @@
     "judge:audit": "tsx scripts/judge-audit.ts",
     "callback:cost": "tsx scripts/measure-callback-cost.ts",
     "notifier": "npm start -w @alkawari/notifier --",
-    "notifier:link": "npm run link -w @alkawari/notifier"
+    "notifier:link": "npm run link -w @alkawari/notifier",
+    "bot:build": "npm run build -w @alkawari/hosted-bot"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -1,7 +1,18 @@
 import { isAddressEqual, type Address } from "viem";
-import { formatUnits, RefusalReason, watchAlertText, ZERO_ADDRESS_TEXT, type Registry, type WatchAlertToken } from "./coreParts.ts";
-import type { NotifierEvent } from "./events.ts";
-import type { RuleInfo } from "./state.ts";
+import { RefusalReason } from "../onchain.ts";
+import type { Registry } from "../registry.ts";
+import { formatUnits } from "../render/format.ts";
+import { watchAlertText, type WatchAlertToken } from "../render/watch.ts";
+import { ZERO_ADDRESS } from "../solidity.ts";
+import type { AlertEvent } from "./events.ts";
+
+export interface AlertRule {
+  readonly owner: string;
+  readonly triggerKind: number;
+  readonly actionToken: string;
+  readonly recipient: string;
+  readonly triggerContract: string | null;
+}
 
 export interface ChainView {
   readonly name: string;
@@ -34,7 +45,7 @@ export function reasonText(reason: number): string {
 }
 
 export function tokenFor(registry: Registry, address: string | null): WatchAlertToken | null {
-  if (address === null || address.toLowerCase() === ZERO_ADDRESS_TEXT) return null;
+  if (address === null || address.toLowerCase() === ZERO_ADDRESS) return null;
   for (const chain of registry.chains) {
     const found = chain.tokens.find((token) => isAddressEqual(token.address, address as Address));
     if (found !== undefined) return { symbol: found.symbol, decimals: found.decimals };
@@ -53,7 +64,7 @@ function soleRegistryToken(registry: Registry): WatchAlertToken | null {
   return { symbol: first.symbol, decimals: first.decimals };
 }
 
-function body(event: NotifierEvent, rule: RuleInfo, registry: Registry): { readonly text: string; readonly tx: string } {
+function body(event: AlertEvent, rule: AlertRule, registry: Registry): { readonly text: string; readonly tx: string } {
   switch (event.kind) {
     case "Watched":
       return { text: `${watchAlertText(rule.triggerKind, event.counterparty, event.value, tokenFor(registry, rule.triggerContract))}. Nothing moved.`, tx: event.originTx };
@@ -70,7 +81,7 @@ function body(event: NotifierEvent, rule: RuleInfo, registry: Registry): { reado
   }
 }
 
-export function messageFor(event: NotifierEvent, rule: RuleInfo, chain: ChainView, registry: Registry): string {
+export function alertMessage(event: AlertEvent, rule: AlertRule, chain: ChainView, registry: Registry): string {
   const { text, tx } = body(event, rule, registry);
   return `Alkawari rule ${event.ruleId.toString()} on ${chain.name}: ${text}\nTransaction: ${chain.explorer}/tx/${tx}`;
 }

@@ -1,6 +1,6 @@
-import { encodeAbiParameters, encodeEventTopics, encodeFunctionData, type Abi, type AbiEvent, type Address, type Hex, type Log } from "viem";
+import type { Address, Hex, Log } from "viem";
 import type { DeploymentEntry } from "@alkawari/core";
-import { CALLBACK_ABI, CALLBACK_FAILURE_ABI, NOTIFIER_EVENTS_ABI } from "../src/events.ts";
+import { alertExecutorLog, alertFailureLog, onTriggerCall, onWatchCall, ruleIdOfCall, ruleViewResult } from "../../core/test/alertLogs.ts";
 import type { ChainSource, LogQuery } from "../src/pass.ts";
 import type { ContractReader } from "../src/rules.ts";
 import type { SendResult, TelegramApi, Update } from "../src/telegram.ts";
@@ -25,35 +25,20 @@ export const DEPLOYMENT: DeploymentEntry = {
 
 export const CHAINS = { [BASE]: { name: "Base Sepolia", explorer: "https://sepolia.basescan.org", logRange: 50n } };
 
-let sequence = 0;
-
-function encode(address: Address, abi: Abi, eventName: string, args: Readonly<Record<string, unknown>>, blockNumber: bigint): Log {
-  const event = abi.find((item): item is AbiEvent => item.type === "event" && item.name === eventName);
-  if (event === undefined) throw new Error(`no event ${eventName}`);
-  const indexed = event.inputs.filter((input) => input.indexed === true);
-  const plain = event.inputs.filter((input) => input.indexed !== true);
-  const topics = encodeEventTopics({ abi: [event], eventName, args: Object.fromEntries(indexed.map((input) => [input.name ?? "", args[input.name ?? ""]])) });
-  sequence += 1;
-  return {
-    address, topics: topics as [Hex, ...Hex[]], data: encodeAbiParameters(plain, plain.map((input) => args[input.name ?? ""])), blockNumber,
-    blockHash: `0x${"11".repeat(32)}`, logIndex: sequence, transactionHash: `0x${sequence.toString(16).padStart(64, "0")}`, transactionIndex: 0, removed: false,
-  };
-}
-
 export function executorLog(eventName: string, args: Readonly<Record<string, unknown>>, blockNumber: bigint): Log {
-  return encode(EXECUTOR, [...NOTIFIER_EVENTS_ABI], eventName, args, blockNumber);
+  return alertExecutorLog(eventName, args, blockNumber);
 }
 
 export function failureLog(target: Address, payload: Hex, blockNumber: bigint): Log {
-  return encode(PROXY, [...CALLBACK_FAILURE_ABI], "CallbackFailure", { target, payload }, blockNumber);
+  return alertFailureLog(target, payload, blockNumber);
 }
 
 export function onWatchPayload(ruleId: bigint): Hex {
-  return encodeFunctionData({ abi: CALLBACK_ABI, functionName: "onWatch", args: [EXECUTOR, ruleId, KEY, STRANGER, 7n, ORIGIN] });
+  return onWatchCall(ruleId, STRANGER);
 }
 
 export function onTriggerPayload(ruleId: bigint): Hex {
-  return encodeFunctionData({ abi: CALLBACK_ABI, functionName: "onTrigger", args: [EXECUTOR, ruleId, 5n, KEY] });
+  return onTriggerCall(ruleId);
 }
 
 export function fakeChain(latest: bigint, logs: readonly Log[]): ChainSource & { readonly queries: LogQuery[] } {
@@ -73,13 +58,12 @@ export interface RuleFixture { readonly owner: Address; readonly triggerKind: nu
 export function fakeReader(rules: Readonly<Record<string, RuleFixture>>): ContractReader & { reads: number } {
   const reader = {
     reads: 0,
-    readRuleView: (_chainId: number, _executor: Address, ruleId: bigint) => {
+    call: (_chainId: number, _to: Address, data: Hex) => {
       reader.reads += 1;
-      const rule = rules[ruleId.toString()];
+      const rule = rules[ruleIdOfCall(data).toString()];
       if (rule === undefined) return Promise.reject(new Error("RuleNotFound"));
-      return Promise.resolve({ ...rule, actionToken: USDC, recipient: SPENDER });
+      return Promise.resolve(ruleViewResult({ ...rule, actionToken: USDC, recipient: SPENDER }));
     },
-    readRule: () => Promise.reject(new Error("deployment 3 uses the full getRule")),
   };
   return reader;
 }
