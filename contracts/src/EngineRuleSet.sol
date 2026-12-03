@@ -58,9 +58,9 @@ abstract contract EngineRuleSet is EngineRegistry {
         Location memory location = _locations[refId];
         if (location.indexPlusOne == 0) return;
         delete _locations[refId];
-        SubscriptionChange memory closed = location.kind == TriggerKind.TOKEN_RECEIVED
-            ? _removeTriggerRef(location.subscriptionKey, location.indexPlusOne - 1)
-            : _removeScheduleRef(location.indexPlusOne - 1);
+        SubscriptionChange memory closed = location.kind == TriggerKind.SCHEDULE
+            ? _removeScheduleRef(location.indexPlusOne - 1)
+            : _removeTriggerRef(location.subscriptionKey, location.indexPlusOne - 1);
         emit RuleUnregistered(chainId_, executor_, ruleId_);
         _closeSubscription(closed);
     }
