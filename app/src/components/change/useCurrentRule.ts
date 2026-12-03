@@ -22,7 +22,7 @@ export function useCurrentRule(chainId: number, executor: Address, ruleId: bigin
       setView({ phase: "failed", message: back.message });
       return;
     }
-    const decoded = decodeRuleFields({ chainId, rule: back.value.rule, created: back.value.created, addressBook: book, registry: TESTNET_REGISTRY });
+    const decoded = decodeRuleFields({ chainId, rule: back.value.rule, created: back.value.created, addressBook: book, registry: TESTNET_REGISTRY, executor });
     if (!decoded.ok) {
       setView({ phase: "failed", message: `The rule read back from the chain could not be decoded (${decoded.problem} on ${decoded.field}). Nothing changed.` });
       return;

@@ -19,6 +19,11 @@ export const VERIFIER_CODES = [
   "LOOP_RISK",
   "SCHEDULE_TOO_FREQUENT",
   "SCHEDULE_NEVER_RUNS",
+  "ALERT_ONLY_TRIGGER",
+  "WATCH_CROSS_CHAIN",
+  "CONTRACT_NOT_FROM_USER",
+  "CONTRACT_INVALID",
+  "WATCH_NOT_DEPLOYED",
 ] as const;
 
 export type VerifierCode = (typeof VERIFIER_CODES)[number];
@@ -67,6 +72,11 @@ const DESCRIPTIONS: Readonly<Record<VerifierCode, Omit<AlkawariError, "code">>> 
   LOOP_RISK: { message: "This rule would pay you the token that triggers it on the same network, so it could trigger itself.", retryable: false, nextAction: "edit_fields" },
   SCHEDULE_TOO_FREQUENT: { message: "The schedule runs more often than this network allows.", retryable: true, nextAction: "edit_fields" },
   SCHEDULE_NEVER_RUNS: { message: "The rule would expire before its first scheduled run.", retryable: true, nextAction: "edit_fields" },
+  ALERT_ONLY_TRIGGER: { message: "An NFT or approval trigger can only record an alert; it can't send money.", retryable: false, nextAction: "edit_fields" },
+  WATCH_CROSS_CHAIN: { message: "An NFT or approval alert must be on the same network as the thing it watches.", retryable: false, nextAction: "edit_fields" },
+  CONTRACT_NOT_FROM_USER: { message: "The NFT contract is not in your address book and not an address you typed.", retryable: false, nextAction: "rephrase" },
+  CONTRACT_INVALID: { message: "The NFT contract is not a valid address, or it is the zero address, your own wallet, a token or an Alkawari contract.", retryable: false, nextAction: "edit_fields" },
+  WATCH_NOT_DEPLOYED: { message: "NFT and approval alerts need the third deployment's contracts, which this app is not using yet.", retryable: false, nextAction: "edit_fields" },
 };
 
 const PLANNER_DESCRIPTIONS: Readonly<Record<PlannerCode, Omit<AlkawariError, "code">>> = {

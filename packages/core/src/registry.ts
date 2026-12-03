@@ -1,6 +1,7 @@
 import { getAddress, type Address } from "viem";
 import { z } from "zod";
 import addressesJson from "../../../contracts/addresses.json" with { type: "json" };
+import { parseDeployments, type DeploymentEntry, type RuleAbi } from "./deployments.ts";
 
 export type NetworkName = "base" | "unichain";
 export type Environment = "testnet" | "mainnet";
@@ -30,7 +31,10 @@ export interface ChainEntry {
 
 export interface Registry {
   readonly environment: Environment;
+  readonly deployment: number;
+  readonly abi: RuleAbi;
   readonly chains: readonly ChainEntry[];
+  readonly deployments: readonly DeploymentEntry[];
 }
 
 export const USDC_SYMBOL = "USDC";
@@ -47,6 +51,7 @@ const deployedChain = z.object({
   usdc: addressString,
   callbackProxy: addressString,
   deployBlock: z.number().int().positive(),
+  demoNft: addressString.optional(),
 }).strict();
 
 const addressesFile = z.object({
@@ -93,7 +98,10 @@ export function buildTestnetRegistry(raw: unknown): Registry {
     });
     return { ...chain, triggerPairings: [own, ...cross] };
   });
-  return { environment: "testnet", chains };
+  const deployments = parseDeployments(raw);
+  const current = deployments[0];
+  if (current === undefined) throw new Error("registry: no current deployment");
+  return { environment: "testnet", deployment: current.deployment, abi: current.abi, chains, deployments };
 }
 
 export const TESTNET_REGISTRY: Registry = buildTestnetRegistry(addressesJson);

@@ -1,0 +1,37 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`W render: watch summaries are plain and never talk about money limits > W render an NFT contract from the address book 1`] = `
+"When an NFT from "apes" from your address book (0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68) leaves your wallet on Base Sepolia (you send it, sell it or it is burned), record an alert (sent to your Telegram if your notifier is running). This rule never moves money.
+Alkawari reports this after it has happened; it can't stop or undo it.
+Stops on 18 Dec 2026, 11:06 UTC (default). No limit on the number of runs before then.
+Network: testnet. You can pause or delete the rule at any time."
+`;
+
+exports[`W render: watch summaries are plain and never talk about money limits > W render an NFT contract typed by the user 1`] = `
+"When an NFT from contract 0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68 leaves your wallet on Base Sepolia (you send it, sell it or it is burned), record an alert (sent to your Telegram if your notifier is running). This rule never moves money.
+CONTRACT YOU TYPED: Alkawari only checked that you typed 0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68. When you create the rule, the chain checks that it says it is an ERC-721 contract.
+Alkawari reports this after it has happened; it can't stop or undo it.
+Stops on 18 Dec 2026, 11:06 UTC (default). No limit on the number of runs before then.
+Network: testnet. You can pause or delete the rule at any time."
+`;
+
+exports[`W render: watch summaries are plain and never talk about money limits > W render an approval alert with at most 3 runs 1`] = `
+"When you give anyone approval to spend your USDC on Base Sepolia (≥ 2 USDC), record an alert (sent to your Telegram if your notifier is running). This rule never moves money.
+Alkawari reports this after it has happened; it can't stop or undo it.
+Stops on 18 Dec 2026, 11:06 UTC (default) or after 3 runs, whichever comes first.
+Network: testnet. You can pause or delete the rule at any time."
+`;
+
+exports[`W render: watch summaries are plain and never talk about money limits > W render an approval of any amount 1`] = `
+"When you give anyone approval to spend your USDC on Base Sepolia (any amount above 0), record an alert (sent to your Telegram if your notifier is running). This rule never moves money.
+Alkawari reports this after it has happened; it can't stop or undo it.
+Stops on 18 Dec 2026, 11:06 UTC (default). No limit on the number of runs before then.
+Network: testnet. You can pause or delete the rule at any time."
+`;
+
+exports[`W render: watch summaries are plain and never talk about money limits > W render an approval of at least 2 USDC 1`] = `
+"When you give anyone approval to spend your USDC on Base Sepolia (≥ 2 USDC), record an alert (sent to your Telegram if your notifier is running). This rule never moves money.
+Alkawari reports this after it has happened; it can't stop or undo it.
+Stops on 18 Dec 2026, 11:06 UTC (default). No limit on the number of runs before then.
+Network: testnet. You can pause or delete the rule at any time."
+`;

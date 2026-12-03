@@ -19,7 +19,7 @@ function accepted(raw: unknown): VerifyAccepted {
 
 function readBack(result: VerifyAccepted, stored: StoredRule) {
   return decodeChainRule(
-    { chainId: result.plan.actionChainId, rule: stored.rule, created: stored.created, addressBook: BOOK, registry: TESTNET_REGISTRY },
+    { chainId: result.plan.actionChainId, rule: stored.rule, created: stored.created, addressBook: BOOK, registry: TESTNET_REGISTRY, executor: result.plan.executor },
     notesOf(result.plan),
   );
 }

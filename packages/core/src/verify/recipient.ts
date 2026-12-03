@@ -21,7 +21,7 @@ export interface RecipientInputs {
   readonly registry: Registry;
 }
 
-function addressesInText(text: string): ReadonlySet<string> {
+export function addressesInText(text: string): ReadonlySet<string> {
   return new Set(Array.from(text.matchAll(ADDRESS_IN_TEXT), (match) => match[0].toLowerCase()));
 }
 

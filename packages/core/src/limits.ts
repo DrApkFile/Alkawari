@@ -10,7 +10,8 @@ export type LimitName =
   | "MAX_SCHEDULE_RULES"
   | "ENGINE_SCHEDULE_RULES"
   | "MAX_SCHEDULE_RULES_PER_OWNER"
-  | "MAX_SCHEDULE_EXPIRY_DAYS";
+  | "MAX_SCHEDULE_EXPIRY_DAYS"
+  | "MAX_WATCH_RULES_PER_OWNER";
 
 export type EnvironmentLimits = Readonly<Record<LimitName, bigint>>;
 
@@ -27,6 +28,7 @@ export const TESTNET_LIMITS: EnvironmentLimits = {
   ENGINE_SCHEDULE_RULES: 16n,
   MAX_SCHEDULE_RULES_PER_OWNER: 2n,
   MAX_SCHEDULE_EXPIRY_DAYS: 7n,
+  MAX_WATCH_RULES_PER_OWNER: 4n,
 };
 
 export const MAINNET_LIMITS: EnvironmentLimits = {
@@ -42,6 +44,7 @@ export const MAINNET_LIMITS: EnvironmentLimits = {
   ENGINE_SCHEDULE_RULES: 16n,
   MAX_SCHEDULE_RULES_PER_OWNER: 2n,
   MAX_SCHEDULE_EXPIRY_DAYS: 14n,
+  MAX_WATCH_RULES_PER_OWNER: 4n,
 };
 
 export const APPROVAL_BUDGET_MAX_DAYS = 30n;

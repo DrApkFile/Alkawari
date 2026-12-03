@@ -1,6 +1,7 @@
 import { ActionKind, TriggerKind } from "../onchain.ts";
 import type { DisplayToken, LimitSource, RecipientSource, VerifiedPlan } from "../types.ts";
 import { formatEvery, formatInterval, formatPercent, formatUnits, formatUtc } from "./format.ts";
+import { AFTER_THE_FACT, ALERT_DELIVERY, isWatchPlan, watchActionSentence, watchContractWarning, watchTriggerSentence } from "./watch.ts";
 
 function amountText(value: bigint, token: DisplayToken): string {
   return `${formatUnits(value, token.decimals)} ${token.symbol}`;
@@ -30,6 +31,7 @@ function requireToken(token: DisplayToken | null, role: string): DisplayToken {
 
 function triggerSentence(plan: VerifiedPlan): string {
   const input = plan.ruleInput;
+  if (isWatchPlan(plan)) return watchTriggerSentence(plan);
   if (input.triggerKind === TriggerKind.SCHEDULE) {
     const every = formatEvery(input.everySeconds);
     const first = formatInterval(input.everySeconds);
@@ -46,7 +48,8 @@ function triggerSentence(plan: VerifiedPlan): string {
 function actionSentence(plan: VerifiedPlan): string {
   const input = plan.ruleInput;
   const chain = plan.display.actionChainName;
-  if (input.actionKind === ActionKind.NOTIFY) return `record an alert on ${chain}. No funds move.`;
+  if (isWatchPlan(plan)) return watchActionSentence();
+  if (input.actionKind === ActionKind.NOTIFY) return `record an alert on ${chain} ${ALERT_DELIVERY}. No funds move.`;
   const token = requireToken(plan.display.actionToken, "action");
   const to = recipientText(input.recipient, plan.recipientSource, plan.owner);
   if (input.actionKind === ActionKind.SEND_PERCENT) {
@@ -64,8 +67,9 @@ function capsSentence(plan: VerifiedPlan): string | null {
   return `At most ${perRun} and ${perDay}.`;
 }
 
-function approvalSentence(plan: VerifiedPlan): string {
+function approvalSentence(plan: VerifiedPlan): string | null {
   const input = plan.ruleInput;
+  if (isWatchPlan(plan)) return null;
   if (input.actionKind === ActionKind.NOTIFY) return "You sign no token approval: this rule moves no funds.";
   const token = requireToken(plan.display.actionToken, "action");
   const { amount, days } = plan.approval;
@@ -90,6 +94,8 @@ export function renderSummary(plan: VerifiedPlan): string {
   const lines = [
     `${triggerSentence(plan)} ${actionSentence(plan)}`,
     newAddressWarning(plan),
+    watchContractWarning(plan),
+    isWatchPlan(plan) ? AFTER_THE_FACT : null,
     capsSentence(plan),
     endSentence(plan),
     approvalSentence(plan),

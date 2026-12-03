@@ -1,5 +1,5 @@
 import { getAddress } from "viem";
-import { TESTNET_REGISTRY } from "../src/registry.ts";
+import { TESTNET_REGISTRY, buildTestnetRegistry } from "../src/registry.ts";
 import type { VerifyContext } from "../src/types.ts";
 
 export const NOW = 1_795_000_000n;
@@ -64,4 +64,45 @@ export function notifyPlan(overrides: PlanOverrides = {}): Json {
 
 export function toJson(value: unknown): string {
   return JSON.stringify(value, (_key, item: unknown) => (typeof item === "bigint" ? item.toString() : item));
+}
+
+export const DEMO_NFT = getAddress("0x2cb6b1687c2520b0b7f94604b9bc76d4c1dacc68");
+export const V3_BASE_EXECUTOR = getAddress("0x9ca7a8d95ccd2673e080ba1b68d90c153b34b487");
+export const V3_UNICHAIN_EXECUTOR = getAddress("0xb7a3e0ef4c003e6780e08c5a302a7568bf52e372");
+export const V3_ENGINE = getAddress("0x1222f30d72e3f02393de018b0f918891a7e725ce");
+export const NFT_TEXT = `Tell me when an NFT from ${DEMO_NFT} leaves my wallet on Base.`;
+
+export const V3_ADDRESSES = {
+  deployment: 3,
+  abi: "v3",
+  "5318007": { name: "Reactive Lasna", engine: V3_ENGINE, executor: null, usdc: null, callbackProxy: "0x8888888888888888888888888888888888888888", deployBlock: 9_900_000 },
+  "84532": { name: "Base Sepolia", engine: V3_ENGINE, executor: V3_BASE_EXECUTOR, usdc: BASE_USDC, callbackProxy: "0x476F44b11F5C942c58f4c8E3d0300E5710743585", deployBlock: 66_900_000, demoNft: DEMO_NFT },
+  "1301": { name: "Unichain Sepolia", engine: V3_ENGINE, executor: V3_UNICHAIN_EXECUTOR, usdc: UNICHAIN_USDC, callbackProxy: "0x775c9B990ADe401060B78D0e98684eEf8d2466C1", deployBlock: 70_000_000 },
+  retired: [
+    {
+      label: "second deployment",
+      deployment: 2,
+      abi: "v2",
+      "5318007": { engine: "0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372", deployBlock: 9_385_865 },
+      "84532": { executor: BASE_EXECUTOR, callbackProxy: "0x476F44b11F5C942c58f4c8E3d0300E5710743585", deployBlock: 64_356_963 },
+      "1301": { executor: UNICHAIN_EXECUTOR, callbackProxy: "0x775c9B990ADe401060B78D0e98684eEf8d2466C1", deployBlock: 68_946_857 },
+    },
+    { label: "first deployment", deployment: 1, abi: "v2", "5318007": { engine: "0x7A34bC2F99B460D7929420Fa9f47a02ce0B43106" } },
+  ],
+};
+
+export const V3_REGISTRY = buildTestnetRegistry(V3_ADDRESSES);
+
+export function watchContext(overrides: Partial<VerifyContext> = {}): VerifyContext {
+  return context({ userText: NFT_TEXT, registry: V3_REGISTRY, ...overrides });
+}
+
+export function nftPlan(overrides: PlanOverrides = {}): Json {
+  const plan = notifyPlan({ action: overrides.action, limits: overrides.limits });
+  return { ...plan, trigger: { type: "nft_sent", network: "base", contract: DEMO_NFT, ...overrides.trigger } };
+}
+
+export function approvalPlan(overrides: PlanOverrides = {}): Json {
+  const plan = notifyPlan({ action: overrides.action, limits: overrides.limits });
+  return { ...plan, trigger: { type: "approval_given", network: "base", token: "USDC", minAmount: "2", ...overrides.trigger } };
 }

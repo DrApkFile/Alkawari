@@ -37,7 +37,7 @@ function recordOf(result: VerifyAccepted): SignedRecord {
   };
 }
 
-const chainOf = (stored: StoredRule) => ({ ...stored, chainNow: NOW });
+const chainOf = (stored: StoredRule) => ({ ...stored, chainNow: NOW, executor: EXECUTOR });
 
 describe("A01 receipt check after createRule confirms", () => {
   const result = verified();
@@ -83,7 +83,7 @@ describe("A02 reading the rule back", () => {
   });
 
   it("A02 pairs getRule with the RuleCreated event of the creation transaction", async () => {
-    expect(await readRuleBack(io(), 84532, EXECUTOR, 7n, HASH)).toEqual({ ok: true, value: { rule: stored.rule, created: stored.created, chainNow: NOW } });
+    expect(await readRuleBack(io(), 84532, EXECUTOR, 7n, HASH)).toEqual({ ok: true, value: { rule: stored.rule, created: stored.created, chainNow: NOW, executor: EXECUTOR } });
   });
 
   it("A02 a failed read says nothing changed and offers no guessed value", async () => {

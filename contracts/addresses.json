@@ -1,4 +1,6 @@
 {
+  "deployment": 2,
+  "abi": "v2",
   "5318007": {
     "name": "Reactive Lasna",
     "engine": "0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372",
@@ -26,6 +28,8 @@
   "retired": [
     {
       "label": "first deployment",
+      "deployment": 1,
+      "abi": "v2",
       "retiredOn": "2026-11-27",
       "supersededBy": "D13",
       "reason": "callback gas limit 300,000 starved real USDC transferFrom",

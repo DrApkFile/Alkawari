@@ -1,6 +1,8 @@
 export const TriggerKind = {
   TOKEN_RECEIVED: 1,
   SCHEDULE: 2,
+  NFT_SENT: 3,
+  APPROVAL_GIVEN: 4,
 } as const;
 
 export const ActionKind = {
@@ -23,6 +25,7 @@ export const RefusalReason = {
   INSUFFICIENT_BALANCE: 10,
   TRANSFER_FAILED: 11,
   AMOUNT_ZERO: 12,
+  WRONG_ENTRY: 13,
 } as const;
 
 export type TriggerKindValue = (typeof TriggerKind)[keyof typeof TriggerKind];
