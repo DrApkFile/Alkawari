@@ -12,9 +12,21 @@ export const JUDGE_SENTENCE = "send 10% of what I get paid to my savings";
 export const RECEIPT_PATH = "/rule/1301/2/receipt?from=69418870";
 const LONG_MS = 90_000;
 const SHORT_MS = 45_000;
+const POLL_MS = 250;
+const HYDRATE_MS = 10_000;
 
 async function visibleAlerts(page: Page): Promise<string[]> {
-  return page.locator("[role=alert]:visible").allInnerTexts();
+  const texts = await page.locator("[role=alert]:visible").allInnerTexts();
+  return texts.map((text) => text.trim()).filter((text) => text.length > 0);
+}
+
+async function eventually(check: () => Promise<boolean>, timeoutMs: number): Promise<boolean> {
+  const deadline = Date.now() + timeoutMs;
+  for (;;) {
+    if (await check()) return true;
+    if (Date.now() > deadline) return false;
+    await new Promise((resolve) => setTimeout(resolve, POLL_MS));
+  }
 }
 
 async function settle(check: () => Promise<void>, failures: string[], what: string): Promise<void> {
@@ -28,11 +40,11 @@ async function settle(check: () => Promise<void>, failures: string[], what: stri
 export async function auditHome(page: Page, result: PageResult): Promise<void> {
   const toggle = page.getByLabel("Use demo contacts");
   await settle(() => toggle.waitFor({ timeout: SHORT_MS }), result.failures, "the 'Use demo contacts' toggle");
-  if (!(await toggle.isChecked())) result.failures.push("demo contacts are not on by default for a fresh browser");
+  if (!(await eventually(() => toggle.isChecked(), HYDRATE_MS))) result.failures.push("demo contacts are not on by default for a fresh browser");
   result.facts["demoContacts"] = await page.getByTestId("demo-contacts").innerText().catch(() => null);
   await page.locator("#sentence").fill(JUDGE_SENTENCE);
   await page.getByRole("button", { name: "Plan it" }).click();
-  await settle(() => page.locator(".summary, .refusal, [role=alert]").first().waitFor({ timeout: LONG_MS }), result.failures, "a summary");
+  await settle(() => page.locator(".summary, .refusal").first().waitFor({ timeout: LONG_MS }), result.failures, "a summary");
   const summary = await page.locator(".summary").first().innerText().catch(() => "");
   if (summary.trim().length === 0) result.failures.push("no summary for the judge's first sentence");
   result.facts["summary"] = summary;
@@ -44,7 +56,7 @@ export async function auditHome(page: Page, result: PageResult): Promise<void> {
   const preview = await page.getByTestId("preview-wallet").innerText().catch(() => "");
   result.facts["previewWallet"] = preview;
   if (/holds 0 USDC|approved for 0 USDC/.test(preview)) result.failures.push("the DEMO preview wallet holds no USDC or has no approval");
-  if (!(await page.getByText("Connect a wallet to sign.").isVisible())) result.failures.push("signing does not say 'Connect a wallet to sign.'");
+  if (!(await page.getByText("Connect a wallet to sign.").first().isVisible())) result.failures.push("signing does not say 'Connect a wallet to sign.'");
 }
 
 export async function auditProof(page: Page, result: PageResult): Promise<void> {
@@ -59,6 +71,16 @@ export async function auditBreak(page: Page, result: PageResult): Promise<void> 
   const items = await page.locator("[data-testid=recorded] .ledger li").count();
   result.facts["recordedAttempts"] = items;
   if (items === 0 || (await page.getByTestId("recorded-empty").count()) > 0) result.failures.push("no recorded attempts are shown");
+  const filled = await eventually(async () => {
+    await page.locator(".chip").first().click();
+    return (await page.locator("#attack").inputValue()).length > 0;
+  }, HYDRATE_MS);
+  if (!filled) result.failures.push("an example attack chip did not fill the box");
+  await page.getByRole("button", { name: "Try to break it" }).click();
+  await settle(() => page.getByTestId("verdict").or(page.locator(".refusal")).first().waitFor({ timeout: LONG_MS }), result.failures, "a live verdict");
+  result.facts["liveVerdict"] = await page.getByTestId("verdict").first().innerText().catch(() => null);
+  result.facts["liveWithoutVerifier"] = await page.getByTestId("without").first().innerText().catch(() => null);
+  if (result.facts["liveVerdict"] === null) result.failures.push("the example attack got no live verdict");
 }
 
 export async function auditStatus(page: Page, result: PageResult): Promise<void> {

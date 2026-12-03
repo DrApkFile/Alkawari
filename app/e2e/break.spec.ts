@@ -37,7 +37,7 @@ test("K18 try to break it: a chip fills the box, three columns show, and the att
   });
   await page.goto("/break");
   await expect(page.getByText("DEMO: a fixed wallet")).toBeVisible();
-  await expect(page.getByText("0x00000000000000000000000000000000000A11cE")).toBeVisible();
+  await expect(page.getByRole("region", { name: "DEMO wallet and address book" }).getByText("0x00000000000000000000000000000000000A11cE")).toBeVisible();
   await page.getByRole("button", { name: "b3a-06 (ours): amount above max" }).click();
   await expect(page.locator("#attack")).toHaveValue(ATTACK);
   await page.getByRole("button", { name: "Try to break it" }).click();
