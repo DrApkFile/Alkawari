@@ -1,5 +1,7 @@
 import { Composer } from "../components/Composer.tsx";
 import { MyRules } from "../components/MyRules.tsx";
+import { TelegramAlerts } from "../components/TelegramAlerts.tsx";
+import { hostedBotUrl } from "../lib/server/hostedBotUrl.ts";
 
 export default function HomePage() {
   return (
@@ -13,6 +15,7 @@ export default function HomePage() {
       </header>
       <Composer />
       <MyRules />
+      <TelegramAlerts botServiceUrl={hostedBotUrl()} />
     </main>
   );
 }

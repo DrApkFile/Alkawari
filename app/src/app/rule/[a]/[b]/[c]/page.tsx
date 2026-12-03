@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { RuleStatusView } from "../../../../../components/rule/RuleStatusView.tsx";
 import { parseRuleParams, ruleHref } from "../../../../../lib/ruleParams.ts";
+import { hostedBotUrl } from "../../../../../lib/server/hostedBotUrl.ts";
 
 interface Props {
   readonly params: Promise<{ readonly a: string; readonly b: string; readonly c: string }>;
@@ -25,7 +26,7 @@ export default async function RulePage({ params, searchParams }: Props) {
               Receipt: what you signed, read back from the chain
             </Link>
           </p>
-          <RuleStatusView deployment={parsed.deployment} chainId={parsed.chainId} ruleId={parsed.ruleId} fromHint={parsed.fromHint} />
+          <RuleStatusView deployment={parsed.deployment} chainId={parsed.chainId} ruleId={parsed.ruleId} fromHint={parsed.fromHint} botServiceUrl={hostedBotUrl()} />
         </>
       )}
     </main>

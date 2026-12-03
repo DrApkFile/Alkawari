@@ -8,6 +8,7 @@ import { formatChainTime } from "../../lib/time.ts";
 import { Dash } from "../TxLink.tsx";
 import { ChangeRule } from "../change/ChangeRule.tsx";
 import { CancelRule } from "./CancelRule.tsx";
+import { TelegramAlerts } from "../TelegramAlerts.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { useRuleStatus } from "./useRuleStatus.ts";
 
@@ -16,6 +17,7 @@ interface Props {
   readonly chainId: number;
   readonly ruleId: bigint;
   readonly fromHint: bigint | null;
+  readonly botServiceUrl: string | null;
 }
 
 function Range({ cursor }: { readonly cursor: ChainCursor | null }) {
@@ -23,7 +25,7 @@ function Range({ cursor }: { readonly cursor: ChainCursor | null }) {
   return <>{cursor.scannedFrom.toString()} to {cursor.scannedTo.toString()}{cursor.ok ? "" : " (a read failed; later blocks not scanned)"}</>;
 }
 
-export function RuleStatusView({ deployment: deploymentId, chainId, ruleId, fromHint }: Props) {
+export function RuleStatusView({ deployment: deploymentId, chainId, ruleId, fromHint, botServiceUrl }: Props) {
   const deployment = useMemo(() => deploymentFor(deploymentId, chainId), [deploymentId, chainId]);
   const ref = useMemo(() => (deployment === null ? null : { deployment: deployment.deployment, chainId, executor: deployment.executor, ruleId }), [deployment, chainId, ruleId]);
   const view = useRuleStatus(ref, fromHint);
@@ -66,6 +68,7 @@ export function RuleStatusView({ deployment: deploymentId, chainId, ruleId, from
       <Timeline title={`On ${chainInfo(LASNA_CHAIN_ID)?.name ?? "Reactive Lasna"} (the engine)`} rows={status?.engineTimeline ?? null} />
       <ChangeRule chainId={chainId} executor={deployment.executor} abi={deployment.abi} ruleId={ruleId} createTx={createdTx} lifecycle={status?.lifecycle ?? null} />
       <CancelRule chainId={chainId} executor={deployment.executor} ruleId={ruleId} cancelled={status?.lifecycle === "Cancelled"} />
+      <TelegramAlerts botServiceUrl={botServiceUrl} />
     </>
   );
 }
