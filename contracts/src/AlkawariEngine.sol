@@ -16,6 +16,7 @@ contract AlkawariEngine is EngineWatch {
 
     uint256 internal constant TRANSFER_DATA_LENGTH = 32;
     uint256 internal constant TRANSFER_OP_CODE = 3;
+    uint256 internal constant NFT_TRANSFER_OP_CODE = 4;
     uint256 internal constant RULE_CREATED_OP_CODE = 3;
     uint256 internal constant RULE_CANCELLED_OP_CODE = 2;
 
@@ -54,6 +55,8 @@ contract AlkawariEngine is EngineWatch {
         } else if (log_.topic0 == APPROVAL_TOPIC0 && erc20Shape) {
             uint256 value = abi.decode(log_.data, (uint256));
             _onWatchLog(log_, WatchHit(TriggerKind.APPROVAL_GIVEN, value, address(uint160(log_.topic2)), 0, 0));
+        } else if (log_.topic0 == TRANSFER_TOPIC0 && log_.opCode == NFT_TRANSFER_OP_CODE && log_.data.length == 0) {
+            _onWatchLog(log_, WatchHit(TriggerKind.NFT_SENT, log_.topic3, address(uint160(log_.topic2)), 0, 0));
         }
     }
 

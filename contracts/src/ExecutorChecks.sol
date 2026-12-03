@@ -7,6 +7,11 @@ import { ExecutorConfig } from "./ExecutorConfig.sol";
 
 abstract contract ExecutorChecks is ExecutorConfig {
     bytes32 internal constant SCHEDULE_SUBSCRIPTION = keccak256("alkawari.schedule");
+    bytes4 internal constant ERC165_ID = 0x01ffc9a7;
+    bytes4 internal constant INVALID_INTERFACE_ID = 0xffffffff;
+    bytes4 internal constant ERC721_ID = 0x80ac58cd;
+    uint256 internal constant ERC165_GAS = 30_000;
+    uint256 internal constant ERC165_RETURN_LENGTH = 32;
 
     function _checkTrigger(RuleInput calldata input_) internal view returns (bytes32) {
         if (_isWatch(input_.triggerKind)) return _checkWatch(input_);
@@ -26,15 +31,37 @@ abstract contract ExecutorChecks is ExecutorConfig {
     }
 
     function _isWatch(uint8 triggerKind_) internal pure returns (bool) {
-        return triggerKind_ == TriggerKind.APPROVAL_GIVEN;
+        return triggerKind_ == TriggerKind.APPROVAL_GIVEN || triggerKind_ == TriggerKind.NFT_SENT;
     }
 
     function _checkWatch(RuleInput calldata input_) private view returns (bytes32) {
         if (input_.actionKind != ActionKind.NOTIFY) revert AlertOnlyTrigger();
         if (input_.triggerChainId != block.chainid) revert WatchCrossChain();
         if (input_.everySeconds != 0) revert TriggerInvalid();
-        if (tokenUnit[input_.triggerToken] == 0) revert TokenNotAllowed();
+        if (input_.triggerKind == TriggerKind.NFT_SENT) {
+            if (input_.minAmount != 0) revert TriggerInvalid();
+            _checkNft(input_.triggerToken);
+        } else if (tokenUnit[input_.triggerToken] == 0) {
+            revert TokenNotAllowed();
+        }
         return keccak256(abi.encode(input_.triggerKind, input_.triggerChainId, input_.triggerToken, msg.sender));
+    }
+
+    function _checkNft(address nft_) private view {
+        if (nft_.code.length == 0) revert NotAnNft(nft_);
+        (bool answers165, bool is165) = _supportsInterface(nft_, ERC165_ID);
+        (bool answersInvalid, bool claimsInvalid) = _supportsInterface(nft_, INVALID_INTERFACE_ID);
+        (bool answers721, bool is721) = _supportsInterface(nft_, ERC721_ID);
+        if (!answers165 || !is165 || !answersInvalid || claimsInvalid || !answers721 || !is721) revert NotAnNft(nft_);
+    }
+
+    function _supportsInterface(address target_, bytes4 interfaceId_) private view returns (bool answered_, bool yes_) {
+        (bool ok, bytes memory returned) =
+            target_.staticcall{ gas: ERC165_GAS }(abi.encodeWithSelector(ERC165_ID, interfaceId_));
+        if (!ok || returned.length != ERC165_RETURN_LENGTH) return (false, false);
+        uint256 word = abi.decode(returned, (uint256));
+        if (word > 1) return (false, false);
+        return (true, word == 1);
     }
 
     function _checkAction(RuleInput calldata input_) internal view {

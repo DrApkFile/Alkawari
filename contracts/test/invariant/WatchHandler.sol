@@ -23,6 +23,7 @@ contract WatchHandler is CommonBase, StdUtils {
     MockUSDC internal immutable usdc;
     address internal immutable engine;
     ExecutorHandler internal immutable moneyHandler;
+    address internal immutable nft;
 
     uint256[] public watchIds;
     uint256 public watchMoved;
@@ -31,7 +32,8 @@ contract WatchHandler is CommonBase, StdUtils {
     uint256 public created;
     uint256 public watchedEvents;
 
-    constructor(ExecutorHandler moneyHandler_, MockCallbackProxy proxy_, address engine_) {
+    constructor(ExecutorHandler moneyHandler_, MockCallbackProxy proxy_, address engine_, address nft_) {
+        nft = nft_;
         moneyHandler = moneyHandler_;
         executor = moneyHandler_.executor();
         usdc = moneyHandler_.usdc();
@@ -53,6 +55,11 @@ contract WatchHandler is CommonBase, StdUtils {
         input.actionKind = ActionKind.NOTIFY;
         input.expiresAt = uint64(block.timestamp + bound(timeSeed_, 1 hours, MAX_EXPIRY));
         input.maxRuns = uint32(timeSeed_ >> 64) % 4;
+        if (actionSeed_ >> 16 & 1 == 1) {
+            input.triggerKind = TriggerKind.NFT_SENT;
+            input.triggerToken = nft;
+            input.minAmount = 0;
+        }
         bool money = actionSeed_ % MONEY_ODDS == 0;
         if (money) _makeMoney(input, actionSeed_);
         vm.prank(watchOwner);

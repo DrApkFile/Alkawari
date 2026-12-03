@@ -5,7 +5,8 @@ import { Test } from "forge-std/Test.sol";
 import { Deploy } from "../script/Deploy.s.sol";
 import { AlkawariEngine } from "../src/AlkawariEngine.sol";
 import { AlkawariExecutor } from "../src/AlkawariExecutor.sol";
-import { ActionKind, RuleView } from "../src/AlkawariTypes.sol";
+import { ActionKind, RuleView, TriggerKind } from "../src/AlkawariTypes.sol";
+import { DemoNFT } from "../src/demo/DemoNFT.sol";
 import { MockCallbackProxy } from "./mocks/MockCallbackProxy.sol";
 import { MockSystemContract } from "./mocks/MockSystemContract.sol";
 import { MockUSDC } from "./mocks/MockUSDC.sol";
@@ -50,6 +51,26 @@ contract DeployScriptTest is Test {
         assertEq(fixedRule.amount, 1e6);
         assertEq(fixedRule.recipient, makeAddr("savings"));
         assertEq(fixedRule.owner, notifyRule.owner);
+    }
+
+    function test_W48_deploysADemoNftAndCreatesApprovalAndNftWatchRulesForTheSender() public {
+        vm.chainId(LASNA);
+        address engine = deploy.deployEngine(0);
+        vm.chainId(BASE_SEPOLIA);
+        address executor = deploy.deployExecutor(PINNED_PROXY, engine, address(usdc), 6, 0);
+        DemoNFT nft = DemoNFT(deploy.deployDemoNft());
+        assertEq(nft.ownerOf(1), nft.ownerOf(2));
+        assertEq(nft.symbol(), "DEMO");
+        uint256 approvalId = deploy.createApprovalWatchRule(executor, address(usdc), 2e6);
+        uint256 nftId = deploy.createNftWatchRule(executor, address(nft));
+        RuleView memory approval = AlkawariExecutor(payable(executor)).getRule(approvalId);
+        RuleView memory watch = AlkawariExecutor(payable(executor)).getRule(nftId);
+        assertEq(approval.triggerKind, TriggerKind.APPROVAL_GIVEN);
+        assertEq(approval.minAmount, 2e6);
+        assertEq(watch.triggerKind, TriggerKind.NFT_SENT);
+        assertEq(watch.triggerContract, address(nft));
+        assertEq(watch.owner, nft.ownerOf(1));
+        assertEq(watch.expiresAt, block.timestamp + 7 days);
     }
 
     function test_refusesAnExecutorWhoseUsdcIsNotSixDecimals() public {

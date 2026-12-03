@@ -10,6 +10,7 @@ import { Environment } from "../../src/AlkawariLimits.sol";
 import { RuleView, TriggerKind, TriggerTokenConfig } from "../../src/AlkawariTypes.sol";
 import { EngineHarness } from "../harness/EngineHarness.sol";
 import { EngineHandler } from "./EngineHandler.sol";
+import { DemoNFT } from "../../src/demo/DemoNFT.sol";
 
 contract EngineInvariantTest is AlkawariFixture {
     uint256 internal constant OWNERS = 3;
@@ -33,14 +34,15 @@ contract EngineInvariantTest is AlkawariFixture {
         for (uint256 i; i < OWNERS; ++i) {
             ruleOwners[i] = makeAddr(string.concat("engineOwner", vm.toString(i)));
         }
-        handler = new EngineHandler(harness, watched, address(usdc), ruleOwners);
-        bytes4[] memory selectors = new bytes4[](6);
+        handler = new EngineHandler(harness, watched, address(usdc), address(new DemoNFT()), ruleOwners);
+        bytes4[] memory selectors = new bytes4[](7);
         selectors[0] = EngineHandler.create.selector;
         selectors[1] = EngineHandler.cancel.selector;
         selectors[2] = EngineHandler.warp.selector;
         selectors[3] = EngineHandler.cron.selector;
         selectors[4] = EngineHandler.approval.selector;
         selectors[5] = EngineHandler.transfer.selector;
+        selectors[6] = EngineHandler.nftSent.selector;
         targetSelector(FuzzSelector({ addr: address(handler), selectors: selectors }));
         targetContract(address(handler));
     }
