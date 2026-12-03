@@ -101,6 +101,12 @@ abstract contract AlkawariFixture is ReactiveLogs, RuleInputs {
         assertTrue(proxy.deliver(address(executor), address(engine), AlkawariLimits.CALLBACK_GAS_LIMIT, payload), "callback reverted");
     }
 
+    function _deliverWatch(uint256 ruleId_, bytes32 triggerKey_, address counterparty_, uint256 value_) internal {
+        bytes memory payload =
+            abi.encodeCall(executor.onWatch, (address(0), ruleId_, triggerKey_, counterparty_, value_, triggerKey_));
+        assertTrue(proxy.deliver(address(executor), address(engine), AlkawariLimits.CALLBACK_GAS_LIMIT, payload), "callback reverted");
+    }
+
     function _react(IReactive.LogRecord memory log_) internal {
         vm.prank(SYSTEM_ADDRESS);
         engine.react(log_);

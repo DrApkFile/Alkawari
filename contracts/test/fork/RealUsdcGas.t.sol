@@ -5,7 +5,7 @@ import { Test, console2 } from "forge-std/Test.sol";
 import { IPayable } from "@reactive/src/interfaces/IPayable.sol";
 import { AlkawariExecutor } from "../../src/AlkawariExecutor.sol";
 import { AlkawariLimits, Environment } from "../../src/AlkawariLimits.sol";
-import { ActionKind, Rule, RuleInput, TriggerKind, TriggerTokenConfig } from "../../src/AlkawariTypes.sol";
+import { ActionKind, RuleView, RuleInput, TriggerKind, TriggerTokenConfig } from "../../src/AlkawariTypes.sol";
 import { IERC20Minimal } from "../../src/IAlkawari.sol";
 
 interface IApprove {
@@ -66,7 +66,7 @@ contract RealUsdcGasTest is Test {
         uint256 ownerBefore = IERC20Minimal(USDC).balanceOf(owner);
         (bool ok,) = _callOnTrigger(OBSERVED_FORWARDED_GAS);
         assertFalse(ok, "callback unexpectedly succeeded at the observed budget");
-        Rule memory rule = executor.getRule(ruleId);
+        RuleView memory rule = executor.getRule(ruleId);
         assertEq(rule.runs, 0);
         assertEq(rule.spentInDay, 0);
         assertFalse(executor.usedTriggerKey(ruleId, KEY));

@@ -9,6 +9,7 @@ abstract contract ExecutorChecks is ExecutorConfig {
     bytes32 internal constant SCHEDULE_SUBSCRIPTION = keccak256("alkawari.schedule");
 
     function _checkTrigger(RuleInput calldata input_) internal view returns (bytes32) {
+        if (_isWatch(input_.triggerKind)) return _checkWatch(input_);
         if (input_.triggerKind == TriggerKind.TOKEN_RECEIVED) {
             if (input_.everySeconds != 0) revert TriggerInvalid();
             if (triggerEquivalent[input_.triggerChainId][input_.triggerToken] == address(0)) revert TokenNotAllowed();
@@ -22,6 +23,18 @@ abstract contract ExecutorChecks is ExecutorConfig {
             return SCHEDULE_SUBSCRIPTION;
         }
         revert TriggerInvalid();
+    }
+
+    function _isWatch(uint8 triggerKind_) internal pure returns (bool) {
+        return triggerKind_ == TriggerKind.APPROVAL_GIVEN;
+    }
+
+    function _checkWatch(RuleInput calldata input_) private view returns (bytes32) {
+        if (input_.actionKind != ActionKind.NOTIFY) revert AlertOnlyTrigger();
+        if (input_.triggerChainId != block.chainid) revert WatchCrossChain();
+        if (input_.everySeconds != 0) revert TriggerInvalid();
+        if (tokenUnit[input_.triggerToken] == 0) revert TokenNotAllowed();
+        return keccak256(abi.encode(input_.triggerKind, input_.triggerChainId, input_.triggerToken, msg.sender));
     }
 
     function _checkAction(RuleInput calldata input_) internal view {

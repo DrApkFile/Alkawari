@@ -49,6 +49,15 @@ abstract contract RuleInputs {
         input_.expiresAt = uint64(block.timestamp) + THIRTY_DAYS;
     }
 
+    function _approvalWatch(uint256 minAmount_) internal view returns (RuleInput memory input_) {
+        input_.triggerKind = TriggerKind.APPROVAL_GIVEN;
+        input_.triggerChainId = block.chainid;
+        input_.triggerToken = actionToken;
+        input_.minAmount = minAmount_;
+        input_.actionKind = ActionKind.NOTIFY;
+        input_.expiresAt = uint64(block.timestamp) + THIRTY_DAYS;
+    }
+
     function _tokenReceivedTrigger() private view returns (RuleInput memory input_) {
         input_.triggerKind = TriggerKind.TOKEN_RECEIVED;
         input_.triggerChainId = BASE_SEPOLIA;

@@ -7,7 +7,7 @@ import { AlkawariExecutor } from "../src/AlkawariExecutor.sol";
 import { Environment } from "../src/AlkawariLimits.sol";
 import { ExecutorConfig } from "../src/ExecutorConfig.sol";
 import { IAlkawariExecutorEvents } from "../src/IAlkawari.sol";
-import { REACTIVE_IGNORE_TOPIC, Rule, RuleInput, TriggerKind, TriggerTokenConfig } from "../src/AlkawariTypes.sol";
+import { REACTIVE_IGNORE_TOPIC, RuleView, RuleInput, TriggerKind, TriggerTokenConfig } from "../src/AlkawariTypes.sol";
 
 contract ExecutorCreateRuleTest is AlkawariFixture, IAlkawariExecutorEvents {
     function test_storesRuleAndEmitsRuleCreatedWithOwnerAsTransferRecipientTopic() public {
@@ -18,7 +18,7 @@ contract ExecutorCreateRuleTest is AlkawariFixture, IAlkawariExecutorEvents {
             uint256(uint160(owner)), ONE_USDC, 0, 0, input.expiresAt
         );
         uint256 ruleId = _create(input);
-        Rule memory rule = executor.getRule(ruleId);
+        RuleView memory rule = executor.getRule(ruleId);
         assertEq(rule.owner, owner);
         assertEq(rule.recipient, savings);
         assertEq(rule.percentBps, 1000);

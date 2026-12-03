@@ -5,7 +5,7 @@ import { CommonBase } from "forge-std/Base.sol";
 import { StdUtils } from "forge-std/StdUtils.sol";
 import { Vm } from "forge-std/Vm.sol";
 import { AlkawariExecutor } from "../../src/AlkawariExecutor.sol";
-import { ActionKind, Rule, RuleInput, TriggerKind } from "../../src/AlkawariTypes.sol";
+import { ActionKind, RuleView, RuleInput, TriggerKind } from "../../src/AlkawariTypes.sol";
 import { MockCallbackProxy } from "../mocks/MockCallbackProxy.sol";
 import { MockUSDC } from "../mocks/MockUSDC.sol";
 import { FireSnapshot, HandlerGhosts } from "./HandlerGhosts.sol";
@@ -109,7 +109,7 @@ contract ExecutorHandler is CommonBase, StdUtils, HandlerGhosts {
     function togglePause(uint256 ruleSeed_) external {
         if (ruleIds.length == 0 || ruleSeed_ % PAUSE_ODDS != 0) return;
         uint256 ruleId = ruleIds[ruleSeed_ % ruleIds.length];
-        Rule memory rule = executor.getRule(ruleId);
+        RuleView memory rule = executor.getRule(ruleId);
         vm.prank(rule.owner);
         if (rule.paused) {
             try executor.resumeRule(ruleId) {
@@ -160,7 +160,7 @@ contract ExecutorHandler is CommonBase, StdUtils, HandlerGhosts {
 
     function _fire(uint256 ruleId, uint256 observedSeed_, bytes32 key) private {
         uint256 observed = bound(observedSeed_, 0, MAX_OBSERVED_USDC * ONE_USDC);
-        Rule memory rule = executor.getRule(ruleId);
+        RuleView memory rule = executor.getRule(ruleId);
         FireSnapshot memory snap = FireSnapshot({
             inactive: rule.cancelled || rule.paused || block.timestamp >= rule.expiresAt,
             keyUsedBefore: executor.usedTriggerKey(ruleId, key),
@@ -181,7 +181,7 @@ contract ExecutorHandler is CommonBase, StdUtils, HandlerGhosts {
         _settle(ruleId, key, rule, snap, logs);
     }
 
-    function _settle(uint256 ruleId_, bytes32 key_, Rule memory rule_, FireSnapshot memory snap_, Vm.Log[] memory logs_)
+    function _settle(uint256 ruleId_, bytes32 key_, RuleView memory rule_, FireSnapshot memory snap_, Vm.Log[] memory logs_)
         private
     {
         (bool refused, uint8 reason, bool executed, uint256 executedAmount) = _outcome(logs_);
@@ -226,7 +226,7 @@ contract ExecutorHandler is CommonBase, StdUtils, HandlerGhosts {
         }
     }
 
-    function _heldByRuleParties(Rule memory rule_) private view returns (uint256 held_) {
+    function _heldByRuleParties(RuleView memory rule_) private view returns (uint256 held_) {
         held_ = usdc.balanceOf(sink);
         for (uint256 i; i < owners.length; ++i) {
             held_ += usdc.balanceOf(owners[i]);

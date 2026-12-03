@@ -3,7 +3,7 @@ pragma solidity ^0.8.29;
 
 import { console } from "forge-std/console.sol";
 import { AlkawariFixture } from "../AlkawariFixture.sol";
-import { RefusalReason, Rule } from "../../src/AlkawariTypes.sol";
+import { RefusalReason, RuleView } from "../../src/AlkawariTypes.sol";
 import { ExecutorHandler, HandlerSetup } from "./ExecutorHandler.sol";
 
 contract ExecutorInvariantTest is AlkawariFixture {
@@ -43,7 +43,7 @@ contract ExecutorInvariantTest is AlkawariFixture {
         uint256 count = handler.ruleCountSeen();
         for (uint256 i; i < count; ++i) {
             uint256 ruleId = handler.ruleIds(i);
-            Rule memory rule = executor.getRule(ruleId);
+            RuleView memory rule = executor.getRule(ruleId);
             uint256[] memory dayList = handler.daysPaidFor(ruleId);
             for (uint256 d; d < dayList.length; ++d) {
                 assertLe(handler.pulledOnDay(ruleId, dayList[d]), rule.perDay, "pulled in one UTC day above perDay");

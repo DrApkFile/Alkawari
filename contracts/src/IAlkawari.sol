@@ -28,11 +28,24 @@ interface IAlkawariExecutorEvents {
     event RuleRefused(uint256 indexed ruleId, bytes32 indexed triggerKey, uint8 reason);
     /// @notice A notify rule fired; nothing moved.
     event Alert(uint256 indexed ruleId, bytes32 indexed triggerKey, uint256 observedAmount);
+    /// @notice A watch rule fired: the owner's approval (or NFT) log was seen; nothing moved.
+    event Watched(
+        uint256 indexed ruleId, bytes32 indexed triggerKey, address indexed counterparty, uint256 value, bytes32 originTx
+    );
 }
 
 interface IAlkawariCallback {
     /// @notice Callback entry point; the proxy overwrites reactive_ with the requesting reactive contract.
     function onTrigger(address reactive_, uint256 ruleId_, uint256 observedAmount_, bytes32 triggerKey_) external;
+    /// @notice Watch-rule callback entry point; never moves tokens.
+    function onWatch(
+        address reactive_,
+        uint256 ruleId_,
+        bytes32 triggerKey_,
+        address counterparty_,
+        uint256 value_,
+        bytes32 originTx_
+    ) external;
 }
 
 interface IERC20Minimal {

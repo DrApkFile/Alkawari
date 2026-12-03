@@ -3,15 +3,12 @@ pragma solidity ^0.8.29;
 
 import { ISystemContract } from "@reactive/src/interfaces/ISystemContract.sol";
 import { AlkawariLimits, Environment } from "./AlkawariLimits.sol";
+import { TriggerKind } from "./AlkawariTypes.sol";
 import { IAlkawariCallback } from "./IAlkawari.sol";
 import { EngineRegistry } from "./EngineRegistry.sol";
-import { EngineRuleSet } from "./EngineRuleSet.sol";
+import { EngineWatch } from "./EngineWatch.sol";
 
-contract AlkawariEngine is EngineRuleSet {
-    /// @notice A callback to an executor was requested for this rule and trigger.
-    event TriggerForwarded(
-        uint256 indexed chainId, address indexed executor, uint256 indexed ruleId, bytes32 triggerKey, uint256 observedAmount
-    );
+contract AlkawariEngine is EngineWatch {
     /// @notice The owner moved amount of this engine's reaction-fee balance to recipient.
     event Withdrawn(address indexed recipient, uint256 amount);
 
@@ -46,7 +43,17 @@ contract AlkawariEngine is EngineRuleSet {
         } else if (isExecutor[log_.chainId][log_.contractAddress]) {
             _onExecutorLog(log_);
         } else {
+            _onTokenLog(log_);
+        }
+    }
+
+    function _onTokenLog(LogRecord calldata log_) private {
+        bool erc20Shape = log_.opCode == TRANSFER_OP_CODE && log_.data.length == TRANSFER_DATA_LENGTH;
+        if (log_.topic0 == TRANSFER_TOPIC0 && erc20Shape) {
             _onTransfer(log_);
+        } else if (log_.topic0 == APPROVAL_TOPIC0 && erc20Shape) {
+            uint256 value = abi.decode(log_.data, (uint256));
+            _onWatchLog(log_, WatchHit(TriggerKind.APPROVAL_GIVEN, value, address(uint160(log_.topic2)), 0, 0));
         }
     }
 
