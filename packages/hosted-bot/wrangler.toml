@@ -8,13 +8,13 @@ crons = ["* * * * *"]
 
 [vars]
 APP_ORIGIN = "http://localhost:3000"
-BOT_USERNAME = "set-me"
+BOT_USERNAME = "alkawarialertsbot"
 ALKAWARI_DEPLOYMENT = "3"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "alkawari-hosted-bot"
-database_id = "set-me-after-wrangler-d1-create"
+database_id = "2c230373-3a0e-4429-88b8-791b33db556b"
 
 [observability]
 enabled = false

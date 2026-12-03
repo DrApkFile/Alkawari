@@ -13,7 +13,7 @@ design). What a leak exposes: THREAT_MODEL A12 and A13.
 - The Worker watches the deployment named by `ALKAWARI_DEPLOYMENT` in `wrangler.toml`
   (deployment three by default). Until deployment three is in `contracts/addresses.json`,
   `/health` says it is waiting. To try the bot on deployment two first, set
-  `ALKAWARI_DEPLOYMENT = "2"` and deploy again later.
+  `ALKAWARI_DEPLOYMENT = "2"`, or deploy with `npx wrangler deploy --var ALKAWARI_DEPLOYMENT:2`, and deploy again without it once deployment three exists.
 
 ## One: Cloudflare account and login
 
