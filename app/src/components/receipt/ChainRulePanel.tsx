@@ -1,0 +1,60 @@
+"use client";
+
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import type { Hex } from "viem";
+import { TESTNET_REGISTRY } from "@alkawari/core";
+import { liveReadBackIo } from "../../lib/readback.ts";
+import { NOT_READABLE_YET, READ_RETRIES, readChainRuleOnce, sleepMs, withRetries, type ChainRuleRead } from "../../lib/receiptRead.ts";
+import { Raw } from "../common/Raw.tsx";
+import { Dash } from "../TxLink.tsx";
+
+interface Props {
+  readonly chainId: number;
+  readonly ruleId: bigint;
+  readonly createTx: Hex | null;
+}
+
+type View = { readonly phase: "waiting" } | { readonly phase: "reading"; readonly retry: number } | { readonly phase: "done"; readonly read: ChainRuleRead };
+
+export function ChainRulePanel({ chainId, ruleId, createTx }: Props) {
+  const [view, setView] = useState<View>({ phase: "waiting" });
+  const live = useRef(true);
+
+  const run = useCallback(async () => {
+    if (createTx === null) return;
+    setView({ phase: "reading", retry: 0 });
+    const read = await withRetries(() => readChainRuleOnce(liveReadBackIo, chainId, ruleId, createTx, TESTNET_REGISTRY), {
+      sleep: sleepMs,
+      onRetry: (retry) => { if (live.current) setView({ phase: "reading", retry }); },
+    });
+    if (live.current) setView({ phase: "done", read });
+  }, [chainId, ruleId, createTx]);
+
+  useEffect(() => {
+    live.current = true;
+    void run();
+    return () => { live.current = false; };
+  }, [run]);
+
+  return (
+    <section className="panel" aria-labelledby="chain-rule-title" data-testid="chain-rule">
+      <h2 id="chain-rule-title">The rule as the chain holds it</h2>
+      <p className="muted small">Read now from the executor on chain {chainId} with <code>getRule</code> and the creation transaction&rsquo;s <code>RuleCreated</code> event.</p>
+      {view.phase === "waiting" && <p>Looking for the creation transaction <Dash /></p>}
+      {view.phase === "reading" && <p>{view.retry === 0 ? "Reading the rule…" : `Not readable yet; trying again (${view.retry} of ${READ_RETRIES})…`}</p>}
+      {view.phase === "done" && view.read.kind === "not_yet" && <p className="stale" role="status"><strong>{NOT_READABLE_YET}</strong> {view.read.message}</p>}
+      {view.phase === "done" && view.read.kind === "unreadable" && <p className="notice"><strong>Could not read:</strong> {view.read.message}</p>}
+      {view.phase === "done" && view.read.kind === "ready" && (
+        <dl className="facts">
+          {view.read.facts.map((fact) => (
+            <Fragment key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}<Raw text={fact.raw} /></dd>
+            </Fragment>
+          ))}
+        </dl>
+      )}
+      <button type="button" className="secondary" disabled={view.phase === "reading" || createTx === null} onClick={() => { void run(); }}>Read again</button>
+    </section>
+  );
+}

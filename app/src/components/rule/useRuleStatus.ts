@@ -6,6 +6,8 @@ import type { RuleRef } from "../../lib/status/events.ts";
 import { engineComplete, executorComplete, initialState, refresh, scanOlder, type ScannerIo, type ScannerState } from "../../lib/status/ruleScanner.ts";
 import { mapStatus, type RuleStatus } from "../../lib/status/mapStatus.ts";
 import { LASNA_CHAIN_ID } from "../../lib/chains.ts";
+import { amountTokens } from "../../lib/status/amountTokens.ts";
+import { TESTNET_REGISTRY } from "@alkawari/core";
 
 export const REFRESH_MS = 20_000;
 
@@ -38,6 +40,7 @@ export function toStatus(state: ScannerState): RuleStatus {
       latestTimestamp: state.latestTimestamp,
     },
     LASNA_CHAIN_ID,
+    amountTokens(state.events, state.ref.chainId, TESTNET_REGISTRY),
   );
 }
 

@@ -87,7 +87,7 @@ describe("A02 reading the rule back", () => {
   });
 
   it("A02 a failed read says nothing changed and offers no guessed value", async () => {
-    expect(await readRuleBack(io([createdLog], true), 84532, EXECUTOR, 7n, HASH)).toEqual({ ok: false, message: "Could not read the rule back from the chain. Nothing changed; try again." });
+    expect(await readRuleBack(io([createdLog], true), 84532, EXECUTOR, 7n, HASH)).toEqual({ ok: false, transient: true, message: "Could not read the rule back from the chain yet. Nothing changed; try again." });
   });
 
   it("A02 a creation transaction without this rule's RuleCreated event is reported, not skipped", async () => {

@@ -1,19 +1,18 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import type { Address } from "viem";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { TESTNET_REGISTRY } from "@alkawari/core";
 import { browserStore, loadBook } from "../../lib/addressBook.ts";
-import { liveReadBackIo, readRuleBack } from "../../lib/readback.ts";
-import { checkReceipt, type ReceiptCheck } from "../../lib/receiptCheck.ts";
+import { liveReadBackIo } from "../../lib/readback.ts";
+import type { ReceiptCheck } from "../../lib/receiptCheck.ts";
+import { NOT_READABLE_YET, READ_RETRIES, readReceiptOnce, sleepMs, withRetries } from "../../lib/receiptRead.ts";
 import type { SignedRecord } from "../../lib/signedRules.ts";
 
 interface Props {
-  readonly executor: Address;
   readonly record: SignedRecord;
 }
 
-type View = { readonly phase: "reading" } | { readonly phase: "failed"; readonly message: string } | { readonly phase: "done"; readonly check: ReceiptCheck };
+type View = { readonly phase: "reading"; readonly retry: number } | { readonly phase: "done"; readonly check: ReceiptCheck };
 
 function Mismatch({ check }: { readonly check: Extract<ReceiptCheck, { kind: "mismatch" }> }) {
   return (
@@ -49,36 +48,41 @@ function Mismatch({ check }: { readonly check: Extract<ReceiptCheck, { kind: "mi
   );
 }
 
-export function ReadBackCheck({ executor, record }: Props) {
-  const [view, setView] = useState<View>({ phase: "reading" });
+export function ReadBackCheck({ record }: Props) {
+  const [view, setView] = useState<View>({ phase: "reading", retry: 0 });
+  const live = useRef(true);
 
   const run = useCallback(async () => {
-    setView({ phase: "reading" });
-    const read = await readRuleBack(liveReadBackIo, record.chainId, executor, BigInt(record.ruleId), record.createTxHash);
-    if (!read.ok) {
-      setView({ phase: "failed", message: read.message });
-      return;
-    }
+    setView({ phase: "reading", retry: 0 });
     const loaded = loadBook(browserStore());
-    setView({ phase: "done", check: checkReceipt(record, read.value, loaded.ok ? loaded.book : [], TESTNET_REGISTRY) });
-  }, [executor, record]);
+    const book = loaded.ok ? loaded.book : [];
+    const check = await withRetries(() => readReceiptOnce(liveReadBackIo, record, book, TESTNET_REGISTRY), {
+      sleep: sleepMs,
+      onRetry: (retry) => { if (live.current) setView({ phase: "reading", retry }); },
+    });
+    if (live.current) setView({ phase: "done", check });
+  }, [record]);
 
   useEffect(() => {
+    live.current = true;
     void run();
+    return () => { live.current = false; };
   }, [run]);
 
   return (
-    <section className="panel" aria-labelledby="readback-title">
+    <section className="panel" aria-labelledby="readback-title" data-testid="readback">
       <h2 id="readback-title">Read back from the chain</h2>
       <p className="muted small">
-        Alkawari reads rule {record.ruleId} from the executor (<code>getRule</code> and its <code>RuleCreated</code> event), renders it with
-        the same code that wrote your summary, and compares the two byte for byte.
+        Alkawari reads rule {record.ruleId} from the executor on chain {record.chainId} (<code>getRule</code> and its <code>RuleCreated</code>{" "}
+        event), renders it with the same code that wrote your summary, and compares the two byte for byte.
       </p>
-      {view.phase === "reading" && <p>Reading the rule back…</p>}
-      {view.phase === "failed" && <p className="error" role="alert">{view.message}</p>}
+      {view.phase === "reading" && <p>{view.retry === 0 ? "Reading the rule back…" : `Not readable yet; trying again (${view.retry} of ${READ_RETRIES})…`}</p>}
       {view.phase === "done" && view.check.kind === "match" && <p className="ok"><strong>✓ matches the chain</strong></p>}
       {view.phase === "done" && view.check.kind === "mismatch" && <Mismatch check={view.check} />}
-      {view.phase === "done" && view.check.kind === "unreadable" && <p className="bad"><strong>✗ could not compare:</strong> {view.check.message}</p>}
+      {view.phase === "done" && view.check.kind === "not_yet" && (
+        <p className="stale" role="status"><strong>{NOT_READABLE_YET}</strong> {view.check.message} Nothing changed.</p>
+      )}
+      {view.phase === "done" && view.check.kind === "unreadable" && <p className="notice"><strong>Could not compare:</strong> {view.check.message}</p>}
       <button type="button" className="secondary" disabled={view.phase === "reading"} onClick={() => { void run(); }}>Read again</button>
     </section>
   );

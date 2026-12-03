@@ -1,5 +1,6 @@
 import { RefusalReason } from "@alkawari/core";
 import type { Hex } from "viem";
+import { shownAmount, type AmountToken } from "../format.ts";
 import type { RuleEvent } from "./events.ts";
 
 export type Lifecycle = "Active" | "Paused" | "Cancelled" | "Expired" | "Not found" | "Not found in the scanned blocks" | "—";
@@ -17,6 +18,11 @@ export interface StatusInput {
   readonly latestTimestamp: bigint | null;
 }
 
+export interface AmountTokens {
+  readonly trigger: AmountToken | null;
+  readonly action: AmountToken | null;
+}
+
 export interface TimelineRow {
   readonly key: string;
   readonly chainId: number;
@@ -24,6 +30,7 @@ export interface TimelineRow {
   readonly blockNumber: bigint;
   readonly title: string;
   readonly detail: string | null;
+  readonly raw: string | null;
   readonly triggerKey: Hex | null;
 }
 
@@ -70,44 +77,51 @@ function watchingOf(input: StatusInput, engineEvents: readonly RuleEvent[]): Wat
   return last.name === "RuleNotRegistered" ? "Not watching" : "No longer watching";
 }
 
-function describe(event: RuleEvent): { readonly title: string; readonly detail: string | null; readonly triggerKey: Hex | null } {
+type Described = Omit<TimelineRow, "key" | "chainId" | "txHash" | "blockNumber">;
+
+function withAmount(title: string, verb: string, amount: bigint, token: AmountToken | null, triggerKey: Hex): Described {
+  const shown = shownAmount(amount, token);
+  return { title, detail: `${verb} ${shown.text}`, raw: shown.raw, triggerKey };
+}
+
+function describe(event: RuleEvent, tokens: AmountTokens): Described {
   switch (event.name) {
     case "RuleCreated":
-      return { title: "Rule created", detail: null, triggerKey: null };
+      return { title: "Rule created", detail: null, raw: null, triggerKey: null };
     case "RuleRegistered":
-      return { title: "Engine is watching (RuleRegistered)", detail: null, triggerKey: null };
+      return { title: "Engine is watching (RuleRegistered)", detail: null, raw: null, triggerKey: null };
     case "RuleNotRegistered":
-      return { title: "Engine did not register the rule (RuleNotRegistered)", detail: null, triggerKey: null };
+      return { title: "Engine did not register the rule (RuleNotRegistered)", detail: null, raw: null, triggerKey: null };
     case "RuleUnregistered":
-      return { title: "Engine stopped watching (RuleUnregistered)", detail: null, triggerKey: null };
+      return { title: "Engine stopped watching (RuleUnregistered)", detail: null, raw: null, triggerKey: null };
     case "TriggerForwarded":
-      return { title: "Trigger forwarded by the engine", detail: `observed ${event.observedAmount.toString()} base units`, triggerKey: event.triggerKey };
+      return withAmount("Trigger forwarded by the engine", "observed", event.observedAmount, tokens.trigger, event.triggerKey);
     case "RuleExecuted":
-      return { title: "Executed (RuleExecuted)", detail: `sent ${event.amount.toString()} base units`, triggerKey: event.triggerKey };
+      return withAmount("Executed (RuleExecuted)", "sent", event.amount, tokens.action, event.triggerKey);
     case "RuleRefused":
-      return { title: `Refused: ${refusalReasonName(event.reason)}`, detail: "nothing moved", triggerKey: event.triggerKey };
+      return { title: `Refused: ${refusalReasonName(event.reason)}`, detail: "nothing moved", raw: null, triggerKey: event.triggerKey };
     case "Alert":
-      return { title: "Alert recorded", detail: `observed ${event.observedAmount.toString()} base units`, triggerKey: event.triggerKey };
+      return withAmount("Alert recorded", "observed", event.observedAmount, tokens.trigger, event.triggerKey);
     case "CallbackFailure":
-      return { title: "Callback failed at the proxy (CallbackFailure)", detail: "the executor call reverted; nothing moved", triggerKey: event.triggerKey };
+      return { title: "Callback failed at the proxy (CallbackFailure)", detail: "the executor call reverted; nothing moved", raw: null, triggerKey: event.triggerKey };
     case "RulePaused":
-      return { title: "Paused", detail: null, triggerKey: null };
+      return { title: "Paused", detail: null, raw: null, triggerKey: null };
     case "RuleResumed":
-      return { title: "Resumed", detail: null, triggerKey: null };
+      return { title: "Resumed", detail: null, raw: null, triggerKey: null };
     case "RuleCancelled":
-      return { title: "Cancelled", detail: null, triggerKey: null };
+      return { title: "Cancelled", detail: null, raw: null, triggerKey: null };
   }
 }
 
-function row(event: RuleEvent): TimelineRow {
-  return { key: `${event.chainId}:${event.txHash}:${event.logIndex}`, chainId: event.chainId, txHash: event.txHash, blockNumber: event.blockNumber, ...describe(event) };
+function row(event: RuleEvent, tokens: AmountTokens): TimelineRow {
+  return { key: `${event.chainId}:${event.txHash}:${event.logIndex}`, chainId: event.chainId, txHash: event.txHash, blockNumber: event.blockNumber, ...describe(event, tokens) };
 }
 
 function count(events: readonly RuleEvent[], name: RuleEvent["name"]): number {
   return events.filter((event) => event.name === name).length;
 }
 
-export function mapStatus(input: StatusInput, engineChainId: number): RuleStatus {
+export function mapStatus(input: StatusInput, engineChainId: number, tokens: AmountTokens): RuleStatus {
   const sorted = [...input.events].sort(order);
   const engineEvents = sorted.filter((event) => event.chainId === engineChainId);
   const executorEvents = sorted.filter((event) => event.chainId !== engineChainId);
@@ -123,7 +137,7 @@ export function mapStatus(input: StatusInput, engineChainId: number): RuleStatus
       forwarded: count(engineEvents, "TriggerForwarded"),
       failures: count(executorEvents, "CallbackFailure"),
     },
-    executorTimeline: executorEvents.map(row),
-    engineTimeline: engineEvents.map(row),
+    executorTimeline: executorEvents.map((event) => row(event, tokens)),
+    engineTimeline: engineEvents.map((event) => row(event, tokens)),
   };
 }

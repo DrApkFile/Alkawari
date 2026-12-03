@@ -7,6 +7,7 @@ import { findSigned, signedStore, type SignedRecord } from "../../lib/signedRule
 import { Dash, TxLink } from "../TxLink.tsx";
 import { Timeline } from "../rule/Timeline.tsx";
 import { useRuleStatus } from "../rule/useRuleStatus.ts";
+import { ChainRulePanel } from "./ChainRulePanel.tsx";
 import { ReadBackCheck } from "./ReadBackCheck.tsx";
 
 interface Props {
@@ -64,7 +65,8 @@ export function ReceiptView({ chainId, ruleId, fromHint }: Props) {
   return (
     <>
       <SignedPanel signed={signed} />
-      {signed.phase === "found" && <ReadBackCheck executor={deployment.executor} record={signed.record} />}
+      {signed.phase === "found" && <ReadBackCheck record={signed.record} />}
+      <ChainRulePanel chainId={chainId} ruleId={ruleId} createTx={signed.phase === "found" ? signed.record.createTxHash : created?.txHash ?? null} />
       <section className="panel" aria-labelledby="runs-title">
         <h2 id="runs-title">Rule {ruleId.toString()} on {chainName}: every run</h2>
         {view.stale && <p className="notice" role="status">Stale: the last refresh failed ({view.error}). Showing what was read before.</p>}

@@ -1,4 +1,5 @@
 import type { TimelineRow } from "../../lib/status/mapStatus.ts";
+import { Raw } from "../common/Raw.tsx";
 import { Dash, shortHash, TxLink } from "../TxLink.tsx";
 
 export function Timeline({ title, rows }: { readonly title: string; readonly rows: readonly TimelineRow[] | null }) {
@@ -15,6 +16,7 @@ export function Timeline({ title, rows }: { readonly title: string; readonly row
             <li key={row.key}>
               <span className="label">{row.title}</span>
               {row.detail !== null && <span className="muted">{row.detail}</span>}
+              <Raw text={row.raw} />
               <span className="small">block {row.blockNumber.toString()}</span>
               <TxLink chainId={row.chainId} hash={row.txHash} />
               {row.triggerKey !== null && <span className="small muted" title={row.triggerKey}>trigger {shortHash(row.triggerKey)}</span>}

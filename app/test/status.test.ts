@@ -21,7 +21,7 @@ function engineEvents(logs: readonly Log[]): RuleEvent[] {
 }
 
 function status(events: readonly RuleEvent[], overrides: Partial<StatusInput> = {}) {
-  return mapStatus({ events, executorScan: OK, engineScan: OK, latestTimestamp: NOW, ...overrides }, LASNA);
+  return mapStatus({ events, executorScan: OK, engineScan: OK, latestTimestamp: NOW, ...overrides }, LASNA, { trigger: null, action: null });
 }
 
 describe("chain events to rule status", () => {
