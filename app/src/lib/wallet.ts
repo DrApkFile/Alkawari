@@ -12,12 +12,6 @@ export type WalletResult<T> = { readonly ok: true; readonly value: T } | { reado
 const USER_REJECTED = 4001;
 const CHAIN_NOT_ADDED = 4902;
 
-export function injectedProvider(): EIP1193Provider | null {
-  if (typeof window === "undefined") return null;
-  const candidate: unknown = Reflect.get(window, "ethereum");
-  return typeof candidate === "object" && candidate !== null && typeof Reflect.get(candidate, "request") === "function" ? (candidate as EIP1193Provider) : null;
-}
-
 function errorCode(error: unknown): number | null {
   if (typeof error !== "object" || error === null) return null;
   const code: unknown = Reflect.get(error, "code");

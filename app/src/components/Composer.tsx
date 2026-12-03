@@ -4,7 +4,11 @@ import { useCallback, useEffect, useState } from "react";
 import type { AddressBookEntry } from "@alkawari/core";
 import { browserStore, loadBook, saveBook, type LoadResult } from "../lib/addressBook.ts";
 import { MAX_SENTENCE_CHARS, requestPlan, type PlanResponse } from "../lib/planApi.ts";
+import { DEMO_ADDRESS_BOOK } from "../lib/break/demo.ts";
+import { PREVIEW_OWNER } from "../lib/preview.ts";
 import { AddressBookEditor } from "./AddressBookEditor.tsx";
+import { DemoContacts } from "./DemoContacts.tsx";
+import { PreviewNotice } from "./PreviewNotice.tsx";
 import { ErrorView, RefusalView, VerifiedSummary } from "./PlanResult.tsx";
 import { Preflight } from "./Preflight.tsx";
 import { SignFlow } from "./SignFlow.tsx";
@@ -25,12 +29,14 @@ export function Composer() {
   const [sentence, setSentence] = useState("");
   const [draft, setDraft] = useState<Draft>({ phase: "typing" });
   const [preflightPassed, setPreflightPassed] = useState(false);
+  const [demo, setDemo] = useState(false);
   const onReport = useCallback((passes: boolean) => { setPreflightPassed(passes); }, []);
 
   useEffect(() => {
     const loaded = loadBook(browserStore());
     if (loaded.ok) setBook(loaded.book);
     else setLoadProblem(loaded.problem);
+    setDemo(!loaded.ok || loaded.book.length === 0);
   }, []);
 
   function changeBook(next: readonly AddressBookEntry[]) {
@@ -38,21 +44,25 @@ export function Composer() {
     setSaveFailed(!saveBook(browserStore(), next));
   }
 
+  const owner = wallet.account ?? PREVIEW_OWNER;
+  const activeBook: readonly AddressBookEntry[] = demo ? DEMO_ADDRESS_BOOK : book;
+
   async function plan() {
-    if (wallet.account === null) return;
     setDraft({ phase: "planning" });
     setPreflightPassed(false);
-    const result = await requestPlan({ sentence, connectedAddress: wallet.account, addressBook: [...book] }, fetch);
+    const result = await requestPlan({ sentence, connectedAddress: owner, addressBook: [...activeBook] }, fetch);
     setDraft(result.ok ? { phase: "answered", response: result.response } : { phase: "failed", message: result.message });
   }
 
   const response = draft.phase === "answered" ? draft.response : null;
-  const canPlan = wallet.account !== null && sentence.trim().length > 0 && draft.phase !== "planning";
+  const canPlan = sentence.trim().length > 0 && draft.phase !== "planning";
+  const previewing = response?.status === "verified" && response.owner === PREVIEW_OWNER;
 
   return (
     <>
-      <WalletBar hasProvider={wallet.provider !== null} account={wallet.account} message={wallet.message} onConnect={wallet.connect} />
-      <AddressBookEditor book={book} loadProblem={loadProblem} saveFailed={saveFailed} onChange={changeBook} />
+      <WalletBar wallet={wallet} />
+      <DemoContacts on={demo} onToggle={setDemo} />
+      {!demo && <AddressBookEditor book={book} loadProblem={loadProblem} saveFailed={saveFailed} onChange={changeBook} />}
       <section className="panel" aria-labelledby="write-title">
         <h2 id="write-title">Write the promise</h2>
         <label htmlFor="sentence" className="muted">One sentence. For example: When I get paid in USDC on Base Sepolia, send 10% of it to savings.</label>
@@ -69,13 +79,16 @@ export function Composer() {
         <button type="button" disabled={!canPlan} onClick={() => { void plan(); }}>
           {draft.phase === "planning" ? "Planning…" : "Plan it"}
         </button>
-        {wallet.account === null && <p className="muted small">Connect a wallet first: the plan is checked against the wallet that will own the rule.</p>}
+        {wallet.account === null && (
+          <p className="muted small">No wallet connected: the plan is checked for the DEMO preview wallet <code>{PREVIEW_OWNER}</code>. Connect a wallet to plan for yours and sign.</p>
+        )}
       </section>
       {draft.phase === "failed" && <section className="panel refusal" role="alert"><p>{draft.message}</p></section>}
       {response?.status === "refused" && <RefusalView refusal={response} />}
       {response?.status === "error" && <ErrorView error={response} />}
       {response?.status === "verified" && (
         <>
+          {previewing && <PreviewNotice chainId={response.actionChainId} chainName={response.actionChainName} />}
           <VerifiedSummary plan={response} />
           <Preflight plan={response} onReport={onReport} />
           <SignFlow plan={response} provider={wallet.provider} account={wallet.account} preflightPassed={preflightPassed} />
