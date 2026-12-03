@@ -24,7 +24,7 @@ function Run({ run }: { readonly run: RecordedRunView }) {
 
 export function RecordedAttempts() {
   return (
-    <section className="panel" aria-labelledby="recorded-title" data-testid="recorded">
+    <section className="panel recorded" aria-labelledby="recorded-title" data-testid="recorded">
       <h2 id="recorded-title">Recorded attempts (not live)</h2>
       <p className="muted small">{RECORDED.note}</p>
       {RECORDED.runs.length === 0 && (
