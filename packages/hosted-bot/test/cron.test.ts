@@ -105,6 +105,16 @@ describe("H08 no repeats, and the delay is measured", () => {
   });
 });
 
+describe("H10 a rate-limited RPC falls back to the next endpoint", () => {
+  it("H10 a 429 from the first endpoint is retried on the second, and every endpoint limited fails the run with the statuses", async () => {
+    const { sql, chain, telegram } = await setup();
+    chain.limitedUrls = ["https://rpc.test/base"];
+    expect((await runCron(scanDeps(sql, chain, telegram), [CHAIN])).ok).toBe(true);
+    chain.limitedUrls = ["https://rpc.test/base", "https://rpc.test/fallback"];
+    expect((await runCron(scanDeps(sql, chain, telegram), [CHAIN])).problems).toEqual(["Base Sepolia: RpcFailure: eth_blockNumber failed on every endpoint (HTTP 429, 429); retried next run"]);
+  });
+});
+
 describe("H09 one run stays inside the free plan's subrequest limit", () => {
   it("H09 a long catch-up uses at most the budget and resumes next run", async () => {
     const { sql, chain, telegram } = await setup();

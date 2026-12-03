@@ -42,7 +42,7 @@ export function memorySql(): Sql {
 export function config(overrides: Partial<BotConfig> = {}): BotConfig {
   return {
     botToken: TOKEN, webhookSecret: SECRET, ipSalt: "salt_for_tests_only_0123456789abcdef", botUsername: "alkawari_alerts_bot", appOrigin: ORIGIN,
-    deploymentId: 3, deployment: null, rpcUrls: { [BASE]: "https://rpc.test/base" }, ...overrides,
+    deploymentId: 3, deployment: null, rpcUrls: { [BASE]: ["https://rpc.test/base"] }, ...overrides,
   };
 }
 
@@ -61,14 +61,16 @@ export interface ChainFake {
   rules: Record<string, ViewFixture>;
   calls: string[];
   withTimestamps: boolean;
+  limitedUrls: string[];
 }
 
 export function chainFake(): ChainFake {
-  return { latest: 1_000n, logs: [], rules: {}, calls: [], withTimestamps: true };
+  return { latest: 1_000n, logs: [], rules: {}, calls: [], withTimestamps: true, limitedUrls: [] };
 }
 
 function rpcFetch(chain: ChainFake): FetchJson {
-  return (_url, init) => {
+  return (url, init) => {
+    if (chain.limitedUrls.includes(url)) return Promise.resolve({ status: 429, json: () => Promise.resolve({ error: "rate limited" }) });
     const request = JSON.parse(init.body) as { method: string; params: [Record<string, string>, ...unknown[]] };
     chain.calls.push(request.method);
     const reply = (result: unknown) => Promise.resolve({ status: 200, json: () => Promise.resolve({ jsonrpc: "2.0", id: 1, result }) });
@@ -107,5 +109,5 @@ export function scanDeps(sql: Sql, chain: ChainFake, telegram: TelegramFake, now
     messageId += 1;
     return Promise.resolve({ status: 200, json: () => Promise.resolve({ ok: true, result: { message_id: messageId } }) });
   });
-  return { sql: countedSql(sql, budget), rpc: jsonRpc({ [BASE]: "https://rpc.test/base" }, rpcFetch(chain), budget), telegram: api, budget, registry: TESTNET_REGISTRY, abi: "v3", views: VIEWS, nowMs: () => nowMs, sends: { count: 0 } };
+  return { sql: countedSql(sql, budget), rpc: jsonRpc({ [BASE]: ["https://rpc.test/base", "https://rpc.test/fallback"] }, rpcFetch(chain), budget), telegram: api, budget, registry: TESTNET_REGISTRY, abi: "v3", views: VIEWS, nowMs: () => nowMs, sends: { count: 0 } };
 }

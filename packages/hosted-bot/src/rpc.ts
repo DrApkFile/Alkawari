@@ -30,20 +30,41 @@ export class RpcFailure extends Error {
 
 const toHex = (value: bigint): Hex => `0x${value.toString(16)}`;
 
-export function jsonRpc(urls: Readonly<Record<number, string>>, fetcher: FetchJson, budget: Budget): Rpc {
+type Attempt = { readonly kind: "reply"; readonly status: number; readonly body: unknown } | { readonly kind: "retry"; readonly status: number };
+
+const RETRY_STATUS = 429;
+const SERVER_ERROR = 500;
+
+async function attempt(fetcher: FetchJson, url: string, payload: string): Promise<Attempt> {
+  let status = 0;
+  try {
+    const response = await fetcher(url, { method: "POST", headers: { "content-type": "application/json" }, body: payload });
+    status = response.status;
+    if (status === RETRY_STATUS || status >= SERVER_ERROR) return { kind: "retry", status };
+    return { kind: "reply", status, body: await response.json() };
+  } catch {
+    return { kind: "retry", status };
+  }
+}
+
+export function jsonRpc(urls: Readonly<Record<number, readonly string[]>>, fetcher: FetchJson, budget: Budget): Rpc {
   const request = async (chainId: number, method: string, params: readonly unknown[]): Promise<unknown> => {
-    const url = urls[chainId];
-    if (url === undefined) throw new RpcFailure(`no RPC for chain ${chainId}`);
-    budget.take();
-    let body: unknown;
-    try {
-      const response = await fetcher(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-      body = await response.json();
-    } catch {
-      throw new RpcFailure(`${method} on chain ${chainId}: network error`);
+    const list = urls[chainId] ?? [];
+    if (list.length === 0) throw new RpcFailure(`no RPC for chain ${chainId}`);
+    const payload = JSON.stringify({ jsonrpc: "2.0", id: 1, method, params });
+    const seen: string[] = [];
+    let answer: Attempt | null = null;
+    for (const url of list) {
+      budget.take();
+      answer = await attempt(fetcher, url, payload);
+      if (answer.kind === "reply") break;
+      seen.push(answer.status === 0 ? "none" : String(answer.status));
     }
+    if (answer === null || answer.kind === "retry") throw new RpcFailure(`${method} failed on every endpoint (HTTP ${seen.join(", ")})`);
+    const { status, body } = answer;
     const reply = rpcReply.safeParse(body);
-    if (!reply.success || reply.data.error !== undefined || reply.data.result === undefined) throw new RpcFailure(`${method} on chain ${chainId}: error reply`);
+    const code = reply.success ? reply.data.error?.code : undefined;
+    if (!reply.success || reply.data.error !== undefined || reply.data.result === undefined) throw new RpcFailure(`${method} failed (HTTP ${status}${code === undefined ? "" : `, RPC error ${code}`})`);
     return reply.data.result;
   };
   return {

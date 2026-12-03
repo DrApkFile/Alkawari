@@ -51,7 +51,8 @@ async function scanChain(deps: ScanDeps, chain: DeploymentChain, stored: bigint 
 }
 
 function describe(error: unknown): string {
-  if (error instanceof Error && (error.name === "RpcFailure" || error.name === "BudgetExhausted" || error.name === "ZodError")) return error.name;
+  if (error instanceof Error && error.name === "RpcFailure") return `RpcFailure: ${error.message}`;
+  if (error instanceof Error && (error.name === "BudgetExhausted" || error.name === "ZodError")) return error.name;
   return "unexpected error";
 }
 

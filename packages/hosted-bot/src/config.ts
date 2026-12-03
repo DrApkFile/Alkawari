@@ -28,11 +28,18 @@ export interface BotConfig {
   readonly appOrigin: string;
   readonly deploymentId: number;
   readonly deployment: DeploymentEntry | null;
-  readonly rpcUrls: Readonly<Record<number, string>>;
+  readonly rpcUrls: Readonly<Record<number, readonly string[]>>;
 }
 
-const BASE_PUBLIC_RPC = "https://sepolia.base.org";
-const UNICHAIN_PUBLIC_RPC = "https://sepolia.unichain.org";
+export const PUBLIC_RPCS: Readonly<Record<number, readonly string[]>> = {
+  84532: ["https://sepolia.base.org", "https://base-sepolia-rpc.publicnode.com", "https://base-sepolia.drpc.org"],
+  1301: ["https://sepolia.unichain.org", "https://unichain-sepolia-rpc.publicnode.com", "https://unichain-sepolia.drpc.org"],
+};
+
+function endpoints(chainId: number, own: string | undefined): readonly string[] {
+  const shared = PUBLIC_RPCS[chainId] ?? [];
+  return own === undefined ? shared : [own, ...shared];
+}
 
 export function readBotConfig(env: Env): BotConfig | null {
   const parsed = envSchema.safeParse(env);
@@ -48,7 +55,7 @@ export function readBotConfig(env: Env): BotConfig | null {
     appOrigin: new URL(data.APP_ORIGIN).origin,
     deploymentId,
     deployment,
-    rpcUrls: { 84532: data.BASE_SEPOLIA_RPC ?? BASE_PUBLIC_RPC, 1301: data.UNICHAIN_SEPOLIA_RPC ?? UNICHAIN_PUBLIC_RPC },
+    rpcUrls: { 84532: endpoints(84532, data.BASE_SEPOLIA_RPC), 1301: endpoints(1301, data.UNICHAIN_SEPOLIA_RPC) },
   };
 }
 
