@@ -15,7 +15,11 @@ bash contracts/script/deploy3-all.sh
 
 It asks for:
 
-- the `alkawari-test` keystore password, once, at the start;
+- the `alkawari-test` keystore password, once, at the start. It is kept in a private
+  temporary file for the run and deleted when the script ends. The script first checks the
+  password opens the keystore and that the keystore's address is `ME` from `contracts/.env`.
+  If you keep the password in a file already, run
+  `KEYSTORE_PASSWORD_FILE=/path/to/file bash contracts/script/deploy3-all.sh` instead;
 - the DEMO preview wallet's private key, twice, at the end (one approval on each chain).
   To skip the preview approvals, run `SKIP_PREVIEW=1 bash contracts/script/deploy3-all.sh`.
 

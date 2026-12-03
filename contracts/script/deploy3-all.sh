@@ -43,11 +43,24 @@ now_gwei=$(( $(cast gas-price --rpc-url lasna) / 1000000000 + 1 ))
 LASNA_GWEI=$(( now_gwei * 11 / 10 > MIN_LASNA_GWEI ? now_gwei * 11 / 10 : MIN_LASNA_GWEI ))
 echo "Lasna gas price now ${now_gwei} gwei; sending at ${LASNA_GWEI} gwei"
 
-read -rsp "Password for the alkawari-test keystore (asked once): " ETH_PASSWORD; echo
-export ETH_PASSWORD
-LASNA=(--rpc-url lasna --account alkawari-test --sender "$ME" --broadcast --with-gas-price "${LASNA_GWEI}gwei")
-BASE=(--rpc-url base_sepolia --account alkawari-test --sender "$ME" --broadcast)
-UNI=(--rpc-url unichain_sepolia --account alkawari-test --sender "$ME" --broadcast)
+if [ -n "${KEYSTORE_PASSWORD_FILE:-}" ]; then
+  [ -r "$KEYSTORE_PASSWORD_FILE" ] || fail "KEYSTORE_PASSWORD_FILE $KEYSTORE_PASSWORD_FILE cannot be read"
+  PASSWORD_FILE=$KEYSTORE_PASSWORD_FILE
+else
+  PASSWORD_FILE=$(mktemp)
+  chmod 600 "$PASSWORD_FILE"
+  trap 'rm -f "$PASSWORD_FILE"' EXIT
+  read -rsp "Password for the alkawari-test keystore (asked once): " typed; echo
+  printf '%s' "$typed" > "$PASSWORD_FILE"
+  unset typed
+fi
+unset ETH_PASSWORD
+cast wallet address --account alkawari-test --password-file "$PASSWORD_FILE" >/dev/null 2>&1 || fail "the alkawari-test keystore did not open with that password"
+expect "keystore address" "$(cast wallet address --account alkawari-test --password-file "$PASSWORD_FILE")" "$ME"
+SIGNER=(--account alkawari-test --password-file "$PASSWORD_FILE" --sender "$ME" --broadcast)
+LASNA=(--rpc-url lasna "${SIGNER[@]}" --with-gas-price "${LASNA_GWEI}gwei")
+BASE=(--rpc-url base_sepolia "${SIGNER[@]}")
+UNI=(--rpc-url unichain_sepolia "${SIGNER[@]}")
 
 step "A: the new engine on Lasna"
 if [ -n "${ENGINE3:-}" ]; then echo "ENGINE3 already in .env ($ENGINE3), skipping the deploy"; else
@@ -112,7 +125,6 @@ expect "DEMO symbol" "$(cast call "$DEMONFT" "symbol()(string)" --rpc-url base_s
 expect "DEMO token 1 owner" "$(cast call "$DEMONFT" "ownerOf(uint256)(address)" 1 --rpc-url base_sepolia)" "$ME"
 expect "DEMO token 2 owner" "$(cast call "$DEMONFT" "ownerOf(uint256)(address)" 2 --rpc-url base_sepolia)" "$ME"
 expect "DEMO supports ERC-721" "$(cast call "$DEMONFT" "supportsInterface(bytes4)(bool)" 0x80ac58cd --rpc-url base_sepolia)" true
-unset ETH_PASSWORD
 
 step "G: the DEMO preview wallet's approvals"
 approve() {
