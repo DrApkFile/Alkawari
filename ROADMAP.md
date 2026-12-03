@@ -26,3 +26,4 @@
 - `/break` quota in a shared store (Vercel KV, Upstash) so the daily cap is global across serverless instances; today it is per process (D41, docs/DEPLOY.md).
 - Hosted planner-call records: with `ALKAWARI_PLANNER_RECORDS=off` (D42) a hosted deployment keeps no record of planner calls. An object store, or handing the record to the browser for download, would keep evidence without a writable filesystem.
 - Hosting: the Vercel steps in docs/DEPLOY.md have not been tried.
+- Trigger to Lasna reaction latency: Lasna block timestamps are whole seconds and can't be compared with Base's clock below 1 s (D45). Measuring it needs a sub-second timestamp on Lasna, or a measurement on one clock (e.g. a local observer's receive times, labelled as such).
