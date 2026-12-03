@@ -50,6 +50,7 @@ Errors replace it with `<bot token>`.
 
 ## Not built
 
-- No hosted runner (the scheduled GitHub Action in the design). This process runs only
-  while your machine is on.
+- This process runs only while your machine is on. For alerts with your machine off, the
+  hosted bot (`packages/hosted-bot`, runbook in `docs/HOSTED-BOT.md`) is a separate
+  option. It stores your wallet ↔ chat link on our side; this notifier stores nothing there.
 - Only the current deployment is watched. Older deployments are not.

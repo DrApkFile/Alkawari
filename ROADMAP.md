@@ -27,6 +27,7 @@
 - Hosted planner-call records: with `ALKAWARI_PLANNER_RECORDS=off` (D42) a hosted deployment keeps no record of planner calls. An object store, or handing the record to the browser for download, would keep evidence without a writable filesystem.
 - Hosting: the Vercel steps in docs/DEPLOY.md have not been tried.
 - Trigger to Lasna reaction latency: Lasna block timestamps are whole seconds and can't be compared with Base's clock below 1 s (D45). Measuring it needs a sub-second timestamp on Lasna, or a measurement on one clock (e.g. a local observer's receive times, labelled as such).
-- Hosted notifier: the scheduled GitHub Action in `briefing/DESIGN-watch.md` B.2, with its `notifier` health check on `/status` (B.6). Today the notifier is a local process only.
+- Hosted notifier as a scheduled GitHub Action (`briefing/DESIGN-watch.md` B.2). The hosted option built instead is the Cloudflare Worker in `packages/hosted-bot` (D50), which we have not deployed yet.
+- Hosted bot: smart-contract wallet linking (ERC-1271 / ERC-6492 signature checks); unlinking from the app as well as by /stop; a measured CPU time per cron run on Cloudflare.
 - Notifier evidence (DESIGN-watch C.5): a script that records Telegram `message_id`s and a hash of the chat ID for a live alert. Not built, and no live delivery is recorded.
 - Notifier for previous deployments: it watches only the current deployment's executors.

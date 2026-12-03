@@ -19,7 +19,7 @@
     "forge:build": "cd contracts && forge build",
     "forge:test": "cd contracts && forge test",
     "fixture:createrule": "tsx packages/core/scripts/write-createrule-fixture.ts",
-    "gate": "npm run typecheck && npm run lint && npm run test && npm run check:claims && npm run forge:build && npm run forge:test && npm run app:build && npm run test:bundle && npm run test:e2e && npm run scan:secrets",
+    "gate": "npm run typecheck && npm run lint && npm run test && npm run check:claims && npm run forge:build && npm run forge:test && npm run app:build && npm run bot:build && npm run test:bundle && npm run test:e2e && npm run scan:secrets",
     "scan:secrets": "tsx scripts/scan-secrets.ts",
     "app:build": "npm run build -w @alkawari/app",
     "test:bundle": "vitest run --config app/vitest.bundle.config.ts --root .",
@@ -31,7 +31,8 @@
     "callback:cost": "tsx scripts/measure-callback-cost.ts",
     "notifier": "npm start -w @alkawari/notifier --",
     "notifier:link": "npm run link -w @alkawari/notifier",
-    "bot:build": "npm run build -w @alkawari/hosted-bot"
+    "bot:build": "npm run build -w @alkawari/hosted-bot",
+    "bot:proof": "tsx scripts/hosted-bot-proof.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
