@@ -1,7 +1,6 @@
 import { defineChain, type Address, type Chain } from "viem";
 import { baseSepolia, unichainSepolia } from "viem/chains";
-import { TESTNET_REGISTRY } from "@alkawari/core";
-import addresses from "../../../contracts/addresses.json" with { type: "json" };
+import { TESTNET_REGISTRY, deploymentById, deploymentChain, type RuleAbi } from "@alkawari/core";
 
 export const LASNA_CHAIN_ID = 5318007;
 export const BASE_SEPOLIA_LOG_RANGE = 200n;
@@ -50,25 +49,31 @@ export function txUrl(chainId: number, hash: string): string | null {
 }
 
 export interface Deployment {
+  readonly deployment: number;
+  readonly abi: RuleAbi;
+  readonly current: boolean;
   readonly chainId: number;
   readonly executor: Address;
   readonly callbackProxy: Address;
   readonly engine: Address;
   readonly deployBlock: bigint;
+  readonly lasnaDeployBlock: bigint | null;
 }
 
-const DEPLOY_BLOCKS: Readonly<Record<number, number>> = {
-  [baseSepolia.id]: addresses["84532"].deployBlock,
-  [unichainSepolia.id]: addresses["1301"].deployBlock,
-};
+export const CURRENT_DEPLOYMENT = TESTNET_REGISTRY.deployment;
+export const LEGACY_DEPLOYMENT = 2;
 
-export function deploymentFor(chainId: number): Deployment | null {
-  const entry = TESTNET_REGISTRY.chains.find((chain) => chain.chainId === chainId);
-  const deployBlock = DEPLOY_BLOCKS[chainId];
-  if (entry === undefined || deployBlock === undefined) return null;
-  return { chainId, executor: entry.executor, callbackProxy: entry.callbackProxy, engine: entry.engine, deployBlock: BigInt(deployBlock) };
+export function deploymentFor(deploymentId: number, chainId: number): Deployment | null {
+  const entry = deploymentById(TESTNET_REGISTRY.deployments, deploymentId);
+  const chain = entry === undefined ? undefined : deploymentChain(entry, chainId);
+  if (entry === undefined || chain === undefined) return null;
+  return { deployment: entry.deployment, abi: entry.abi, current: entry.current, lasnaDeployBlock: entry.lasnaDeployBlock, ...chain };
 }
 
-export function lasnaDeployBlock(): bigint {
-  return BigInt(addresses["5318007"].deployBlock);
+export function currentDeploymentFor(chainId: number): Deployment | null {
+  return deploymentFor(CURRENT_DEPLOYMENT, chainId);
+}
+
+export function knownDeployments(): readonly number[] {
+  return TESTNET_REGISTRY.deployments.filter((entry) => entry.chains.length > 0).map((entry) => entry.deployment);
 }

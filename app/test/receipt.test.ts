@@ -12,6 +12,7 @@ const SAVINGS = "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed";
 const BOOK = [{ label: "savings", address: SAVINGS }];
 const NOW = 1_795_830_000n;
 const HASH = `0x${"cd".repeat(32)}` as const;
+const V2_BASE = { chainId: 84532, executor: EXECUTOR, abi: "v2" } as const;
 
 function verified(): VerifyAccepted {
   const raw = {
@@ -79,20 +80,21 @@ describe("A02 reading the rule back", () => {
   const io = (logs = [createdLog], fail = false): ReadBackIo => ({
     getRule: () => (fail ? Promise.reject(new Error("rpc down")) : Promise.resolve(stored.rule)),
     txLogs: () => Promise.resolve(logs),
+    getRuleView: () => Promise.reject(new Error("deployment 2 has no full getRule")),
     latestTimestamp: () => Promise.resolve(NOW),
   });
 
   it("A02 pairs getRule with the RuleCreated event of the creation transaction", async () => {
-    expect(await readRuleBack(io(), 84532, EXECUTOR, 7n, HASH)).toEqual({ ok: true, value: { rule: stored.rule, created: stored.created, chainNow: NOW, executor: EXECUTOR } });
+    expect(await readRuleBack(io(), V2_BASE, 7n, HASH)).toEqual({ ok: true, value: { rule: stored.rule, created: stored.created, chainNow: NOW, executor: EXECUTOR } });
   });
 
   it("A02 a failed read says nothing changed and offers no guessed value", async () => {
-    expect(await readRuleBack(io([createdLog], true), 84532, EXECUTOR, 7n, HASH)).toEqual({ ok: false, transient: true, message: "Could not read the rule back from the chain yet. Nothing changed; try again." });
+    expect(await readRuleBack(io([createdLog], true), V2_BASE, 7n, HASH)).toEqual({ ok: false, transient: true, message: "Could not read the rule back from the chain yet. Nothing changed; try again." });
   });
 
   it("A02 a creation transaction without this rule's RuleCreated event is reported, not skipped", async () => {
-    expect((await readRuleBack(io([]), 84532, EXECUTOR, 7n, HASH)).ok).toBe(false);
-    expect((await readRuleBack(io(), 84532, EXECUTOR, 8n, HASH)).ok).toBe(false);
+    expect((await readRuleBack(io([]), V2_BASE, 7n, HASH)).ok).toBe(false);
+    expect((await readRuleBack(io(), V2_BASE, 8n, HASH)).ok).toBe(false);
   });
 });
 
@@ -107,13 +109,13 @@ describe("A03 signed summaries kept in this browser", () => {
     const store = memory();
     const record = recordOf(verified());
     expect(rememberSigned(store, record)).toBe(true);
-    expect(findSigned(store, 84532, 7n)).toEqual(record);
-    expect(findSigned(store, 84532, 8n)).toBeNull();
+    expect(findSigned(store, 2, 84532, 7n)).toEqual(record);
+    expect(findSigned(store, 2, 84532, 8n)).toBeNull();
   });
 
   it("A03 an unreadable store is reported and is not overwritten", () => {
     const store = memory("{broken");
-    expect(findSigned(store, 84532, 7n)).toBe("unreadable");
+    expect(findSigned(store, 2, 84532, 7n)).toBe("unreadable");
     expect(rememberSigned(store, recordOf(verified()))).toBe(false);
     expect(store.value).toBe("{broken");
   });

@@ -1,6 +1,7 @@
 import { isHex, type Hex } from "viem";
 import { z } from "zod";
 import { browserStore, type KeyValueStore } from "./addressBook.ts";
+import { LEGACY_DEPLOYMENT } from "./chains.ts";
 import { signingNotesSchema } from "./planApi.ts";
 
 export const SIGNED_RULES_KEY = "alkawari.signedRules.v1";
@@ -10,6 +11,7 @@ const uint = z.string().regex(/^(0|[1-9]\d*)$/);
 const hex = z.custom<Hex>((value) => isHex(value, { strict: true }), "not hex");
 
 const recordSchema = z.strictObject({
+  deployment: z.number().int().positive().optional(),
   chainId: z.number().int(),
   ruleId: uint,
   summary: z.string().min(1),
@@ -37,16 +39,24 @@ export function readSigned(store: KeyValueStore | null): SignedRead {
   }
 }
 
-export function findSigned(store: KeyValueStore | null, chainId: number, ruleId: bigint): SignedRecord | null | "unreadable" {
+export function deploymentOfRecord(record: { readonly deployment?: number | undefined }): number {
+  return record.deployment ?? LEGACY_DEPLOYMENT;
+}
+
+function sameRule(a: SignedRecord, b: SignedRecord): boolean {
+  return deploymentOfRecord(a) === deploymentOfRecord(b) && a.chainId === b.chainId && a.ruleId === b.ruleId;
+}
+
+export function findSigned(store: KeyValueStore | null, deployment: number, chainId: number, ruleId: bigint): SignedRecord | null | "unreadable" {
   const read = readSigned(store);
   if (!read.ok) return "unreadable";
-  return read.records.find((record) => record.chainId === chainId && record.ruleId === ruleId.toString()) ?? null;
+  return read.records.find((record) => deploymentOfRecord(record) === deployment && record.chainId === chainId && record.ruleId === ruleId.toString()) ?? null;
 }
 
 export function rememberSigned(store: KeyValueStore | null, record: SignedRecord): boolean {
   const read = readSigned(store);
   if (store === null || !read.ok) return false;
-  const others = read.records.filter((item) => item.chainId !== record.chainId || item.ruleId !== record.ruleId);
+  const others = read.records.filter((item) => !sameRule(item, record));
   try {
     store.setItem(SIGNED_RULES_KEY, JSON.stringify([record, ...others].slice(0, MAX_SIGNED)));
     return true;

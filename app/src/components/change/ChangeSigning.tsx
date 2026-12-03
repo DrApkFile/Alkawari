@@ -6,7 +6,9 @@ import { isAddressEqual } from "viem";
 import { approveMatchesBudget } from "../../lib/budget.ts";
 import { changeOutcome, confirmed, type StepState } from "../../lib/change/outcome.ts";
 import { rememberRule } from "../../lib/myRules.ts";
-import { rememberSigned, signedStore, type SignedRecord } from "../../lib/signedRules.ts";
+import { deploymentOfRecord, rememberSigned, signedStore, type SignedRecord } from "../../lib/signedRules.ts";
+import { CURRENT_DEPLOYMENT } from "../../lib/chains.ts";
+import { ruleHref } from "../../lib/ruleParams.ts";
 import { formatChainTime } from "../../lib/time.ts";
 import { ReadBackCheck } from "../receipt/ReadBackCheck.tsx";
 import { SequenceReportView, StepView } from "./StepView.tsx";
@@ -21,10 +23,10 @@ export function ChangeSigning({ target, wallet }: { readonly target: ChangeTarge
   const [signed, setSigned] = useState<SignedRecord | null>(null);
   const flow = useChangeSigning(target, wallet, (tx, ruleId) => {
     const record: SignedRecord = {
-      chainId: plan.actionChainId, ruleId: ruleId.toString(), summary: plan.summary, createRuleData: plan.createRule.data, notes: plan.notes,
+      deployment: CURRENT_DEPLOYMENT, chainId: plan.actionChainId, ruleId: ruleId.toString(), summary: plan.summary, createRuleData: plan.createRule.data, notes: plan.notes,
       createTxHash: tx.hash, createdBlock: tx.blockNumber.toString(),
     };
-    rememberRule({ chainId: plan.actionChainId, ruleId: ruleId.toString(), fromBlock: tx.blockNumber.toString() });
+    rememberRule({ deployment: CURRENT_DEPLOYMENT, chainId: plan.actionChainId, ruleId: ruleId.toString(), fromBlock: tx.blockNumber.toString() });
     rememberSigned(signedStore(), record);
     setSigned(record);
   });
@@ -79,7 +81,7 @@ export function ChangeSigning({ target, wallet }: { readonly target: ChangeTarge
         </div>
       )}
       {signed !== null && <ReadBackCheck record={signed} />}
-      {signed !== null && <p><Link href={`/rule/${signed.chainId}/${signed.ruleId}/receipt?from=${signed.createdBlock}`}>Open the new rule&rsquo;s receipt</Link></p>}
+      {signed !== null && <p><Link href={ruleHref(deploymentOfRecord(signed), signed.chainId, signed.ruleId, signed.createdBlock, true)}>Open the new rule&rsquo;s receipt</Link></p>}
     </section>
   );
 }

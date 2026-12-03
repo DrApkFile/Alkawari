@@ -9,7 +9,8 @@ export interface PageResult {
 }
 
 export const JUDGE_SENTENCE = "send 10% of what I get paid to my savings";
-export const RECEIPT_PATH = "/rule/1301/2/receipt?from=69418870";
+export const RECEIPT_PATH = "/rule/2/1301/2/receipt?from=69418870";
+export const LEGACY_RECEIPT_PATH = "/rule/1301/2/receipt?from=69418870";
 const LONG_MS = 90_000;
 const SHORT_MS = 45_000;
 const POLL_MS = 250;

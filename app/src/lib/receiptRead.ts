@@ -1,7 +1,7 @@
 import type { Hex } from "viem";
 import { decodeRuleFields, type AddressBookEntry, type Registry } from "@alkawari/core";
 import { chainRuleFacts, type Fact } from "./chainFacts.ts";
-import { deploymentFor } from "./chains.ts";
+import { deploymentFor, LEGACY_DEPLOYMENT } from "./chains.ts";
 import { readRuleBack, type ReadBackIo } from "./readback.ts";
 import { checkReceipt, type ReceiptCheck } from "./receiptCheck.ts";
 import type { SignedRecord } from "./signedRules.ts";
@@ -26,9 +26,10 @@ export async function withRetries<T extends { readonly kind: string }>(once: () 
 }
 
 export async function readReceiptOnce(io: ReadBackIo, record: SignedRecord, book: readonly AddressBookEntry[], registry: Registry): Promise<ReceiptCheck> {
-  const deployment = deploymentFor(record.chainId);
-  if (deployment === null) return { kind: "unreadable", message: `Alkawari has no executor on chain ${record.chainId}.` };
-  const read = await readRuleBack(io, deployment.chainId, deployment.executor, BigInt(record.ruleId), record.createTxHash);
+  const deploymentId = record.deployment ?? LEGACY_DEPLOYMENT;
+  const deployment = deploymentFor(deploymentId, record.chainId);
+  if (deployment === null) return { kind: "unreadable", message: `Alkawari deployment ${deploymentId} has no executor on chain ${record.chainId}.` };
+  const read = await readRuleBack(io, deployment, BigInt(record.ruleId), record.createTxHash);
   if (!read.ok) return { kind: read.transient ? "not_yet" : "unreadable", message: read.message };
   return checkReceipt(record, read.value, book, registry);
 }
@@ -42,10 +43,10 @@ export type ChainRuleRead =
   | { readonly kind: "not_yet"; readonly message: string }
   | { readonly kind: "unreadable"; readonly message: string };
 
-export async function readChainRuleOnce(io: ReadBackIo, chainId: number, ruleId: bigint, createTx: Hex, registry: Registry): Promise<ChainRuleRead> {
-  const deployment = deploymentFor(chainId);
-  if (deployment === null) return { kind: "unreadable", message: `Alkawari has no executor on chain ${chainId}.` };
-  const read = await readRuleBack(io, deployment.chainId, deployment.executor, ruleId, createTx);
+export async function readChainRuleOnce(io: ReadBackIo, deploymentId: number, chainId: number, ruleId: bigint, createTx: Hex, registry: Registry): Promise<ChainRuleRead> {
+  const deployment = deploymentFor(deploymentId, chainId);
+  if (deployment === null) return { kind: "unreadable", message: `Alkawari deployment ${deploymentId} has no executor on chain ${chainId}.` };
+  const read = await readRuleBack(io, deployment, ruleId, createTx);
   if (!read.ok) return { kind: read.transient ? "not_yet" : "unreadable", message: read.message };
   const decoded = decodeRuleFields({ chainId: deployment.chainId, rule: read.value.rule, created: read.value.created, addressBook: [], registry, executor: deployment.executor });
   if (decoded.ok) return { kind: "ready", facts: chainRuleFacts(decoded.fields, read.value.rule) };

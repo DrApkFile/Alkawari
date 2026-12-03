@@ -1,6 +1,6 @@
 import { decodeEventLog, isAddressEqual, pad, toEventSelector, toHex, type Hex, type Log } from "viem";
 import { ENGINE_EVENTS_ABI, EXECUTOR_EVENTS_ABI } from "../../abi.ts";
-import { chainInfo, deploymentFor, LASNA_CHAIN_ID, lasnaDeployBlock } from "../../chains.ts";
+import { chainInfo, currentDeploymentFor, LASNA_CHAIN_ID } from "../../chains.ts";
 import { shownAmount } from "../../format.ts";
 import { blockAtOrBefore, chunksNewestFirst, scanChunks, SCAN_CONCURRENCY, type LogSource } from "../../status/scan.ts";
 import { TESTNET_REGISTRY } from "@alkawari/core";
@@ -32,11 +32,13 @@ function forwardOf(log: Log): Forward | null {
 }
 
 async function recentForwards(io: ChainIo): Promise<{ readonly forwards: Forward[]; readonly searchedFrom: bigint }> {
-  const engine = deploymentFor(TESTNET_REGISTRY.chains[0]?.chainId ?? 0)?.engine;
+  const current = TESTNET_REGISTRY.deployments.find((entry) => entry.current);
+  const engine = current?.lasnaEngine ?? undefined;
+  const lasnaFrom = current?.lasnaDeployBlock ?? null;
   const range = chainInfo(LASNA_CHAIN_ID)?.logRange;
-  if (engine === undefined || range === undefined) throw new Error("no engine deployment");
+  if (engine === undefined || range === undefined || lasnaFrom === null) throw new Error("no engine deployment");
   const latest = await io.latest(LASNA_CHAIN_ID);
-  const chunks = chunksNewestFirst(lasnaDeployBlock(), latest.number, range, LAST_RUN_MAX_ENGINE_CHUNKS);
+  const chunks = chunksNewestFirst(lasnaFrom, latest.number, range, LAST_RUN_MAX_ENGINE_CHUNKS);
   const query = { address: [engine], topics: [toEventSelector(FORWARDED[0] ?? "")] };
   let searchedFrom = latest.number;
   for (let start = 0; start < chunks.length; start += SCAN_CONCURRENCY) {
@@ -50,7 +52,7 @@ async function recentForwards(io: ChainIo): Promise<{ readonly forwards: Forward
 }
 
 async function executedFor(io: ChainIo, forward: Forward, at: bigint): Promise<LastRunRead | null> {
-  const deployment = deploymentFor(forward.chainId);
+  const deployment = currentDeploymentFor(forward.chainId);
   const range = chainInfo(forward.chainId)?.logRange;
   if (deployment === null || range === undefined || !isAddressEqual(deployment.executor, forward.executor)) return null;
   const latest = await io.latest(forward.chainId);

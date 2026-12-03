@@ -1,6 +1,6 @@
 import { pad, toEventSelector, toHex, type Hex } from "viem";
 import { ENGINE_EVENTS_ABI, EXECUTOR_EVENTS_ABI, PROXY_EVENTS_ABI } from "../abi.ts";
-import { chainInfo, deploymentFor, LASNA_CHAIN_ID, lasnaDeployBlock } from "../chains.ts";
+import { chainInfo, deploymentFor, LASNA_CHAIN_ID, type Deployment } from "../chains.ts";
 import { decodeRuleLogs, type RuleEvent, type RuleRef } from "./events.ts";
 import { blockAtOrBefore, chunksNewestFirst, scanChunks, type LogQuery, type LogSource } from "./scan.ts";
 
@@ -64,7 +64,9 @@ async function startEngine(io: ScannerIo, events: readonly RuleEvent[], ref: Rul
   if (created === undefined) return null;
   const createdAt = await io.timeOf(ref.chainId, created.blockNumber);
   const latest = await io.latest(LASNA_CHAIN_ID);
-  const floor = await blockAtOrBefore(createdAt - ENGINE_FLOOR_MARGIN_SECONDS, lasnaDeployBlock(), latest.number, (block) => io.timeOf(LASNA_CHAIN_ID, block));
+  const lasnaFrom = deploymentOf(ref).lasnaDeployBlock;
+  if (lasnaFrom === null) throw new Error(`deployment ${ref.deployment} has no Lasna deploy block on record`);
+  const floor = await blockAtOrBefore(createdAt - ENGINE_FLOOR_MARGIN_SECONDS, lasnaFrom, latest.number, (block) => io.timeOf(LASNA_CHAIN_ID, block));
   return { floor, scannedFrom: null, scannedTo: null, ok: true };
 }
 
@@ -81,9 +83,14 @@ async function advance(io: ScannerIo, cursor: ChainCursor, chainId: number, quer
   return { cursor: extend(cursor, result, span.direction), events: result.events, latestTimestamp: latest.timestamp };
 }
 
+function deploymentOf(ref: RuleRef): Deployment {
+  const deployment = deploymentFor(ref.deployment, ref.chainId);
+  if (deployment === null) throw new Error(`deployment ${ref.deployment} has no Alkawari executor on chain ${ref.chainId}`);
+  return deployment;
+}
+
 async function pass(io: ScannerIo, state: ScannerState, direction: "up" | "down"): Promise<ScannerState> {
-  const deployment = deploymentFor(state.ref.chainId);
-  if (deployment === null) throw new Error(`no Alkawari executor on chain ${state.ref.chainId}`);
+  const deployment = deploymentOf(state.ref);
   const exec = await advance(io, state.executor, state.ref.chainId, executorQuery(state.ref, deployment.callbackProxy), state.ref, "executor", direction);
   const events = merge(state.events, exec.events);
   const engineCursor = state.engine ?? (await startEngine(io, events, state.ref));
@@ -93,8 +100,7 @@ async function pass(io: ScannerIo, state: ScannerState, direction: "up" | "down"
 }
 
 export function initialState(ref: RuleRef, fromHint: bigint | null): ScannerState {
-  const deployment = deploymentFor(ref.chainId);
-  if (deployment === null) throw new Error(`no Alkawari executor on chain ${ref.chainId}`);
+  const deployment = deploymentOf(ref);
   const floor = fromHint !== null && fromHint >= deployment.deployBlock ? fromHint : deployment.deployBlock;
   return { ref, executor: { floor, scannedFrom: null, scannedTo: null, ok: true }, engine: null, events: [], latestTimestamp: null };
 }

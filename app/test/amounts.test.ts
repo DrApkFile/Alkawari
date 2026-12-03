@@ -9,7 +9,7 @@ import { ENGINE, EXECUTOR, KEY, makeLog, OWNER } from "./logs.ts";
 const BASE = 84532;
 const LASNA = 5318007;
 const BASE_USDC = "0x036CbD53842c5426634e7929541eC2318f3dCF7e";
-const REF = { chainId: BASE, executor: EXECUTOR, ruleId: 3n };
+const REF = { deployment: 2, chainId: BASE, executor: EXECUTOR, ruleId: 3n };
 const OK = { ok: true, complete: true };
 
 function createdWith(triggerContract: string) {
@@ -40,7 +40,7 @@ describe("amounts in token units, as the summary shows them", () => {
       ...decodeRuleLogs([makeLog(ENGINE, "TriggerForwarded", { chainId: 84532n, executor: EXECUTOR, ruleId: 3n, triggerKey: KEY, observedAmount: 500_000n }, 6n)], LASNA, REF, "engine"),
     ];
     const tokens = amountTokens(events, BASE, TESTNET_REGISTRY);
-    expect(tokens).toEqual({ trigger: { symbol: "USDC", decimals: 6 }, action: { symbol: "USDC", decimals: 6 } });
+    expect(tokens).toEqual({ trigger: { symbol: "USDC", decimals: 6 }, action: { symbol: "USDC", decimals: 6 }, triggerKind: 1 });
     const status = mapStatus({ events, executorScan: OK, engineScan: OK, latestTimestamp: 1_795_830_000n }, LASNA, tokens);
     const executed = status.executorTimeline.find((row) => row.title.startsWith("Executed"));
     expect(executed).toMatchObject({ detail: "sent 1 USDC", raw: "1000000 base units" });

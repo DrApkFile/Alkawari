@@ -11,6 +11,7 @@ import { ChainRulePanel } from "./ChainRulePanel.tsx";
 import { ReadBackCheck } from "./ReadBackCheck.tsx";
 
 interface Props {
+  readonly deployment: number;
   readonly chainId: number;
   readonly ruleId: bigint;
   readonly fromHint: bigint | null;
@@ -46,19 +47,19 @@ function SignedPanel({ signed }: { readonly signed: Signed }) {
   );
 }
 
-export function ReceiptView({ chainId, ruleId, fromHint }: Props) {
-  const deployment = useMemo(() => deploymentFor(chainId), [chainId]);
-  const ref = useMemo(() => (deployment === null ? null : { chainId, executor: deployment.executor, ruleId }), [deployment, chainId, ruleId]);
+export function ReceiptView({ deployment: deploymentId, chainId, ruleId, fromHint }: Props) {
+  const deployment = useMemo(() => deploymentFor(deploymentId, chainId), [deploymentId, chainId]);
+  const ref = useMemo(() => (deployment === null ? null : { deployment: deployment.deployment, chainId, executor: deployment.executor, ruleId }), [deployment, chainId, ruleId]);
   const view = useRuleStatus(ref, fromHint);
   const [signed, setSigned] = useState<Signed>({ phase: "loading" });
   const chainName = chainInfo(chainId)?.name ?? `chain ${chainId}`;
 
   useEffect(() => {
-    const found = findSigned(signedStore(), chainId, ruleId);
+    const found = findSigned(signedStore(), deploymentId, chainId, ruleId);
     setSigned(found === "unreadable" ? { phase: "unreadable" } : found === null ? { phase: "none" } : { phase: "found", record: found });
-  }, [chainId, ruleId]);
+  }, [deploymentId, chainId, ruleId]);
 
-  if (deployment === null) return <p className="error">Alkawari has no executor on chain {chainId}. Nothing to show.</p>;
+  if (deployment === null) return <p className="error">Alkawari deployment {deploymentId} has no executor on chain {chainId}. Nothing to show.</p>;
   const created = view.scanner?.events.find((event) => event.name === "RuleCreated") ?? null;
   const status = view.status;
 
@@ -66,7 +67,7 @@ export function ReceiptView({ chainId, ruleId, fromHint }: Props) {
     <>
       <SignedPanel signed={signed} />
       {signed.phase === "found" && <ReadBackCheck record={signed.record} />}
-      <ChainRulePanel chainId={chainId} ruleId={ruleId} createTx={signed.phase === "found" ? signed.record.createTxHash : created?.txHash ?? null} />
+      <ChainRulePanel deployment={deploymentId} chainId={chainId} ruleId={ruleId} createTx={signed.phase === "found" ? signed.record.createTxHash : created?.txHash ?? null} />
       <section className="panel" aria-labelledby="runs-title">
         <h2 id="runs-title">Rule {ruleId.toString()} on {chainName}: every run</h2>
         {view.stale && <p className="notice" role="status">Stale: the last refresh failed ({view.error}). Showing what was read before.</p>}

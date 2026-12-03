@@ -1,11 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { preflightClient } from "../lib/clients.ts";
+import { TESTNET_LIMITS } from "@alkawari/core";
+import { preflightClient, watchClient } from "../lib/clients.ts";
 import { chainInfo } from "../lib/chains.ts";
 import { formatChainTime } from "../lib/time.ts";
 import { preflightPasses, runPreflight, type PreflightReport, type StepResult } from "../lib/preflight.ts";
 import type { VerifiedResponse } from "../lib/planApi.ts";
+import { runWatchPreflight, watchPasses, type WatchReport } from "../lib/watchPreflight.ts";
 import { Dash } from "./TxLink.tsx";
 
 interface Props {
@@ -26,17 +28,23 @@ function StepLine({ title, result }: { readonly title: string; readonly result: 
 
 export function Preflight({ plan, onReport }: Props) {
   const [report, setReport] = useState<PreflightReport | null>(null);
+  const [watch, setWatch] = useState<WatchReport | null>(null);
   const [running, setRunning] = useState(false);
   const chainName = chainInfo(plan.actionChainId)?.name ?? `chain ${plan.actionChainId}`;
 
   const run = useCallback(async () => {
     setRunning(true);
     onReport(false);
-    const result = await runPreflight(preflightClient(plan.actionChainId), plan.owner, plan.approve, plan.createRule);
+    const target = { chainName, executor: plan.executor, owner: plan.owner, createRuleData: plan.createRule.data };
+    const [result, watched] = await Promise.all([
+      runPreflight(preflightClient(plan.actionChainId), plan.owner, plan.approve, plan.createRule),
+      runWatchPreflight(watchClient(plan.actionChainId), target),
+    ]);
     setReport(result);
+    setWatch(watched);
     setRunning(false);
-    onReport(preflightPasses(result));
-  }, [plan, onReport]);
+    onReport(preflightPasses(result) && watchPasses(watched));
+  }, [plan, onReport, chainName]);
 
   useEffect(() => {
     void run();
@@ -60,6 +68,8 @@ export function Preflight({ plan, onReport }: Props) {
           <ul className="ledger">
             <StepLine title="1. Approve" result={report.approve} />
             <StepLine title="2. Create rule" result={report.createRule} />
+            {watch !== null && <StepLine title={`Alert limit (${TESTNET_LIMITS.MAX_WATCH_RULES_PER_OWNER.toString()} per wallet)`} result={watch.limit} />}
+            {watch?.nft != null && <StepLine title="NFT contract (ERC-165)" result={watch.nft} />}
           </ul>
         </>
       )}
