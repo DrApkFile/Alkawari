@@ -1,0 +1,13 @@
+Mutation run 2026-12-03T08-00-31Z
+git commit: 2585a88023e2e17df664ce4ee527d13db4996836
+contracts/src, test, script and foundry.toml clean at that commit: yes (checked before the run)
+forge: forge Version: 1.10.0
+command per mutant: forge test (whole suite, default profile; --fail-fast is not used: forge 1.10.0 exited 0 with 0 failures after cancelling suites on a failure)
+a mutant is KILLED when forge test fails, SURVIVED when it passes, STILLBORN when it does not compile
+selection: W30 (an ID or an extended regex matched against the whole ID)
+
+baseline: forge test passes, 146 tests
+W30 KILLED (src/EngineRefs.sol): drop: watch registration needs the wildcard in topic2 | first failure: [FAIL: Subscribed != expected RuleNotRegistered] test_W30_refusesAWatchLogWithTheOwnerInTopic1AndAnythingButTheWildcardInTopic2() (gas: 589190)
+
+score: 1 killed out of 1 compiled mutants (1 applied, 0 stillborn)
+survivors: none
