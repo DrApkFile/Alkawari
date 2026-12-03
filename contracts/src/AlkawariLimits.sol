@@ -16,6 +16,7 @@ struct LimitValues {
     uint256 engineScheduleRules;
     uint256 maxScheduleRulesPerOwner;
     uint256 maxScheduleExpiryDays;
+    uint256 maxWatchRulesPerOwner;
 }
 
 library AlkawariLimits {
@@ -32,6 +33,7 @@ library AlkawariLimits {
     uint256 internal constant TESTNET_ENGINE_SCHEDULE_RULES = TESTNET_MAX_SCHEDULE_RULES * TESTNET_MAX_EXECUTORS;
     uint256 internal constant TESTNET_MAX_SCHEDULE_RULES_PER_OWNER = 2;
     uint256 internal constant TESTNET_MAX_SCHEDULE_EXPIRY_DAYS = 7;
+    uint256 internal constant TESTNET_MAX_WATCH_RULES_PER_OWNER = 4;
 
     uint256 internal constant MAINNET_DEFAULT_PER_RUN = 5;
     uint256 internal constant MAINNET_DEFAULT_PER_DAY = 10;
@@ -46,6 +48,7 @@ library AlkawariLimits {
     uint256 internal constant MAINNET_ENGINE_SCHEDULE_RULES = MAINNET_MAX_SCHEDULE_RULES * MAINNET_MAX_EXECUTORS;
     uint256 internal constant MAINNET_MAX_SCHEDULE_RULES_PER_OWNER = 2;
     uint256 internal constant MAINNET_MAX_SCHEDULE_EXPIRY_DAYS = 14;
+    uint256 internal constant MAINNET_MAX_WATCH_RULES_PER_OWNER = 4;
 
     uint64 internal constant CALLBACK_GAS_LIMIT = 1_000_000;
     uint256 internal constant MAX_EXPIRED_DROPS_PER_REACT = 4;
@@ -62,7 +65,8 @@ library AlkawariLimits {
                 maxScheduleRules: MAINNET_MAX_SCHEDULE_RULES,
                 engineScheduleRules: MAINNET_ENGINE_SCHEDULE_RULES,
                 maxScheduleRulesPerOwner: MAINNET_MAX_SCHEDULE_RULES_PER_OWNER,
-                maxScheduleExpiryDays: MAINNET_MAX_SCHEDULE_EXPIRY_DAYS
+                maxScheduleExpiryDays: MAINNET_MAX_SCHEDULE_EXPIRY_DAYS,
+                maxWatchRulesPerOwner: MAINNET_MAX_WATCH_RULES_PER_OWNER
             });
         }
         return LimitValues({
@@ -74,7 +78,8 @@ library AlkawariLimits {
             maxScheduleRules: TESTNET_MAX_SCHEDULE_RULES,
             engineScheduleRules: TESTNET_ENGINE_SCHEDULE_RULES,
             maxScheduleRulesPerOwner: TESTNET_MAX_SCHEDULE_RULES_PER_OWNER,
-            maxScheduleExpiryDays: TESTNET_MAX_SCHEDULE_EXPIRY_DAYS
+            maxScheduleExpiryDays: TESTNET_MAX_SCHEDULE_EXPIRY_DAYS,
+            maxWatchRulesPerOwner: TESTNET_MAX_WATCH_RULES_PER_OWNER
         });
     }
 }

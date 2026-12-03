@@ -21,7 +21,9 @@ abstract contract EngineRegistry is AbstractReactive {
     struct TriggerSubscription {
         uint256 chainId;
         address token;
-        uint256 ownerTopic;
+        uint256 topic0;
+        uint256 topic1;
+        uint256 topic2;
         RuleRef[] refs;
     }
 
@@ -40,6 +42,10 @@ abstract contract EngineRegistry is AbstractReactive {
         bytes32 subscriptionKey;
     }
 
+    /// @notice A callback to an executor was requested for this rule and trigger.
+    event TriggerForwarded(
+        uint256 indexed chainId, address indexed executor, uint256 indexed ruleId, bytes32 triggerKey, uint256 observedAmount
+    );
     /// @notice An executor's RuleCreated/RuleCancelled logs are now trusted and subscribed.
     event ExecutorAdded(uint256 indexed chainId, address indexed executor);
     /// @notice The engine watches this rule's trigger.
@@ -55,6 +61,7 @@ abstract contract EngineRegistry is AbstractReactive {
     uint256 internal constant CRON100_TOPIC0 = 0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70;
     uint256 internal constant CRON1000_TOPIC0 = 0xe20b31294d84c3661ddc8f423abb9c70310d0cf172aa2714ead78029b325e3f4;
     uint256 internal constant TRANSFER_TOPIC0 = uint256(keccak256("Transfer(address,address,uint256)"));
+    uint256 internal constant APPROVAL_TOPIC0 = uint256(keccak256("Approval(address,address,uint256)"));
     uint256 internal constant RULE_CREATED_TOPIC0 = uint256(
         keccak256("RuleCreated(uint256,address,uint8,uint256,address,uint256,uint256,uint256,uint64,uint64,uint64)")
     );
@@ -117,6 +124,15 @@ abstract contract EngineRegistry is AbstractReactive {
     /// @notice Key shared by every rule watching transfers of token_ on chainId_ to ownerTopic_.
     function subscriptionKeyFor(uint256 chainId_, address token_, uint256 ownerTopic_) public pure returns (bytes32) {
         return keccak256(abi.encode(chainId_, token_, ownerTopic_));
+    }
+
+    /// @notice Key shared by every rule of one owner watching one contract for one watch kind on chainId_.
+    function watchKeyFor(uint256 triggerKind_, uint256 chainId_, address contract_, uint256 ownerTopic_)
+        public
+        pure
+        returns (bytes32)
+    {
+        return keccak256(abi.encode(triggerKind_, chainId_, contract_, ownerTopic_));
     }
 
     function _refId(uint256 chainId_, address executor_, uint256 ruleId_) internal pure returns (bytes32) {

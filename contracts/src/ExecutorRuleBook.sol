@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.29;
 
-import { REACTIVE_IGNORE_TOPIC, Rule, RuleInput, TriggerKind } from "./AlkawariTypes.sol";
+import { REACTIVE_IGNORE_TOPIC, Rule, RuleInput, RuleTrigger, RuleView, TriggerKind } from "./AlkawariTypes.sol";
 import { ExecutorChecks } from "./ExecutorChecks.sol";
 
 abstract contract ExecutorRuleBook is ExecutorChecks {
@@ -13,7 +13,9 @@ abstract contract ExecutorRuleBook is ExecutorChecks {
     uint256 public ruleCount;
     mapping(bytes32 subscriptionKey => uint256 activeRules) public activeOnSubscription;
     mapping(address owner => uint256 activeScheduleRules) public activeSchedulesByOwner;
+    mapping(address owner => uint256 activeWatchRules) public activeWatchesByOwner;
     mapping(uint256 ruleId => Rule) internal _rules;
+    mapping(uint256 ruleId => RuleTrigger) internal _triggers;
 
     /// @notice Store a capped rule owned by the caller; reverts on any input the product does not allow.
     function createRule(RuleInput calldata input_) external returns (uint256 ruleId_) {
@@ -52,12 +54,31 @@ abstract contract ExecutorRuleBook is ExecutorChecks {
         rule.cancelled = true;
         activeOnSubscription[rule.subscriptionKey] -= 1;
         if (rule.triggerKind == TriggerKind.SCHEDULE) activeSchedulesByOwner[rule.owner] -= 1;
+        if (_isWatch(rule.triggerKind)) activeWatchesByOwner[rule.owner] -= 1;
         emit RuleCancelled(ruleId_);
     }
 
-    /// @notice Read a stored rule; owner is zero when the rule does not exist.
-    function getRule(uint256 ruleId_) external view returns (Rule memory) {
-        return _rules[ruleId_];
+    /// @notice Read a stored rule with its trigger and provenance; owner is zero when the rule does not exist.
+    function getRule(uint256 ruleId_) external view returns (RuleView memory view_) {
+        Rule storage rule = _rules[ruleId_];
+        view_.owner = rule.owner;
+        view_.triggerKind = rule.triggerKind;
+        view_.actionKind = rule.actionKind;
+        view_.paused = rule.paused;
+        view_.cancelled = rule.cancelled;
+        view_.percentBps = rule.percentBps;
+        view_.maxRuns = rule.maxRuns;
+        view_.actionToken = rule.actionToken;
+        view_.expiresAt = rule.expiresAt;
+        view_.runs = rule.runs;
+        view_.recipient = rule.recipient;
+        view_.dayIndex = rule.dayIndex;
+        view_.amount = rule.amount;
+        view_.perRun = rule.perRun;
+        view_.perDay = rule.perDay;
+        view_.spentInDay = rule.spentInDay;
+        view_.subscriptionKey = rule.subscriptionKey;
+        _readTrigger(view_, _triggers[ruleId_]);
     }
 
     function _ownedLiveRule(uint256 ruleId_) private view returns (Rule storage rule_) {
@@ -65,6 +86,15 @@ abstract contract ExecutorRuleBook is ExecutorChecks {
         if (rule_.owner == address(0)) revert RuleNotFound();
         if (rule_.owner != msg.sender) revert NotRuleOwner();
         if (rule_.cancelled) revert RuleIsCancelled();
+    }
+
+    function _readTrigger(RuleView memory view_, RuleTrigger storage trigger_) private view {
+        view_.triggerChainId = trigger_.triggerChainId;
+        view_.triggerContract = trigger_.triggerContract;
+        view_.minAmount = trigger_.minAmount;
+        view_.everySeconds = trigger_.everySeconds;
+        view_.createdAt = trigger_.createdAt;
+        if (view_.triggerKind == TriggerKind.SCHEDULE) view_.firstRunAt = trigger_.createdAt + trigger_.everySeconds;
     }
 
     function _isFinished(Rule storage rule_) private view returns (bool) {
@@ -76,6 +106,10 @@ abstract contract ExecutorRuleBook is ExecutorChecks {
         uint256 cap = isSchedule ? maxScheduleRules : maxRulesPerSubscription;
         if (activeOnSubscription[subscriptionKey_] >= cap) revert CapacityReached();
         activeOnSubscription[subscriptionKey_] += 1;
+        if (_isWatch(triggerKind_)) {
+            if (activeWatchesByOwner[msg.sender] >= maxWatchRulesPerOwner) revert CapacityReached();
+            activeWatchesByOwner[msg.sender] += 1;
+        }
         if (!isSchedule) return;
         if (activeSchedulesByOwner[msg.sender] >= maxScheduleRulesPerOwner) revert CapacityReached();
         activeSchedulesByOwner[msg.sender] += 1;
@@ -95,22 +129,37 @@ abstract contract ExecutorRuleBook is ExecutorChecks {
         rule.perRun = input_.perRun;
         rule.perDay = input_.perDay;
         rule.subscriptionKey = subscriptionKey_;
+        _triggers[ruleId_] = RuleTrigger({
+            triggerContract: input_.triggerToken,
+            triggerChainId: uint64(input_.triggerChainId),
+            everySeconds: input_.everySeconds,
+            createdAt: uint64(block.timestamp),
+            minAmount: input_.minAmount
+        });
     }
 
     function _emitCreated(uint256 ruleId_, RuleInput calldata input_) private {
         bool isSchedule = input_.triggerKind == TriggerKind.SCHEDULE;
+        (uint256 topic1, uint256 topic2) = _ownerTopics(input_.triggerKind);
         emit RuleCreated(
             ruleId_,
             msg.sender,
             input_.triggerKind,
             input_.triggerChainId,
             input_.triggerToken,
-            isSchedule ? 0 : REACTIVE_IGNORE_TOPIC,
-            isSchedule ? 0 : uint256(uint160(msg.sender)),
+            topic1,
+            topic2,
             input_.minAmount,
             input_.everySeconds,
             isSchedule ? uint64(block.timestamp) + input_.everySeconds : 0,
             input_.expiresAt
         );
+    }
+
+    function _ownerTopics(uint8 triggerKind_) private view returns (uint256 topic1_, uint256 topic2_) {
+        uint256 ownerTopic = uint256(uint160(msg.sender));
+        if (triggerKind_ == TriggerKind.SCHEDULE) return (0, 0);
+        if (_isWatch(triggerKind_)) return (ownerTopic, REACTIVE_IGNORE_TOPIC);
+        return (REACTIVE_IGNORE_TOPIC, ownerTopic);
     }
 }

@@ -5,7 +5,7 @@ import { Test } from "forge-std/Test.sol";
 import { Deploy } from "../script/Deploy.s.sol";
 import { AlkawariEngine } from "../src/AlkawariEngine.sol";
 import { AlkawariExecutor } from "../src/AlkawariExecutor.sol";
-import { ActionKind, Rule, RuleInput, TriggerKind } from "../src/AlkawariTypes.sol";
+import { ActionKind, RuleView, RuleInput, TriggerKind } from "../src/AlkawariTypes.sol";
 import { MockCallbackProxy } from "./mocks/MockCallbackProxy.sol";
 import { MockSystemContract } from "./mocks/MockSystemContract.sol";
 import { MockUSDC } from "./mocks/MockUSDC.sol";
@@ -67,7 +67,7 @@ contract DeployUnichainTest is Test {
         assertTrue(AlkawariEngine(payable(engine)).isExecutor(UNICHAIN_SEPOLIA, address(executor)));
         vm.chainId(UNICHAIN_SEPOLIA);
         uint256 ruleId = deploy.createCrossChainSendFixedRule(address(executor), makeAddr("savings"), 1e6, 1e6, 2e6);
-        Rule memory rule = executor.getRule(ruleId);
+        RuleView memory rule = executor.getRule(ruleId);
         assertEq(rule.actionKind, ActionKind.SEND_FIXED);
         assertEq(rule.actionToken, UNICHAIN_USDC);
         assertEq(rule.amount, 1e6);

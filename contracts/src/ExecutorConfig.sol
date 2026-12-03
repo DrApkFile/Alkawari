@@ -22,6 +22,8 @@ abstract contract ExecutorConfig is AbstractCallback, IAlkawariExecutorEvents {
     error AmountInvalid();
     error ExpiryInvalid();
     error DecimalsMismatch(uint8 triggerDecimals, uint8 actionDecimals);
+    error AlertOnlyTrigger();
+    error WatchCrossChain();
 
     uint256 public immutable productMaxPerDayWholeTokens;
     uint256 public immutable minScheduleSeconds;
@@ -29,6 +31,7 @@ abstract contract ExecutorConfig is AbstractCallback, IAlkawariExecutorEvents {
     uint256 public immutable maxScheduleRules;
     uint256 public immutable maxScheduleRulesPerOwner;
     uint256 public immutable maxScheduleExpirySeconds;
+    uint256 public immutable maxWatchRulesPerOwner;
 
     mapping(address token => uint256 unit) public tokenUnit;
     mapping(address token => uint8 decimals) public tokenDecimals;
@@ -48,6 +51,7 @@ abstract contract ExecutorConfig is AbstractCallback, IAlkawariExecutorEvents {
         maxScheduleRules = limits.maxScheduleRules;
         maxScheduleRulesPerOwner = limits.maxScheduleRulesPerOwner;
         maxScheduleExpirySeconds = limits.maxScheduleExpiryDays * 1 days;
+        maxWatchRulesPerOwner = limits.maxWatchRulesPerOwner;
         for (uint256 i; i < actionTokens_.length; ++i) {
             uint8 decimals = IERC20Minimal(actionTokens_[i]).decimals();
             tokenDecimals[actionTokens_[i]] = decimals;
@@ -55,7 +59,10 @@ abstract contract ExecutorConfig is AbstractCallback, IAlkawariExecutorEvents {
         }
         for (uint256 i; i < triggerTokens_.length; ++i) {
             TriggerTokenConfig memory config = triggerTokens_[i];
-            if (tokenUnit[config.actionEquivalent] == 0 || config.token == address(0) || config.chainId == 0) {
+            if (
+                tokenUnit[config.actionEquivalent] == 0 || config.token == address(0) || config.chainId == 0
+                    || config.chainId > type(uint64).max
+            ) {
                 revert TokenNotAllowed();
             }
             uint8 actionDecimals = tokenDecimals[config.actionEquivalent];

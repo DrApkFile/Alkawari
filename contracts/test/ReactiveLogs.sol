@@ -8,6 +8,8 @@ abstract contract ReactiveLogs is Test {
     address internal constant CRON_EMITTER = 0x0000000000000000000000000000000000fffFfF;
     uint256 internal constant CRON100_TOPIC0 = 0xb49937fb8970e19fd46d48f7e3fb00d659deac0347f79cd7cb542f0fc1503c70;
     uint256 internal constant TRANSFER_TOPIC0 = uint256(keccak256("Transfer(address,address,uint256)"));
+    uint256 internal constant APPROVAL_TOPIC0 = uint256(keccak256("Approval(address,address,uint256)"));
+    uint256 internal constant ERC721_TOKEN_ID = 42;
     bytes32 internal constant CALLBACK_REQUESTED_TOPIC0 =
         keccak256("CallbackRequested(uint256,address,address,uint64,bytes)");
 
@@ -46,6 +48,38 @@ abstract contract ReactiveLogs is Test {
         record_.opCode = 3;
         record_.txHash = txHash_;
         record_.logIndex = 1;
+    }
+
+    function _approvalLog(address token_, address owner_, address spender_, uint256 value_, uint256 txHash_)
+        internal
+        view
+        returns (IReactive.LogRecord memory record_)
+    {
+        record_.chainId = block.chainid;
+        record_.contractAddress = token_;
+        record_.topic0 = APPROVAL_TOPIC0;
+        record_.topic1 = uint256(uint160(owner_));
+        record_.topic2 = uint256(uint160(spender_));
+        record_.data = abi.encode(value_);
+        record_.opCode = 3;
+        record_.txHash = txHash_;
+        record_.logIndex = 2;
+    }
+
+    function _erc721Log(uint256 topic0_, address token_, address from_, address to_, uint256 txHash_)
+        internal
+        view
+        returns (IReactive.LogRecord memory record_)
+    {
+        record_.chainId = block.chainid;
+        record_.contractAddress = token_;
+        record_.topic0 = topic0_;
+        record_.topic1 = uint256(uint160(from_));
+        record_.topic2 = uint256(uint160(to_));
+        record_.topic3 = ERC721_TOKEN_ID;
+        record_.opCode = 4;
+        record_.txHash = txHash_;
+        record_.logIndex = 3;
     }
 
     function _cronLog() internal view returns (IReactive.LogRecord memory record_) {

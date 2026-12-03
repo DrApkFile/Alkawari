@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.29;
 
-import { Rule } from "../../src/AlkawariTypes.sol";
+import { RuleView } from "../../src/AlkawariTypes.sol";
 
 interface IExecutorState {
-    function getRule(uint256 ruleId_) external view returns (Rule memory);
+    function getRule(uint256 ruleId_) external view returns (RuleView memory);
     function usedTriggerKey(uint256 ruleId_, bytes32 triggerKey_) external view returns (bool);
 }
 
@@ -74,7 +74,7 @@ contract MockUSDC {
 
     function _takeReading() private {
         if (address(_probeExecutor) == address(0)) return;
-        Rule memory rule = _probeExecutor.getRule(_probeRuleId);
+        RuleView memory rule = _probeExecutor.getRule(_probeRuleId);
         _reading = ProbeReading(true, rule.runs, rule.spentInDay, _probeExecutor.usedTriggerKey(_probeRuleId, _probeKey));
     }
 

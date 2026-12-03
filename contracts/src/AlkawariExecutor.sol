@@ -41,6 +41,25 @@ contract AlkawariExecutor is ExecutorRuleBook {
         if (reason != RefusalReason.NONE) emit RuleRefused(ruleId_, triggerKey_, reason);
     }
 
+    /// @notice Engine callback for watch rules. Records the alert; never moves tokens. Refusals emit RuleRefused.
+    function onWatch(
+        address reactive_,
+        uint256 ruleId_,
+        bytes32 triggerKey_,
+        address counterparty_,
+        uint256 value_,
+        bytes32 originTx_
+    ) external onlyServiceProvider onlyCallbackSender(reactive_) {
+        uint8 reason = _admit(ruleId_, triggerKey_);
+        if (reason == RefusalReason.NONE && !_isWatch(_rules[ruleId_].triggerKind)) reason = RefusalReason.WRONG_ENTRY;
+        if (reason != RefusalReason.NONE) {
+            emit RuleRefused(ruleId_, triggerKey_, reason);
+            return;
+        }
+        _rules[ruleId_].runs += 1;
+        emit Watched(ruleId_, triggerKey_, counterparty_, value_, originTx_);
+    }
+
     function _admit(uint256 ruleId_, bytes32 triggerKey_) private returns (uint8) {
         Rule storage rule = _rules[ruleId_];
         if (rule.owner == address(0)) return RefusalReason.RULE_NOT_FOUND;
