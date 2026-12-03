@@ -16,3 +16,5 @@ app/playwright-report/
 packages/notifier/.notifier/
 packages/hosted-bot/dist/
 packages/hosted-bot/.wrangler/
+
+contracts/.prove-d3.env

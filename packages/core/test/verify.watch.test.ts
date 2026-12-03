@@ -9,6 +9,7 @@ import {
   DEMO_NFT,
   OWNER,
   STRANGER,
+  V2_REGISTRY,
   V3_BASE_EXECUTOR,
   approvalPlan,
   fixedPlan,
@@ -113,7 +114,12 @@ describe("W core: NFT and approval watch triggers verify only as same-chain aler
   });
 
   it("W-core on the deployment 2 registry an otherwise valid watch plan is WATCH_NOT_DEPLOYED", () => {
-    expect(TESTNET_REGISTRY.abi).toBe("v2");
-    expect(verifyPlan(nftPlan(), watchContext({ registry: TESTNET_REGISTRY }))).toMatchObject({ ok: false, reason: "WATCH_NOT_DEPLOYED" });
+    expect(V2_REGISTRY.abi).toBe("v2");
+    expect(verifyPlan(nftPlan(), watchContext({ registry: V2_REGISTRY }))).toMatchObject({ ok: false, reason: "WATCH_NOT_DEPLOYED" });
+  });
+
+  it("W-core the committed addresses.json is deployment 3, so a watch plan verifies on it", () => {
+    expect(TESTNET_REGISTRY.abi).toBe("v3");
+    expect(verifyPlan(nftPlan(), watchContext({ registry: TESTNET_REGISTRY }))).toMatchObject({ ok: true });
   });
 });

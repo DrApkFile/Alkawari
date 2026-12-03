@@ -7,8 +7,8 @@ import { buildReport, type StatusIo } from "../src/lib/server/status/report.ts";
 import { createQuota } from "../src/lib/server/quota.ts";
 
 const NOW_S = 1_796_272_000n;
-const BASE_EXEC: Address = "0x697ee576c5909c06Cf2326924d31a8b0a2273750";
-const ENGINE: Address = "0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372";
+const BASE_EXEC: Address = "0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487";
+const ENGINE: Address = "0x1222F30d72E3f02393De018B0F918891a7e725CE";
 const KEY = `0x${"ab".repeat(32)}` as const;
 
 describe("status checks are never blank: red or amber says why", () => {
@@ -76,11 +76,11 @@ function executedLog(block: bigint): Log {
 
 describe("/api/status report", () => {
   it("reads every check and finds the last executed run from the engine's forward on its own chain", async () => {
-    const lasnaLatest = 9_828_000n;
+    const lasnaLatest = 9_871_000n;
     const io: StatusIo = {
-      source: (chainId) => ({ getLogs: (query) => Promise.resolve(chainId === 5318007 && query.fromBlock <= 9_827_143n && query.toBlock >= 9_827_143n ? [forwardLog(9_827_143n)] : chainId === 84532 ? [executedLog(query.toBlock)] : []) }),
-      latest: (chainId) => Promise.resolve(chainId === 5318007 ? { number: lasnaLatest, timestamp: NOW_S } : { number: 66_758_000n, timestamp: NOW_S }),
-      timeOf: (_chainId, block) => Promise.resolve(NOW_S - (66_758_000n - block) / 5n),
+      source: (chainId) => ({ getLogs: (query) => Promise.resolve(chainId === 5318007 && query.fromBlock <= 9_870_143n && query.toBlock >= 9_870_143n ? [forwardLog(9_870_143n)] : chainId === 84532 ? [executedLog(query.toBlock)] : []) }),
+      latest: (chainId) => Promise.resolve(chainId === 5318007 ? { number: lasnaLatest, timestamp: NOW_S } : { number: 66_970_000n, timestamp: NOW_S }),
+      timeOf: (_chainId, block) => Promise.resolve(NOW_S - (66_970_000n - block) / 5n),
       balance: () => Promise.resolve(10n ** 17n),
       debt: () => Promise.resolve(0n),
       groq: () => Promise.resolve({ kind: "answered", httpStatus: 200, latencyMs: 5 }),
@@ -91,7 +91,8 @@ describe("/api/status report", () => {
       hostedHealth: () => Promise.resolve({ kind: "not_configured" } as const),
     };
     const report = await buildReport(io);
-    expect(report.checks.map((check) => check.id)).toEqual(["groq", "groq-quota", "rpc-1301", "rpc-84532", "rpc-5318007", "engine", "executor-1301", "executor-84532", "last-run", "notifier", "hosted-bot"]);
+    expect(report.checks.map((check) => check.id)).toEqual(["groq", "groq-quota", "rpc-1301", "rpc-84532", "rpc-5318007", "engine", "executor-1301", "executor-84532", "last-run", "engine-deployment-2", "notifier", "hosted-bot"]);
+    expect(report.checks.find((check) => check.id === "engine-deployment-2")?.title).toBe("Previous deployment 2: engine on Reactive Lasna (retired)");
     expect(report.checks.find((check) => check.id === "notifier")).toMatchObject({ level: "amber", value: "self-run, not observable here" });
     expect(report.checks.every((check) => check.value.length > 0 && check.reason.length > 0)).toBe(true);
     expect(report.checks.find((check) => check.id === "last-run")?.value).toContain("rule 1 on Base Sepolia sent 1 USDC");

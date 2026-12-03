@@ -41,7 +41,10 @@ Each new address is saved to `contracts/.env` (`ENGINE3`, `EXECUTOR3_BASE`, `EXE
 
 ## If it stops
 
-Fix the reason it printed, then run the same command again. A step whose address is already
+Each check is read up to three times, five seconds apart, before the script stops, because
+a public RPC can answer from a block before the write it just confirmed. A check that only
+matched on a later read says so in the output. If it still stops, fix the reason it printed,
+then run the same command again. A step whose address is already
 in `contracts/.env`, or whose trust is already on chain, is skipped rather than sent twice,
 and its checks still run. If an engine transaction sits unmined, the Lasna gas price went up:
 the script sends at the current price plus a tenth, and a rerun reads the price again.

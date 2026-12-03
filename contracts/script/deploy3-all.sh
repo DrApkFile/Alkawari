@@ -19,17 +19,39 @@ MIN_LASNA_GWEI=101
 step() { printf '\n==== %s ====\n' "$1"; }
 fail() { printf '\nSTOPPED: %s\nNothing after this point was sent.\n' "$1"; exit 1; }
 lower() { echo "$1" | tr '[:upper:]' '[:lower:]'; }
-expect() {
-  local label=$1 got=$2 want=$3
-  if [ "$(lower "$got")" = "$(lower "$want")" ]; then echo "ok   $label = $got"; else fail "$label is $got, expected $want"; fi
+READ_TRIES=3
+READ_WAIT_SECONDS=5
+matches() {
+  local mode=$1 got=$2 want=$3
+  if [ "$mode" = min ]; then [[ "$got" =~ ^[0-9]+$ ]] && [ "$got" -ge "$want" ]; else [ "$(lower "$got")" = "$(lower "$want")" ]; fi
 }
-expect_min() {
-  local label=$1 got=$2 min=$3
-  if [ "$got" -ge "$min" ]; then echo "ok   $label = $got (at least $min)"; else fail "$label is $got, expected at least $min"; fi
+check() {
+  local mode=$1 label=$2 want=$3; shift 3
+  local got="" try
+  for try in $(seq 1 $READ_TRIES); do
+    got=$("$@" 2>&1) || got="read failed: $got"
+    if matches "$mode" "$got" "$want"; then
+      if [ "$mode" = min ]; then echo "ok   $label = $got (at least $want)"; else echo "ok   $label = $got"; fi
+      [ "$try" -gt 1 ] && echo "     (matched on read $try of $READ_TRIES: the RPC was serving a block from before the write)"
+      return 0
+    fi
+    if [ "$try" -lt $READ_TRIES ]; then
+      echo "wait $label read $got, expected $want; read $try of $READ_TRIES, reading again in ${READ_WAIT_SECONDS}s in case the RPC is behind the write"
+      sleep $READ_WAIT_SECONDS
+    fi
+  done
+  fail "$label is $got, expected $want, on all $READ_TRIES reads ${READ_WAIT_SECONDS}s apart"
 }
+expect() { local label=$1 want=$2; shift 2; check eq "$label" "$want" "$@"; }
+expect_min() { local label=$1 min=$2; shift 2; check min "$label" "$min" "$@"; }
+first_word() { "$@" | cut -d' ' -f1; }
 created() { jq -r '.transactions[] | select(.transactionType=="CREATE") | .contractAddress' "$1"; }
 save() { echo "export $1=$2" >> .env; export "$1=$2"; echo "saved $1=$2 to contracts/.env"; }
-code_count() { echo "$1" | grep -o -i "${2#0x}" | wc -l | tr -d ' '; }
+code_count() {
+  local code
+  code=$(cast code "$1" --rpc-url "$2") || return 1
+  { echo "$code" | grep -o -i "${3#0x}" || true; } | wc -l | tr -d ' '
+}
 
 step "Before you start"
 command -v jq >/dev/null || fail "jq is not installed"
@@ -56,7 +78,7 @@ else
 fi
 unset ETH_PASSWORD
 cast wallet address --account alkawari-test --password-file "$PASSWORD_FILE" >/dev/null 2>&1 || fail "the alkawari-test keystore did not open with that password"
-expect "keystore address" "$(cast wallet address --account alkawari-test --password-file "$PASSWORD_FILE")" "$ME"
+expect "keystore address" "$ME" cast wallet address --account alkawari-test --password-file "$PASSWORD_FILE"
 SIGNER=(--account alkawari-test --password-file "$PASSWORD_FILE" --sender "$ME" --broadcast)
 LASNA=(--rpc-url lasna "${SIGNER[@]}" --with-gas-price "${LASNA_GWEI}gwei")
 BASE=(--rpc-url base_sepolia "${SIGNER[@]}")
@@ -67,9 +89,9 @@ if [ -n "${ENGINE3:-}" ]; then echo "ENGINE3 already in .env ($ENGINE3), skippin
   forge script script/Deploy.s.sol:Deploy --sig "deployEngine(uint256)" $ENGINE_FUND "${LASNA[@]}"
   save ENGINE3 "$(created broadcast/Deploy.s.sol/5318007/deployEngine-latest.json)"
 fi
-expect "engine owner" "$(cast call "$ENGINE3" "owner()(address)" --rpc-url lasna)" "$ME"
-expect "engine maxExecutors" "$(cast call "$ENGINE3" "maxExecutors()(uint256)" --rpc-url lasna)" 2
-expect "engine balance (wei)" "$(cast balance "$ENGINE3" --rpc-url lasna)" $ENGINE_FUND
+expect "engine owner" "$ME" cast call "$ENGINE3" "owner()(address)" --rpc-url lasna
+expect "engine maxExecutors" 2 cast call "$ENGINE3" "maxExecutors()(uint256)" --rpc-url lasna
+expect "engine balance (wei)" $ENGINE_FUND cast balance "$ENGINE3" --rpc-url lasna
 
 step "B: the new executor on Base Sepolia"
 if [ -n "${EXECUTOR3_BASE:-}" ]; then echo "EXECUTOR3_BASE already in .env ($EXECUTOR3_BASE), skipping the deploy"; else
@@ -77,7 +99,7 @@ if [ -n "${EXECUTOR3_BASE:-}" ]; then echo "EXECUTOR3_BASE already in .env ($EXE
     $BASE_PROXY "$ENGINE3" $BASE_USDC 6 $EXECUTOR_FUND "${BASE[@]}"
   save EXECUTOR3_BASE "$(created broadcast/Deploy.s.sol/84532/deployExecutor-latest.json)"
 fi
-expect "Base executor balance (wei)" "$(cast balance "$EXECUTOR3_BASE" --rpc-url base_sepolia)" $EXECUTOR_FUND
+expect "Base executor balance (wei)" $EXECUTOR_FUND cast balance "$EXECUTOR3_BASE" --rpc-url base_sepolia
 
 step "C: the new executor on Unichain Sepolia"
 if [ -n "${EXECUTOR3_UNI:-}" ]; then echo "EXECUTOR3_UNI already in .env ($EXECUTOR3_UNI), skipping the deploy"; else
@@ -85,46 +107,44 @@ if [ -n "${EXECUTOR3_UNI:-}" ]; then echo "EXECUTOR3_UNI already in .env ($EXECU
     $UNI_PROXY "$ENGINE3" $UNI_USDC 6 $EXECUTOR_FUND "${UNI[@]}"
   save EXECUTOR3_UNI "$(created broadcast/Deploy.s.sol/1301/deployExecutor-latest.json)"
 fi
-expect "Unichain executor balance (wei)" "$(cast balance "$EXECUTOR3_UNI" --rpc-url unichain_sepolia)" $EXECUTOR_FUND
-expect "Unichain triggerEquivalent(Base USDC)" "$(cast call "$EXECUTOR3_UNI" "triggerEquivalent(uint256,address)(address)" 84532 $BASE_USDC --rpc-url unichain_sepolia)" $UNI_USDC
+expect "Unichain executor balance (wei)" $EXECUTOR_FUND cast balance "$EXECUTOR3_UNI" --rpc-url unichain_sepolia
+expect "Unichain triggerEquivalent(Base USDC)" $UNI_USDC cast call "$EXECUTOR3_UNI" "triggerEquivalent(uint256,address)(address)" 84532 $BASE_USDC --rpc-url unichain_sepolia
 
 trusted() { cast call "$ENGINE3" "executorCount()(uint256)" --rpc-url lasna; }
 
 step "D: trust the new Base Sepolia executor (irreversible)"
-code=$(cast code "$EXECUTOR3_BASE" --rpc-url base_sepolia)
-expect_min "engine 3 in Base executor code" "$(code_count "$code" "$ENGINE3")" 1
-expect_min "Base proxy in Base executor code" "$(code_count "$code" $BASE_PROXY)" 1
-expect "engine 2 in Base executor code" "$(code_count "$code" $ENGINE2)" 0
-expect "engine 1 in Base executor code" "$(code_count "$code" $ENGINE1)" 0
-expect "Base executor callback sender" "$(cast call "$EXECUTOR3_BASE" "_CALLBACK_SENDER()(address)" --rpc-url base_sepolia)" "$ENGINE3"
-expect "Base executor service provider" "$(cast call "$EXECUTOR3_BASE" "_SERVICE_PROVIDER()(address)" --rpc-url base_sepolia)" $BASE_PROXY
+expect_min "engine 3 in Base executor code" 1 code_count "$EXECUTOR3_BASE" base_sepolia "$ENGINE3"
+expect_min "Base proxy in Base executor code" 1 code_count "$EXECUTOR3_BASE" base_sepolia $BASE_PROXY
+expect "engine 2 in Base executor code" 0 code_count "$EXECUTOR3_BASE" base_sepolia $ENGINE2
+expect "engine 1 in Base executor code" 0 code_count "$EXECUTOR3_BASE" base_sepolia $ENGINE1
+expect "Base executor callback sender" "$ENGINE3" cast call "$EXECUTOR3_BASE" "_CALLBACK_SENDER()(address)" --rpc-url base_sepolia
+expect "Base executor service provider" $BASE_PROXY cast call "$EXECUTOR3_BASE" "_SERVICE_PROVIDER()(address)" --rpc-url base_sepolia
 if [ "$(trusted)" -ge 1 ]; then echo "engine already trusts one executor, skipping addExecutor for Base"; else
   forge script script/Deploy.s.sol:Deploy --sig "addExecutor(address,uint256,address)" "$ENGINE3" 84532 "$EXECUTOR3_BASE" "${LASNA[@]}"
 fi
-expect "engine executorCount" "$(trusted)" 1
+expect "engine executorCount" 1 trusted
 
 step "E: trust the new Unichain Sepolia executor (irreversible)"
-code=$(cast code "$EXECUTOR3_UNI" --rpc-url unichain_sepolia)
-expect_min "engine 3 in Unichain executor code" "$(code_count "$code" "$ENGINE3")" 1
-expect_min "Unichain proxy in Unichain executor code" "$(code_count "$code" $UNI_PROXY)" 1
-expect "pre-Omni proxy in Unichain executor code" "$(code_count "$code" $PRE_OMNI_PROXY)" 0
-expect "engine 1 in Unichain executor code" "$(code_count "$code" $ENGINE1)" 0
-expect "Unichain executor callback sender" "$(cast call "$EXECUTOR3_UNI" "_CALLBACK_SENDER()(address)" --rpc-url unichain_sepolia)" "$ENGINE3"
-expect "Unichain executor service provider" "$(cast call "$EXECUTOR3_UNI" "_SERVICE_PROVIDER()(address)" --rpc-url unichain_sepolia)" $UNI_PROXY
+expect_min "engine 3 in Unichain executor code" 1 code_count "$EXECUTOR3_UNI" unichain_sepolia "$ENGINE3"
+expect_min "Unichain proxy in Unichain executor code" 1 code_count "$EXECUTOR3_UNI" unichain_sepolia $UNI_PROXY
+expect "pre-Omni proxy in Unichain executor code" 0 code_count "$EXECUTOR3_UNI" unichain_sepolia $PRE_OMNI_PROXY
+expect "engine 1 in Unichain executor code" 0 code_count "$EXECUTOR3_UNI" unichain_sepolia $ENGINE1
+expect "Unichain executor callback sender" "$ENGINE3" cast call "$EXECUTOR3_UNI" "_CALLBACK_SENDER()(address)" --rpc-url unichain_sepolia
+expect "Unichain executor service provider" $UNI_PROXY cast call "$EXECUTOR3_UNI" "_SERVICE_PROVIDER()(address)" --rpc-url unichain_sepolia
 if [ "$(trusted)" -ge 2 ]; then echo "engine already trusts two executors, skipping addExecutor for Unichain"; else
   forge script script/Deploy.s.sol:Deploy --sig "addExecutor(address,uint256,address)" "$ENGINE3" 1301 "$EXECUTOR3_UNI" "${LASNA[@]}"
 fi
-expect "engine executorCount" "$(trusted)" 2
+expect "engine executorCount" 2 trusted
 
 step "F: the DEMO NFT on Base Sepolia"
 if [ -n "${DEMONFT:-}" ]; then echo "DEMONFT already in .env ($DEMONFT), skipping the deploy"; else
   forge script script/Deploy.s.sol:Deploy --sig "deployDemoNft()" "${BASE[@]}"
   save DEMONFT "$(created broadcast/Deploy.s.sol/84532/deployDemoNft-latest.json)"
 fi
-expect "DEMO symbol" "$(cast call "$DEMONFT" "symbol()(string)" --rpc-url base_sepolia)" '"DEMO"'
-expect "DEMO token 1 owner" "$(cast call "$DEMONFT" "ownerOf(uint256)(address)" 1 --rpc-url base_sepolia)" "$ME"
-expect "DEMO token 2 owner" "$(cast call "$DEMONFT" "ownerOf(uint256)(address)" 2 --rpc-url base_sepolia)" "$ME"
-expect "DEMO supports ERC-721" "$(cast call "$DEMONFT" "supportsInterface(bytes4)(bool)" 0x80ac58cd --rpc-url base_sepolia)" true
+expect "DEMO symbol" '"DEMO"' cast call "$DEMONFT" "symbol()(string)" --rpc-url base_sepolia
+expect "DEMO token 1 owner" "$ME" cast call "$DEMONFT" "ownerOf(uint256)(address)" 1 --rpc-url base_sepolia
+expect "DEMO token 2 owner" "$ME" cast call "$DEMONFT" "ownerOf(uint256)(address)" 2 --rpc-url base_sepolia
+expect "DEMO supports ERC-721" true cast call "$DEMONFT" "supportsInterface(bytes4)(bool)" 0x80ac58cd --rpc-url base_sepolia
 
 step "G: the DEMO preview wallet's approvals"
 approve() {
@@ -135,7 +155,7 @@ approve() {
   if [ "$allowance" = "$balance" ]; then echo "ok   preview allowance on $rpc already $allowance"; return; fi
   echo "Approving the preview wallet's $balance USDC units on $rpc; paste the preview wallet's private key:"
   cast send "$token" "approve(address,uint256)" "$executor" "$balance" --rpc-url "$rpc" --interactive
-  expect "preview allowance on $rpc" "$(cast call "$token" "allowance(address,address)(uint256)" $PREVIEW "$executor" --rpc-url "$rpc" | cut -d' ' -f1)" "$balance"
+  expect "preview allowance on $rpc" "$balance" first_word cast call "$token" "allowance(address,address)(uint256)" $PREVIEW "$executor" --rpc-url "$rpc"
 }
 if [ "${SKIP_PREVIEW:-}" = "1" ]; then echo "SKIP_PREVIEW=1: skipped"; else
   approve base_sepolia $BASE_USDC "$EXECUTOR3_BASE"

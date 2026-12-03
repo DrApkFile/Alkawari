@@ -406,3 +406,13 @@ Decision:
 - RPC failures now name the method and the HTTP statuses in `/health` (never the URL).
 - Port 3000 on this machine is taken by another project, so the app runs locally on `http://localhost:3001`, and the live Worker was deployed with `--var APP_ORIGIN:http://localhost:3001`. The committed `wrangler.toml` keeps `http://localhost:3000`. Set it to the hosted app's origin once the app is on Vercel.
 Consequences: an alert's delay can include an RPC fallback. Different providers can disagree on the head block by a few blocks; a range past one provider's head fails that run, and the next run retries it.
+
+## D52: Deployment 3 is current
+Context: the user deployed deployment 3 on 2026-12-03 with `contracts/script/deploy3-all.sh` (two runs; every tx in REALITY_SPIKES "Third deployment").
+Decision:
+- `contracts/addresses.json` names deployment 3 (`"abi": "v3"`, DEMO NFT on Base Sepolia) at the top level; deployment 2 moves into `retired` with its engine, executors and deploy blocks, so its rule pages still read with the v2 decoder.
+- Everything reads the current deployment from that file: the app and verifier (watch triggers now verify), `/status` (deployment 2's engine as one retired line), `/proof` (both deployments listed), the self-run notifier (a new state file per deployment) and the hosted bot (its bundle, redeployed with `ALKAWARI_DEPLOYMENT` 3).
+- The judge audit's main receipt is deployment 3's Base rule 1, which `scripts/prove-d3.sh` creates; a deployment 2 receipt stays to exercise the v2 decoder, and the old link still redirects to it. Until the proofs run, that receipt check fails, and the audit says so.
+- `scripts/verify.sh` names deployment 3's engine, both executors and the DEMO NFT, and checks their constructor arguments against the broadcast files (`CHECK_ONLY=1` stops there).
+- deploy3-all.sh reads every check up to three times, five seconds apart: both stops in the user's runs were RPC read-after-write lag.
+Consequences: deployment 2's two live rules still run until `prove-d3.sh` cancels them.
