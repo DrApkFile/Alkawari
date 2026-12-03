@@ -1,4 +1,4 @@
-C01|||src/ExecutorChecks.sol|||if (input_.everySeconds != 0) revert TriggerInvalid();|||if (false) revert TriggerInvalid();|||drop: token-received trigger with an interval
+C01|||src/ExecutorChecks.sol|||TOKEN_RECEIVED) {\n            if (input_.everySeconds != 0) revert TriggerInvalid();|||TOKEN_RECEIVED) {\n            if (false) revert TriggerInvalid();|||drop: token-received trigger with an interval
 C02|||src/ExecutorChecks.sol|||if (triggerEquivalent[input_.triggerChainId][input_.triggerToken] == address(0)) revert TokenNotAllowed();|||if (false) revert TokenNotAllowed();|||drop: unknown trigger token
 C03|||src/ExecutorChecks.sol|||if (input_.triggerChainId != 0 || input_.triggerToken != address(0) || input_.minAmount != 0) {|||if (input_.triggerChainId != 0 && input_.triggerToken != address(0) || input_.minAmount != 0) {|||swap || to &&: schedule with trigger fields
 C04|||src/ExecutorChecks.sol|||if (input_.everySeconds < minScheduleSeconds) revert ScheduleTooFrequent();|||if (input_.everySeconds <= minScheduleSeconds) revert ScheduleTooFrequent();|||flip < to <=: minimum schedule interval
@@ -55,3 +55,29 @@ E23|||src/AlkawariExecutor.sol|||        onlyServiceProvider\n|||\n|||drop: only
 E24|||src/AlkawariExecutor.sol|||        onlyCallbackSender(reactive_)\n|||\n|||drop: onlyCallbackSender
 E25|||src/AlkawariExecutor.sol|||if (reason == RefusalReason.NONE) reason = _act(ruleId_, observedAmount_, triggerKey_);|||if (reason != RefusalReason.NONE) reason = _act(ruleId_, observedAmount_, triggerKey_);|||flip == to !=: act only when admitted
 E26|||src/AlkawariExecutor.sol|||            rule.runs += 1;\n            emit Alert|||            emit Alert|||skip: count a notify run
+W01|||src/EngineRuleSet.sol|||location.kind == TriggerKind.SCHEDULE|||location.kind != TriggerKind.TOKEN_RECEIVED|||_unregister routes every non-received kind to the schedule list (the pre-fix code)
+W03|||src/AlkawariEngine.sol|||} else if (log_.topic0 == APPROVAL_TOPIC0 && erc20Shape) {|||} else if (log_.topic0 == APPROVAL_TOPIC0) {|||approval path accepts any log shape
+W04|||src/EngineWatch.sol|||log_.contractAddress, log_.topic1)|||log_.contractAddress, log_.topic2)|||watch path keys on topic2 instead of the owner in topic1
+W05|||src/EngineWatch.sol|||if (hit_.kind == TriggerKind.APPROVAL_GIVEN && hit_.value == 0) return;|||if (false) return;|||drop: revokes (value 0) are not forwarded
+W06|||src/EngineWatch.sol|||} else if (hit_.value >= ref.minAmount) {|||} else if (hit_.value > ref.minAmount) {|||flip >= to >: approval threshold
+W07|||src/ExecutorChecks.sol|||if (input_.actionKind != ActionKind.NOTIFY) revert AlertOnlyTrigger();|||if (false) revert AlertOnlyTrigger();|||drop: money action on a watch trigger
+W08|||src/ExecutorChecks.sol|||if (input_.triggerChainId != block.chainid) revert WatchCrossChain();|||if (false) revert WatchCrossChain();|||drop: watch trigger on another chain
+W11|||src/AlkawariExecutor.sol|||if (reason == RefusalReason.NONE && !_isWatch(_rules[ruleId_].triggerKind)) reason = RefusalReason.WRONG_ENTRY;|||if (false) reason = RefusalReason.WRONG_ENTRY;|||drop: WRONG_ENTRY for a non-watch rule in onWatch
+W12|||src/AlkawariExecutor.sol|||        _rules[ruleId_].runs += 1;\n        emit Watched|||        emit Watched|||skip: count a watch run
+W13|||src/ExecutorRuleBook.sol|||if (activeWatchesByOwner[msg.sender] >= maxWatchRulesPerOwner) revert CapacityReached();|||if (activeWatchesByOwner[msg.sender] > maxWatchRulesPerOwner) revert CapacityReached();|||flip >= to >: watch rules per owner
+W14|||src/ExecutorRuleBook.sol|||if (_isWatch(rule.triggerKind)) activeWatchesByOwner[rule.owner] -= 1;|||if (_isWatch(rule.triggerKind)) activeWatchesByOwner[rule.owner] -= 0;|||skip: free the owner's watch slot on cancel
+W15|||src/ExecutorRuleBook.sol|||view_.everySeconds = trigger_.everySeconds;|||view_.everySeconds = trigger_.createdAt;|||getRule returns createdAt as everySeconds
+W16|||src/ExecutorChecks.sol|||revert WatchCrossChain();\n        if (input_.everySeconds != 0) revert TriggerInvalid();|||revert WatchCrossChain();\n        if (false) revert TriggerInvalid();|||drop: watch trigger with an interval
+W17|||src/ExecutorChecks.sol|||if (tokenUnit[input_.triggerToken] == 0) revert TokenNotAllowed();|||if (false) revert TokenNotAllowed();|||drop: watched token must be an action token
+W19|||src/ExecutorConfig.sol|||                    \|\| config.chainId > type(uint64).max\n|||\n|||drop: trigger chain ID must fit 64 bits
+W20|||src/EngineRefs.sol|||if (chain != chainId_ \|\| data_.topic2 != REACTIVE_IGNORE|||if (data_.topic2 != REACTIVE_IGNORE|||drop: engine same-chain check for watch registrations
+W21|||src/EngineRefs.sol|||if (data_.topic1 != REACTIVE_IGNORE \|\| !_isAddressTopic(data_.topic2)) return filter_;|||if (!_isAddressTopic(data_.topic2)) return filter_;|||drop: token-received registration needs the wildcard in topic1
+W22|||src/EngineRefs.sol|||            APPROVAL_TOPIC0,\n|||            TRANSFER_TOPIC0,\n|||watch subscription on Transfer instead of Approval
+W23|||src/EngineRefs.sol|||triggerKind_ == TriggerKind.TOKEN_RECEIVED \|\| triggerKind_ == TriggerKind.APPROVAL_GIVEN|||triggerKind_ == TriggerKind.TOKEN_RECEIVED|||engine never registers approval watches
+W24|||src/AlkawariEngine.sol|||address(uint160(log_.topic2))|||address(uint160(log_.topic1))|||approval counterparty taken from the owner topic
+W25|||src/EngineWatch.sol|||hit_.originTx = bytes32(log_.txHash);|||hit_.originTx = bytes32(0);|||drop: origin tx in the watch callback
+W26|||src/EngineWatch.sol|||if (block.timestamp >= ref.expiresAt) {|||if (block.timestamp > ref.expiresAt) {|||flip >= to >: expired watch ref still forwarded at its expiry second
+W27|||src/ExecutorRuleBook.sol|||if (view_.triggerKind == TriggerKind.SCHEDULE) view_.firstRunAt|||view_.firstRunAt|||getRule reports firstRunAt for non-schedule rules
+W28|||src/ExecutorRuleBook.sol|||triggerChainId: uint64(input_.triggerChainId),|||triggerChainId: 0,|||drop: store the trigger chain
+W29|||src/ExecutorRuleBook.sol|||if (_isWatch(triggerKind_)) return (ownerTopic, REACTIVE_IGNORE_TOPIC);|||if (_isWatch(triggerKind_)) return (REACTIVE_IGNORE_TOPIC, ownerTopic);|||watch RuleCreated puts the owner in topic2
+W30|||src/EngineRefs.sol|||if (chain != chainId_ \|\| data_.topic2 != REACTIVE_IGNORE \|\| !_isAddressTopic(data_.topic1)) return filter_;|||if (chain != chainId_ \|\| !_isAddressTopic(data_.topic1)) return filter_;|||drop: watch registration needs the wildcard in topic2
