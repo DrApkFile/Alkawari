@@ -7,6 +7,7 @@ const SCANNED = ["evidence", "app/.next", "packages/hosted-bot/dist"];
 const ENV_FILES = ["app/.env.local", "contracts/.env", ".env", "packages/notifier/.env"];
 const MIN_SECRET_CHARS = 12;
 const PUBLIC_VALUE = /^0x[0-9a-fA-F]{40}$/;
+const PUBLIC_BY_DESIGN = new Set(["HOSTED_BOT_URL"]);
 const PUBLIC_RPC_URLS = new Set(["https://sepolia.base.org", "https://sepolia.unichain.org", "https://lasna-rpc.rnk.dev/", "https://lasna-rpc.rnk.dev"]);
 const PATTERNS: readonly [string, RegExp][] = [
   ["Groq API key", /gsk_[A-Za-z0-9]{20,}/],
@@ -27,7 +28,7 @@ function envValues(): Map<string, string> {
       const match = /^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*["']?(.*?)["']?\s*$/.exec(line);
       const name = match?.[1];
       const value = match?.[2];
-      if (name === undefined || value === undefined) continue;
+      if (name === undefined || value === undefined || PUBLIC_BY_DESIGN.has(name)) continue;
       if (value.length >= MIN_SECRET_CHARS && !PUBLIC_VALUE.test(value) && !PUBLIC_RPC_URLS.has(value)) values.set(`${file}:${name}`, value);
     }
   }

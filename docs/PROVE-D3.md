@@ -1,0 +1,46 @@
+# Deployment three live proofs
+
+`scripts/prove-d3.sh` runs the live proofs of DESIGN-watch section `C.5`, after cancelling
+deployment two's live rules (section `C.6`). It sends real testnet transactions from two
+keystores, so you run it:
+
+```bash
+bash scripts/prove-d3.sh
+```
+
+It asks for the `alkawari-test` (owner) and `alkawari-payer` keystore passwords once each,
+keeps them in a private temporary folder deleted on exit, and checks each keystore's address
+against `ME` and `PAYER` in `contracts/.env`.
+
+## What it does, in order
+
+| Step | Sends | Then waits for |
+|---|---|---|
+| Cancel deployment two's Base rule and Unichain rule | the owner's `cancelRule` on each, skipped if already cancelled | nothing |
+| Owner approvals | `approve` of five USDC to each new executor, skipped if already enough | the allowance |
+| Rules | four `createRule` calls through `Deploy.s.sol`: a Base send rule (one USDC a run, two a day), a Unichain cross-chain send rule, a DEMO NFT watch, a USDC approval watch (at least two USDC) | engine three's `RuleRegistered` for each |
+| Leash and cross-chain runs | three payments of half a USDC from the payer to the owner on Base | both rules executed twice, then refused once with reason `DAILY_CAP` |
+| NFT alert | the owner sends DEMO token one to the payer | `Watched` on the NFT rule |
+| Approval alert | the owner approves the payer for three USDC, then for one | `Watched` once, and still once after two quiet minutes |
+| Alert-only refusal | nothing: a simulated `createRule` of an NFT trigger with a send action | the revert `AlertOnlyTrigger` |
+
+Each wait polls every ten seconds for up to seven minutes.
+
+## Output
+
+- Everything it prints is also written to `evidence/prove-d3-<time>.log`, every
+  transaction hash and every matched log included. A run that stops stays on record: commit
+  that log too.
+- Progress is kept in `contracts/.prove-d3.env` (not committed). A rerun skips what is
+  done: created rules, sent payments, the NFT transfer and the approvals.
+- It refuses to start in the last half hour of a UTC day, because the daily cap needs all
+  three payments on one UTC day.
+
+Run the self-run notifier (`npm run notifier`) while it runs, so the alerts also reach
+Telegram, and keep the hosted bot linked.
+
+## Afterwards
+
+Tell Claude it finished. The repository work (REALITY_SPIKES sections, CLAIMS rows, `/proof`,
+the latency file, and the judge audit, whose receipt check needs Base rule one of
+deployment three) is done in the repository, not on chain.

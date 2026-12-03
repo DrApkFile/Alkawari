@@ -55,7 +55,7 @@ describe("DEMO preview wallet", () => {
     expect(funds).toEqual({ token: { symbol: "USDC", decimals: 6 }, balance: 20_000_000n, allowance: 1_000_000_000n });
     expect(calls).toEqual([
       `balanceOf 0x31d0220469e10c4E71834a79b1f276d740d3768F ${PREVIEW_OWNER}`,
-      `allowance 0x31d0220469e10c4E71834a79b1f276d740d3768F ${PREVIEW_OWNER} 0x4288d19b5Cd84D69c78D1064F0C84DB95c18651a`,
+      `allowance 0x31d0220469e10c4E71834a79b1f276d740d3768F ${PREVIEW_OWNER} 0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372`,
     ]);
   });
 });

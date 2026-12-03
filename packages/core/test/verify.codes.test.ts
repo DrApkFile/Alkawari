@@ -3,7 +3,7 @@ import { VERIFIER_CODES, describeVerifierCode, type VerifierCode } from "../src/
 import { TESTNET_REGISTRY, type Registry } from "../src/registry.ts";
 import { verifyPlan } from "../src/verify/verifyPlan.ts";
 import type { VerifyContext } from "../src/types.ts";
-import { DEMO_NFT, STRANGER, approvalPlan, context, fixedPlan, nftPlan, notifyPlan, percentPlan, schedulePlan, watchContext } from "./helpers.ts";
+import { DEMO_NFT, STRANGER, V2_REGISTRY, approvalPlan, context, fixedPlan, nftPlan, notifyPlan, percentPlan, schedulePlan, watchContext } from "./helpers.ts";
 
 function withEighteenDecimalBaseUsdc(): Registry {
   return {
@@ -39,7 +39,7 @@ const FIXTURES: Record<VerifierCode, { raw: unknown; context?: VerifyContext }> 
   WATCH_CROSS_CHAIN: { raw: nftPlan({ action: { network: "unichain" } }), context: watchContext() },
   CONTRACT_NOT_FROM_USER: { raw: nftPlan({ trigger: { contract: STRANGER } }), context: watchContext() },
   CONTRACT_INVALID: { raw: nftPlan({ trigger: { contract: "self" } }), context: watchContext() },
-  WATCH_NOT_DEPLOYED: { raw: approvalPlan(), context: context({ registry: TESTNET_REGISTRY }) },
+  WATCH_NOT_DEPLOYED: { raw: approvalPlan(), context: context({ registry: V2_REGISTRY }) },
 };
 
 describe("verifier refusal codes form a closed list", () => {

@@ -11,9 +11,9 @@ design). What a leak exposes: THREAT_MODEL A12 and A13.
 - This bot is a **second, separate bot**. A bot with a webhook can't answer `getUpdates`,
   which the self-run notifier uses, so keep your self-run bot as it is.
 - The Worker watches the deployment named by `ALKAWARI_DEPLOYMENT` in `wrangler.toml`
-  (deployment three by default). Until deployment three is in `contracts/addresses.json`,
-  `/health` says it is waiting. To try the bot on deployment two first, set
-  `ALKAWARI_DEPLOYMENT = "2"`, or deploy with `npx wrangler deploy --var ALKAWARI_DEPLOYMENT:2`, and deploy again without it once deployment three exists.
+  (deployment three, the current one in `contracts/addresses.json`). The deployment's
+  addresses are bundled at deploy time, so redeploy the Worker after `addresses.json`
+  changes. If `/health` says the deployment is not found, the bundle is older than the file.
 
 ## One: Cloudflare account and login
 
