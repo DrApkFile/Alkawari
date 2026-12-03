@@ -1,0 +1,14 @@
+export const STATUS_CACHE_MS = 30_000;
+export const GROQ_TIMEOUT_MS = 8_000;
+export const RPC_STALE_SECONDS = 120n;
+export const CALLBACKS_RED_BELOW = 10n;
+export const CALLBACKS_AMBER_BELOW = 100n;
+export const ENGINE_RED_BELOW_WEI = 10_000_000_000_000_000n;
+export const ENGINE_AMBER_BELOW_WEI = 50_000_000_000_000_000n;
+export const GROQ_REQUESTS_AMBER_BELOW = 50;
+export const LAST_RUN_AMBER_AFTER_SECONDS = 86_400n;
+export const LAST_RUN_MAX_FORWARDS = 6;
+export const LAST_RUN_SLACK_SECONDS = 10n;
+export const LAST_RUN_WINDOW_SECONDS = 120n;
+export const LAST_RUN_MAX_ENGINE_CHUNKS = 60;
+export const MAX_BLOCKS_PER_SECOND = 5n;
