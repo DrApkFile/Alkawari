@@ -19,7 +19,8 @@
 - App: a wallet's rules read from `RuleCreated` logs by owner; today the home page lists only rules made in this browser.
 - Portable receipts: the signed summary and its notes live only in the browser that signed (D39). Checking from another device would need the summary hash stored on chain (a contract change).
 - A getter for a rule's trigger fields (`triggerChainId`, `triggerToken`, `minAmount`, `everySeconds`): the read-back takes them from the `RuleCreated` log (D39). Only a contract change can add one.
-- Change a rule in one transaction (e.g. `replaceRule`) so there is no gap between cancel and create, and the daily count can carry over on chain (D40). Contract change.
+- Change a rule in one transaction (`replaceRule`) so there is no gap between cancel and create, and the daily count can carry over on chain (D40). Designed in `briefing/DESIGN-watch.md` A.11; cut from deployment 3 (D47). Adding it later needs a new executor (deployment 4).
+- Engine-side per-rule forward cap for watch rules (e.g. per day), so a contract spamming fake logs costs callbacks only up to the cap (THREAT_MODEL A11). It would not save the reactions.
 - "Start tomorrow" reminders outside the open page (browser notifications or a calendar file); today the page must be open or revisited (D40).
 - Run `eval/sets/dev-change.json` against the planner and record the results (D40); it has not been run.
 - `/break` quota in a shared store (Vercel KV, Upstash) so the daily cap is global across serverless instances; today it is per process (D41, docs/DEPLOY.md).
