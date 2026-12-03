@@ -1,0 +1,25 @@
+Mutation run 2026-12-03T08-10-26Z
+git commit: 5e3d1a8fa986f6a7c39dfd56fede1d9271e93644
+contracts/src, test, script and foundry.toml clean at that commit: yes (checked before the run)
+forge: forge Version: 1.10.0
+command per mutant: forge test (whole suite, default profile; --fail-fast is not used: forge 1.10.0 exited 0 with 0 failures after cancelling suites on a failure)
+a mutant is KILLED when forge test fails, SURVIVED when it passes, STILLBORN when it does not compile
+selection: W02|W09|W10|W17|W22|W24|W4[1-7] (an ID or an extended regex matched against the whole ID)
+
+baseline: forge test passes, 164 tests
+W17 KILLED (src/ExecutorChecks.sol): drop: watched token must be an action token | first failure: [FAIL: next call did not revert as expected] test_W17_revertsTokenNotAllowedForAnApprovalWatchOnATokenThatIsNotAnActionToken() (gas: 239402)
+W22 KILLED (src/EngineRefs.sol): approval watch subscription on Transfer instead of Approval | first failure: [FAIL: assertion failed] test_W00_subscribesToTheOwnersApprovalsOnTheTokenAndForwardsOnWatch() (gas: 646748)
+W24 KILLED (src/AlkawariEngine.sol): approval counterparty taken from the owner topic | first failure: [FAIL: assertion failed: 0xb439592000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+W02 KILLED (src/AlkawariEngine.sol): NFT path accepts any Transfer shape the ERC-20 path did not take | first failure: [FAIL: assertion failed: 1 != 0] test_W02_ignoresTransferLogsFromTheOwnerWithAnErc20OrMalformedShape() (gas: 703917)
+W09 STILLBORN (src/ExecutorChecks.sol): ||drop: the 0xffffffff probe
+W10 KILLED (src/ExecutorChecks.sol): invert the ERC-721 answer | first failure: [FAIL: NotAnNft(0xA8452Ec99ce0C64f20701dB7dD3abDb607c00496)] test_W48_deploysADemoNftAndCreatesApprovalAndNftWatchRulesForTheSender() (gas: 5866016)
+W41 KILLED (src/ExecutorChecks.sol): drop: NFT watch with a threshold | first failure: [FAIL: next call did not revert as expected] test_W34_revertsTriggerInvalidForAnNftWatchWithAThresholdOrAnInterval() (gas: 265083)
+W42 KILLED (src/ExecutorChecks.sol): drop: gas bound on supportsInterface probes | first failure: [FAIL: assertion failed: 0x != 0x21443d1300000000000000000000000003a6a84cd762d9707a21605b548aaab891562aab] test_W33_aGasBurningSupportsInterfaceIsRefusedWithinA
+W43 KILLED (src/EngineRefs.sol): NFT watch subscription on Approval instead of Transfer | first failure: [FAIL: assertion failed] test_W31_anNftLeavingTheOwnersWalletReachesOnWatchWithTheReceiverAndTokenIdThenWatched() (gas: 611503)
+W44 KILLED (src/AlkawariEngine.sol): NFT receiver taken from the owner topic | first failure: [FAIL: assertion failed: 0xb439592000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+W45 KILLED (src/AlkawariEngine.sol): NFT value is not the tokenId | first failure: [FAIL: assertion failed: 0xb439592000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+W46 KILLED (src/ExecutorChecks.sol): NFT watches skip the watch checks and the owner cap | first failure: [FAIL: TriggerInvalid()] test_W48_deploysADemoNftAndCreatesApprovalAndNftWatchRulesForTheSender() (gas: 5850551)
+W47 KILLED (src/EngineRefs.sol): engine never registers NFT watches | first failure: [FAIL: assertion failed] test_W31_anNftLeavingTheOwnersWalletReachesOnWatchWithTheReceiverAndTokenIdThenWatched() (gas: 311558)
+
+score: 12 killed out of 12 compiled mutants (13 applied, 1 stillborn)
+survivors: none
