@@ -17,12 +17,14 @@
     "forge:build": "cd contracts && forge build",
     "forge:test": "cd contracts && forge test",
     "fixture:createrule": "tsx packages/core/scripts/write-createrule-fixture.ts",
-    "gate": "npm run typecheck && npm run lint && npm run test && npm run forge:build && npm run forge:test && npm run app:build && npm run test:bundle && npm run test:e2e && npm run scan:secrets",
+    "gate": "npm run typecheck && npm run lint && npm run test && npm run check:claims && npm run forge:build && npm run forge:test && npm run app:build && npm run test:bundle && npm run test:e2e && npm run scan:secrets",
     "scan:secrets": "tsx scripts/scan-secrets.ts",
     "app:build": "npm run build -w @alkawari/app",
     "test:bundle": "vitest run --config app/vitest.bundle.config.ts --root .",
     "test:e2e": "cd app && playwright test",
-    "proof:build": "tsx scripts/build-proof.ts"
+    "proof:build": "tsx scripts/build-proof.ts",
+    "check:claims": "tsx scripts/check-claims.ts",
+    "latency": "tsx scripts/latency.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
