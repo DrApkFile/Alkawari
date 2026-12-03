@@ -50,7 +50,7 @@ The payer `0x34B3A8f0F307DcE5985378864Ad8c266B2cC44A8` sent 0.5 USDC to the rule
 | 3 | `0xf7bb2c2c61fad85e4b37d8ec271b1d99c248ce6ad9d1729e7ccc866f02eb9597` | 64361203 | `0x05b23a1bd4d3eb57d8417e9928a76049b82bb79180ffc5f24ab44eb45028300e` | 64361208 | refused, reason 8 `DAILY_CAP` (`RuleRefused` only, no `Transfer`) |
 
 Final USDC balances (read 2026-11-27): recipient **2.0**, owner **15.0**.
-Each result came 5–6 Base Sepolia blocks after its payment, roughly 1–1.2 s at 200 ms blocks. This is not a latency measurement: latency stays NOT PROVEN until `scripts/evidence-loops.ts` computes it from block timestamps.
+Each result came 5–6 Base Sepolia blocks after its payment, roughly 1–1.2 s at 200 ms blocks. Block counts are not a latency measurement. The measured latency is C11: `scripts/latency.ts` computes it from block timestamps into `evidence/loops.csv` and `evidence/latency.json` (2026-12-03).
 Run 1's callback forwarded 811,001 gas to `onTrigger`, read from a local `cast run --trace-printer` replay because public RPCs refuse `debug_traceTransaction`. See D13.
 
 #### Unichain Sepolia part (2026-11-27)
@@ -75,7 +75,7 @@ The payer `0x34B3A8f0F307DcE5985378864Ad8c266B2cC44A8` sent 0.5 USDC to the rule
 
 Both results and both `TriggerForwarded` logs carry trigger key `0x91482c522c502de6e7f07328dc06f2ac22186aa2bc01620699438ea74452797d`.
 Recipient's Unichain USDC balance afterwards (read 2026-11-27): **1,000,000** (1.0 USDC).
-Latency stays NOT PROVEN (C11); no timing is recorded here.
+Latency for this run is measured in C11 from block timestamps (`evidence/loops.csv`, 2026-12-03).
 
 ### First deployment: **retired** 2026-11-27, superseded by D13
 - Engine `0x7A34bC2F99B460D7929420Fa9f47a02ce0B43106` (Lasna), executor `0xCea53cb962758B1212810b9DBB78b4f4c7EE0584` (Base Sepolia). Requested a 300,000 callback gas limit, which starved real USDC (D13), so it was replaced. Recorded under `retired` in `contracts/addresses.json`; deploy scripts must not use it.
