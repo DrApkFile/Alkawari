@@ -82,7 +82,7 @@ W28|||src/ExecutorRuleBook.sol|||triggerChainId: uint64(input_.triggerChainId),|
 W29|||src/ExecutorRuleBook.sol|||if (_isWatch(triggerKind_)) return (ownerTopic, REACTIVE_IGNORE_TOPIC);|||if (_isWatch(triggerKind_)) return (REACTIVE_IGNORE_TOPIC, ownerTopic);|||watch RuleCreated puts the owner in topic2
 W30|||src/EngineRefs.sol|||if (chain != chainId_ \|\| data_.topic2 != REACTIVE_IGNORE \|\| !_isAddressTopic(data_.topic1)) return filter_;|||if (chain != chainId_ \|\| !_isAddressTopic(data_.topic1)) return filter_;|||drop: watch registration needs the wildcard in topic2
 W02|||src/AlkawariEngine.sol|||} else if (log_.topic0 == TRANSFER_TOPIC0 && log_.opCode == NFT_TRANSFER_OP_CODE && log_.data.length == 0) {|||} else if (log_.topic0 == TRANSFER_TOPIC0) {|||NFT path accepts any Transfer shape the ERC-20 path did not take
-W09|||src/ExecutorChecks.sol|||!answersInvalid \|\| claimsInvalid \|\| |||||drop: the 0xffffffff probe
+W09|||src/ExecutorChecks.sol|||!answersInvalid \|\| claimsInvalid \|\| !answers721|||!answers721|||drop: the 0xffffffff probe
 W10|||src/ExecutorChecks.sol|||\|\| !answers721 \|\| !is721) revert|||\|\| !answers721 \|\| is721) revert|||invert the ERC-721 answer
 W41|||src/ExecutorChecks.sol|||if (input_.minAmount != 0) revert TriggerInvalid();\n            _checkNft|||_checkNft|||drop: NFT watch with a threshold
 W42|||src/ExecutorChecks.sol|||target_.staticcall{ gas: ERC165_GAS }(|||target_.staticcall(|||drop: gas bound on supportsInterface probes
