@@ -13,3 +13,4 @@ app/next-env.d.ts
 app/.planner-calls/
 app/test-results/
 app/playwright-report/
+packages/notifier/.notifier/

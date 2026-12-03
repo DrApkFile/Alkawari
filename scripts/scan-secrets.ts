@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const SCANNED = ["evidence", "app/.next"];
-const ENV_FILES = ["app/.env.local", "contracts/.env", ".env"];
+const ENV_FILES = ["app/.env.local", "contracts/.env", ".env", "packages/notifier/.env"];
 const MIN_SECRET_CHARS = 12;
 const PUBLIC_VALUE = /^0x[0-9a-fA-F]{40}$/;
 const PUBLIC_RPC_URLS = new Set(["https://sepolia.base.org", "https://sepolia.unichain.org", "https://lasna-rpc.rnk.dev/", "https://lasna-rpc.rnk.dev"]);
@@ -15,6 +15,7 @@ const PATTERNS: readonly [string, RegExp][] = [
   ["PEM private key", /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
   ["private key assignment", /PRIVATE_KEY\s*[=:]\s*["']?(0x)?[0-9a-fA-F]{64}/],
   ["bearer token", /Bearer\s+[A-Za-z0-9_.-]{20,}/],
+  ["Telegram bot token", /\b\d{8,10}:[A-Za-z0-9_-]{35}\b/],
 ];
 
 function envValues(): Map<string, string> {

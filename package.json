@@ -5,14 +5,15 @@
   "workspaces": [
     "packages/core",
     "packages/planner",
+    "packages/notifier",
     "app"
   ],
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p packages/core --noEmit && tsc -p packages/planner --noEmit && tsc -p eval --noEmit && tsc -p app --noEmit",
-    "lint": "eslint --max-warnings 0 .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p packages/core --noEmit && tsc -p packages/planner --noEmit && tsc -p packages/notifier --noEmit && tsc -p eval --noEmit && tsc -p app --noEmit",
+    "lint": "NODE_OPTIONS=--max-old-space-size=3584 eslint --max-warnings 0 .",
     "test": "vitest run",
     "forge:build": "cd contracts && forge build",
     "forge:test": "cd contracts && forge test",
@@ -26,7 +27,9 @@
     "check:claims": "tsx scripts/check-claims.ts",
     "latency": "tsx scripts/latency.ts",
     "judge:audit": "tsx scripts/judge-audit.ts",
-    "callback:cost": "tsx scripts/measure-callback-cost.ts"
+    "callback:cost": "tsx scripts/measure-callback-cost.ts",
+    "notifier": "npm start -w @alkawari/notifier --",
+    "notifier:link": "npm run link -w @alkawari/notifier"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
