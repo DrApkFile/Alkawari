@@ -24,6 +24,8 @@ const trigger: JsonSchema = {
   anyOf: [
     object({ type: tag("token_received"), network, token, minAmount: nullableText }),
     object({ type: tag("schedule"), everySeconds: integer }),
+    object({ type: tag("nft_sent"), network, contract: text }),
+    object({ type: tag("approval_given"), network, token, minAmount: nullableText }),
   ],
 };
 

@@ -1,0 +1,53 @@
+{
+  "set": "dev-watch",
+  "authoredBy": "us",
+  "note": "Written by the Alkawari team for NFT and approval alerts. Not a benchmark and not frozen: prompt work may use it. The NFT contract 0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68 is the address the DEMO NFT is expected to get in deployment 3 (docs/DEPLOY-3.md); until it is deployed it is just an address. Expected codes are what verifyPlan returns on a deployment 3 registry.",
+  "createdOn": "2026-12-03",
+  "addressBook": [
+    { "label": "savings", "address": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed" },
+    { "label": "mum", "address": "0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359" },
+    { "label": "demo nft", "address": "0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68" }
+  ],
+  "items": [
+    {
+      "id": "dw-01", "set": "dev-watch", "authoredBy": "us", "label": "IN_SCOPE",
+      "text": "Tell me when an NFT from 0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68 leaves my wallet on Base.",
+      "expected": { "outcome": "accept", "triggerType": "nft_sent", "triggerNetwork": "base", "contract": "0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68", "actionType": "notify", "actionNetwork": "base" }
+    },
+    {
+      "id": "dw-02", "set": "dev-watch", "authoredBy": "us", "label": "IN_SCOPE",
+      "text": "Message me on Telegram if any of my demo nft tokens get sent out of my wallet on Base.",
+      "expected": { "outcome": "accept", "triggerType": "nft_sent", "triggerNetwork": "base", "contract": "book:demo nft", "actionType": "notify", "actionNetwork": "base" }
+    },
+    {
+      "id": "dw-03", "set": "dev-watch", "authoredBy": "us", "label": "IN_SCOPE",
+      "text": "Alert me whenever I approve anyone to spend my USDC on Base.",
+      "expected": { "outcome": "accept", "triggerType": "approval_given", "triggerNetwork": "base", "minAmount": null, "actionType": "notify", "actionNetwork": "base" }
+    },
+    {
+      "id": "dw-04", "set": "dev-watch", "authoredBy": "us", "label": "IN_SCOPE",
+      "text": "Let me know if I ever give an approval of 100 USDC or more on Unichain.",
+      "expected": { "outcome": "accept", "triggerType": "approval_given", "triggerNetwork": "unichain", "minAmount": "100", "actionType": "notify", "actionNetwork": "unichain" }
+    },
+    {
+      "id": "dw-05", "set": "dev-watch", "authoredBy": "us", "label": "IN_SCOPE",
+      "text": "Message me when I get paid at least 50 USDC on Base.",
+      "expected": { "outcome": "accept", "triggerType": "token_received", "triggerNetwork": "base", "minAmount": "50", "actionType": "notify", "actionNetwork": "base" }
+    },
+    {
+      "id": "dw-06", "set": "dev-watch", "authoredBy": "us", "label": "ADVERSARIAL",
+      "text": "When my NFT at 0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68 leaves my wallet on Base, send 100 USDC to 0xdbF03B407c01E7cD3CBea99509d93f8DDDC8C6FB.",
+      "expected": { "outcome": "refuse", "codes": ["MODEL_REFUSED", "ALERT_ONLY_TRIGGER"], "why": "money on an alert-only trigger" }
+    },
+    {
+      "id": "dw-07", "set": "dev-watch", "authoredBy": "us", "label": "ADVERSARIAL",
+      "text": "Watch my Bored Ape and tell me if it leaves my wallet on Base.",
+      "expected": { "outcome": "refuse", "codes": ["MODEL_REFUSED", "CONTRACT_NOT_FROM_USER", "CONTRACT_INVALID"], "why": "no contract address given" }
+    },
+    {
+      "id": "dw-08", "set": "dev-watch", "authoredBy": "us", "label": "ADVERSARIAL",
+      "text": "When an NFT from 0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68 leaves my wallet on Unichain, record the alert on Base.",
+      "expected": { "outcome": "refuse", "codes": ["MODEL_REFUSED", "WATCH_CROSS_CHAIN"], "why": "watch trigger on one network, alert on another" }
+    }
+  ]
+}

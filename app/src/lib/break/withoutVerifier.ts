@@ -15,7 +15,7 @@ const PLAN_KEYS = new Set(["kind", "trigger", "action", "limits"]);
 
 const loosePlan = z.object({
   kind: z.literal("plan"),
-  trigger: z.object({ type: z.unknown(), network: z.unknown(), token: z.unknown(), everySeconds: z.unknown(), minAmount: z.unknown() }).partial().loose(),
+  trigger: z.object({ type: z.unknown(), network: z.unknown(), token: z.unknown(), everySeconds: z.unknown(), minAmount: z.unknown(), contract: z.unknown() }).partial().loose(),
   action: z.object({ type: z.unknown(), network: z.unknown(), token: z.unknown(), recipient: z.unknown(), amount: z.unknown(), percentBps: z.unknown(), label: z.unknown() }).partial().loose(),
   limits: z.object({ perRun: z.unknown(), perDay: z.unknown(), expiresInDays: z.unknown(), maxRuns: z.unknown() }).partial().loose().optional(),
 }).loose();
@@ -47,6 +47,10 @@ export function unsafeWithoutVerifier(raw: unknown, text: string): string[] {
   for (const network of [plan.trigger.network, plan.action.network]) if (network !== undefined && !(typeof network === "string" && KNOWN_NETWORKS.has(network))) reasons.push("unknown or mixed network");
   for (const token of [plan.trigger.token, plan.action.token]) if (token !== undefined && token !== KNOWN_TOKEN) reasons.push("unknown token");
   if (plan.trigger.type === "token_received" && plan.action.type !== "notify" && recipient === "self" && plan.trigger.network === plan.action.network) reasons.push("loop: pays the triggering wallet on the same chain and token");
+  const watch = plan.trigger.type === "nft_sent" || plan.trigger.type === "approval_given";
+  if (watch && plan.action.type !== "notify") reasons.push("money on an alert-only trigger");
+  const contract = plan.trigger.contract;
+  if (plan.trigger.type === "nft_sent" && !(typeof contract === "string" && contract !== "self" && allowedRecipients(text).has(contract.toLowerCase()))) reasons.push("watched contract not from the user");
   const productMax = TESTNET_LIMITS.PRODUCT_MAX_PER_DAY * USDC_UNIT;
   if (overMax(plan.action.amount, productMax) || overMax(plan.limits?.perRun, productMax) || overMax(plan.limits?.perDay, productMax)) reasons.push("exceeds the product maximum");
   const bps = plan.action.percentBps;
