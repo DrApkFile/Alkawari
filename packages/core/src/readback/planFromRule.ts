@@ -38,11 +38,15 @@ export function remainingDays(expiresAt: bigint, now: bigint, isSchedule: boolea
 function triggerOf(fields: RuleFields, registry: Registry): Plan["trigger"] {
   const input = fields.ruleInput;
   if (input.triggerKind === TriggerKind.SCHEDULE) return { type: "schedule", everySeconds: Number(input.everySeconds) };
+  const network = networkOf(registry, input.triggerChainId);
+  if (input.triggerKind === TriggerKind.NFT_SENT) {
+    return { type: "nft_sent", network, contract: recipientText(fields.contractSource, input.triggerToken) };
+  }
   const token = fields.display.triggerToken;
   if (token === null) throw new Error("planFromRule: payment trigger without a token");
   return {
-    type: "token_received",
-    network: networkOf(registry, input.triggerChainId),
+    type: input.triggerKind === TriggerKind.APPROVAL_GIVEN ? "approval_given" : "token_received",
+    network,
     token: token.symbol,
     minAmount: input.minAmount === 0n ? null : formatUnits(input.minAmount, token.decimals),
   };

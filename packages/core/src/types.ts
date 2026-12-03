@@ -61,6 +61,7 @@ export interface VerifiedPlan {
     readonly maxRuns: LimitSource;
   };
   readonly recipientSource: RecipientSource;
+  readonly contractSource: RecipientSource;
   readonly approval: ApprovalBudget;
   readonly display: PlanDisplay;
 }

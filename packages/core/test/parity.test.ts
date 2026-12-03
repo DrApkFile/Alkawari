@@ -86,3 +86,18 @@ describe("token registry parity with addresses.json and the deploy script", () =
     ]);
   });
 });
+
+describe("deployment 3 getRule and watch keys", () => {
+  const types = readContract("src/AlkawariTypes.sol");
+
+  it("R04 the full getRule ABI matches the Solidity RuleView struct field for field", async () => {
+    const { RULE_VIEW_COMPONENTS } = await import("../src/readback/chainRule.ts");
+    expect(RULE_VIEW_COMPONENTS.map(({ name, type }) => ({ type, name }))).toEqual(structFields(types, "RuleView"));
+  });
+
+  it("R04 the watch subscription key is built the way ExecutorChecks builds it", () => {
+    expect(readContract("src/ExecutorChecks.sol")).toContain(
+      "return keccak256(abi.encode(input_.triggerKind, input_.triggerChainId, input_.triggerToken, msg.sender));",
+    );
+  });
+});

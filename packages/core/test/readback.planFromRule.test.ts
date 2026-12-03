@@ -11,7 +11,7 @@ function currentPlan(raw: unknown) {
   const result = verifyPlan(raw, context());
   if (!result.ok) throw new Error(`fixture plan refused: ${result.reason}`);
   const stored = storeAsExecutor(result.plan, result.plan.owner);
-  const fields = decodeRuleFields({ chainId: result.plan.actionChainId, ...stored, addressBook: context().addressBook, registry: TESTNET_REGISTRY });
+  const fields = decodeRuleFields({ chainId: result.plan.actionChainId, ...stored, addressBook: context().addressBook, registry: TESTNET_REGISTRY, executor: result.plan.executor });
   if (!fields.ok) throw new Error(fields.problem);
   return { result, fields: fields.fields };
 }

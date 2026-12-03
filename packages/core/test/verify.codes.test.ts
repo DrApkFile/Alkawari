@@ -3,7 +3,7 @@ import { VERIFIER_CODES, describeVerifierCode, type VerifierCode } from "../src/
 import { TESTNET_REGISTRY, type Registry } from "../src/registry.ts";
 import { verifyPlan } from "../src/verify/verifyPlan.ts";
 import type { VerifyContext } from "../src/types.ts";
-import { STRANGER, context, fixedPlan, notifyPlan, percentPlan, schedulePlan } from "./helpers.ts";
+import { DEMO_NFT, STRANGER, approvalPlan, context, fixedPlan, nftPlan, notifyPlan, percentPlan, schedulePlan, watchContext } from "./helpers.ts";
 
 function withEighteenDecimalBaseUsdc(): Registry {
   return {
@@ -35,6 +35,11 @@ const FIXTURES: Record<VerifierCode, { raw: unknown; context?: VerifyContext }> 
   LOOP_RISK: { raw: fixedPlan({ action: { recipient: "self" } }) },
   SCHEDULE_TOO_FREQUENT: { raw: schedulePlan({ trigger: { everySeconds: 60 } }) },
   SCHEDULE_NEVER_RUNS: { raw: schedulePlan({ trigger: { everySeconds: 3 * 86_400 }, limits: { expiresInDays: 2 } }) },
+  ALERT_ONLY_TRIGGER: { raw: { ...fixedPlan(), trigger: { type: "nft_sent", network: "base", contract: DEMO_NFT } }, context: watchContext() },
+  WATCH_CROSS_CHAIN: { raw: nftPlan({ action: { network: "unichain" } }), context: watchContext() },
+  CONTRACT_NOT_FROM_USER: { raw: nftPlan({ trigger: { contract: STRANGER } }), context: watchContext() },
+  CONTRACT_INVALID: { raw: nftPlan({ trigger: { contract: "self" } }), context: watchContext() },
+  WATCH_NOT_DEPLOYED: { raw: approvalPlan(), context: context({ registry: TESTNET_REGISTRY }) },
 };
 
 describe("verifier refusal codes form a closed list", () => {

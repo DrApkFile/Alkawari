@@ -13,6 +13,7 @@ export interface ChainReadBack {
   readonly rule: ChainRule;
   readonly created: CreatedLog;
   readonly chainNow: bigint;
+  readonly executor: Address;
 }
 
 export type ReadBackOutcome =
@@ -39,7 +40,7 @@ export async function readRuleBack(io: ReadBackIo, chainId: number, executor: Ad
   }
   const created = createdLogIn(logs, executor, ruleId);
   if (created === null) return { ok: false, transient: false, message: "The creation transaction carries no RuleCreated event for this rule on this executor." };
-  return { ok: true, value: { rule, created, chainNow } };
+  return { ok: true, value: { rule, created, chainNow, executor } };
 }
 
 export const liveReadBackIo: ReadBackIo = {

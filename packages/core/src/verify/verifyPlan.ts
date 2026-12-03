@@ -1,4 +1,4 @@
-import { plannerOutputSchema, type Plan } from "../schema/plan.ts";
+import { isWatchTrigger, plannerOutputSchema, type Plan } from "../schema/plan.ts";
 import { APPROVAL_BUDGET_MAX_DAYS, TESTNET_LIMITS } from "../limits.ts";
 import { ActionKind, TriggerKind } from "../onchain.ts";
 import { ZERO_ADDRESS } from "../solidity.ts";
@@ -11,6 +11,7 @@ import { checkContext, type CheckedContext } from "./context.ts";
 import { resolveLimits, type ResolvedLimits } from "./limits.ts";
 import { resolveRecipient, type ResolvedRecipient } from "./recipient.ts";
 import { pass, refuse, type Checked } from "./result.ts";
+import { verifyWatch } from "./watch.ts";
 
 const ACTION_KINDS = { send_percent: ActionKind.SEND_PERCENT, send_fixed: ActionKind.SEND_FIXED, notify: ActionKind.NOTIFY } as const;
 
@@ -81,6 +82,7 @@ function toVerifiedPlan(parts: Parts, everySeconds: bigint): VerifiedPlan {
     ruleInput: toRuleInput(parts, everySeconds),
     limitsSource: parts.limits.source,
     recipientSource: parts.recipient.source,
+    contractSource: { kind: "none" },
     approval: approvalBudget(parts),
     display: {
       triggerChainName: chains.trigger === null ? null : chains.trigger.chain.name,
@@ -92,6 +94,7 @@ function toVerifiedPlan(parts: Parts, everySeconds: bigint): VerifiedPlan {
 }
 
 function verifyParsed(plan: Plan, context: CheckedContext): Checked<VerifiedPlan> {
+  if (isWatchTrigger(plan.trigger)) return verifyWatch(plan, plan.trigger, context);
   const chains = resolveChains(plan, context.registry);
   if (!chains.ok) return chains;
   const recipient = resolveRecipient(plan.action, context);

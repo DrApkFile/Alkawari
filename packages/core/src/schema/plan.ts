@@ -29,6 +29,19 @@ const tokenReceived = z.strictObject({
   minAmount: decimalText.nullable(),
 });
 
+const nftSent = z.strictObject({
+  type: z.literal("nft_sent"),
+  network: nameText,
+  contract: recipientText,
+});
+
+const approvalGiven = z.strictObject({
+  type: z.literal("approval_given"),
+  network: nameText,
+  token: nameText,
+  minAmount: decimalText.nullable(),
+});
+
 const schedule = z.strictObject({
   type: z.literal("schedule"),
   everySeconds: integer,
@@ -65,7 +78,7 @@ const limits = z.strictObject({
 
 const plan = z.strictObject({
   kind: z.literal("plan"),
-  trigger: z.discriminatedUnion("type", [tokenReceived, schedule]),
+  trigger: z.discriminatedUnion("type", [tokenReceived, schedule, nftSent, approvalGiven]),
   action: z.discriminatedUnion("type", [sendPercent, sendFixed, notify]),
   limits,
 });
@@ -85,3 +98,8 @@ export type Plan = Extract<PlannerOutput, { kind: "plan" }>;
 export type PlanTrigger = Plan["trigger"];
 export type PlanAction = Plan["action"];
 export type PlanLimits = Plan["limits"];
+export type WatchTrigger = Extract<PlanTrigger, { type: "nft_sent" | "approval_given" }>;
+
+export function isWatchTrigger(trigger: PlanTrigger): trigger is WatchTrigger {
+  return trigger.type === "nft_sent" || trigger.type === "approval_given";
+}

@@ -4,7 +4,8 @@ import { chainById, type ChainEntry, type Registry } from "../registry.ts";
 import { ZERO_ADDRESS } from "../solidity.ts";
 import type { AddressBookEntry, DisplayToken, PlanDisplay, RecipientSource, RuleInput, VerifiedPlan } from "../types.ts";
 import { recipientSourceOf } from "../verify/recipient.ts";
-import { SCHEDULE_SUBSCRIPTION_KEY, tokenSubscriptionKey, type ChainRule, type CreatedLog } from "./chainRule.ts";
+import { contractSourceOf } from "../verify/contract.ts";
+import { SCHEDULE_SUBSCRIPTION_KEY, tokenSubscriptionKey, watchSubscriptionKey, type ChainRule, type CreatedLog } from "./chainRule.ts";
 
 export const READ_BACK_PROBLEMS = ["RULE_NOT_FOUND", "LOG_MISMATCH", "CHAIN_UNKNOWN", "TOKEN_UNKNOWN", "KIND_UNKNOWN"] as const;
 
@@ -21,6 +22,7 @@ export interface RuleFields {
   readonly executor: Address;
   readonly ruleInput: RuleInput;
   readonly recipientSource: RecipientSource;
+  readonly contractSource: RecipientSource;
   readonly display: PlanDisplay;
 }
 
@@ -30,6 +32,7 @@ export interface ReadBackInput {
   readonly created: CreatedLog;
   readonly addressBook: readonly AddressBookEntry[];
   readonly registry: Registry;
+  readonly executor: Address;
 }
 
 export type FieldsResult =
@@ -49,10 +52,20 @@ function logMismatch(rule: ChainRule, created: CreatedLog): string | null {
   if (!isAddressEqual(created.owner, rule.owner)) return "owner";
   if (created.triggerKind !== rule.triggerKind) return "triggerKind";
   if (created.expiresAt !== rule.expiresAt) return "expiresAt";
-  const key = rule.triggerKind === TriggerKind.SCHEDULE
-    ? SCHEDULE_SUBSCRIPTION_KEY
-    : tokenSubscriptionKey(created.triggerChainId, getAddress(created.triggerContract), getAddress(rule.owner));
+  const key = expectedKey(rule, created);
   return key.toLowerCase() === rule.subscriptionKey.toLowerCase() ? null : "subscriptionKey";
+}
+
+function isWatchKind(kind: number): boolean {
+  return kind === TriggerKind.NFT_SENT || kind === TriggerKind.APPROVAL_GIVEN;
+}
+
+function expectedKey(rule: ChainRule, created: CreatedLog): string {
+  const contract = getAddress(created.triggerContract);
+  const owner = getAddress(rule.owner);
+  if (rule.triggerKind === TriggerKind.SCHEDULE) return SCHEDULE_SUBSCRIPTION_KEY;
+  if (isWatchKind(rule.triggerKind)) return watchSubscriptionKey(rule.triggerKind, created.triggerChainId, contract, owner);
+  return tokenSubscriptionKey(created.triggerChainId, contract, owner);
 }
 
 function ruleInputOf(rule: ChainRule, created: CreatedLog, triggerKind: TriggerKindValue, actionKind: ActionKindValue): RuleInput {
@@ -76,9 +89,11 @@ function ruleInputOf(rule: ChainRule, created: CreatedLog, triggerKind: TriggerK
 
 function displayOf(input: RuleInput, registry: Registry, actionChain: ChainEntry): PlanDisplay | string {
   const isSchedule = input.triggerKind === TriggerKind.SCHEDULE;
+  const isNft = input.triggerKind === TriggerKind.NFT_SENT;
   const triggerChain = isSchedule ? undefined : chainById(registry, Number(input.triggerChainId));
-  const triggerToken = isSchedule ? null : tokenOn(triggerChain, input.triggerToken);
-  if (!isSchedule && (triggerChain === undefined || triggerToken === null)) return "triggerToken";
+  const triggerToken = isSchedule || isNft ? null : tokenOn(triggerChain, input.triggerToken);
+  if (!isSchedule && triggerChain === undefined) return "triggerChainId";
+  if (!isSchedule && !isNft && triggerToken === null) return "triggerToken";
   const isNotify = input.actionKind === ActionKind.NOTIFY;
   const actionToken = isNotify ? null : tokenOn(actionChain, input.actionToken);
   if (!isNotify && actionToken === null) return "actionToken";
@@ -101,9 +116,12 @@ export function decodeRuleFields(input: ReadBackInput): FieldsResult {
   const recipientSource: RecipientSource = ruleInput.actionKind === ActionKind.NOTIFY
     ? { kind: "none" }
     : recipientSourceOf(ruleInput.recipient, owner, input.addressBook);
+  const contractSource: RecipientSource = ruleInput.triggerKind === TriggerKind.NFT_SENT
+    ? contractSourceOf(ruleInput.triggerToken, input.addressBook)
+    : { kind: "none" };
   return {
     ok: true,
-    fields: { owner, actionChainId: actionChain.chainId, executor: actionChain.executor, ruleInput, recipientSource, display },
+    fields: { owner, actionChainId: actionChain.chainId, executor: input.executor, ruleInput, recipientSource, contractSource, display },
   };
 }
 
@@ -118,6 +136,7 @@ export function withNotes(fields: RuleFields, notes: SigningNotes): VerifiedPlan
     ruleInput: fields.ruleInput,
     limitsSource: notes.limitsSource,
     recipientSource: fields.recipientSource,
+    contractSource: fields.contractSource,
     approval: { token: fields.ruleInput.actionToken, amount: perDay * days, perDay, days },
     display: fields.display,
   };

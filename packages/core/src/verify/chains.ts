@@ -15,7 +15,7 @@ function resolveActionToken(plan: Plan, actionChain: ChainEntry): Checked<TokenE
 }
 
 function resolveTrigger(plan: Plan, registry: Registry, actionChain: ChainEntry): Checked<ResolvedChains["trigger"]> {
-  if (plan.trigger.type === "schedule") return pass(null);
+  if (plan.trigger.type !== "token_received") return pass(null);
   const chain = chainByNetwork(registry, plan.trigger.network);
   if (chain === undefined) return refuse("CHAIN_UNSUPPORTED", "trigger.network");
   const token = tokenBySymbol(chain, plan.trigger.token);

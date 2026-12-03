@@ -14,8 +14,21 @@ export { plannerOutputSchema, planSchema, MODEL_REFUSAL_REASONS } from "./schema
 export type { ModelRefusalReason, Plan, PlannerOutput } from "./schema/plan.ts";
 export type * from "./types.ts";
 export { ActionKind, TriggerKind, RefusalReason } from "./onchain.ts";
-export { GET_RULE_ABI, RULE_COMPONENTS, SCHEDULE_SUBSCRIPTION_KEY, tokenSubscriptionKey } from "./readback/chainRule.ts";
-export type { ChainRule, CreatedLog } from "./readback/chainRule.ts";
+export {
+  GET_RULE_ABI,
+  GET_RULE_VIEW_ABI,
+  RULE_COMPONENTS,
+  RULE_VIEW_COMPONENTS,
+  SCHEDULE_SUBSCRIPTION_KEY,
+  createdFromView,
+  tokenSubscriptionKey,
+  watchSubscriptionKey,
+} from "./readback/chainRule.ts";
+export type { ChainRule, ChainRuleView, CreatedLog } from "./readback/chainRule.ts";
+export { RULE_ABIS, deploymentById, deploymentChain, parseDeployments } from "./deployments.ts";
+export type { DeploymentChain, DeploymentEntry, RuleAbi } from "./deployments.ts";
+export { isWatchTrigger } from "./schema/plan.ts";
+export { ALERT_DELIVERY } from "./render/watch.ts";
 export { READ_BACK_PROBLEMS, decodeChainRule, decodeRuleFields, withNotes } from "./readback/decode.ts";
 export type { FieldsResult, ReadBackInput, ReadBackProblem, ReadBackResult, RuleFields, SigningNotes } from "./readback/decode.ts";
 export { diffRules } from "./readback/diff.ts";

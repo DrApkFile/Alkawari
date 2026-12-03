@@ -22,6 +22,8 @@ export interface FieldChange {
 const TRIGGER_TEXT: Readonly<Record<number, string>> = {
   [TriggerKind.TOKEN_RECEIVED]: "when you receive a payment",
   [TriggerKind.SCHEDULE]: "on a fixed schedule",
+  [TriggerKind.NFT_SENT]: "when an NFT leaves your wallet",
+  [TriggerKind.APPROVAL_GIVEN]: "when you approve someone to spend a token",
 };
 
 const ACTION_TEXT: Readonly<Record<number, string>> = {

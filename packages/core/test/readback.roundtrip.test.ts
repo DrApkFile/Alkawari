@@ -35,7 +35,7 @@ function acceptedFixturePlans(): { readonly id: string; readonly result: VerifyA
 function readBackSummary(result: VerifyAccepted): string {
   const stored = storeAsExecutor(result.plan, result.plan.owner);
   const decoded = decodeChainRule(
-    { chainId: result.plan.actionChainId, rule: stored.rule, created: stored.created, addressBook: BOOK, registry: TESTNET_REGISTRY },
+    { chainId: result.plan.actionChainId, rule: stored.rule, created: stored.created, addressBook: BOOK, registry: TESTNET_REGISTRY, executor: result.plan.executor },
     notesOf(result.plan),
   );
   if (!decoded.ok) throw new Error(`read-back refused: ${decoded.problem} on ${decoded.field}`);

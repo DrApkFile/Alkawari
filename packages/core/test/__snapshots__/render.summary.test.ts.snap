@@ -27,7 +27,7 @@ Network: testnet. You can pause or delete the rule at any time."
 `;
 
 exports[`renderSummary turns a verified plan into the text the user signs > renders notify on a payment 1`] = `
-"When you (0x00000000000000000000000000000000000A11cE) receive at least 1,000 USDC on Base Sepolia, record an alert on Base Sepolia. No funds move.
+"When you (0x00000000000000000000000000000000000A11cE) receive at least 1,000 USDC on Base Sepolia, record an alert on Base Sepolia (sent to your Telegram if your notifier is running). No funds move.
 Stops on 18 Dec 2026, 11:06 UTC (default). No limit on the number of runs before then.
 You sign no token approval: this rule moves no funds.
 Network: testnet. You can pause or delete the rule at any time."

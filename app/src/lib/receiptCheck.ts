@@ -41,7 +41,7 @@ export function checkReceipt(record: SignedRecord, chain: ChainReadBack, book: r
   const signedInput = decodeCreateRuleCalldata(record.createRuleData);
   if (signedInput === null) return { kind: "unreadable", message: "The createRule call saved at signing can't be decoded." };
   const decoded = decodeChainRule(
-    { chainId: record.chainId, rule: chain.rule, created: chain.created, addressBook: book, registry },
+    { chainId: record.chainId, rule: chain.rule, created: chain.created, addressBook: book, registry, executor: chain.executor },
     notesFromWire(record.notes),
   );
   if (!decoded.ok && decoded.problem === "RULE_NOT_FOUND") return { kind: "not_yet", message: `The executor does not show rule ${record.ruleId} yet. A public RPC can lag a few seconds behind a new block.` };

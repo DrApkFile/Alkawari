@@ -47,7 +47,7 @@ export async function readChainRuleOnce(io: ReadBackIo, chainId: number, ruleId:
   if (deployment === null) return { kind: "unreadable", message: `Alkawari has no executor on chain ${chainId}.` };
   const read = await readRuleBack(io, deployment.chainId, deployment.executor, ruleId, createTx);
   if (!read.ok) return { kind: read.transient ? "not_yet" : "unreadable", message: read.message };
-  const decoded = decodeRuleFields({ chainId: deployment.chainId, rule: read.value.rule, created: read.value.created, addressBook: [], registry });
+  const decoded = decodeRuleFields({ chainId: deployment.chainId, rule: read.value.rule, created: read.value.created, addressBook: [], registry, executor: deployment.executor });
   if (decoded.ok) return { kind: "ready", facts: chainRuleFacts(decoded.fields, read.value.rule) };
   if (decoded.problem === "RULE_NOT_FOUND") return { kind: "not_yet", message: `The executor does not show rule ${ruleId.toString()} yet.` };
   return { kind: "unreadable", message: `The rule could not be decoded (${decoded.problem} on ${decoded.field}).` };

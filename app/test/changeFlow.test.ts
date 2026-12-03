@@ -28,7 +28,7 @@ const fixed = (perDay: string) => ({
 function currentRule(spentInDay: bigint, dayIndex: bigint): CurrentRule {
   const result = verifyPlan(fixed("2"), { userText: "x", connectedAddress: OWNER, addressBook: BOOK, environment: "testnet", now: NOW, registry: TESTNET_REGISTRY }) as VerifyAccepted;
   const stored = storeAsExecutor(result.plan, OWNER);
-  const fields = decodeRuleFields({ chainId: 84532, ...stored, addressBook: BOOK, registry: TESTNET_REGISTRY });
+  const fields = decodeRuleFields({ chainId: 84532, ...stored, addressBook: BOOK, registry: TESTNET_REGISTRY, executor: result.plan.executor });
   if (!fields.ok) throw new Error(fields.problem);
   return { ruleId: 3n, fields: fields.fields, rule: { ...stored.rule, spentInDay, dayIndex, runs: 2 }, chainNow: NOW };
 }
