@@ -1,3 +1,5 @@
+import { hostedBotUrl } from "../hostedBotUrl.ts";
+import type { HostedHealthRead } from "./hostedBot.ts";
 import callbackCost from "../../../../../evidence/callback-cost.json" with { type: "json" };
 import { parseAbi } from "viem";
 import { z } from "zod";
@@ -37,6 +39,19 @@ async function probeGroq(): Promise<GroqProbe> {
   }
 }
 
+const HOSTED_HEALTH_TIMEOUT_MS = 5_000;
+
+async function readHostedHealth(): Promise<HostedHealthRead> {
+  const base = hostedBotUrl();
+  if (base === null) return { kind: "not_configured" };
+  try {
+    const response = await fetch(`${base}/health`, { signal: AbortSignal.timeout(HOSTED_HEALTH_TIMEOUT_MS), cache: "no-store" });
+    return { kind: "read", body: await response.json() };
+  } catch (error) {
+    return { kind: "unreachable", error: error instanceof Error ? error.name : "read failed" };
+  }
+}
+
 function liveIo(): StatusIo {
   const times = new Map<string, Promise<bigint>>();
   return {
@@ -58,6 +73,7 @@ function liveIo(): StatusIo {
     breakUsage,
     nowMs: () => Date.now(),
     measured,
+    hostedHealth: readHostedHealth,
   };
 }
 

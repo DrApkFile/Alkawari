@@ -3,6 +3,7 @@ import { TESTNET_REGISTRY } from "@alkawari/core";
 import { CHAINS, currentDeploymentFor, LASNA_CHAIN_ID } from "../../chains.ts";
 import type { GroqSeen } from "./groqSeen.ts";
 import { engineCheck, executorCheck, groqCheck, groqQuotaCheck, lastRunCheck, notifierCheck, previousEngineCheck, rpcCheck, type GroqProbe, type Read } from "./judge.ts";
+import { hostedBotCheck, type HostedHealthRead } from "./hostedBot.ts";
 import { findLastRun, type ChainIo } from "./lastRun.ts";
 import { overallOf, type Check, type StatusReport } from "./types.ts";
 
@@ -22,6 +23,7 @@ export interface StatusIo extends ChainIo {
   readonly breakUsage: (nowMs: number) => { readonly used: number; readonly cap: number };
   readonly nowMs: () => number;
   readonly measured: (chainId: number) => Measured | null;
+  readonly hostedHealth: () => Promise<HostedHealthRead>;
 }
 
 function message(error: unknown): string {
@@ -75,7 +77,7 @@ export async function buildReport(io: StatusIo): Promise<StatusReport> {
   const nowMs = io.nowMs();
   const nowSeconds = BigInt(Math.floor(nowMs / MS_PER_SECOND));
   const usage = io.breakUsage(nowMs);
-  const [groq, rpcs, executors, engine, lastRun, previous] = await Promise.all([io.groq(), rpcChecks(io, nowSeconds), executorChecks(io), engineChecks(io), findLastRun(io), previousEngines(io)]);
-  const checks = [groqCheck(groq), groqQuotaCheck(io.groqSeen(), usage.used, usage.cap, nowMs), ...rpcs, engine, ...executors, lastRunCheck(lastRun, nowSeconds), ...previous, notifierCheck()];
+  const [groq, rpcs, executors, engine, lastRun, previous, hosted] = await Promise.all([io.groq(), rpcChecks(io, nowSeconds), executorChecks(io), engineChecks(io), findLastRun(io), previousEngines(io), io.hostedHealth()]);
+  const checks = [groqCheck(groq), groqQuotaCheck(io.groqSeen(), usage.used, usage.cap, nowMs), ...rpcs, engine, ...executors, lastRunCheck(lastRun, nowSeconds), ...previous, notifierCheck(), hostedBotCheck(hosted, nowMs)];
   return { kind: "status", checkedAt: new Date(nowMs).toISOString(), overall: overallOf(checks), checks };
 }

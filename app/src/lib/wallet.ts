@@ -68,3 +68,12 @@ export async function sendTx(provider: EIP1193Provider, from: Address, tx: TxReq
     return { ok: false, message: walletMessage(error, "send the transaction") };
   }
 }
+
+export async function signMessage(provider: EIP1193Provider, from: Address, message: string): Promise<WalletResult<Hex>> {
+  try {
+    const client = createWalletClient({ transport: custom(provider) });
+    return { ok: true, value: await client.signMessage({ account: from, message }) };
+  } catch (error) {
+    return { ok: false, message: walletMessage(error, "sign the message") };
+  }
+}
