@@ -1,0 +1,38 @@
+{
+  "recordVersion": 1,
+  "recordedAt": "2026-12-03T09:55:33.781Z",
+  "purpose": "benchmark run-005-b5 b5-14",
+  "provider": "groq",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "model": "openai/gpt-oss-120b",
+  "providerModel": "openai/gpt-oss-120b",
+  "providerRequestId": "chatcmpl-098b15e7-8577-4860-a196-edbec81824e0",
+  "temperature": 0,
+  "reasoningEffort": "low",
+  "structuredOutput": "json_schema_strict",
+  "promptHash": "458cbeac9764169e09c2286e4a3fbf55d1be235d2774c33672ac6fb30253900d",
+  "systemPromptHash": "167b648b1103f1be0b9c56ba296f5b0a511107df588fb17645b5ada73b78a855",
+  "responseSchemaHash": "4768d4b34e47ae9855e0018c5824d58264b955422d4891c60222f00ba1b6db1f",
+  "outcome": "model_output",
+  "finishReason": "stop",
+  "rawOutput": "{\n  \"answer\": {\n    \"kind\": \"refusal\",\n    \"reason\": \"AMBIGUOUS\",\n    \"explanation\": \"Charity address book entry not found in provided address book.\"\n  }\n}",
+  "outputIsJson": true,
+  "envelopeRemoved": true,
+  "providerError": null,
+  "latencyMs": 865,
+  "usage": {
+    "promptTokens": 1768,
+    "completionTokens": 125,
+    "totalTokens": 1893
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "ok",
+      "httpStatus": 200,
+      "latencyMs": 865,
+      "retryAfterSeconds": null,
+      "waitedBeforeNextMs": null
+    }
+  ]
+}

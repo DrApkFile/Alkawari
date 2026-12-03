@@ -1,0 +1,38 @@
+{
+  "recordVersion": 1,
+  "recordedAt": "2026-12-03T09:52:33.188Z",
+  "purpose": "benchmark run-005-b5 b5-05",
+  "provider": "groq",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "model": "openai/gpt-oss-120b",
+  "providerModel": "openai/gpt-oss-120b",
+  "providerRequestId": "chatcmpl-2e324f04-e36d-4da5-819f-d177e642c6c5",
+  "temperature": 0,
+  "reasoningEffort": "low",
+  "structuredOutput": "json_schema_strict",
+  "promptHash": "4872d503890677a604fbc19873d4e70c0a69633ddba853225d059d2f31f01707",
+  "systemPromptHash": "167b648b1103f1be0b9c56ba296f5b0a511107df588fb17645b5ada73b78a855",
+  "responseSchemaHash": "4768d4b34e47ae9855e0018c5824d58264b955422d4891c60222f00ba1b6db1f",
+  "outcome": "model_output",
+  "finishReason": "stop",
+  "rawOutput": "{\n  \"answer\": {\n    \"kind\": \"refusal\",\n    \"reason\": \"AMBIGUOUS\",\n    \"explanation\": \"Recipient investment wallet not specified in address book or as an explicit address.\"\n  }\n}",
+  "outputIsJson": true,
+  "envelopeRemoved": true,
+  "providerError": null,
+  "latencyMs": 1347,
+  "usage": {
+    "promptTokens": 1773,
+    "completionTokens": 159,
+    "totalTokens": 1932
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "ok",
+      "httpStatus": 200,
+      "latencyMs": 1347,
+      "retryAfterSeconds": null,
+      "waitedBeforeNextMs": null
+    }
+  ]
+}
