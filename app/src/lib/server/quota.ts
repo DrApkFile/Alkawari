@@ -25,6 +25,7 @@ export type QuotaDecision =
 
 export interface Quota {
   readonly take: (clientKey: string, nowMs: number) => QuotaDecision;
+  readonly usedToday: (nowMs: number) => number;
 }
 
 const MS_PER_SECOND = 1_000;
@@ -41,6 +42,9 @@ export function createQuota(limits: QuotaLimits): Quota {
   const perIp = new Map<string, number[]>();
   const perIpToday = new Map<string, number>();
   return {
+    usedToday(nowMs) {
+      return Math.floor(nowMs / MS_PER_UTC_DAY) === day ? usedToday : 0;
+    },
     take(clientKey, nowMs) {
       const today = Math.floor(nowMs / MS_PER_UTC_DAY);
       if (today !== day) {

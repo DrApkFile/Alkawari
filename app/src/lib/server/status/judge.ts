@@ -1,0 +1,116 @@
+import { shownAmount, ETH, LREACT, type AmountToken } from "../../format.ts";
+import type { GroqSeen } from "./groqSeen.ts";
+import {
+  CALLBACKS_AMBER_BELOW, CALLBACKS_RED_BELOW, ENGINE_AMBER_BELOW_WEI, ENGINE_RED_BELOW_WEI, GROQ_REQUESTS_AMBER_BELOW, LAST_RUN_AMBER_AFTER_SECONDS, RPC_STALE_SECONDS,
+} from "./thresholds.ts";
+import type { Check } from "./types.ts";
+
+export type Read<T> = { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: string };
+
+const MS_PER_SECOND = 1_000;
+
+export function ago(seconds: bigint): string {
+  if (seconds < 120n) return `${seconds.toString()} s ago`;
+  if (seconds < 7_200n) return `${(seconds / 60n).toString()} min ago`;
+  if (seconds < 172_800n) return `${(seconds / 3_600n).toString()} h ago`;
+  return `${(seconds / 86_400n).toString()} days ago`;
+}
+
+function money(wei: bigint, token: AmountToken): { readonly text: string; readonly raw: string } {
+  const shown = shownAmount(wei, token);
+  return { text: shown.text, raw: `${wei.toString()} wei` };
+}
+
+export function rpcCheck(name: string, chainId: number, read: Read<{ readonly number: bigint; readonly timestamp: bigint }>, nowSeconds: bigint): Check {
+  const base = { id: `rpc-${chainId}`, title: `${name} RPC` };
+  if (!read.ok) return { ...base, level: "red", value: "unreachable", reason: `The public RPC did not answer: ${read.error}`, raw: null };
+  const age = nowSeconds - read.value.timestamp;
+  const stale = age > RPC_STALE_SECONDS;
+  return {
+    ...base,
+    level: stale ? "amber" : "green",
+    value: `block ${read.value.number.toString()}, ${ago(age < 0n ? 0n : age)}`,
+    reason: stale ? `The latest block is older than ${RPC_STALE_SECONDS.toString()} s; the RPC may be behind.` : "Answering with a recent block.",
+    raw: null,
+  };
+}
+
+export interface ExecutorRead {
+  readonly balance: bigint;
+  readonly debt: bigint;
+}
+
+export function executorCheck(name: string, chainId: number, read: Read<ExecutorRead>, measured: { readonly maxCostWei: bigint; readonly n: number } | null): Check {
+  const base = { id: `executor-${chainId}`, title: `Executor on ${name}: ETH reserve for callbacks` };
+  if (!read.ok) return { ...base, level: "red", value: "not read", reason: `Could not read the executor's balance or debt: ${read.error}`, raw: null };
+  const balance = money(read.value.balance, ETH);
+  if (read.value.debt > 0n) return { ...base, level: "red", value: balance.text, reason: `The callback proxy records a debt of ${money(read.value.debt, ETH).text}; callbacks stop until it is paid.`, raw: balance.raw };
+  if (measured === null || measured.maxCostWei === 0n) {
+    return { ...base, level: "amber", value: balance.text, reason: "No measured callback cost on this chain, so callbacks left can't be estimated.", raw: balance.raw };
+  }
+  const left = read.value.balance / measured.maxCostWei;
+  const level = left < CALLBACKS_RED_BELOW ? "red" : left < CALLBACKS_AMBER_BELOW ? "amber" : "green";
+  const cost = money(measured.maxCostWei, ETH).text;
+  const why = level === "green" ? "Enough for many callbacks." : `Fewer than ${(level === "red" ? CALLBACKS_RED_BELOW : CALLBACKS_AMBER_BELOW).toString()} callbacks left: top up the executor with ETH.`;
+  return { ...base, level, value: `${balance.text}, about ${left.toString()} callbacks left`, reason: `${why} At the highest measured cost, ${cost} per callback (n=${measured.n}, evidence/callback-cost.json). No debt.`, raw: balance.raw };
+}
+
+export function engineCheck(read: Read<ExecutorRead>): Check {
+  const base = { id: "engine", title: "Engine on Reactive Lasna: lREACT balance and system-contract debt" };
+  if (!read.ok) return { ...base, level: "red", value: "not read", reason: `Could not read the engine's balance or debt: ${read.error}`, raw: null };
+  const balance = money(read.value.balance, LREACT);
+  if (read.value.debt > 0n) return { ...base, level: "red", value: `${balance.text}, debt ${money(read.value.debt, LREACT).text}`, reason: "Any debt stops every reaction until it is covered.", raw: balance.raw };
+  const level = read.value.balance < ENGINE_RED_BELOW_WEI ? "red" : read.value.balance < ENGINE_AMBER_BELOW_WEI ? "amber" : "green";
+  return { ...base, level, value: `${balance.text}, debt 0`, reason: level === "green" ? "Funded, no debt." : "Low lREACT: reactions will stop when it runs out. Top up the engine.", raw: balance.raw };
+}
+
+export type GroqProbe = { readonly kind: "no_key" } | { readonly kind: "answered"; readonly httpStatus: number; readonly latencyMs: number } | { readonly kind: "failed"; readonly error: string };
+
+export function groqCheck(probe: GroqProbe): Check {
+  const base = { id: "groq", title: "Groq (planner model)", raw: null };
+  if (probe.kind === "no_key") return { ...base, level: "red", value: "not configured", reason: "GROQ_API_KEY is not set on this server, so /api/plan and /api/break answer PLANNER_NOT_CONFIGURED." };
+  if (probe.kind === "failed") return { ...base, level: "red", value: "unreachable", reason: `Groq did not answer: ${probe.error}` };
+  if (probe.httpStatus === 200) return { ...base, level: "green", value: `reachable, ${probe.latencyMs} ms`, reason: "The model endpoint answered with this server's key." };
+  const level = probe.httpStatus === 429 ? "amber" : "red";
+  return { ...base, level, value: `HTTP ${probe.httpStatus}`, reason: probe.httpStatus === 429 ? "Groq is rate-limiting this key right now." : "Groq refused the request; check the key." };
+}
+
+export function groqQuotaCheck(seen: GroqSeen | null, breakUsed: number, breakCap: number, nowMs: number): Check {
+  const base = { id: "groq-quota", title: "Groq quota, as far as this server knows", raw: null };
+  const breakText = `/break today on this server instance: ${breakUsed} of ${breakCap}`;
+  if (seen === null) {
+    return { ...base, level: "amber", value: `not reported yet; ${breakText}`, reason: "Groq reports remaining quota only on a planning call, and none has run on this server instance since it started." };
+  }
+  const when = ago(BigInt(Math.max(0, Math.round((nowMs - seen.atMs) / MS_PER_SECOND))));
+  if (seen.httpStatus === 429) return { ...base, level: "red", value: `rate-limited ${when}; ${breakText}`, reason: `The last planning call got HTTP 429.${seen.resetRequests === null ? "" : ` Requests reset in ${seen.resetRequests}.`}` };
+  const requests = seen.remainingRequests === null ? "requests left not reported" : `${seen.remainingRequests}${seen.limitRequests === null ? "" : ` of ${seen.limitRequests}`} requests left`;
+  const tokens = seen.remainingTokens === null ? "" : `, ${seen.remainingTokens}${seen.limitTokens === null ? "" : ` of ${seen.limitTokens}`} tokens left this minute`;
+  const low = seen.remainingRequests !== null && seen.remainingRequests < GROQ_REQUESTS_AMBER_BELOW;
+  return { ...base, level: low ? "amber" : "green", value: `${requests}${tokens} (at the last planning call, ${when}); ${breakText}`, reason: low ? "Few requests left today." : "Read from Groq's rate-limit headers on the last planning call." };
+}
+
+export interface LastRun {
+  readonly executedAt: bigint;
+  readonly chainName: string;
+  readonly ruleId: bigint;
+  readonly amountText: string;
+  readonly amountRaw: string;
+  readonly txHash: string;
+}
+
+export type LastRunRead = { readonly kind: "found"; readonly run: LastRun } | { readonly kind: "none"; readonly searched: string } | { readonly kind: "failed"; readonly error: string };
+
+export function lastRunCheck(read: LastRunRead, nowSeconds: bigint): Check {
+  const base = { id: "last-run", title: "Time since the last executed run" };
+  if (read.kind === "failed") return { ...base, level: "red", value: "not read", reason: `Could not search the chains: ${read.error}`, raw: null };
+  if (read.kind === "none") return { ...base, level: "amber", value: "no executed run found", reason: `No RuleExecuted followed the engine's recent forwards (${read.searched}).`, raw: null };
+  const age = nowSeconds - read.run.executedAt;
+  const old = age > LAST_RUN_AMBER_AFTER_SECONDS;
+  return {
+    ...base,
+    level: old ? "amber" : "green",
+    value: `${ago(age < 0n ? 0n : age)}: rule ${read.run.ruleId.toString()} on ${read.run.chainName} sent ${read.run.amountText}`,
+    reason: `${old ? "No rule has executed in the last 24 h; rules run only when triggered." : "A rule executed recently."} Tx ${read.run.txHash}.`,
+    raw: read.run.amountRaw,
+  };
+}

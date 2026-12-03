@@ -5,6 +5,7 @@ import { nodePlannerDeps, readPlannerConfig, runPlanner } from "@alkawari/planne
 import { chainInfo } from "../chains.ts";
 import { NOT_RECORDED_NO_CALL } from "../planApi.ts";
 import { guardedRecorder, readRecording } from "./recording.ts";
+import { observeGroq } from "./status/groqSeen.ts";
 import type { PlannerOutcome, PlanRouteDeps } from "./planRoute.ts";
 
 export const APP_RECORD_DIRECTORY = ".planner-calls";
@@ -21,7 +22,7 @@ async function plan(input: Parameters<PlanRouteDeps["plan"]>[0]): Promise<Planne
   if (!config.ok) return { ok: false, code: "PLANNER_NOT_CONFIGURED", record: { status: "not_recorded", reason: NOT_RECORDED_NO_CALL } };
   const deps = nodePlannerDeps(join(process.cwd(), APP_RECORD_DIRECTORY), config.config.apiKey);
   const guarded = guardedRecorder(recording.on, deps.recorder);
-  const result = await runPlanner({ input, config: config.config, purpose: APP_PLANNER_PURPOSE }, { ...deps, recorder: guarded.recorder });
+  const result = await runPlanner({ input, config: config.config, purpose: APP_PLANNER_PURPOSE }, { ...deps, fetch: observeGroq(deps.fetch, Date.now), recorder: guarded.recorder });
   if (result.ok) return { ok: true, output: result.output, record: guarded.status() };
   const code = result.error.code;
   if (!isPlannerCode(code)) throw new Error(`planner returned a non-planner code ${code}`);
