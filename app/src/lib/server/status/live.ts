@@ -2,6 +2,8 @@ import callbackCost from "../../../../../evidence/callback-cost.json" with { typ
 import { parseAbi } from "viem";
 import { z } from "zod";
 import { PLANNER_MODEL, readPlannerConfig } from "@alkawari/planner";
+import { isAddress, isAddressEqual } from "viem";
+import { currentDeploymentFor } from "../../chains.ts";
 import { logSource, publicClient } from "../../clients.ts";
 import { breakUsage } from "../breakDeps.ts";
 import { lastGroqSeen } from "./groqSeen.ts";
@@ -13,12 +15,14 @@ import type { StatusReport } from "./types.ts";
 const DEBT_ABI = parseAbi(["function debt(address) view returns (uint256)"]);
 const GROQ_MODEL_URL = `https://api.groq.com/openai/v1/models/${PLANNER_MODEL}`;
 
-const costSchema = z.object({ chains: z.record(z.string(), z.object({ n: z.number().int(), maxCostWei: z.string().regex(/^\d+$/) }).loose()) }).loose();
+const costSchema = z.object({ chains: z.record(z.string(), z.object({ executor: z.string(), n: z.number().int(), maxCostWei: z.string().regex(/^\d+$/) }).loose()) }).loose();
 const COSTS = costSchema.parse(callbackCost).chains;
 
 function measured(chainId: number): Measured | null {
   const entry = COSTS[String(chainId)];
-  return entry === undefined ? null : { maxCostWei: BigInt(entry.maxCostWei), n: entry.n };
+  const executor = currentDeploymentFor(chainId)?.executor;
+  if (entry === undefined || executor === undefined || !isAddress(entry.executor) || !isAddressEqual(entry.executor, executor)) return null;
+  return { maxCostWei: BigInt(entry.maxCostWei), n: entry.n };
 }
 
 async function probeGroq(): Promise<GroqProbe> {

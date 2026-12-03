@@ -1,10 +1,10 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import type { Address, Hex } from "viem";
+import type { Hex } from "viem";
 import { decodeRuleFields, TESTNET_REGISTRY, type AddressBookEntry } from "@alkawari/core";
 import type { CurrentRule } from "../../lib/change/review.ts";
-import { liveReadBackIo, readRuleBack } from "../../lib/readback.ts";
+import { liveReadBackIo, readRuleBack, type RuleTarget } from "../../lib/readback.ts";
 
 export type CurrentView =
   | { readonly phase: "idle" }
@@ -12,12 +12,13 @@ export type CurrentView =
   | { readonly phase: "failed"; readonly message: string }
   | { readonly phase: "ready"; readonly current: CurrentRule };
 
-export function useCurrentRule(chainId: number, executor: Address, ruleId: bigint) {
+export function useCurrentRule(target: RuleTarget, ruleId: bigint) {
+  const { chainId, executor } = target;
   const [view, setView] = useState<CurrentView>({ phase: "idle" });
 
   const read = useCallback(async (createTx: Hex, book: readonly AddressBookEntry[]) => {
     setView({ phase: "reading" });
-    const back = await readRuleBack(liveReadBackIo, chainId, executor, ruleId, createTx);
+    const back = await readRuleBack(liveReadBackIo, target, ruleId, createTx);
     if (!back.ok) {
       setView({ phase: "failed", message: back.message });
       return;
@@ -28,7 +29,7 @@ export function useCurrentRule(chainId: number, executor: Address, ruleId: bigin
       return;
     }
     setView({ phase: "ready", current: { ruleId, fields: decoded.fields, rule: back.value.rule, chainNow: back.value.chainNow } });
-  }, [chainId, executor, ruleId]);
+  }, [target, chainId, executor, ruleId]);
 
   return { view, read };
 }

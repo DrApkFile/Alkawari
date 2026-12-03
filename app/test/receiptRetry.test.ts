@@ -55,6 +55,7 @@ function chainsIo(lagReads: number, baseRule: ChainRule = EMPTY): { readonly io:
       if (chainId === UNICHAIN && isAddressEqual(executor, UNI_EXECUTOR)) return Promise.resolve(reads <= lagReads ? EMPTY : stored.rule);
       return Promise.reject(new Error("no such executor"));
     },
+    getRuleView: () => Promise.reject(new Error("deployment 2 has no full getRule")),
     txLogs: (chainId): Promise<readonly Log[]> => {
       calls.push({ chainId, executor: null });
       return Promise.resolve(chainId === UNICHAIN ? [uniLog] : []);
@@ -90,7 +91,7 @@ describe("A01 receipt read state right after creation (RPC lag)", () => {
   });
 
   it("A01 an RPC error is not-yet as well, and a real mismatch is still reported as one", async () => {
-    const failing: ReadBackIo = { getRule: () => Promise.reject(new Error("rpc down")), txLogs: () => Promise.resolve([uniLog]), latestTimestamp: () => Promise.resolve(NOW) };
+    const failing: ReadBackIo = { getRule: () => Promise.reject(new Error("rpc down")), getRuleView: () => Promise.reject(new Error("rpc down")), txLogs: () => Promise.resolve([uniLog]), latestTimestamp: () => Promise.resolve(NOW) };
     expect((await readReceiptOnce(failing, record, BOOK, TESTNET_REGISTRY)).kind).toBe("not_yet");
     const { io } = chainsIo(0);
     const tampered: ReadBackIo = { ...io, getRule: () => Promise.resolve({ ...stored.rule, perRun: 2_000_000n, amount: 2_000_000n }) };
@@ -118,7 +119,7 @@ describe("A01 every read uses the rule's own chain and executor (wrong-chain reg
 
   it("A01 the chain-rule panel for a browser with no signed record also reads Unichain and shows 1 USDC", async () => {
     const { io, calls } = chainsIo(0);
-    const read = await readChainRuleOnce(io, UNICHAIN, 2n, HASH, TESTNET_REGISTRY);
+    const read = await readChainRuleOnce(io, 2, UNICHAIN, 2n, HASH, TESTNET_REGISTRY);
     if (read.kind !== "ready") throw new Error(read.kind);
     expect(read.facts.find((fact) => fact.label === "Per-run cap")).toEqual({ label: "Per-run cap", value: "1 USDC", raw: "1000000 base units" });
     expect(read.facts.find((fact) => fact.label === "Action")?.value).toContain("send 1 USDC on Unichain Sepolia");

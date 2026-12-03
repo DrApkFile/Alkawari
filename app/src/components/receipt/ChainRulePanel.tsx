@@ -9,6 +9,7 @@ import { Raw } from "../common/Raw.tsx";
 import { Dash } from "../TxLink.tsx";
 
 interface Props {
+  readonly deployment: number;
   readonly chainId: number;
   readonly ruleId: bigint;
   readonly createTx: Hex | null;
@@ -16,19 +17,19 @@ interface Props {
 
 type View = { readonly phase: "waiting" } | { readonly phase: "reading"; readonly retry: number } | { readonly phase: "done"; readonly read: ChainRuleRead };
 
-export function ChainRulePanel({ chainId, ruleId, createTx }: Props) {
+export function ChainRulePanel({ deployment, chainId, ruleId, createTx }: Props) {
   const [view, setView] = useState<View>({ phase: "waiting" });
   const live = useRef(true);
 
   const run = useCallback(async () => {
     if (createTx === null) return;
     setView({ phase: "reading", retry: 0 });
-    const read = await withRetries(() => readChainRuleOnce(liveReadBackIo, chainId, ruleId, createTx, TESTNET_REGISTRY), {
+    const read = await withRetries(() => readChainRuleOnce(liveReadBackIo, deployment, chainId, ruleId, createTx, TESTNET_REGISTRY), {
       sleep: sleepMs,
       onRetry: (retry) => { if (live.current) setView({ phase: "reading", retry }); },
     });
     if (live.current) setView({ phase: "done", read });
-  }, [chainId, ruleId, createTx]);
+  }, [deployment, chainId, ruleId, createTx]);
 
   useEffect(() => {
     live.current = true;

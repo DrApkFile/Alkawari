@@ -40,3 +40,7 @@ export function created(ruleId: bigint, blockNumber: bigint, expiresAt: bigint):
 export function onTriggerPayload(ruleId: bigint): Hex {
   return encodeFunctionData({ abi: ON_TRIGGER_ABI, functionName: "onTrigger", args: [ENGINE, ruleId, 500_000n, KEY] });
 }
+
+export function onWatchPayload(ruleId: bigint): Hex {
+  return encodeFunctionData({ abi: ON_TRIGGER_ABI, functionName: "onWatch", args: [ENGINE, ruleId, KEY, OWNER, 42n, KEY] });
+}

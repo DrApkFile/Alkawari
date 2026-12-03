@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { chromium, type Page } from "@playwright/test";
 import { DEMO_ADDRESS_BOOK } from "../app/src/lib/break/demo.ts";
 import { PREVIEW_OWNER } from "../app/src/lib/preview.ts";
-import { auditBreak, auditHome, auditProof, auditReceipt, auditStatus, finish, JUDGE_SENTENCE, RECEIPT_PATH, type PageResult } from "./judge-audit/pages.ts";
+import { auditBreak, auditHome, auditProof, auditReceipt, auditStatus, finish, JUDGE_SENTENCE, LEGACY_RECEIPT_PATH, RECEIPT_PATH, type PageResult } from "./judge-audit/pages.ts";
 import { evidenceName, textFindings } from "./judge-audit/rules.ts";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
@@ -69,6 +69,16 @@ async function guarded(name: string, url: string, run: () => Promise<PageResult>
   }
 }
 
+async function auditLegacyRedirect(base: string): Promise<PageResult> {
+  const result = newResult("old rule link redirects to deployment 2", `${base}${LEGACY_RECEIPT_PATH}`);
+  const response = await fetch(`${base}${LEGACY_RECEIPT_PATH}`, { redirect: "manual" });
+  const location = response.headers.get("location");
+  result.facts["status"] = response.status;
+  result.facts["location"] = location;
+  if (location === null || !location.endsWith(RECEIPT_PATH)) result.failures.push(`expected a redirect to ${RECEIPT_PATH}, got ${response.status} ${location ?? "no location"}`);
+  return result;
+}
+
 async function main() {
   const base = (process.argv[2] ?? "").replace(/\/$/, "");
   if (!/^https?:\/\//.test(base)) throw new Error("usage: npx tsx scripts/judge-audit.ts <base URL>");
@@ -88,6 +98,7 @@ async function main() {
     await fresh("/status", "/status", auditStatus);
     pages.push(await guarded("/api/status", `${base}/api/status`, () => auditStatusApi(base)));
     await fresh("receipt: Unichain rule 2", RECEIPT_PATH, auditReceipt);
+    pages.push(await guarded("old rule link redirects to deployment 2", `${base}${LEGACY_RECEIPT_PATH}`, () => auditLegacyRedirect(base)));
   } finally {
     await browser.close();
   }

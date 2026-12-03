@@ -1,4 +1,5 @@
 import { TxLink } from "../../components/TxLink.tsx";
+import { Deployments } from "../../components/proof/Deployments.tsx";
 import { cellParts, PROOF, type ProofRun, type ProofTx } from "../../lib/proof.ts";
 
 function Tx({ tx }: { readonly tx: ProofTx }) {
@@ -65,6 +66,7 @@ export default function ProofPage() {
       <p className="muted small">
         Read-only. {PROOF.note} Generated {PROOF.generatedAt} at commit <code>{PROOF.gitCommit}</code>.
       </p>
+      <Deployments />
       {PROOF.runs.map((run) => (
         <Run key={run.anchor} run={run} />
       ))}

@@ -28,7 +28,8 @@ export type { ChainRule, ChainRuleView, CreatedLog } from "./readback/chainRule.
 export { RULE_ABIS, deploymentById, deploymentChain, parseDeployments } from "./deployments.ts";
 export type { DeploymentChain, DeploymentEntry, RuleAbi } from "./deployments.ts";
 export { isWatchTrigger } from "./schema/plan.ts";
-export { ALERT_DELIVERY } from "./render/watch.ts";
+export { ALERT_DELIVERY, watchAlertText } from "./render/watch.ts";
+export type { WatchAlertToken } from "./render/watch.ts";
 export { READ_BACK_PROBLEMS, decodeChainRule, decodeRuleFields, withNotes } from "./readback/decode.ts";
 export type { FieldsResult, ReadBackInput, ReadBackProblem, ReadBackResult, RuleFields, SigningNotes } from "./readback/decode.ts";
 export { diffRules } from "./readback/diff.ts";

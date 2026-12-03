@@ -1,4 +1,5 @@
 import { TriggerKind } from "../onchain.ts";
+import { UINT256_MAX, ZERO_ADDRESS } from "../solidity.ts";
 import type { RecipientSource, VerifiedPlan } from "../types.ts";
 import { formatUnits } from "./format.ts";
 
@@ -36,3 +37,20 @@ export function watchContractWarning(plan: VerifiedPlan): string | null {
 }
 
 export const AFTER_THE_FACT = "Alkawari reports this after it has happened; it can't stop or undo it.";
+
+export interface WatchAlertToken {
+  readonly symbol: string;
+  readonly decimals: number;
+}
+
+export function watchAlertText(triggerKind: number, counterparty: string, value: bigint, token: WatchAlertToken | null): string {
+  if (triggerKind === TriggerKind.NFT_SENT) {
+    const burned = counterparty.toLowerCase() === ZERO_ADDRESS;
+    return burned ? `NFT #${value.toString()} left your wallet: it was burned` : `NFT #${value.toString()} left your wallet to ${counterparty}`;
+  }
+  if (triggerKind === TriggerKind.APPROVAL_GIVEN) {
+    const amount = value === UINT256_MAX ? "an unlimited amount" : token === null ? `${value.toString()} base units` : `${formatUnits(value, token.decimals)} ${token.symbol}`;
+    return `you approved ${counterparty} to spend ${amount}${token === null ? "" : ` of your ${token.symbol}`}`;
+  }
+  return `a watch event of unknown kind ${triggerKind} (value ${value.toString()}, counterparty ${counterparty})`;
+}

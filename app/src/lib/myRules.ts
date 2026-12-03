@@ -5,7 +5,7 @@ export const MY_RULES_KEY = "alkawari.myRules.v1";
 const MAX_REMEMBERED = 50;
 
 const uint = z.string().regex(/^(0|[1-9]\d*)$/);
-const pointerSchema = z.strictObject({ chainId: z.number().int(), ruleId: uint, fromBlock: uint });
+const pointerSchema = z.strictObject({ deployment: z.number().int().positive().optional(), chainId: z.number().int(), ruleId: uint, fromBlock: uint });
 const listSchema = z.array(pointerSchema).max(MAX_REMEMBERED);
 
 export type RulePointer = z.infer<typeof pointerSchema>;
@@ -26,7 +26,7 @@ export function readRules(): RulePointer[] {
 export function rememberRule(pointer: RulePointer): void {
   const store = browserStore();
   if (store === null) return;
-  const others = readRules().filter((rule) => rule.chainId !== pointer.chainId || rule.ruleId !== pointer.ruleId);
+  const others = readRules().filter((rule) => rule.deployment !== pointer.deployment || rule.chainId !== pointer.chainId || rule.ruleId !== pointer.ruleId);
   try {
     store.setItem(MY_RULES_KEY, JSON.stringify([pointer, ...others].slice(0, MAX_REMEMBERED)));
   } catch {

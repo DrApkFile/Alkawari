@@ -7,7 +7,7 @@ import { created, ENGINE, EXECUTOR, KEY, makeLog, onTriggerPayload, PROXY } from
 
 const LASNA = 5318007;
 const BASE = 84532;
-const REF = { chainId: BASE, executor: EXECUTOR, ruleId: 3n };
+const REF = { deployment: 2, chainId: BASE, executor: EXECUTOR, ruleId: 3n };
 const EXPIRES = 1_798_000_000n;
 const NOW = 1_795_830_000n;
 const OK = { ok: true, complete: true };
@@ -21,7 +21,7 @@ function engineEvents(logs: readonly Log[]): RuleEvent[] {
 }
 
 function status(events: readonly RuleEvent[], overrides: Partial<StatusInput> = {}) {
-  return mapStatus({ events, executorScan: OK, engineScan: OK, latestTimestamp: NOW, ...overrides }, LASNA, { trigger: null, action: null });
+  return mapStatus({ events, executorScan: OK, engineScan: OK, latestTimestamp: NOW, ...overrides }, LASNA, { trigger: null, action: null, triggerKind: null });
 }
 
 describe("chain events to rule status", () => {

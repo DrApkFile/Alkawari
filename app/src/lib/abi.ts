@@ -20,6 +20,9 @@ export const EXECUTOR_ERRORS_ABI = parseAbi([
   "error ScheduleTooFrequent()",
   "error TokenNotAllowed()",
   "error TriggerInvalid()",
+  "error AlertOnlyTrigger()",
+  "error WatchCrossChain()",
+  "error NotAnNft(address nft)",
   "error ERC20InvalidSpender(address spender)",
   "error ERC20InvalidApprover(address approver)",
   "error Error(string message)",
@@ -34,6 +37,7 @@ export const EXECUTOR_EVENTS_ABI = parseAbi([
   "event RuleExecuted(uint256 indexed ruleId, bytes32 indexed triggerKey, uint256 amount)",
   "event RuleRefused(uint256 indexed ruleId, bytes32 indexed triggerKey, uint8 reason)",
   "event Alert(uint256 indexed ruleId, bytes32 indexed triggerKey, uint256 observedAmount)",
+  "event Watched(uint256 indexed ruleId, bytes32 indexed triggerKey, address indexed counterparty, uint256 value, bytes32 originTx)",
 ]);
 
 export const ENGINE_EVENTS_ABI = parseAbi([
@@ -47,6 +51,12 @@ export const PROXY_EVENTS_ABI = parseAbi(["event CallbackFailure(address indexed
 
 export const ON_TRIGGER_ABI = parseAbi([
   "function onTrigger(address reactive_, uint256 ruleId_, uint256 observedAmount_, bytes32 triggerKey_)",
+  "function onWatch(address reactive_, uint256 ruleId_, bytes32 triggerKey_, address counterparty_, uint256 value_, bytes32 originTx_)",
+]);
+
+export const WATCH_READ_ABI = parseAbi([
+  "function activeWatchesByOwner(address owner) view returns (uint256)",
+  "function supportsInterface(bytes4 interfaceId) view returns (bool)",
 ]);
 
 export const CANCEL_RULE_ABI = parseAbi(["function cancelRule(uint256 ruleId_)"]);

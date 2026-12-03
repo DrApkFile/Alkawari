@@ -1,10 +1,11 @@
 import { isAddressEqual, parseEventLogs, type Address, type Hex, type Log } from "viem";
-import { GET_RULE_ABI, type ChainRule, type CreatedLog } from "@alkawari/core";
+import { createdFromView, GET_RULE_ABI, GET_RULE_VIEW_ABI, type ChainRule, type ChainRuleView, type CreatedLog, type RuleAbi } from "@alkawari/core";
 import { EXECUTOR_EVENTS_ABI } from "./abi.ts";
 import { publicClient } from "./clients.ts";
 
 export interface ReadBackIo {
   readonly getRule: (chainId: number, executor: Address, ruleId: bigint) => Promise<ChainRule>;
+  readonly getRuleView: (chainId: number, executor: Address, ruleId: bigint) => Promise<ChainRuleView>;
   readonly txLogs: (chainId: number, hash: Hex) => Promise<readonly Log[]>;
   readonly latestTimestamp: (chainId: number) => Promise<bigint>;
 }
@@ -29,14 +30,33 @@ export function createdLogIn(logs: readonly Log[], executor: Address, ruleId: bi
   return { owner, triggerKind, triggerChainId, triggerContract, minAmount, everySeconds, expiresAt };
 }
 
-export async function readRuleBack(io: ReadBackIo, chainId: number, executor: Address, ruleId: bigint, createTx: Hex): Promise<ReadBackOutcome> {
+export interface RuleTarget {
+  readonly chainId: number;
+  readonly executor: Address;
+  readonly abi: RuleAbi;
+}
+
+const NOT_YET = "Could not read the rule back from the chain yet. Nothing changed; try again.";
+
+async function readFullRule(io: ReadBackIo, target: RuleTarget, ruleId: bigint): Promise<ReadBackOutcome> {
+  try {
+    const [view, chainNow] = await Promise.all([io.getRuleView(target.chainId, target.executor, ruleId), io.latestTimestamp(target.chainId)]);
+    return { ok: true, value: { rule: view, created: createdFromView(view), chainNow, executor: target.executor } };
+  } catch {
+    return { ok: false, transient: true, message: NOT_YET };
+  }
+}
+
+export async function readRuleBack(io: ReadBackIo, target: RuleTarget, ruleId: bigint, createTx: Hex): Promise<ReadBackOutcome> {
+  if (target.abi === "v3") return readFullRule(io, target, ruleId);
+  const { chainId, executor } = target;
   let rule: ChainRule;
   let logs: readonly Log[];
   let chainNow: bigint;
   try {
     [rule, logs, chainNow] = await Promise.all([io.getRule(chainId, executor, ruleId), io.txLogs(chainId, createTx), io.latestTimestamp(chainId)]);
   } catch {
-    return { ok: false, transient: true, message: "Could not read the rule back from the chain yet. Nothing changed; try again." };
+    return { ok: false, transient: true, message: NOT_YET };
   }
   const created = createdLogIn(logs, executor, ruleId);
   if (created === null) return { ok: false, transient: false, message: "The creation transaction carries no RuleCreated event for this rule on this executor." };
@@ -46,6 +66,8 @@ export async function readRuleBack(io: ReadBackIo, chainId: number, executor: Ad
 export const liveReadBackIo: ReadBackIo = {
   getRule: (chainId, executor, ruleId) =>
     publicClient(chainId).readContract({ address: executor, abi: GET_RULE_ABI, functionName: "getRule", args: [ruleId] }),
+  getRuleView: (chainId, executor, ruleId) =>
+    publicClient(chainId).readContract({ address: executor, abi: GET_RULE_VIEW_ABI, functionName: "getRule", args: [ruleId] }),
   txLogs: async (chainId, hash) => (await publicClient(chainId).getTransactionReceipt({ hash })).logs,
   latestTimestamp: async (chainId) => (await publicClient(chainId).getBlock({ blockTag: "latest" })).timestamp,
 };

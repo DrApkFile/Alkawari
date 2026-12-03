@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { RuleStatusView } from "../../../../components/rule/RuleStatusView.tsx";
-import { parseRuleParams } from "../../../../lib/ruleParams.ts";
+import { RuleStatusView } from "../../../../../components/rule/RuleStatusView.tsx";
+import { parseRuleParams, ruleHref } from "../../../../../lib/ruleParams.ts";
 
 interface Props {
-  readonly params: Promise<{ readonly chainId: string; readonly ruleId: string }>;
+  readonly params: Promise<{ readonly a: string; readonly b: string; readonly c: string }>;
   readonly searchParams: Promise<Readonly<Record<string, string | string[] | undefined>>>;
 }
 
 export default async function RulePage({ params, searchParams }: Props) {
-  const { chainId, ruleId } = await params;
-  const parsed = parseRuleParams(chainId, ruleId, (await searchParams)["from"]);
+  const { a, b, c } = await params;
+  const parsed = parseRuleParams(a, b, c, (await searchParams)["from"]);
   return (
     <main>
       <header className="masthead">
@@ -17,15 +17,15 @@ export default async function RulePage({ params, searchParams }: Props) {
         <p className="lede">A live record read from the chains: what the executor did, and what the Reactive engine saw.</p>
       </header>
       {parsed === null ? (
-        <p className="error">This link does not name an Alkawari testnet chain and a rule number.</p>
+        <p className="error">This link does not name an Alkawari deployment, a testnet chain and a rule number.</p>
       ) : (
         <>
           <p>
-            <Link href={`/rule/${parsed.chainId}/${parsed.ruleId.toString()}/receipt${parsed.fromHint === null ? "" : `?from=${parsed.fromHint.toString()}`}`}>
+            <Link href={ruleHref(parsed.deployment, parsed.chainId, parsed.ruleId, parsed.fromHint, true)}>
               Receipt: what you signed, read back from the chain
             </Link>
           </p>
-          <RuleStatusView chainId={parsed.chainId} ruleId={parsed.ruleId} fromHint={parsed.fromHint} />
+          <RuleStatusView deployment={parsed.deployment} chainId={parsed.chainId} ruleId={parsed.ruleId} fromHint={parsed.fromHint} />
         </>
       )}
     </main>

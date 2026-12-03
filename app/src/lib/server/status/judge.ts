@@ -114,3 +114,21 @@ export function lastRunCheck(read: LastRunRead, nowSeconds: bigint): Check {
     raw: read.run.amountRaw,
   };
 }
+
+export function previousEngineCheck(deployment: number, read: Read<bigint>): Check {
+  const base = { id: `engine-deployment-${deployment}`, title: `Previous deployment ${deployment}: engine on Reactive Lasna (retired)` };
+  if (!read.ok) return { ...base, level: "amber", value: "not read", reason: `Could not read the retired engine's balance: ${read.error}. Its rules' evidence stays on /proof.`, raw: null };
+  const balance = money(read.value, LREACT);
+  return { ...base, level: "green", value: balance.text, reason: "Retired: kept so its recorded runs stay readable. Not used for new rules.", raw: balance.raw };
+}
+
+export function notifierCheck(): Check {
+  return {
+    id: "notifier",
+    title: "Telegram notifier",
+    level: "amber",
+    value: "self-run, not observable here",
+    reason: "The notifier runs on the rule owner's own machine with their own bot token. This server never sees it, so it can't say whether it is running or whether a message was delivered.",
+    raw: null,
+  };
+}

@@ -14,12 +14,14 @@ export type EventBody =
   | { readonly name: "RuleExecuted"; readonly triggerKey: Hex; readonly amount: bigint }
   | { readonly name: "RuleRefused"; readonly triggerKey: Hex; readonly reason: number }
   | { readonly name: "Alert" | "TriggerForwarded"; readonly triggerKey: Hex; readonly observedAmount: bigint }
+  | { readonly name: "Watched"; readonly triggerKey: Hex; readonly counterparty: Address; readonly value: bigint; readonly originTx: Hex }
   | { readonly name: "RuleRegistered" | "RuleNotRegistered"; readonly triggerKind: bigint }
   | { readonly name: "CallbackFailure"; readonly triggerKey: Hex | null };
 
 export type RuleEvent = EventPlace & EventBody;
 
 export interface RuleRef {
+  readonly deployment: number;
   readonly chainId: number;
   readonly executor: Address;
   readonly ruleId: bigint;
@@ -36,7 +38,8 @@ function callbackFailure(payload: Hex, target: Address, ref: RuleRef): EventBody
   if (!isAddressEqual(target, ref.executor)) return null;
   try {
     const call = decodeFunctionData({ abi: ON_TRIGGER_ABI, data: payload });
-    const [, ruleId, , triggerKey] = call.args;
+    const ruleId = call.args[1];
+    const triggerKey = call.functionName === "onTrigger" ? call.args[3] : call.args[2];
     return ruleId === ref.ruleId ? { name: "CallbackFailure", triggerKey } : null;
   } catch {
     return null;
@@ -72,6 +75,8 @@ function body(log: Log, ref: RuleRef, source: "executor" | "engine"): EventBody 
     case "Alert":
     case "TriggerForwarded":
       return { name: eventName, triggerKey: args.triggerKey, observedAmount: args.observedAmount };
+    case "Watched":
+      return { name: eventName, triggerKey: args.triggerKey, counterparty: args.counterparty, value: args.value, originTx: args.originTx };
     case "RuleRegistered":
     case "RuleNotRegistered":
       return { name: eventName, triggerKind: args.triggerKind };

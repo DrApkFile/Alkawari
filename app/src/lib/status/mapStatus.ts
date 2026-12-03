@@ -1,4 +1,4 @@
-import { RefusalReason } from "@alkawari/core";
+import { RefusalReason, watchAlertText } from "@alkawari/core";
 import type { Hex } from "viem";
 import { shownAmount, type AmountToken } from "../format.ts";
 import type { RuleEvent } from "./events.ts";
@@ -21,6 +21,7 @@ export interface StatusInput {
 export interface AmountTokens {
   readonly trigger: AmountToken | null;
   readonly action: AmountToken | null;
+  readonly triggerKind: number | null;
 }
 
 export interface TimelineRow {
@@ -102,6 +103,13 @@ function describe(event: RuleEvent, tokens: AmountTokens): Described {
       return { title: `Refused: ${refusalReasonName(event.reason)}`, detail: "nothing moved", raw: null, triggerKey: event.triggerKey };
     case "Alert":
       return withAmount("Alert recorded", "observed", event.observedAmount, tokens.trigger, event.triggerKey);
+    case "Watched":
+      return {
+        title: tokens.triggerKind === null ? `Alert from a watch rule whose kind was not read (counterparty ${event.counterparty}, value ${event.value.toString()})` : `Alert: ${watchAlertText(tokens.triggerKind, event.counterparty, event.value, tokens.trigger)}`,
+        detail: `origin tx ${event.originTx}; nothing moved`,
+        raw: `value ${event.value.toString()}`,
+        triggerKey: event.triggerKey,
+      };
     case "CallbackFailure":
       return { title: "Callback failed at the proxy (CallbackFailure)", detail: "the executor call reverted; nothing moved", raw: null, triggerKey: event.triggerKey };
     case "RulePaused":
@@ -133,7 +141,7 @@ export function mapStatus(input: StatusInput, engineChainId: number, tokens: Amo
     counts: {
       executed: count(executorEvents, "RuleExecuted"),
       refused: count(executorEvents, "RuleRefused"),
-      alerts: count(executorEvents, "Alert"),
+      alerts: count(executorEvents, "Alert") + count(executorEvents, "Watched"),
       forwarded: count(engineEvents, "TriggerForwarded"),
       failures: count(executorEvents, "CallbackFailure"),
     },

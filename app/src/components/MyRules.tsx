@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { chainInfo } from "../lib/chains.ts";
 import { readRules, type RulePointer } from "../lib/myRules.ts";
+import { ruleHref } from "../lib/ruleParams.ts";
+import { deploymentOfRecord } from "../lib/signedRules.ts";
 
 export function MyRules() {
   const [rules, setRules] = useState<readonly RulePointer[]>([]);
@@ -20,8 +22,8 @@ export function MyRules() {
       ) : (
         <ul className="ledger">
           {rules.map((rule) => (
-            <li key={`${rule.chainId}:${rule.ruleId}`}>
-              <Link href={`/rule/${rule.chainId}/${rule.ruleId}?from=${rule.fromBlock}`}>
+            <li key={`${deploymentOfRecord(rule)}:${rule.chainId}:${rule.ruleId}`}>
+              <Link href={ruleHref(deploymentOfRecord(rule), rule.chainId, rule.ruleId, rule.fromBlock)}>
                 Rule {rule.ruleId} on {chainInfo(rule.chainId)?.name ?? `chain ${rule.chainId}`}
               </Link>
             </li>

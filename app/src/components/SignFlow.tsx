@@ -9,7 +9,9 @@ import { tokenAmount } from "../lib/format.ts";
 import type { VerifiedResponse } from "../lib/planApi.ts";
 import { createdRuleId, readReceipt, RECEIPT_TIMEOUT_MS, type TxState } from "../lib/receipts.ts";
 import { rememberRule } from "../lib/myRules.ts";
-import { rememberSigned, signedStore, type SignedRecord } from "../lib/signedRules.ts";
+import { deploymentOfRecord, rememberSigned, signedStore, type SignedRecord } from "../lib/signedRules.ts";
+import { CURRENT_DEPLOYMENT } from "../lib/chains.ts";
+import { ruleHref } from "../lib/ruleParams.ts";
 import { ReadBackCheck } from "./receipt/ReadBackCheck.tsx";
 import { sendTx, switchToChain, type TxRequest } from "../lib/wallet.ts";
 import { TxView } from "./TxView.tsx";
@@ -67,8 +69,9 @@ export function SignFlow({ plan, provider, account, preflightPassed }: Props) {
     if (state.state !== "Confirmed") return;
     const created = createdRuleId(state.receipt, plan.executor, plan.owner);
     if (created === null) return;
-    rememberRule({ chainId: plan.actionChainId, ruleId: created.toString(), fromBlock: state.blockNumber.toString() });
+    rememberRule({ deployment: CURRENT_DEPLOYMENT, chainId: plan.actionChainId, ruleId: created.toString(), fromBlock: state.blockNumber.toString() });
     const record: SignedRecord = {
+      deployment: CURRENT_DEPLOYMENT,
       chainId: plan.actionChainId,
       ruleId: created.toString(),
       summary: plan.summary,
@@ -114,7 +117,7 @@ export function SignFlow({ plan, provider, account, preflightPassed }: Props) {
       {ruleId !== null && createTx !== null && createTx.state === "Confirmed" && (
         <p className="ok">
           Rule {ruleId.toString()} created.{" "}
-          <Link href={`/rule/${plan.actionChainId}/${ruleId.toString()}?from=${createTx.blockNumber.toString()}`}>Follow it on chain</Link>
+          <Link href={ruleHref(CURRENT_DEPLOYMENT, plan.actionChainId, ruleId, createTx.blockNumber)}>Follow it on chain</Link>
         </p>
       )}
       {createTx?.state === "Confirmed" && ruleId === null && <p className="error">The transaction confirmed but carried no RuleCreated event for your wallet.</p>}
@@ -123,7 +126,7 @@ export function SignFlow({ plan, provider, account, preflightPassed }: Props) {
       )}
       {signed !== null && <ReadBackCheck record={signed.record} />}
       {signed !== null && (
-        <p><Link href={`/rule/${signed.record.chainId}/${signed.record.ruleId}/receipt?from=${signed.record.createdBlock}`}>Open the receipt</Link></p>
+        <p><Link href={ruleHref(deploymentOfRecord(signed.record), signed.record.chainId, signed.record.ruleId, signed.record.createdBlock, true)}>Open the receipt</Link></p>
       )}
     </section>
   );

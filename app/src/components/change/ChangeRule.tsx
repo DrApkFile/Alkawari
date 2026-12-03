@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Address, Hex } from "viem";
-import { planFromRule, TESTNET_REGISTRY, type AddressBookEntry } from "@alkawari/core";
+import { planFromRule, TESTNET_REGISTRY, type AddressBookEntry, type RuleAbi } from "@alkawari/core";
 import { browserStore, loadBook } from "../../lib/addressBook.ts";
 import { findPending, type PendingChange } from "../../lib/change/pending.ts";
 import { buildReview, type ReviewResult } from "../../lib/change/review.ts";
@@ -18,6 +18,7 @@ import { SIGN_NOW } from "./useChangeSigning.ts";
 interface Props {
   readonly chainId: number;
   readonly executor: Address;
+  readonly abi: RuleAbi;
   readonly ruleId: bigint;
   readonly createTx: Hex | null;
   readonly lifecycle: string | null;
@@ -25,9 +26,9 @@ interface Props {
 
 type Draft = { readonly phase: "typing" } | { readonly phase: "planning" } | { readonly phase: "failed"; readonly message: string } | { readonly phase: "answered"; readonly response: PlanResponse; readonly review: ReviewResult | null };
 
-export function ChangeRule({ chainId, executor, ruleId, createTx, lifecycle }: Props) {
+export function ChangeRule({ chainId, executor, abi, ruleId, createTx, lifecycle }: Props) {
   const wallet = useWallet();
-  const current = useCurrentRule(chainId, executor, ruleId);
+  const current = useCurrentRule({ chainId, executor, abi }, ruleId);
   const [book, setBook] = useState<readonly AddressBookEntry[]>([]);
   const [pending, setPending] = useState<PendingChange | null | "unreadable">(null);
   const [open, setOpen] = useState(false);

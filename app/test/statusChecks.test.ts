@@ -90,7 +90,8 @@ describe("/api/status report", () => {
       measured: () => ({ maxCostWei: 1_000_000_000_000n, n: 4 }),
     };
     const report = await buildReport(io);
-    expect(report.checks.map((check) => check.id)).toEqual(["groq", "groq-quota", "rpc-1301", "rpc-84532", "rpc-5318007", "engine", "executor-1301", "executor-84532", "last-run"]);
+    expect(report.checks.map((check) => check.id)).toEqual(["groq", "groq-quota", "rpc-1301", "rpc-84532", "rpc-5318007", "engine", "executor-1301", "executor-84532", "last-run", "notifier"]);
+    expect(report.checks.find((check) => check.id === "notifier")).toMatchObject({ level: "amber", value: "self-run, not observable here" });
     expect(report.checks.every((check) => check.value.length > 0 && check.reason.length > 0)).toBe(true);
     expect(report.checks.find((check) => check.id === "last-run")?.value).toContain("rule 1 on Base Sepolia sent 1 USDC");
     expect(report.overall).toBe("amber");
