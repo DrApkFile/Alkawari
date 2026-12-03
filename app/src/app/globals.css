@@ -107,5 +107,7 @@ table.proof th, table.proof td { text-align: left; padding: 6px 4px; border-bott
 .chip { font-size: 0.8rem; padding: 4px 8px; background: #f1eee5; color: var(--ink); border: 1px solid var(--rule); }
 .columns { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
 .columns .column { margin: 8px 0; min-width: 0; overflow-wrap: anywhere; }
+.recorded { overflow-wrap: anywhere; }
+.recorded .ledger li > span { min-width: 0; max-width: 100%; }
 @media (min-width: 900px) { .columns { grid-template-columns: repeat(3, 1fr); } }
 main.wide { max-width: 1100px; }
