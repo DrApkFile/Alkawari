@@ -1,0 +1,29 @@
+
+==== Before you start (evidence: evidence/prove-d3-2026-12-03T17-17-19Z.log) ====
+Password for the alkawari-test keystore: 
+Password for the alkawari-payer keystore: 
+17:17:37Z ok   owner keystore address = 0x2B40C3271B664f096D888569577dA82bFF6Cf234
+17:17:37Z ok   payer keystore address = 0x34B3A8f0F307DcE5985378864Ad8c266B2cC44A8
+17:17:41Z owner Base USDC 5000000, Unichain USDC 12000000; payer Base USDC 7000000
+
+==== C.6: cancel deployment 2's live rules, so proof payments don't run them ====
+17:17:46Z TX   cancel deployment 2 rule 1 on base_sepolia | 0x1f218b9ae60a34b3c5a88ce9dcd99445bfa1f06ee43f96a2e1d66c39d7ef9866 | block 66981983 | status 1
+17:17:49Z TX   cancel deployment 2 rule 1 on unichain_sepolia | 0xa8ec82a7dc5bbbf987208eb1d4e09f5f464601cb90fc4efb5d50ab967b8fbd99 | block 69465842 | status 1
+
+==== Owner approvals to the deployment 3 executors (before the approval watch exists) ====
+17:17:53Z TX   owner approves 5000000 to the base_sepolia executor | 0xdccfc0becb9dbbaad385db50a94cf2fd97c87089f4b09b1b8c3a6e1862509022 | block 66982022 | status 1
+17:17:54Z ok   owner allowance on base_sepolia = 5000000
+17:17:57Z TX   owner approves 5000000 to the unichain_sepolia executor | 0x3203042ec5a30cfd4d27281c51151308ccd40aa4899507b242b7ff1879ab037b | block 69465850 | status 1
+17:17:59Z wait owner allowance on unichain_sepolia read 0, expected 5000000; reading again in 5s
+17:18:05Z ok   owner allowance on unichain_sepolia = 5000000
+17:18:05Z      (matched on read 2 of 3: the RPC was behind the write)
+
+==== Deployment 3 rules ====
+17:18:40Z TX   Base send-fixed rule (1 USDC a run, 2 a day) | 0xaa6882419de8867e3e7db68832f375a3f44df531a3fa1877cbf7970d4b121933 | block 66982221 | status 0x1 | rule 1 | run-1796318310648.json
+17:18:47Z ok   engine 3 registered Base send-fixed rule (1 USDC a run, 2 a day): 1 after 0s
+     LOG  0x2b0f152d7d924b16ac7758183625aa3e8661a1b4cf9e352352b5461a3115b286 block 0x969aaf
+17:18:47Z saved LEASH_RULE_FROM=66982115 to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+17:18:47Z saved LEASH_RULE=1 to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+
+STOPPED: Unichain cross-chain rule (Base payment, Unichain USDC): ruleCount went from 0 to 0
+Nothing after this point was sent. Rerun the script: finished steps are skipped.

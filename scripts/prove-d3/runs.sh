@@ -12,13 +12,7 @@ results() {
 
 step "C.5 leash and cross-chain runs: the payer sends 0.5 USDC three times"
 for i in 1 2 3; do
-  key="PAYMENT_$i"
-  if [ -z "${!key:-}" ]; then
-    send "payment $i: payer sends 0.5 USDC to the owner on Base" alkawari-payer base_sepolia $BASE_USDC "transfer(address,uint256)" "$ME" $PAYMENT
-    save "$key" "$LAST_BLOCK"
-  else
-    note "ok   payment $i already sent (block ${!key})"
-  fi
+  send_once "PAYMENT_$i" "payment $i: payer sends 0.5 USDC to the owner on Base" alkawari-payer base_sepolia $BASE_USDC "transfer(address,uint256)" "$ME" $PAYMENT
   if [ "$i" -lt 3 ]; then results "$i" 0; else results 2 1; fi
 done
 expect "Base rule refusal reason (8 = DAILY_CAP)" $REFUSED_DAILY_CAP \
@@ -27,22 +21,13 @@ expect "Unichain rule refusal reason (8 = DAILY_CAP)" $REFUSED_DAILY_CAP \
   bash -c "cast logs --address $EXECUTOR3_UNI '$REFUSED' $(uint_topic "$CROSS_RULE") --from-block $CROSS_RULE_FROM --rpc-url $UNI_LOGS --json | jq -r '.[0].data' | cast to-dec"
 
 step "C.5 NFT alert: the owner sends DEMO #$NFT_TOKEN to the payer"
-if [ -z "${NFT_SENT:-}" ]; then
-  send "owner transfers DEMO #$NFT_TOKEN to the payer" alkawari-test base_sepolia "$DEMONFT" "transferFrom(address,address,uint256)" "$ME" "$PAYER" $NFT_TOKEN
-  save NFT_SENT "$LAST_BLOCK"
-fi
+send_once NFT_SENT "owner transfers DEMO #$NFT_TOKEN to the payer" alkawari-test base_sepolia "$DEMONFT" "transferFrom(address,address,uint256)" "$ME" "$PAYER" $NFT_TOKEN
 wait_logs "Base rule $NFT_RULE watched the NFT leaving" 1 "$BASE_LOGS" "$EXECUTOR3_BASE" "$WATCHED" "$NFT_RULE_FROM" "$(uint_topic "$NFT_RULE")"
 
 step "C.5 approval alert: 3 USDC (above the 2 USDC threshold), then 1 USDC (below it)"
-if [ -z "${APPROVAL_ABOVE_SENT:-}" ]; then
-  send "owner approves the payer for 3 USDC" alkawari-test base_sepolia $BASE_USDC "approve(address,uint256)" "$PAYER" $APPROVAL_ABOVE
-  save APPROVAL_ABOVE_SENT "$LAST_BLOCK"
-fi
+send_once APPROVAL_ABOVE_SENT "owner approves the payer for 3 USDC" alkawari-test base_sepolia $BASE_USDC "approve(address,uint256)" "$PAYER" $APPROVAL_ABOVE
 wait_logs "Base rule $APPROVAL_RULE watched the 3 USDC approval" 1 "$BASE_LOGS" "$EXECUTOR3_BASE" "$WATCHED" "$APPROVAL_RULE_FROM" "$(uint_topic "$APPROVAL_RULE")"
-if [ -z "${APPROVAL_BELOW_SENT:-}" ]; then
-  send "owner approves the payer for 1 USDC" alkawari-test base_sepolia $BASE_USDC "approve(address,uint256)" "$PAYER" $APPROVAL_BELOW
-  save APPROVAL_BELOW_SENT "$LAST_BLOCK"
-fi
+send_once APPROVAL_BELOW_SENT "owner approves the payer for 1 USDC" alkawari-test base_sepolia $BASE_USDC "approve(address,uint256)" "$PAYER" $APPROVAL_BELOW
 note "waiting ${QUIET_SECONDS}s: the 1 USDC approval must not be watched"
 sleep $QUIET_SECONDS
 : > "$LOG_HASHES"

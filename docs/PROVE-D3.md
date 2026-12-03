@@ -31,8 +31,15 @@ Each wait polls every ten seconds for up to seven minutes.
 - Everything it prints is also written to `evidence/prove-d3-<time>.log`, every
   transaction hash and every matched log included. A run that stops stays on record: commit
   that log too.
-- Progress is kept in `contracts/.prove-d3.env` (not committed). A rerun skips what is
-  done: created rules, sent payments, the NFT transfer and the approvals.
+- Every transaction hash is printed the moment it is sent, before any check, and saved to
+  `contracts/.prove-d3.env` (not committed). A rerun checks a saved hash's receipt instead
+  of sending again.
+- Before creating a rule, it reads the owner's rules on chain (`getRule`, on two RPCs) and
+  reuses one with the same trigger and action, taking its creation tx from `RuleCreated`.
+  Saved state alone is never trusted: a saved rule must still match on chain.
+- Every read after a write (receipts, `ruleCount`, allowances, the new rule's fields) is
+  tried up to three times, five seconds apart, because a public RPC can answer from a block
+  before the write. Event waits poll every ten seconds.
 - It refuses to start in the last half hour of a UTC day, because the daily cap needs all
   three payments on one UTC day.
 
