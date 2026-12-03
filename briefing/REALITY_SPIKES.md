@@ -30,7 +30,31 @@ Rules:
 
 ## Deployments
 
-### Second deployment: **active** since 2026-11-27 (D13 gas limit 1,000,000, D14 withdraw)
+### Third deployment: **active** since 2026-12-03 (D47 watch triggers, D48 scope)
+Deployed by the user with `contracts/script/deploy3-all.sh` in two runs (logs `/tmp/deploy3.log` and `/tmp/deploy3-b.log`, not committed). Each receipt below was read over RPC on 2026-12-03: status 1, from the deployer `0x2B40…f234` (approvals from the preview wallet), with the block, block time and gas as listed. Each address matches the one the dry run predicted (`evidence/rigour/dry-run-deployment3-2026-12-03T08-22-24Z.txt`).
+
+| Step | What | Chain | Tx | Block | Block time (UTC) | Gas |
+|---|---|---|---|---|---|---|
+| A | Engine `0x1222F30d72E3f02393De018B0F918891a7e725CE`, funded with 0.5 lREACT | Lasna | `0x11b5b3893cb5c4318581f72215ee39117f8e632a909871b4563a3d2d73d73f37` | 9865649 | 15:59:24 | 2,464,114 |
+| B | Executor `0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487`, funded with 0.0005 ETH | Base Sepolia | `0xf28b5878649899c0efc3e87dd12eac7f092e250a3164e8e7346fb49930c16cb0` | 66958561 | 15:59:41 | 2,718,339 |
+| C | Executor `0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372`, funded with 0.0005 ETH | Unichain Sepolia | `0x286e52c7d69efaeaaba23e5bb6c1bdb243ed0a37b6155a2cb133ead3805e6af2` | 69461170 | 15:59:58 | 2,742,937 |
+| D | `addExecutor(84532, 0x9cA7…b487)`, three logs | Lasna | `0xa9a4fde3f51686b3e38faa56e9230455b0699e536466757e9147049486996d2e` | 9865864 | 16:03:22 | 87,485 |
+| E | `addExecutor(1301, 0xb7a3…e372)`, three logs; `executorCount` then read 2 | Lasna | `0x0538a8be4a90c7f322cec42d946c6cd82392d363b326e8ddcd833fe3d124fc24` | 9865878 | 16:03:38 | 70,361 |
+| F | DEMO NFT `0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68` ("Alkawari DEMO NFT (testnet only)", symbol DEMO) | Base Sepolia | `0x4779b2c183a0c27760be0e6f69fa94d97cee6a308bf6035d45a7439e95ad8159` | 66959815 | 16:03:51 | 706,088 |
+| F | mint DEMO #1 to the deployer | Base Sepolia | `0xc24ab8f9b6470b5b6bbe29fd3c08e0bf96c22efdfcbca2ea52bf5bd2715d4042` | 66959815 | 16:03:51 | 68,697 |
+| F | mint DEMO #2 to the deployer | Base Sepolia | `0xf93ad59954ce65cc476d9fad7cc059827f39900707a53902ba42cc303be61c29` | 66959815 | 16:03:51 | 51,597 |
+| G | Preview wallet `0x3b65…5084` approves 5 USDC to the Base executor (`Approval` 5,000,000) | Base Sepolia | `0x4dff202aff3aeedce13ce73e1ac222b889cc63e3615e5df4efb2a13d37fe0d2f` | 66960006 | 16:04:30 | 55,437 |
+| G | Preview wallet approves 5 USDC to the Unichain executor (`Approval` 5,000,000) | Unichain Sepolia | `0x0572be0a289c9a39551a80b75de3547d46d0103a73089258498349524faecc70` | 69461459 | 16:04:47 | 55,425 |
+
+- Immutables in the deployed bytecode, checked by the script before each `addExecutor` and re-read 2026-12-03: Base executor: engine 3 three times, Base proxy `0x476F…3585` five times, engine 2 zero, engine 1 zero; `_CALLBACK_SENDER` = engine 3, `_SERVICE_PROVIDER` = `0x476F…3585`. Unichain executor: engine 3 three times, Unichain proxy `0x775c…66C1` five times, pre-Omni proxy `0x9299…7FC4` zero, engine 1 zero; `_CALLBACK_SENDER` = engine 3, `_SERVICE_PROVIDER` = `0x775c…66C1`. The same counts as deployment 2's executors.
+- The Unichain executor has **the same address as engine 2** on Lasna (same deployer and nonce on two chains), as DEPLOY-3 predicted.
+- Engine 3 read on 2026-12-03: `owner` = deployer, `maxExecutors` 2, `executorCount` 2, balance 0.5 lREACT. Unichain `triggerEquivalent(84532, Base USDC)` = Unichain USDC.
+- **Both STOPPED lines were read-after-write lag, not failures.** Run one stopped after step C: the Unichain executor's balance read 0 just after its deploy; it reads 500,000,000,000,000 wei. Run two (which skipped A to C) stopped after the Unichain approval: the allowance read 0 right after a status-1 tx whose `Approval` log shows 5,000,000; it reads 5,000,000. The script now reads each check up to three times, five seconds apart, before stopping, and says when a later read matched.
+- Deploy broadcasts: `contracts/broadcast/Deploy.s.sol/5318007/` (`deployEngine-latest.json`, `addExecutor-latest.json` = step E, `run-1796313563316.json` = A, `run-1796313802250.json` = D, `run-1796313818224.json` = E), `84532/` (`deployExecutor-latest.json`, `deployDemoNft-latest.json`, `run-1796313579511.json` = B, `run-1796313830305.json` = F) and `1301/` (`deployExecutor-latest.json`, `run-1796313595112.json` = C). The preview approvals were `cast send`, so they have no broadcast file.
+- Not done yet: Sourcify verification (`scripts/verify.sh` now names these contracts), cancelling deployment 2's two live rules, the live proofs (`scripts/prove-d3.sh`), and withdrawing engine 2's lREACT.
+
+### Second deployment: **retired** 2026-12-03, superseded by D47 (was active from 2026-11-27: D13 gas limit 1,000,000, D14 withdraw)
+Retired means the app now creates rules on deployment 3. Engine 2 and both executors are still on chain, its two live rules still run until cancelled, and every proof below stands.
 Each receipt below was checked over RPC on 2026-11-27: status 1, with the block and gas as listed.
 - Engine `0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372` (Lasna), deployed in `0xe203ffa8159610b774df8f4c1123ac638a02d54294ca58e6bd5520453e3f88d3` (block 9385865, 2,105,972 gas), funded with 0.3 lREACT.
 - Executor `0x697ee576c5909c06Cf2326924d31a8b0a2273750` (Base Sepolia), deployed in `0x7a8cb9bd47cc5a48359db0891f94f881ad1b8502182e3b8952da73d57c4921dd` (block 64356963, 2,194,563 gas), funded with 0.0001 ETH. Action and trigger token: Circle USDC `0x036CbD53842c5426634e7929541eC2318f3dCF7e`.
