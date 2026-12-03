@@ -3,14 +3,16 @@ pragma solidity ^0.8.29;
 
 import { console } from "forge-std/console.sol";
 import { AlkawariFixture } from "../AlkawariFixture.sol";
-import { RefusalReason, RuleView } from "../../src/AlkawariTypes.sol";
+import { ActionKind, RefusalReason, RuleView, TriggerKind } from "../../src/AlkawariTypes.sol";
 import { ExecutorHandler, HandlerSetup } from "./ExecutorHandler.sol";
+import { WatchHandler } from "./WatchHandler.sol";
 
 contract ExecutorInvariantTest is AlkawariFixture {
     uint256 internal constant OWNERS = 3;
-    uint8 internal constant LAST_REASON = RefusalReason.AMOUNT_ZERO;
+    uint8 internal constant LAST_REASON = RefusalReason.WRONG_ENTRY;
 
     ExecutorHandler internal handler;
+    WatchHandler internal watchHandler;
     uint256 internal minted;
 
     function setUp() public override {
@@ -37,6 +39,34 @@ contract ExecutorInvariantTest is AlkawariFixture {
         selectors[7] = ExecutorHandler.fireNewest.selector;
         targetSelector(FuzzSelector({ addr: address(handler), selectors: selectors }));
         targetContract(address(handler));
+        watchHandler = new WatchHandler(handler, proxy, address(engine));
+        bytes4[] memory watchSelectors = new bytes4[](4);
+        watchSelectors[0] = WatchHandler.createWatch.selector;
+        watchSelectors[1] = WatchHandler.fireWatch.selector;
+        watchSelectors[2] = WatchHandler.fireWatchAtMoneyRule.selector;
+        watchSelectors[3] = WatchHandler.cancelWatch.selector;
+        targetSelector(FuzzSelector({ addr: address(watchHandler), selectors: watchSelectors }));
+        targetContract(address(watchHandler));
+    }
+
+    function invariant_watchRulesNeverMoveTokens() public view {
+        assertEq(watchHandler.watchMoved(), 0, "a watch callback changed a token balance");
+        assertEq(watchHandler.callbackReverted(), 0, "an authenticated watch callback reverted");
+    }
+
+    function invariant_everyStoredWatchRuleIsNotifyOnlyWithinTheOwnerCap() public view {
+        assertEq(watchHandler.moneyActionAccepted(), 0, "a watch rule with a money action was created");
+        uint256 count = watchHandler.watchCount();
+        for (uint256 i; i < count; ++i) {
+            RuleView memory rule = executor.getRule(watchHandler.watchIds(i));
+            assertEq(rule.triggerKind, TriggerKind.APPROVAL_GIVEN);
+            assertEq(rule.actionKind, ActionKind.NOTIFY, "a watch rule holds a money action");
+            assertEq(rule.amount + rule.perRun + rule.perDay + rule.spentInDay, 0);
+            assertEq(rule.recipient, address(0));
+        }
+        for (uint256 i; i < handler.ownerCount(); ++i) {
+            assertLe(executor.activeWatchesByOwner(handler.ownerAt(i)), executor.maxWatchRulesPerOwner());
+        }
     }
 
     function invariant_pulledPerRulePerUtcDayNeverExceedsPerDay() public view {
@@ -98,6 +128,7 @@ contract ExecutorInvariantTest is AlkawariFixture {
         console.log("resumed", counts[6], "cancelled", counts[7]);
         console.log("UTC days crossed", counts[8], "pulled total (base units)", handler.totalPulled());
         console.log("replays fired", counts[11], "allowance changes", counts[9]);
+        console.log("watch rules created", watchHandler.created(), "watch runs counted", watchHandler.watchedEvents());
         for (uint8 reason = RefusalReason.RULE_NOT_FOUND; reason <= LAST_REASON; ++reason) {
             console.log("refused reason", reason, handler.refusedFor(reason));
         }
