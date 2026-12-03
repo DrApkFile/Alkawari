@@ -122,7 +122,7 @@ test("no wallet: demo contacts and the DEMO preview wallet give a real summary a
   await expect(page.locator(".summary")).toContainText(`to "savings" from your address book (${SAVINGS})`);
   await expect(page.getByTestId("preview-wallet")).toContainText(PREVIEW);
   await expect(page.getByText("would succeed")).toHaveCount(2);
-  await expect(page.getByText("Connect a wallet to sign.")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Sign" }).getByText("Connect a wallet to sign.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Sign approve" })).toBeDisabled();
   expect(plannerBooks).toEqual([[{ label: "savings", address: SAVINGS }, { label: "mum", address: "0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359" }]]);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

@@ -59,6 +59,16 @@ async function auditStatusApi(base: string): Promise<PageResult> {
   return result;
 }
 
+async function guarded(name: string, url: string, run: () => Promise<PageResult>): Promise<PageResult> {
+  try {
+    return await run();
+  } catch (error) {
+    const result = newResult(name, url);
+    result.failures.push(`audit error: ${error instanceof Error ? error.message : String(error)}`);
+    return result;
+  }
+}
+
 async function main() {
   const base = (process.argv[2] ?? "").replace(/\/$/, "");
   if (!/^https?:\/\//.test(base)) throw new Error("usage: npx tsx scripts/judge-audit.ts <base URL>");
@@ -72,11 +82,11 @@ async function main() {
       await context.close();
     };
     await fresh("home page", "/", auditHome);
-    pages.push(await auditPlanApi(base));
+    pages.push(await guarded("/api/plan with demo contacts", `${base}/api/plan`, () => auditPlanApi(base)));
     await fresh("/proof", "/proof", auditProof);
     await fresh("/break", "/break", auditBreak);
     await fresh("/status", "/status", auditStatus);
-    pages.push(await auditStatusApi(base));
+    pages.push(await guarded("/api/status", `${base}/api/status`, () => auditStatusApi(base)));
     await fresh("receipt: Unichain rule 2", RECEIPT_PATH, auditReceipt);
   } finally {
     await browser.close();

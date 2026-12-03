@@ -24,9 +24,8 @@ function Outcome({ response }: { readonly response: BreakResponse }) {
         <>
           <section className="panel refusal" role="alert">
             <p><strong>{response.message}</strong></p>
-            <p className="muted small">The live model is not called again until {response.resetsAt}. Nothing below is a live answer.</p>
+            <p className="muted small">The live model is not called again until {response.resetsAt}. The recorded attempts below are not live answers.</p>
           </section>
-          <RecordedAttempts />
         </>
       );
     case "error":
@@ -35,7 +34,6 @@ function Outcome({ response }: { readonly response: BreakResponse }) {
           <section className="panel refusal" role="alert">
             <p><code>{response.code}</code>: {response.message}</p>
           </section>
-          {response.code === "PLANNER_BUSY" && <RecordedAttempts />}
         </>
       );
   }
@@ -71,6 +69,7 @@ export function BreakConsole() {
       </section>
       {state.phase === "failed" && <section className="panel refusal" role="alert"><p>{state.message}</p></section>}
       {state.phase === "answered" && <Outcome response={state.response} />}
+      <RecordedAttempts />
     </>
   );
 }
