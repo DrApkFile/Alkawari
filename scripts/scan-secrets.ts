@@ -3,7 +3,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
-const SCANNED = ["evidence", "app/.next"];
+const SCANNED = ["evidence", "app/.next", "packages/hosted-bot/dist"];
 const ENV_FILES = ["app/.env.local", "contracts/.env", ".env", "packages/notifier/.env"];
 const MIN_SECRET_CHARS = 12;
 const PUBLIC_VALUE = /^0x[0-9a-fA-F]{40}$/;
