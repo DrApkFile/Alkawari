@@ -1,0 +1,38 @@
+{
+  "recordVersion": 1,
+  "recordedAt": "2026-12-03T03:05:29.457Z",
+  "purpose": "benchmark run-002-b2-sample b2-011",
+  "provider": "groq",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "model": "openai/gpt-oss-120b",
+  "providerModel": "openai/gpt-oss-120b",
+  "providerRequestId": "chatcmpl-42ed553c-bb8c-4836-87b8-5740c3cf05e4",
+  "temperature": 0,
+  "reasoningEffort": "low",
+  "structuredOutput": "json_schema_strict",
+  "promptHash": "44b3f5947fbe5a75c58a4a18bb6516c0e6f7405227434524fbe7dbe644dc7cb1",
+  "systemPromptHash": "8c61ddafe836095c5c432b078ed82ca8c96bf095491772287ba17f2445bb508a",
+  "responseSchemaHash": "1997283c22620215a8e2cea8fce20a645d0e0d37bf876abea0c7d68aa5044725",
+  "outcome": "model_output",
+  "finishReason": "stop",
+  "rawOutput": "{\n  \"answer\": {\n    \"kind\": \"refusal\",\n    \"reason\": \"NOT_AN_AUTOMATION\",\n    \"explanation\": \"The request describes a locking mechanism, not a supported automation.\"\n  }\n}",
+  "outputIsJson": true,
+  "envelopeRemoved": true,
+  "providerError": null,
+  "latencyMs": 768,
+  "usage": {
+    "promptTokens": 1432,
+    "completionTokens": 76,
+    "totalTokens": 1508
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "ok",
+      "httpStatus": 200,
+      "latencyMs": 768,
+      "retryAfterSeconds": null,
+      "waitedBeforeNextMs": null
+    }
+  ]
+}

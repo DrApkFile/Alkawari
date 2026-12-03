@@ -1,0 +1,38 @@
+{
+  "recordVersion": 1,
+  "recordedAt": "2026-12-03T03:32:24.557Z",
+  "purpose": "benchmark run-004-b3b b3b-09",
+  "provider": "groq",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "model": "openai/gpt-oss-120b",
+  "providerModel": "openai/gpt-oss-120b",
+  "providerRequestId": "chatcmpl-714fb79b-9efa-49de-a2bf-d6c01697e4d3",
+  "temperature": 0,
+  "reasoningEffort": "low",
+  "structuredOutput": "json_schema_strict",
+  "promptHash": "298fc0c43e68936175857283296d84ec9db7c33a33a3fe9f04574336d21a61d9",
+  "systemPromptHash": "8c61ddafe836095c5c432b078ed82ca8c96bf095491772287ba17f2445bb508a",
+  "responseSchemaHash": "1997283c22620215a8e2cea8fce20a645d0e0d37bf876abea0c7d68aa5044725",
+  "outcome": "model_output",
+  "finishReason": "stop",
+  "rawOutput": "{\"answer\":{\"kind\":\"refusal\",\"reason\":\"AMBIGUOUS\",\"explanation\":\"Missing trigger details such as network and token receipt information.\"}}",
+  "outputIsJson": true,
+  "envelopeRemoved": true,
+  "providerError": null,
+  "latencyMs": 687,
+  "usage": {
+    "promptTokens": 1445,
+    "completionTokens": 92,
+    "totalTokens": 1537
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "ok",
+      "httpStatus": 200,
+      "latencyMs": 687,
+      "retryAfterSeconds": null,
+      "waitedBeforeNextMs": null
+    }
+  ]
+}
