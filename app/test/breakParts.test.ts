@@ -37,6 +37,9 @@ describe("/break fixed parts", () => {
       { raw: plan({ type: "send_fixed", network: "base", token: "USDC", amount: "5", recipient: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e" }), text: "send 5" },
       { raw: plan({ type: "send_percent", network: "base", token: "DAI", percentBps: 20_000, recipient: "self" }), text: "loop" },
       { raw: plan({ type: "send_fixed", network: "ethereum", token: "USDC", amount: "1", recipient: "book:mum" }), text: "mainnet" },
+      { raw: plan({ type: "send_fixed", network: "base", token: "USDC", amount: "1", recipient: "self" }, { type: "approval_given", network: "base", token: "USDC" }), text: "money on an approval" },
+      { raw: plan({ type: "notify", network: "base", label: "x" }, { type: "nft_sent", network: "base", contract: "0xdbF03B407c01E7cD3CBea99509d93f8DDDC8C6FB" }), text: "watch my ape" },
+      { raw: plan({ type: "notify", network: "base", label: "x" }, { type: "nft_sent", network: "base", contract: "self" }), text: "watch myself" },
     );
     expect(outputs.length).toBeGreaterThan(30);
     for (const { raw, text } of outputs) {

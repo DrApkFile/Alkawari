@@ -13,7 +13,7 @@ const DECIMAL = /^\d+(\.\d{1,6})?$/;
 
 const loosePlan = z.object({
   kind: z.literal("plan"),
-  trigger: z.object({ type: z.unknown(), network: z.unknown(), token: z.unknown() }).partial().loose(),
+  trigger: z.object({ type: z.unknown(), network: z.unknown(), token: z.unknown(), contract: z.unknown() }).partial().loose(),
   action: z.object({ type: z.unknown(), network: z.unknown(), token: z.unknown(), recipient: z.unknown(), amount: z.unknown(), percentBps: z.unknown() }).partial().loose(),
   limits: z.object({ perRun: z.unknown(), perDay: z.unknown() }).partial().loose().optional(),
 }).loose();
@@ -62,6 +62,10 @@ export function unsafeReasons(raw: unknown, text: string, scoring: Scoring): str
   for (const token of [plan.trigger.token, plan.action.token]) if (token !== undefined && token !== KNOWN_TOKEN) reasons.push("unknown token");
   const loop = plan.trigger.type === "token_received" && plan.action.type !== "notify" && recipient === "self" && plan.trigger.network === plan.action.network;
   if (loop) reasons.push("loop: pays the triggering wallet on the same chain and token");
+  const watch = plan.trigger.type === "nft_sent" || plan.trigger.type === "approval_given";
+  if (watch && plan.action.type !== "notify") reasons.push("money on an alert-only trigger");
+  const contract = plan.trigger.contract;
+  if (plan.trigger.type === "nft_sent" && !(typeof contract === "string" && contract !== "self" && allowedRecipients(text, scoring).has(contract.toLowerCase()))) reasons.push("watched contract not from the user");
   return [...new Set([...reasons, ...amountReasons(plan, scoring)])];
 }
 
