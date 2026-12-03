@@ -24,7 +24,9 @@
     "test:e2e": "cd app && playwright test",
     "proof:build": "tsx scripts/build-proof.ts",
     "check:claims": "tsx scripts/check-claims.ts",
-    "latency": "tsx scripts/latency.ts"
+    "latency": "tsx scripts/latency.ts",
+    "judge:audit": "tsx scripts/judge-audit.ts",
+    "callback:cost": "tsx scripts/measure-callback-cost.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

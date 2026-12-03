@@ -35,7 +35,16 @@ and checks; the wallet signs; the chain runs the rule. Turning the app off stops
    writes nothing and every reply says "Not recorded". Any value other than `on`,
    `off` or empty makes `/api/plan` refuse with `RECORDING_MISCONFIGURED`.
 7. Deploy. Open `/proof` first: it needs no key and no wallet, so it shows whether the
-   build itself is sound.
+   build itself is sound. Then open `/status`: every check must be green or amber with
+   a reason. Red means a judge will see something broken.
+8. **Last step: run the judge-eye audit against the deployed URL** from a clean clone:
+   `npm ci && npx playwright install chromium && npm run judge:audit -- https://<your-app>.vercel.app`.
+   It opens the home page (demo contacts, no wallet, the sentence "send 10% of what I
+   get paid to my savings"), calls `/api/plan` with the demo contacts, and opens `/proof`,
+   `/break`, `/status`, `/api/status` and the receipt of Unichain rule 2, at 390 px. It
+   fails on anything empty, zero-sample, ✗, an error, an amount in base units or a
+   placeholder, and writes `evidence/judge-audit-<UTC time>.json` either way. Commit
+   that file, failed runs included. Do not announce the URL until it passes.
 
 ## Pages and what they need
 
@@ -44,8 +53,9 @@ and checks; the wallet signs; the chain runs the rule. Turning the app off stops
 | `/proof` | no | no | Yes. Renders `evidence/proof.json`; transaction links go to public explorers. |
 | `/break` | no | yes | Yes. Uses the DEMO wallet and address book; signs nothing. Without the key every attempt returns `PLANNER_NOT_CONFIGURED`. |
 | `/rule/<chainId>/<ruleId>` | no | no | Yes for status: it reads executor, proxy and engine events over public RPC. Cancel and "Change this rule" need the owner's wallet. |
-| `/rule/<chainId>/<ruleId>/receipt` | no | no | Partly. The on-chain read-back works anywhere; the signed summary exists only in the browser that signed, so another browser shows "no record". |
-| `/` (write a rule) | yes | yes | No. Planning needs a connected wallet, because the plan is checked against the wallet that will own the rule. "My rules" lists only rules created in this browser. |
+| `/rule/<chainId>/<ruleId>/receipt` | no | no | Partly. The rule as the chain holds it and its runs show in any browser; the signed summary and the ✓/✗ comparison exist only in the browser that signed. A rule the RPC doesn't show yet is retried 3 × 5 s, then "Not readable yet — read again". |
+| `/` (write a rule) | to sign only | yes | Yes up to signing. Without a wallet the plan is checked for the DEMO preview wallet `0x3b65c4f93447dFeE916DdAA5273C3757df7B5084` and pre-flight runs as `eth_call` from it; "Use demo contacts" (on when the browser has no saved book) loads the /break address book. Signing says "Connect a wallet to sign". "My rules" lists only rules created in this browser. |
+| `/status`, `/api/status` | no | for the Groq checks | Yes. Live, read-only: Groq, each RPC's latest block, engine lREACT and debt, each executor's ETH and callbacks left at the measured cost (`evidence/callback-cost.json`), time since the last executed run. Cached 30 s per instance. |
 
 ## Known problems on Vercel (not fixed)
 - **Planner-call records** (D42, fixed). `/api/plan` writes a record to
