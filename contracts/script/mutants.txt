@@ -68,16 +68,26 @@ W13|||src/ExecutorRuleBook.sol|||if (activeWatchesByOwner[msg.sender] >= maxWatc
 W14|||src/ExecutorRuleBook.sol|||if (_isWatch(rule.triggerKind)) activeWatchesByOwner[rule.owner] -= 1;|||if (_isWatch(rule.triggerKind)) activeWatchesByOwner[rule.owner] -= 0;|||skip: free the owner's watch slot on cancel
 W15|||src/ExecutorRuleBook.sol|||view_.everySeconds = trigger_.everySeconds;|||view_.everySeconds = trigger_.createdAt;|||getRule returns createdAt as everySeconds
 W16|||src/ExecutorChecks.sol|||revert WatchCrossChain();\n        if (input_.everySeconds != 0) revert TriggerInvalid();|||revert WatchCrossChain();\n        if (false) revert TriggerInvalid();|||drop: watch trigger with an interval
-W17|||src/ExecutorChecks.sol|||if (tokenUnit[input_.triggerToken] == 0) revert TokenNotAllowed();|||if (false) revert TokenNotAllowed();|||drop: watched token must be an action token
+W17|||src/ExecutorChecks.sol|||} else if (tokenUnit[input_.triggerToken] == 0) {|||} else if (false) {|||drop: watched token must be an action token
 W19|||src/ExecutorConfig.sol|||                    \|\| config.chainId > type(uint64).max\n|||\n|||drop: trigger chain ID must fit 64 bits
 W20|||src/EngineRefs.sol|||if (chain != chainId_ \|\| data_.topic2 != REACTIVE_IGNORE|||if (data_.topic2 != REACTIVE_IGNORE|||drop: engine same-chain check for watch registrations
 W21|||src/EngineRefs.sol|||if (data_.topic1 != REACTIVE_IGNORE \|\| !_isAddressTopic(data_.topic2)) return filter_;|||if (!_isAddressTopic(data_.topic2)) return filter_;|||drop: token-received registration needs the wildcard in topic1
-W22|||src/EngineRefs.sol|||            APPROVAL_TOPIC0,\n|||            TRANSFER_TOPIC0,\n|||watch subscription on Transfer instead of Approval
+W22|||src/EngineRefs.sol|||? TRANSFER_TOPIC0 : APPROVAL_TOPIC0,|||? TRANSFER_TOPIC0 : TRANSFER_TOPIC0,|||approval watch subscription on Transfer instead of Approval
 W23|||src/EngineRefs.sol|||triggerKind_ == TriggerKind.TOKEN_RECEIVED \|\| triggerKind_ == TriggerKind.APPROVAL_GIVEN|||triggerKind_ == TriggerKind.TOKEN_RECEIVED|||engine never registers approval watches
-W24|||src/AlkawariEngine.sol|||address(uint160(log_.topic2))|||address(uint160(log_.topic1))|||approval counterparty taken from the owner topic
+W24|||src/AlkawariEngine.sol|||value, address(uint160(log_.topic2))|||value, address(uint160(log_.topic1))|||approval counterparty taken from the owner topic
 W25|||src/EngineWatch.sol|||hit_.originTx = bytes32(log_.txHash);|||hit_.originTx = bytes32(0);|||drop: origin tx in the watch callback
 W26|||src/EngineWatch.sol|||if (block.timestamp >= ref.expiresAt) {|||if (block.timestamp > ref.expiresAt) {|||flip >= to >: expired watch ref still forwarded at its expiry second
 W27|||src/ExecutorRuleBook.sol|||if (view_.triggerKind == TriggerKind.SCHEDULE) view_.firstRunAt|||view_.firstRunAt|||getRule reports firstRunAt for non-schedule rules
 W28|||src/ExecutorRuleBook.sol|||triggerChainId: uint64(input_.triggerChainId),|||triggerChainId: 0,|||drop: store the trigger chain
 W29|||src/ExecutorRuleBook.sol|||if (_isWatch(triggerKind_)) return (ownerTopic, REACTIVE_IGNORE_TOPIC);|||if (_isWatch(triggerKind_)) return (REACTIVE_IGNORE_TOPIC, ownerTopic);|||watch RuleCreated puts the owner in topic2
 W30|||src/EngineRefs.sol|||if (chain != chainId_ \|\| data_.topic2 != REACTIVE_IGNORE \|\| !_isAddressTopic(data_.topic1)) return filter_;|||if (chain != chainId_ \|\| !_isAddressTopic(data_.topic1)) return filter_;|||drop: watch registration needs the wildcard in topic2
+W02|||src/AlkawariEngine.sol|||} else if (log_.topic0 == TRANSFER_TOPIC0 && log_.opCode == NFT_TRANSFER_OP_CODE && log_.data.length == 0) {|||} else if (log_.topic0 == TRANSFER_TOPIC0) {|||NFT path accepts any Transfer shape the ERC-20 path did not take
+W09|||src/ExecutorChecks.sol|||!answersInvalid \|\| claimsInvalid \|\| |||||drop: the 0xffffffff probe
+W10|||src/ExecutorChecks.sol|||\|\| !answers721 \|\| !is721) revert|||\|\| !answers721 \|\| is721) revert|||invert the ERC-721 answer
+W41|||src/ExecutorChecks.sol|||if (input_.minAmount != 0) revert TriggerInvalid();\n            _checkNft|||_checkNft|||drop: NFT watch with a threshold
+W42|||src/ExecutorChecks.sol|||target_.staticcall{ gas: ERC165_GAS }(|||target_.staticcall(|||drop: gas bound on supportsInterface probes
+W43|||src/EngineRefs.sol|||data_.triggerKind == TriggerKind.NFT_SENT ? TRANSFER_TOPIC0|||data_.triggerKind == TriggerKind.NFT_SENT ? APPROVAL_TOPIC0|||NFT watch subscription on Approval instead of Transfer
+W44|||src/AlkawariEngine.sol|||WatchHit(TriggerKind.NFT_SENT, log_.topic3, address(uint160(log_.topic2))|||WatchHit(TriggerKind.NFT_SENT, log_.topic3, address(uint160(log_.topic1))|||NFT receiver taken from the owner topic
+W45|||src/AlkawariEngine.sol|||WatchHit(TriggerKind.NFT_SENT, log_.topic3,|||WatchHit(TriggerKind.NFT_SENT, log_.topic2,|||NFT value is not the tokenId
+W46|||src/ExecutorChecks.sol|||return triggerKind_ == TriggerKind.APPROVAL_GIVEN \|\| triggerKind_ == TriggerKind.NFT_SENT;|||return triggerKind_ == TriggerKind.APPROVAL_GIVEN;|||NFT watches skip the watch checks and the owner cap
+W47|||src/EngineRefs.sol|||\n            \|\| triggerKind_ == TriggerKind.NFT_SENT;|||;|||engine never registers NFT watches

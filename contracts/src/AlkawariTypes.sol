@@ -4,6 +4,7 @@ pragma solidity ^0.8.29;
 library TriggerKind {
     uint8 internal constant TOKEN_RECEIVED = 1;
     uint8 internal constant SCHEDULE = 2;
+    uint8 internal constant NFT_SENT = 3;
     uint8 internal constant APPROVAL_GIVEN = 4;
 }
 

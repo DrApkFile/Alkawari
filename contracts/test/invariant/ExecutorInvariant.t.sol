@@ -6,6 +6,7 @@ import { AlkawariFixture } from "../AlkawariFixture.sol";
 import { ActionKind, RefusalReason, RuleView, TriggerKind } from "../../src/AlkawariTypes.sol";
 import { ExecutorHandler, HandlerSetup } from "./ExecutorHandler.sol";
 import { WatchHandler } from "./WatchHandler.sol";
+import { DemoNFT } from "../../src/demo/DemoNFT.sol";
 
 contract ExecutorInvariantTest is AlkawariFixture {
     uint256 internal constant OWNERS = 3;
@@ -39,7 +40,7 @@ contract ExecutorInvariantTest is AlkawariFixture {
         selectors[7] = ExecutorHandler.fireNewest.selector;
         targetSelector(FuzzSelector({ addr: address(handler), selectors: selectors }));
         targetContract(address(handler));
-        watchHandler = new WatchHandler(handler, proxy, address(engine));
+        watchHandler = new WatchHandler(handler, proxy, address(engine), address(new DemoNFT()));
         bytes4[] memory watchSelectors = new bytes4[](4);
         watchSelectors[0] = WatchHandler.createWatch.selector;
         watchSelectors[1] = WatchHandler.fireWatch.selector;
@@ -59,7 +60,7 @@ contract ExecutorInvariantTest is AlkawariFixture {
         uint256 count = watchHandler.watchCount();
         for (uint256 i; i < count; ++i) {
             RuleView memory rule = executor.getRule(watchHandler.watchIds(i));
-            assertEq(rule.triggerKind, TriggerKind.APPROVAL_GIVEN);
+            assertTrue(rule.triggerKind == TriggerKind.APPROVAL_GIVEN || rule.triggerKind == TriggerKind.NFT_SENT);
             assertEq(rule.actionKind, ActionKind.NOTIFY, "a watch rule holds a money action");
             assertEq(rule.amount + rule.perRun + rule.perDay + rule.spentInDay, 0);
             assertEq(rule.recipient, address(0));

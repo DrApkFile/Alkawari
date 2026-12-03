@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.29;
 
-import { Script, console2 } from "forge-std/Script.sol";
+import { console2 } from "forge-std/Script.sol";
 import { IPayable } from "@reactive/src/interfaces/IPayable.sol";
 import { AlkawariEngine } from "../src/AlkawariEngine.sol";
 import { AlkawariExecutor } from "../src/AlkawariExecutor.sol";
 import { AlkawariLimits, Environment } from "../src/AlkawariLimits.sol";
 import { ActionKind, RuleInput, TriggerKind, TriggerTokenConfig } from "../src/AlkawariTypes.sol";
 import { IERC20Minimal } from "../src/IAlkawari.sol";
+import { DeployWatches } from "./DeployWatches.sol";
 
-contract Deploy is Script {
+contract Deploy is DeployWatches {
     error WrongChain(uint256 expected, uint256 actual);
     error ProxyNotPinned(address given, address pinned);
     error NoCode(address target);
@@ -173,7 +174,7 @@ contract Deploy is Script {
         input_.minAmount = minAmount_;
     }
 
-    function _create(address executor_, RuleInput memory input_) private returns (uint256 ruleId_) {
+    function _create(address executor_, RuleInput memory input_) internal override returns (uint256 ruleId_) {
         vm.startBroadcast();
         ruleId_ = AlkawariExecutor(payable(executor_)).createRule(input_);
         vm.stopBroadcast();

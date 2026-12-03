@@ -24,6 +24,7 @@ abstract contract ExecutorConfig is AbstractCallback, IAlkawariExecutorEvents {
     error DecimalsMismatch(uint8 triggerDecimals, uint8 actionDecimals);
     error AlertOnlyTrigger();
     error WatchCrossChain();
+    error NotAnNft(address nft);
 
     uint256 public immutable productMaxPerDayWholeTokens;
     uint256 public immutable minScheduleSeconds;

@@ -30,7 +30,8 @@ abstract contract EngineRefs is EngineRegistry {
     uint256 internal constant MAX_SCHEDULE_SECONDS = type(uint64).max;
 
     function _isTriggerRefKind(uint256 triggerKind_) internal pure returns (bool) {
-        return triggerKind_ == TriggerKind.TOKEN_RECEIVED || triggerKind_ == TriggerKind.APPROVAL_GIVEN;
+        return triggerKind_ == TriggerKind.TOKEN_RECEIVED || triggerKind_ == TriggerKind.APPROVAL_GIVEN
+            || triggerKind_ == TriggerKind.NFT_SENT;
     }
 
     function _addTriggerRef(
@@ -148,7 +149,7 @@ abstract contract EngineRefs is EngineRegistry {
             true,
             chain,
             token,
-            APPROVAL_TOPIC0,
+            data_.triggerKind == TriggerKind.NFT_SENT ? TRANSFER_TOPIC0 : APPROVAL_TOPIC0,
             data_.topic1,
             REACTIVE_IGNORE,
             watchKeyFor(data_.triggerKind, chain, token, data_.topic1)

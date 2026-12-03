@@ -13,7 +13,8 @@ import { ReactiveLogs } from "../ReactiveLogs.sol";
 
 contract EngineHandler is ReactiveLogs {
     uint256 internal constant ONE_USDC = 1e6;
-    uint256 internal constant KINDS = 3;
+    uint256 internal constant KINDS = 4;
+    uint256 internal constant TOKEN_IDS = 4;
     uint256 internal constant MAX_VALUE_USDC = 50;
     uint256 internal constant MIN_SCHEDULE_SECONDS = 120;
     uint256 internal constant MAX_SCHEDULE_SECONDS = 1 days;
@@ -24,6 +25,7 @@ contract EngineHandler is ReactiveLogs {
     EngineHarness public immutable harness;
     AlkawariExecutor public immutable executor;
     address public immutable token;
+    address public immutable nft;
     address[] internal owners;
 
     uint256[] public ruleIds;
@@ -34,7 +36,8 @@ contract EngineHandler is ReactiveLogs {
     uint256 public cancels;
     uint256 internal txCounter;
 
-    constructor(EngineHarness harness_, AlkawariExecutor executor_, address token_, address[] memory owners_) {
+    constructor(EngineHarness harness_, AlkawariExecutor executor_, address token_, address nft_, address[] memory owners_) {
+        nft = nft_;
         harness = harness_;
         executor = executor_;
         token = token_;
@@ -93,6 +96,14 @@ contract EngineHandler is ReactiveLogs {
         _reactAndCheck(log, TriggerKind.TOKEN_RECEIVED);
     }
 
+    function nftSent(uint256 ownerSeed_, uint256 tokenSeed_, bool erc20Shape_) external {
+        address from = owners[ownerSeed_ % owners.length];
+        IReactive.LogRecord memory log = _erc721Log(TRANSFER_TOPIC0, nft, from, address(this), ++txCounter);
+        log.topic3 = tokenSeed_ % TOKEN_IDS;
+        if (erc20Shape_) (log.opCode, log.topic3, log.data) = (3, 0, abi.encode(tokenSeed_));
+        _reactAndCheck(log, erc20Shape_ ? TriggerKind.TOKEN_RECEIVED : TriggerKind.NFT_SENT);
+    }
+
     function _reactAndCheck(IReactive.LogRecord memory log_, uint8 expectedKind_) private {
         vm.recordLogs();
         vm.prank(SYSTEM_ADDRESS);
@@ -102,7 +113,8 @@ contract EngineHandler is ReactiveLogs {
             bool watch = bytes4(sent[i].payload) == IAlkawariCallback.onWatch.selector;
             uint256 ruleId = _ruleOf(sent[i].payload);
             if (kindOf[ruleId] != expectedKind_) wrongPath += 1;
-            if (watch != (expectedKind_ == TriggerKind.APPROVAL_GIVEN)) wrongPath += 1;
+            bool watchKind = expectedKind_ == TriggerKind.APPROVAL_GIVEN || expectedKind_ == TriggerKind.NFT_SENT;
+            if (watch != watchKind) wrongPath += 1;
             if (watch) forwardedWatches += 1;
             else forwardedTriggers += 1;
         }
@@ -130,8 +142,13 @@ contract EngineHandler is ReactiveLogs {
             input_.everySeconds = uint64(bound(timeSeed_ >> 64, MIN_SCHEDULE_SECONDS, MAX_SCHEDULE_SECONDS));
             return input_;
         }
-        input_.triggerKind = kind_ == 1 ? TriggerKind.TOKEN_RECEIVED : TriggerKind.APPROVAL_GIVEN;
         input_.triggerChainId = block.chainid;
+        if (kind_ == 3) {
+            input_.triggerKind = TriggerKind.NFT_SENT;
+            input_.triggerToken = nft;
+            return input_;
+        }
+        input_.triggerKind = kind_ == 1 ? TriggerKind.TOKEN_RECEIVED : TriggerKind.APPROVAL_GIVEN;
         input_.triggerToken = token;
         input_.minAmount = bound(sizeSeed_, 0, MAX_VALUE_USDC * ONE_USDC);
     }
