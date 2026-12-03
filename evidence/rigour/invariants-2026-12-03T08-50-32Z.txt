@@ -1,0 +1,100 @@
+Invariant run 2026-12-03T08-50-32Z
+git commit: eaf83873262dd62e05f77d8c4d3cd6c92b7f330a
+forge: forge Version: 1.10.0
+command: FOUNDRY_PROFILE=deep forge test --match-path 'test/invariant/*' -vv
+
+Compiling 7 files with Solc 0.8.30
+Solc 0.8.30 finished in 10.83s
+Compiler run successful!
+Ran 1 test for test/invariant/EngineInvariant.t.sol:EngineInvariantTest
+[PASS]
+EngineInvariantTest invariants:
+[PASS] invariant_aLogIsForwardedOnlyAlongThePathItsShapeSelects
+[PASS] invariant_everyLocationPointsAtARefOfItsOwnKind
+[PASS] invariant_watchRulesNeverEnterTheScheduleList
+ EngineInvariantTest invariants (runs: 512, calls: 102400, reverts: 0)
+╭---------------+----------+-------+---------+----------╮
+| Contract      | Selector | Calls | Reverts | Discards |
++=======================================================+
+| EngineHandler | approval | 14907 | 0       | 0        |
+|---------------+----------+-------+---------+----------|
+| EngineHandler | cancel   | 14519 | 0       | 0        |
+|---------------+----------+-------+---------+----------|
+| EngineHandler | create   | 14544 | 0       | 0        |
+|---------------+----------+-------+---------+----------|
+| EngineHandler | cron     | 14628 | 0       | 0        |
+|---------------+----------+-------+---------+----------|
+| EngineHandler | nftSent  | 14591 | 0       | 0        |
+|---------------+----------+-------+---------+----------|
+| EngineHandler | transfer | 14645 | 0       | 0        |
+|---------------+----------+-------+---------+----------|
+| EngineHandler | warp     | 14566 | 0       | 0        |
+╰---------------+----------+-------+---------+----------╯
+Logs:
+  rules created 38 cancelled 21
+  forwarded onTrigger 19 onWatch 4
+  schedules registered now 3
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 333.17s (333.13s CPU time)
+Ran 1 test for test/invariant/ExecutorInvariant.t.sol:ExecutorInvariantTest
+[PASS]
+ExecutorInvariantTest invariants:
+[PASS] invariant_authenticatedCallbacksNeverRevert
+[PASS] invariant_everyStoredWatchRuleIsNotifyOnlyWithinTheOwnerCap
+[PASS] invariant_nothingIsPulledForACancelledPausedOrExpiredRule
+[PASS] invariant_pulledPerRulePerUtcDayNeverExceedsPerDay
+[PASS] invariant_pulledPerRunNeverExceedsPerRun
+[PASS] invariant_refusalsNeverMoveTokens
+[PASS] invariant_theSameTriggerKeyNeverPaysTwice
+[PASS] invariant_tokensAreConserved
+[PASS] invariant_watchRulesNeverMoveTokens
+ ExecutorInvariantTest invariants (runs: 512, calls: 102400, reverts: 0)
+╭-----------------+----------------------+-------+---------+----------╮
+| Contract        | Selector             | Calls | Reverts | Discards |
++=====================================================================+
+| ExecutorHandler | cancel               | 8567  | 0       | 0        |
+|-----------------+----------------------+-------+---------+----------|
+| ExecutorHandler | createRule           | 8739  | 0       | 0        |
+|-----------------+----------------------+-------+---------+----------|
+| ExecutorHandler | fire                 | 8419  | 0       | 0        |
+|-----------------+----------------------+-------+---------+----------|
+| ExecutorHandler | fireNewest           | 8432  | 0       | 0        |
+|-----------------+----------------------+-------+---------+----------|
+| ExecutorHandler | fireReplay           | 8537  | 0       | 0        |
+|-----------------+----------------------+-------+---------+----------|
+| ExecutorHandler | stressFunds          | 8577  | 0       | 0        |
+|-----------------+----------------------+-------+---------+----------|
+| ExecutorHandler | togglePause          | 8441  | 0       | 0        |
+|-----------------+----------------------+-------+---------+----------|
+| ExecutorHandler | warp                 | 8526  | 0       | 0        |
+|-----------------+----------------------+-------+---------+----------|
+| WatchHandler    | cancelWatch          | 8497  | 0       | 0        |
+|-----------------+----------------------+-------+---------+----------|
+| WatchHandler    | createWatch          | 8494  | 0       | 0        |
+|-----------------+----------------------+-------+---------+----------|
+| WatchHandler    | fireWatch            | 8590  | 0       | 0        |
+|-----------------+----------------------+-------+---------+----------|
+| WatchHandler    | fireWatchAtMoneyRule | 8581  | 0       | 0        |
+╰-----------------+----------------------+-------+---------+----------╯
+Logs:
+  handler calls: created 21 create reverted 7
+  fired 43 executed 9
+  notified 0 paused 5
+  resumed 1 cancelled 3
+  UTC days crossed 4 pulled total (base units) 183450996
+  replays fired 6 allowance changes 7
+  watch rules created 15 watch runs counted 11
+  refused reason 1 0
+  refused reason 2 3
+  refused reason 3 2
+  refused reason 4 19
+  refused reason 5 3
+  refused reason 6 1
+  refused reason 7 4
+  refused reason 8 0
+  refused reason 9 0
+  refused reason 10 0
+  refused reason 11 0
+  refused reason 12 2
+  refused reason 13 0
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 583.86s (583.81s CPU time)
+Ran 2 test suites in 583.89s (917.02s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)
