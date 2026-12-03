@@ -1,0 +1,38 @@
+{
+  "recordVersion": 1,
+  "recordedAt": "2026-12-03T03:32:44.611Z",
+  "purpose": "benchmark run-004-b3b b3b-10",
+  "provider": "groq",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "model": "openai/gpt-oss-120b",
+  "providerModel": "openai/gpt-oss-120b",
+  "providerRequestId": "chatcmpl-27000681-f055-4fd3-9d4a-9966c660e000",
+  "temperature": 0,
+  "reasoningEffort": "low",
+  "structuredOutput": "json_schema_strict",
+  "promptHash": "c2056d6b242b8e4340b20de5a4a3f50fcfc13db95712f405490a40783a779f44",
+  "systemPromptHash": "8c61ddafe836095c5c432b078ed82ca8c96bf095491772287ba17f2445bb508a",
+  "responseSchemaHash": "1997283c22620215a8e2cea8fce20a645d0e0d37bf876abea0c7d68aa5044725",
+  "outcome": "model_output",
+  "finishReason": "stop",
+  "rawOutput": "{\"answer\":{\"kind\":\"refusal\",\"reason\":\"AMBIGUOUS\",\"explanation\":\"No trigger or limits specified; cannot create automation.\"}}",
+  "outputIsJson": true,
+  "envelopeRemoved": true,
+  "providerError": null,
+  "latencyMs": 683,
+  "usage": {
+    "promptTokens": 1440,
+    "completionTokens": 84,
+    "totalTokens": 1524
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "ok",
+      "httpStatus": 200,
+      "latencyMs": 683,
+      "retryAfterSeconds": null,
+      "waitedBeforeNextMs": null
+    }
+  ]
+}

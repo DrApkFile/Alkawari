@@ -22,7 +22,6 @@
 - Change a rule in one transaction (e.g. `replaceRule`) so there is no gap between cancel and create, and the daily count can carry over on chain (D40). Contract change.
 - "Start tomorrow" reminders outside the open page (browser notifications or a calendar file); today the page must be open or revisited (D40).
 - Run `eval/sets/dev-change.json` against the planner and record the results (D40); it has not been run.
-- Run B3a and B3b through `eval/run.ts`, then `npx tsx scripts/build-break-recorded.ts`: until then `/break` has no recorded attempts to show when the quota is used up (D41).
 - `/break` quota in a shared store (Vercel KV, Upstash) so the daily cap is global across serverless instances; today it is per process (D41, docs/DEPLOY.md).
 - Hosted planner-call records: with `ALKAWARI_PLANNER_RECORDS=off` (D42) a hosted deployment keeps no record of planner calls. An object store, or handing the record to the browser for download, would keep evidence without a writable filesystem.
 - Hosting: the Vercel steps in docs/DEPLOY.md have not been tried.
