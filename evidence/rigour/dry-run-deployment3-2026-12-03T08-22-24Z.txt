@@ -1,0 +1,42 @@
+Deployment 3 dry run 2026-12-03T08-22-24Z (simulation only, nothing broadcast)
+git commit: 139d3441be0fad5683a40dafc15fd56c87366b5e
+forge: forge Version: 1.10.0
+deployer: 0x2b40c3271b664f096d888569577da82bff6cf234; Lasna nonce 11, so engine 3 would be 0x1222F30d72E3f02393De018B0F918891a7e725CE
+funding: engine 500000000000000000 wei lREACT; each executor 500000000000000 wei ETH
+deployer balances: Lasna 1.636416499994564165 lREACT, Base Sepolia 0.009560174269068851 ETH, Unichain Sepolia 0.007997905623079454 ETH
+
+=== Lasna: deployEngine
+command: forge script script/Deploy.s.sol:Deploy --sig deployEngine(uint256) 500000000000000000 --rpc-url https://lasna-rpc.rnk.dev/ --sender 0x2b40c3271b664f096d888569577da82bff6cf234 (no --broadcast)
+  AlkawariEngine 0x1222F30d72E3f02393De018B0F918891a7e725CE
+  deploy block 9840445
+Chain 5318007
+Estimated total gas used for script: 3203348
+Estimated amount required: 0.560589538205694348 ETH
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
+=== Base Sepolia: deployExecutor
+command: forge script script/Deploy.s.sol:Deploy --sig deployExecutor(address,address,address,uint8,uint256) 0x476F44b11F5C942c58f4c8E3d0300E5710743585 0x1222F30d72E3f02393De018B0F918891a7e725CE 0x036CbD53842c5426634e7929541eC2318f3dCF7e 6 500000000000000 --rpc-url https://sepolia.base.org --sender 0x2b40c3271b664f096d888569577da82bff6cf234 (no --broadcast)
+  AlkawariExecutor 0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487
+  deploy block 66821471
+Chain 84532
+Estimated total gas used for script: 3533840
+Estimated amount required: 0.00003887224 ETH
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
+=== Unichain Sepolia: deployExecutor
+command: forge script script/Deploy.s.sol:Deploy --sig deployExecutor(address,address,address,uint8,uint256) 0x775c9B990ADe401060B78D0e98684eEf8d2466C1 0x1222F30d72E3f02393De018B0F918891a7e725CE 0x31d0220469e10c4E71834a79b1f276d740d3768F 6 500000000000000 --rpc-url https://sepolia.unichain.org --sender 0x2b40c3271b664f096d888569577da82bff6cf234 (no --broadcast)
+  AlkawariExecutor 0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372
+  deploy block 69433742
+Chain 1301
+Estimated total gas used for script: 3565818
+Estimated amount required: 0.000003565821565818 ETH
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
+=== Base Sepolia: deployDemoNft
+command: forge script script/Deploy.s.sol:Deploy --sig deployDemoNft() --rpc-url https://sepolia.base.org --sender 0x2b40c3271b664f096d888569577da82bff6cf234 (no --broadcast)
+  DemoNFT (DEMO, testnet only) 0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487
+Chain 84532
+Estimated total gas used for script: 1089650
+Estimated amount required: 0.00001198615 ETH
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
