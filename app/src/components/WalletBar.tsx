@@ -1,28 +1,31 @@
 "use client";
 
-import type { Address } from "viem";
+import { FALLBACK_NOTE } from "../lib/eip6963.ts";
+import type { WalletState } from "./useWallet.ts";
+import { WalletChooser } from "./WalletChooser.tsx";
 
-interface Props {
-  readonly hasProvider: boolean;
-  readonly account: Address | null;
-  readonly message: string | null;
-  readonly onConnect: () => void;
-}
-
-export function WalletBar({ hasProvider, account, message, onConnect }: Props) {
+export function WalletBar({ wallet }: { readonly wallet: WalletState }) {
+  const { account, chosen, choices } = wallet;
   return (
     <section className="panel wallet" aria-label="Wallet">
       <p className="tag">Testnet only: Base Sepolia and Unichain Sepolia, with test USDC.</p>
       {account !== null ? (
         <p>
-          Connected: <code className="address">{account}</code>
+          Connected{chosen === null ? "" : ` with ${chosen.name}`}: <code className="address">{account}</code>
         </p>
-      ) : hasProvider ? (
-        <button type="button" onClick={onConnect}>Connect wallet</button>
+      ) : choices.length > 0 ? (
+        <>
+          <button type="button" onClick={wallet.connect}>Connect wallet</button>
+          <p className="small muted">
+            {choices.length === 1 && choices[0]?.fallback === true ? FALLBACK_NOTE : `Wallets found: ${choices.map((choice) => choice.name).join(", ")}.`}
+          </p>
+        </>
       ) : (
-        <p className="muted">No browser wallet found. Install one (for example MetaMask) to plan and sign. You can still read any rule&rsquo;s status.</p>
+        <p className="muted">No browser wallet found. You can still plan and preview below with the DEMO preview wallet; signing needs a wallet.</p>
       )}
-      {message !== null && <p className="error" role="alert">{message}</p>}
+      {chosen?.fallback === true && account !== null && <p className="small muted">{FALLBACK_NOTE}</p>}
+      <WalletChooser wallet={wallet} />
+      {wallet.message !== null && <p className="error" role="alert">{wallet.message}</p>}
     </section>
   );
 }

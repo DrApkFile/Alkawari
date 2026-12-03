@@ -9,6 +9,7 @@ import { buildReview, type ReviewResult } from "../../lib/change/review.ts";
 import { MAX_SENTENCE_CHARS, requestPlan, type PlanResponse, type VerifiedResponse } from "../../lib/planApi.ts";
 import { ErrorView, RefusalView } from "../PlanResult.tsx";
 import { useWallet } from "../useWallet.ts";
+import { WalletChooser } from "../WalletChooser.tsx";
 import { ChangeReviewView } from "./ChangeReview.tsx";
 import { ChangeSigning } from "./ChangeSigning.tsx";
 import { useCurrentRule } from "./useCurrentRule.ts";
@@ -84,7 +85,8 @@ export function ChangeRule({ chainId, executor, ruleId, createTx, lifecycle }: P
             <label htmlFor="change-sentence" className="muted">Say what to change, for example: make it 3 a day.</label>
             <textarea id="change-sentence" value={sentence} maxLength={MAX_SENTENCE_CHARS} rows={2} onChange={(event) => { setSentence(event.target.value); if (draft.phase !== "planning") setDraft({ phase: "typing" }); }} />
             <button type="button" disabled={!canPlan} onClick={() => { void plan(); }}>{draft.phase === "planning" ? "Planning…" : "Plan the change"}</button>
-            {wallet.account === null && <button type="button" className="secondary" disabled={wallet.provider === null} onClick={wallet.connect}>Connect wallet</button>}
+            {wallet.account === null && <button type="button" className="secondary" disabled={wallet.choices.length === 0} onClick={wallet.connect}>Connect wallet</button>}
+            <WalletChooser wallet={wallet} />
           </>
         )}
         {createTx === null && <p className="muted small">Available once the rule&rsquo;s RuleCreated event has been read.</p>}

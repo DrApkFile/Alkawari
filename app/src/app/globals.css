@@ -111,3 +111,14 @@ table.proof th, table.proof td { text-align: left; padding: 6px 4px; border-bott
 .recorded .ledger li > span { min-width: 0; max-width: 100%; }
 @media (min-width: 900px) { .columns { grid-template-columns: repeat(3, 1fr); } }
 main.wide { max-width: 1100px; }
+
+.toggle { display: flex; align-items: center; gap: 0.4rem; }
+.chooser { margin-top: 0.75rem; }
+.wallet-choice { display: inline-flex; align-items: center; gap: 0.5rem; }
+details.raw { display: inline-block; margin-left: 0.4rem; }
+details.raw code { overflow-wrap: anywhere; }
+.status-row { display: grid; gap: 0.2rem; }
+.level { font-weight: 700; text-transform: uppercase; font-size: 0.8rem; }
+.level-green { color: var(--ok); }
+.level-amber { color: var(--warn-ink); }
+.level-red { color: var(--bad); }

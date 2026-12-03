@@ -67,6 +67,8 @@ test("plan to summary: a sentence becomes the code-rendered summary, and pre-fli
   await page.getByRole("button", { name: "Connect wallet" }).click();
   await expect(page.getByText(OWNER)).toBeVisible();
 
+  await expect(page.getByLabel("Use demo contacts")).toBeChecked();
+  await page.getByLabel("Use demo contacts").uncheck();
   await page.getByPlaceholder("savings").fill("savings");
   await page.getByPlaceholder("0x…").fill(SAVINGS.toLowerCase());
   await page.getByRole("button", { name: "Add" }).click();
@@ -87,6 +89,42 @@ test("plan to summary: a sentence becomes the code-rendered summary, and pre-fli
   await expect(page.getByRole("button", { name: "Sign approve" })).toBeEnabled();
   await expect(page.getByRole("button", { name: "Sign create rule" })).toBeDisabled();
 
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("no wallet: demo contacts and the DEMO preview wallet give a real summary and a simulated pre-flight, and signing asks for a wallet", async ({ page }) => {
+  const rpcCalls: string[] = [];
+  const plannerBooks: unknown[] = [];
+  const PREVIEW = "0x3b65c4f93447dFeE916DdAA5273C3757df7B5084";
+  await page.route("https://sepolia.base.org/**", (route) => answerRpc(route, rpcCalls));
+  await page.route("**/api/plan", async (route) => {
+    const body = route.request().postDataJSON() as { connectedAddress: string };
+    expect(body.connectedAddress).toBe(PREVIEW);
+    const reply = await handlePlan(body, {
+      plan: (input) => {
+        plannerBooks.push(input.addressBook);
+        return Promise.resolve({ ok: true, record: { status: "recorded" }, output: MODEL_OUTPUT });
+      },
+      chainNow: () => Promise.resolve(CHAIN_NOW),
+      registry: TESTNET_REGISTRY,
+      firstChainId: 84532,
+    });
+    await route.fulfill({ status: reply.httpStatus, contentType: "application/json", body: JSON.stringify(reply.body) });
+  });
+
+  await page.goto("/");
+  await expect(page.getByLabel("Use demo contacts")).toBeChecked();
+  await expect(page.getByTestId("demo-contacts")).toContainText(SAVINGS);
+  await page.locator("#sentence").fill("send 10% of what I get paid to my savings");
+  await page.getByRole("button", { name: "Plan it" }).click();
+
+  await expect(page.locator(".summary")).toContainText(`to "savings" from your address book (${SAVINGS})`);
+  await expect(page.getByTestId("preview-wallet")).toContainText(PREVIEW);
+  await expect(page.getByText("would succeed")).toHaveCount(2);
+  await expect(page.getByText("Connect a wallet to sign.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sign approve" })).toBeDisabled();
+  expect(plannerBooks).toEqual([[{ label: "savings", address: SAVINGS }, { label: "mum", address: "0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359" }]]);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });

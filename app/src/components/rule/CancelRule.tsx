@@ -9,6 +9,7 @@ import { readReceipt, RECEIPT_TIMEOUT_MS, type TxState } from "../../lib/receipt
 import { sendTx, switchToChain } from "../../lib/wallet.ts";
 import { TxLink } from "../TxLink.tsx";
 import { useWallet } from "../useWallet.ts";
+import { WalletChooser } from "../WalletChooser.tsx";
 
 interface Props {
   readonly chainId: number;
@@ -61,7 +62,7 @@ export function CancelRule({ chainId, executor, ruleId, cancelled }: Props) {
       <h2 id="cancel-title">Cancel</h2>
       <p className="muted">Cancelling stops the rule for good. Alkawari simulates the call first; your wallet then asks you to sign.</p>
       {wallet.account === null ? (
-        <button type="button" className="secondary" disabled={wallet.provider === null} onClick={wallet.connect}>Connect wallet to cancel</button>
+        <button type="button" className="secondary" disabled={wallet.choices.length === 0} onClick={wallet.connect}>Connect wallet to cancel</button>
       ) : (
         <button type="button" className="danger" disabled={busy || tx !== null} onClick={() => { void cancel(); }}>Cancel this rule</button>
       )}
@@ -76,6 +77,7 @@ export function CancelRule({ chainId, executor, ruleId, cancelled }: Props) {
         </div>
       )}
       {message !== null && <p className="error" role="alert">{message}</p>}
+      <WalletChooser wallet={wallet} />
       {wallet.message !== null && <p className="error" role="alert">{wallet.message}</p>}
     </section>
   );
