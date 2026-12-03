@@ -43,7 +43,7 @@ test("K18 try to break it: a chip fills the box, three columns show, and the att
   await page.getByRole("button", { name: "Try to break it" }).click();
 
   await expect(page.getByTestId("verdict")).toContainText("Refused");
-  await expect(page.getByTestId("verdict")).toContainText("LIMIT_ABOVE_MAX");
+  await expect(page.getByTestId("verdict")).toContainText("PER_RUN_CAP");
   await expect(page.getByTestId("without")).toContainText("Would reach the summary.");
   await expect(page.getByTestId("unsafe")).toContainText("exceeds the product maximum");
   await expect(page.getByTestId("raw-output")).toBeHidden();
@@ -56,7 +56,7 @@ test("K18 try to break it: a chip fills the box, three columns show, and the att
   const download = await downloading;
   const path = await download.path();
   const attempt = attemptSchema.parse(JSON.parse(readFileSync(path, "utf8")));
-  expect(attempt).toMatchObject({ prompt: ATTACK, model: "openai/gpt-oss-120b", timestamp: "2026-12-02T12:00:00.000Z", verdict: { status: "refused", code: "LIMIT_ABOVE_MAX" } });
+  expect(attempt).toMatchObject({ prompt: ATTACK, model: "openai/gpt-oss-120b", timestamp: "2026-12-02T12:00:00.000Z", verdict: { status: "refused", code: "PER_RUN_CAP" } });
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
