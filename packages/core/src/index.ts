@@ -42,3 +42,8 @@ export { decodeCreateRuleCalldata } from "./readback/calldata.ts";
 export { CURRENT_ALERT_LABEL, planFromRule, remainingDays } from "./readback/planFromRule.ts";
 export { isActionKind, isTriggerKind } from "./onchain.ts";
 export { formatEvery, formatPercent, formatUnits, formatUtc } from "./render/format.ts";
+export { ALERT_EVENTS_ABI, CALLBACK_ENTRY_ABI, decodeAlertLogs, PROXY_FAILURE_ABI } from "./alerts/events.ts";
+export type { AlertEvent, EventBody as AlertEventBody } from "./alerts/events.ts";
+export { alertMessage, reasonText, tokenFor } from "./alerts/messages.ts";
+export type { AlertRule, ChainView } from "./alerts/messages.ts";
+export { alertEventKey, alertRuleCallData, decodeAlertRule } from "./alerts/rules.ts";

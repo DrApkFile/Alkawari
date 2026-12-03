@@ -1,9 +1,7 @@
 import { pad, toEventSelector, type Address, type Hex, type Log } from "viem";
-import type { DeploymentChain, DeploymentEntry, Registry } from "./coreParts.ts";
-import { CALLBACK_FAILURE_ABI, decodeLogs, type NotifierEvent } from "./events.ts";
-import { messageFor, type ChainView } from "./messages.ts";
+import { alertEventKey, alertMessage, decodeAlertLogs, PROXY_FAILURE_ABI, type AlertEvent, type ChainView, type DeploymentChain, type DeploymentEntry, type Registry } from "@alkawari/core";
 import { readRuleInfo, type ContractReader } from "./rules.ts";
-import { eventKey, ruleKey, type NotifierState, type RuleInfo } from "./state.ts";
+import { ruleKey, type NotifierState, type RuleInfo } from "./state.ts";
 import type { TelegramApi } from "./telegram.ts";
 
 export const CONFIRMATIONS = 2n;
@@ -47,17 +45,17 @@ export interface PassResult {
   readonly errors: readonly string[];
 }
 
-async function readLogs(deps: PassDeps, chain: DeploymentChain, from: bigint, to: bigint): Promise<NotifierEvent[]> {
+async function readLogs(deps: PassDeps, chain: DeploymentChain, from: bigint, to: bigint): Promise<AlertEvent[]> {
   const range = deps.chains[chain.chainId]?.logRange;
   if (range === undefined) throw new Error(`no log range for chain ${chain.chainId}`);
-  const failure = toEventSelector(CALLBACK_FAILURE_ABI[0]);
+  const failure = toEventSelector(PROXY_FAILURE_ABI[0]);
   const logs: Log[] = [];
   for (let start = from; start <= to; start += range) {
     const end = start + range - 1n < to ? start + range - 1n : to;
     logs.push(...(await deps.source.logs(chain.chainId, { address: chain.executor, topics: [] }, start, end)));
     logs.push(...(await deps.source.logs(chain.chainId, { address: chain.callbackProxy, topics: [failure, pad(chain.executor)] }, start, end)));
   }
-  return decodeLogs(logs, chain.chainId, chain.executor, chain.callbackProxy);
+  return decodeAlertLogs(logs, chain.chainId, chain.executor, chain.callbackProxy);
 }
 
 async function ruleOf(deps: PassDeps, state: NotifierState, chain: DeploymentChain, ruleId: bigint): Promise<RuleInfo> {
@@ -101,11 +99,11 @@ async function chainPass(deps: PassDeps, state: NotifierState, chain: Deployment
   const to = latest < cursor + MAX_BLOCKS_PER_PASS ? latest : cursor + MAX_BLOCKS_PER_PASS;
   if (from > to) return;
   for (const event of await readLogs(deps, chain, from, to)) {
-    const key = eventKey(event.chainId, event.txHash, event.logIndex);
+    const key = alertEventKey(event.chainId, event.txHash, event.logIndex);
     if (state.sent[key] !== undefined) continue;
     const rule = await ruleOf(deps, state, chain, event.ruleId);
     if (rule.owner.toLowerCase() !== deps.owner.toLowerCase()) continue;
-    const result = await send(deps, messageFor(event, rule, view, deps.registry));
+    const result = await send(deps, alertMessage(event, rule, view, deps.registry));
     if (!result.ok) throw new Error(`stopped at ${key}: ${result.error}; the cursor stays before it, so it is retried next pass`);
     state.sent[key] = event.blockNumber.toString();
     deps.save(state);

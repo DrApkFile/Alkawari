@@ -1,15 +1,15 @@
 import { decodeEventLog, decodeFunctionData, isAddressEqual, parseAbi, type Address, type Hex, type Log } from "viem";
 
-export const NOTIFIER_EVENTS_ABI = parseAbi([
+export const ALERT_EVENTS_ABI = parseAbi([
   "event RuleExecuted(uint256 indexed ruleId, bytes32 indexed triggerKey, uint256 amount)",
   "event RuleRefused(uint256 indexed ruleId, bytes32 indexed triggerKey, uint8 reason)",
   "event Alert(uint256 indexed ruleId, bytes32 indexed triggerKey, uint256 observedAmount)",
   "event Watched(uint256 indexed ruleId, bytes32 indexed triggerKey, address indexed counterparty, uint256 value, bytes32 originTx)",
 ]);
 
-export const CALLBACK_FAILURE_ABI = parseAbi(["event CallbackFailure(address indexed target, bytes payload)"]);
+export const PROXY_FAILURE_ABI = parseAbi(["event CallbackFailure(address indexed target, bytes payload)"]);
 
-export const CALLBACK_ABI = parseAbi([
+export const CALLBACK_ENTRY_ABI = parseAbi([
   "function onTrigger(address reactive_, uint256 ruleId_, uint256 observedAmount_, bytes32 triggerKey_)",
   "function onWatch(address reactive_, uint256 ruleId_, bytes32 triggerKey_, address counterparty_, uint256 value_, bytes32 originTx_)",
 ]);
@@ -29,17 +29,17 @@ export type EventBody =
   | { readonly kind: "Watched"; readonly counterparty: Address; readonly value: bigint; readonly originTx: Hex }
   | { readonly kind: "CallbackFailure"; readonly entry: "onTrigger" | "onWatch" };
 
-export type NotifierEvent = EventPlace & EventBody;
+export type AlertEvent = EventPlace & EventBody;
 
 function placeOf(log: Log, chainId: number, ruleId: bigint): EventPlace | null {
   if (log.blockNumber === null || log.transactionHash === null || log.logIndex === null) return null;
   return { chainId, blockNumber: log.blockNumber, txHash: log.transactionHash, logIndex: log.logIndex, ruleId };
 }
 
-function executorEvent(log: Log, chainId: number): NotifierEvent | null {
+function executorEvent(log: Log, chainId: number): AlertEvent | null {
   let decoded;
   try {
-    decoded = decodeEventLog({ abi: NOTIFIER_EVENTS_ABI, data: log.data, topics: log.topics, strict: true });
+    decoded = decodeEventLog({ abi: ALERT_EVENTS_ABI, data: log.data, topics: log.topics, strict: true });
   } catch {
     return null;
   }
@@ -57,17 +57,17 @@ function executorEvent(log: Log, chainId: number): NotifierEvent | null {
   }
 }
 
-function failureEvent(log: Log, chainId: number, executor: Address): NotifierEvent | null {
+function failureEvent(log: Log, chainId: number, executor: Address): AlertEvent | null {
   let payload: Hex;
   try {
-    const decoded = decodeEventLog({ abi: CALLBACK_FAILURE_ABI, data: log.data, topics: log.topics, strict: true });
+    const decoded = decodeEventLog({ abi: PROXY_FAILURE_ABI, data: log.data, topics: log.topics, strict: true });
     if (!isAddressEqual(decoded.args.target, executor)) return null;
     payload = decoded.args.payload;
   } catch {
     return null;
   }
   try {
-    const call = decodeFunctionData({ abi: CALLBACK_ABI, data: payload });
+    const call = decodeFunctionData({ abi: CALLBACK_ENTRY_ABI, data: payload });
     const place = placeOf(log, chainId, call.args[1]);
     return place === null ? null : { ...place, kind: "CallbackFailure", entry: call.functionName };
   } catch {
@@ -75,7 +75,7 @@ function failureEvent(log: Log, chainId: number, executor: Address): NotifierEve
   }
 }
 
-export function decodeLogs(logs: readonly Log[], chainId: number, executor: Address, proxy: Address): NotifierEvent[] {
+export function decodeAlertLogs(logs: readonly Log[], chainId: number, executor: Address, proxy: Address): AlertEvent[] {
   const events = logs.flatMap((log) => {
     const event = isAddressEqual(log.address, executor) ? executorEvent(log, chainId) : isAddressEqual(log.address, proxy) ? failureEvent(log, chainId, executor) : null;
     return event === null ? [] : [event];

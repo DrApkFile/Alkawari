@@ -93,7 +93,7 @@ describe("N03 Telegram failures keep the cursor before the unsent event", () => 
   });
 
   it("N03 a refused send stops the chain's pass, leaves the cursor and sends the rest next pass", async () => {
-    const { api, deps } = setup([{ kind: "sent", messageId: 1 }, { kind: "failed", error: "Telegram refused the message: HTTP 400" }]);
+    const { api, deps } = setup([{ kind: "sent", messageId: 1 }, { kind: "failed", error: "Telegram refused the message: HTTP 400", status: 400 }]);
     const state = emptyState(3, OWNER);
     const chainLogs = logs();
     const first = await runPass(deps(chainLogs), state, { [BASE]: 100n });

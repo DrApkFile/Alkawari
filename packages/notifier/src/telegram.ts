@@ -12,7 +12,7 @@ export interface Update {
 export type SendResult =
   | { readonly kind: "sent"; readonly messageId: number }
   | { readonly kind: "retry_after"; readonly seconds: number }
-  | { readonly kind: "failed"; readonly error: string };
+  | { readonly kind: "failed"; readonly error: string; readonly status: number | null };
 
 export interface TelegramApi {
   readonly getUpdates: (offset: number | null, timeoutSeconds: number) => Promise<readonly Update[]>;
@@ -56,13 +56,13 @@ export function telegramApi(token: string, fetcher: FetchLike): TelegramApi {
     },
     sendMessage: async (chatId, text) => {
       const reply = await call("sendMessage", { chat_id: chatId, text, link_preview_options: { is_disabled: true } });
-      if (!reply.ok) return { kind: "failed", error: reply.error };
+      if (!reply.ok) return { kind: "failed", error: reply.error, status: null };
       const parsed = sendSchema.safeParse(reply.json);
-      if (!parsed.success) return { kind: "failed", error: `Telegram sendMessage answered HTTP ${reply.status} with an unknown body` };
+      if (!parsed.success) return { kind: "failed", error: `Telegram sendMessage answered HTTP ${reply.status} with an unknown body`, status: reply.status };
       if (parsed.data.ok && parsed.data.result !== undefined) return { kind: "sent", messageId: parsed.data.result.message_id };
       const retry = parsed.data.parameters?.retry_after;
       if (reply.status === 429 && retry !== undefined) return { kind: "retry_after", seconds: retry };
-      return { kind: "failed", error: redact(`Telegram refused the message: HTTP ${reply.status} ${parsed.data.description ?? ""}`.trim(), token) };
+      return { kind: "failed", error: redact(`Telegram refused the message: HTTP ${reply.status} ${parsed.data.description ?? ""}`.trim(), token), status: reply.status };
     },
   };
 }

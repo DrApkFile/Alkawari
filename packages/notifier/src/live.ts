@@ -1,8 +1,8 @@
 import { createPublicClient, formatLog, http, type Address, type Chain, type PublicClient } from "viem";
 import { baseSepolia, unichainSepolia } from "viem/chains";
-import { RULE_ABIS, type ContractReader } from "./rules.ts";
+import type { ContractReader } from "./rules.ts";
 import type { ChainSource } from "./pass.ts";
-import type { ChainView } from "./messages.ts";
+import type { ChainView } from "@alkawari/core";
 
 export const BASE_SEPOLIA_LOG_RANGE = 200n;
 export const UNICHAIN_SEPOLIA_LOG_RANGE = 1_000n;
@@ -48,7 +48,10 @@ export function liveSource(clients: ReadonlyMap<number, PublicClient>): ChainSou
 
 export function liveReader(clients: ReadonlyMap<number, PublicClient>): ContractReader {
   return {
-    readRuleView: (chainId, executor: Address, ruleId) => clientOf(clients, chainId).readContract({ address: executor, abi: RULE_ABIS.v3, functionName: "getRule", args: [ruleId] }),
-    readRule: (chainId, executor: Address, ruleId) => clientOf(clients, chainId).readContract({ address: executor, abi: RULE_ABIS.v2, functionName: "getRule", args: [ruleId] }),
+    call: async (chainId, to: Address, data) => {
+      const result = await clientOf(clients, chainId).call({ to, data });
+      if (result.data === undefined) throw new Error(`getRule on ${to} returned no data`);
+      return result.data;
+    },
   };
 }

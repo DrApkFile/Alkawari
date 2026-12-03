@@ -1,7 +1,7 @@
 import { randomInt } from "node:crypto";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { TESTNET_REGISTRY } from "./coreParts.ts";
+import { TESTNET_REGISTRY } from "@alkawari/core";
 import { readConfig, redact } from "./config.ts";
 import { linkedText, waitForCode } from "./link.ts";
 import { BASE_SEPOLIA_ID, chainViews, liveClients, liveReader, liveSource, UNICHAIN_SEPOLIA_ID } from "./live.ts";
