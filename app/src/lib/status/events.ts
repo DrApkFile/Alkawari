@@ -9,7 +9,7 @@ export interface EventPlace {
 }
 
 export type EventBody =
-  | { readonly name: "RuleCreated"; readonly owner: Address; readonly triggerKind: number; readonly triggerChainId: bigint; readonly minAmount: bigint; readonly everySeconds: bigint; readonly firstRunAt: bigint; readonly expiresAt: bigint }
+  | { readonly name: "RuleCreated"; readonly owner: Address; readonly triggerKind: number; readonly triggerChainId: bigint; readonly triggerContract: Address; readonly minAmount: bigint; readonly everySeconds: bigint; readonly firstRunAt: bigint; readonly expiresAt: bigint }
   | { readonly name: "RuleCancelled" | "RulePaused" | "RuleResumed" | "RuleUnregistered" }
   | { readonly name: "RuleExecuted"; readonly triggerKey: Hex; readonly amount: bigint }
   | { readonly name: "RuleRefused"; readonly triggerKey: Hex; readonly reason: number }
@@ -59,7 +59,7 @@ function body(log: Log, ref: RuleRef, source: "executor" | "engine"): EventBody 
   }
   switch (eventName) {
     case "RuleCreated":
-      return { name: eventName, owner: args.owner, triggerKind: args.triggerKind, triggerChainId: args.triggerChainId, minAmount: args.minAmount, everySeconds: args.everySeconds, firstRunAt: args.firstRunAt, expiresAt: args.expiresAt };
+      return { name: eventName, owner: args.owner, triggerKind: args.triggerKind, triggerChainId: args.triggerChainId, triggerContract: args.triggerContract, minAmount: args.minAmount, everySeconds: args.everySeconds, firstRunAt: args.firstRunAt, expiresAt: args.expiresAt };
     case "RuleCancelled":
     case "RulePaused":
     case "RuleResumed":

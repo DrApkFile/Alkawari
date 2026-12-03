@@ -78,7 +78,7 @@ export function ChangeSigning({ target, wallet }: { readonly target: ChangeTarge
           {outcome.detail !== null && <p>{outcome.detail}</p>}
         </div>
       )}
-      {signed !== null && <ReadBackCheck executor={plan.executor} record={signed} />}
+      {signed !== null && <ReadBackCheck record={signed} />}
       {signed !== null && <p><Link href={`/rule/${signed.chainId}/${signed.ruleId}/receipt?from=${signed.createdBlock}`}>Open the new rule&rsquo;s receipt</Link></p>}
     </section>
   );

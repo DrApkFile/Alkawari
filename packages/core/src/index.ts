@@ -27,3 +27,4 @@ export type { CapCarryOver, CarryOverInput, NewRuleCaps, OldRuleSpend } from "./
 export { decodeCreateRuleCalldata } from "./readback/calldata.ts";
 export { CURRENT_ALERT_LABEL, planFromRule, remainingDays } from "./readback/planFromRule.ts";
 export { isActionKind, isTriggerKind } from "./onchain.ts";
+export { formatEvery, formatPercent, formatUnits, formatUtc } from "./render/format.ts";

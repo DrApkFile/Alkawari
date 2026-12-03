@@ -22,7 +22,8 @@ export type ReceiptCheck =
       readonly lineChanges: readonly LineChange[];
       readonly onlyLocalText: boolean;
     }
-  | { readonly kind: "unreadable"; readonly message: string };
+  | { readonly kind: "unreadable"; readonly message: string }
+  | { readonly kind: "not_yet"; readonly message: string };
 
 const PROBLEM_TEXT: Readonly<Record<ReadBackProblem, string>> = {
   RULE_NOT_FOUND: "The executor has no rule with this number.",
@@ -43,6 +44,7 @@ export function checkReceipt(record: SignedRecord, chain: ChainReadBack, book: r
     { chainId: record.chainId, rule: chain.rule, created: chain.created, addressBook: book, registry },
     notesFromWire(record.notes),
   );
+  if (!decoded.ok && decoded.problem === "RULE_NOT_FOUND") return { kind: "not_yet", message: `The executor does not show rule ${record.ruleId} yet. A public RPC can lag a few seconds behind a new block.` };
   if (!decoded.ok) return { kind: "unreadable", message: `${PROBLEM_TEXT[decoded.problem]} (field ${decoded.field})` };
   const result = compareReadBack({ summary: record.summary, actionChainId: record.chainId, ruleInput: signedInput }, decoded.plan, registry);
   if (result.matches) return { kind: "match", rendered: result.rendered };

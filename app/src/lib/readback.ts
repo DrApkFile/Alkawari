@@ -17,7 +17,7 @@ export interface ChainReadBack {
 
 export type ReadBackOutcome =
   | { readonly ok: true; readonly value: ChainReadBack }
-  | { readonly ok: false; readonly message: string };
+  | { readonly ok: false; readonly transient: boolean; readonly message: string };
 
 export function createdLogIn(logs: readonly Log[], executor: Address, ruleId: bigint): CreatedLog | null {
   const found = parseEventLogs({ abi: EXECUTOR_EVENTS_ABI, eventName: "RuleCreated", logs: [...logs] }).find(
@@ -35,10 +35,10 @@ export async function readRuleBack(io: ReadBackIo, chainId: number, executor: Ad
   try {
     [rule, logs, chainNow] = await Promise.all([io.getRule(chainId, executor, ruleId), io.txLogs(chainId, createTx), io.latestTimestamp(chainId)]);
   } catch {
-    return { ok: false, message: "Could not read the rule back from the chain. Nothing changed; try again." };
+    return { ok: false, transient: true, message: "Could not read the rule back from the chain yet. Nothing changed; try again." };
   }
   const created = createdLogIn(logs, executor, ruleId);
-  if (created === null) return { ok: false, message: "The creation transaction carries no RuleCreated event for this rule on this executor." };
+  if (created === null) return { ok: false, transient: false, message: "The creation transaction carries no RuleCreated event for this rule on this executor." };
   return { ok: true, value: { rule, created, chainNow } };
 }
 

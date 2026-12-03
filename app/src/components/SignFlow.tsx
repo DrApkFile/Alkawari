@@ -121,7 +121,7 @@ export function SignFlow({ plan, provider, account, preflightPassed }: Props) {
       {signed !== null && !signed.saved && (
         <p className="notice">This browser could not save the signed summary, so the receipt page will have nothing to compare. The check below still runs now.</p>
       )}
-      {signed !== null && <ReadBackCheck executor={plan.executor} record={signed.record} />}
+      {signed !== null && <ReadBackCheck record={signed.record} />}
       {signed !== null && (
         <p><Link href={`/rule/${signed.record.chainId}/${signed.record.ruleId}/receipt?from=${signed.record.createdBlock}`}>Open the receipt</Link></p>
       )}
