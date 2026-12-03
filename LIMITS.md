@@ -13,3 +13,4 @@ What Alkawari does not do yet, or has not shown. Claim IDs point to [CLAIMS.md](
 - **Latency comes from a handful of runs.** The measurements come from 4 triggers on one day, and the cross-chain figure is a single sample ([C11](CLAIMS.md)).
 - **No audit.** The contracts have not been audited or formally verified. The mutation and invariant runs use our own tests and our own mutant list.
 - **Not hosted yet.** The Vercel steps in [docs/DEPLOY.md](docs/DEPLOY.md) have not been tried. The app runs locally.
+- **The Telegram notifier is self-run.** `packages/notifier` runs on your own machine with your own bot, and only while that machine is on. The server can't see it, so `/status` shows it as not observable. Delivery is at-least-once: a crash at the wrong moment can repeat one message. No notifier message has been delivered in a recorded run yet.
