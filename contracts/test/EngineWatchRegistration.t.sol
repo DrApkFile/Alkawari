@@ -19,6 +19,11 @@ contract EngineWatchRegistrationTest is AlkawariFixture {
         _expectRegistered(_forgedWatch(block.chainid, REACTIVE_IGNORE_TOPIC, uint160(owner)), false);
     }
 
+    function test_W30_refusesAWatchLogWithTheOwnerInTopic1AndAnythingButTheWildcardInTopic2() public {
+        _expectRegistered(_forgedWatch(block.chainid, uint160(owner), uint160(owner)), false);
+        _expectRegistered(_forgedWatch(block.chainid, uint160(owner), 0), false);
+    }
+
     function test_W26_refusesAWatchLogWithAZeroOrOversizedOwnerTopic() public {
         _expectRegistered(_forgedWatch(block.chainid, 0, REACTIVE_IGNORE_TOPIC), false);
         _expectRegistered(_forgedWatch(block.chainid, uint256(type(uint160).max) + 1, REACTIVE_IGNORE_TOPIC), false);
