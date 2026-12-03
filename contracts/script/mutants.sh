@@ -4,7 +4,7 @@ set -euo pipefail
 CONTRACTS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ROOT="$(cd "$CONTRACTS/.." && pwd)"
 LIST="$CONTRACTS/script/mutants.txt"
-FILES=(src/ExecutorChecks.sol src/ExecutorRuleBook.sol src/AlkawariExecutor.sol)
+FILES=(src/ExecutorChecks.sol src/ExecutorRuleBook.sol src/AlkawariExecutor.sol src/ExecutorConfig.sol src/AlkawariEngine.sol src/EngineRuleSet.sol src/EngineRefs.sol src/EngineWatch.sol)
 STAMP="$(date -u +%Y-%m-%dT%H-%M-%SZ)"
 OUT_DIR="$ROOT/evidence/rigour"
 OUT="$OUT_DIR/mutants-$STAMP.txt"
@@ -47,6 +47,7 @@ mkdir -p "$OUT_DIR"
   echo "forge: $(forge --version | head -1)"
   echo "command per mutant: forge test (whole suite, default profile; --fail-fast is not used: forge 1.10.0 exited 0 with 0 failures after cancelling suites on a failure)"
   echo "a mutant is KILLED when forge test fails, SURVIVED when it passes, STILLBORN when it does not compile"
+  echo "selection: ${ONLY:-all mutants} (an ID or an extended regex matched against the whole ID)"
   echo
 } > "$OUT"
 
@@ -67,7 +68,7 @@ while IFS= read -r line; do
   file="${rest%%|||*}"; rest="${rest#*|||}"
   old="${rest%%|||*}"; rest="${rest#*|||}"
   new="${rest%%|||*}"; description="${rest#*|||}"
-  if [[ -n "$ONLY" && "$id" != "$ONLY" ]]; then continue; fi
+  if [[ -n "$ONLY" && ! "$id" =~ ^($ONLY)$ ]]; then continue; fi
   restore
   if ! apply_mutant "$file" "$old" "$new" 2>>"$OUT"; then
     echo "$id NOT APPLIED ($file): $description" | tee -a "$OUT"
