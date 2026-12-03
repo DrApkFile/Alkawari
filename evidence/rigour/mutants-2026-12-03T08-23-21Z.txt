@@ -1,0 +1,49 @@
+Mutation run 2026-12-03T08-23-21Z
+git commit: 236721d92439076114f1c3c7be63c92601fb8ced
+contracts/src, test, script and foundry.toml clean at that commit: yes (checked before the run)
+forge: forge Version: 1.10.0
+command per mutant: forge test (whole suite, default profile; --fail-fast is not used: forge 1.10.0 exited 0 with 0 failures after cancelling suites on a failure)
+a mutant is KILLED when forge test fails, SURVIVED when it passes, STILLBORN when it does not compile
+selection: C01|W[0-9]+ (an ID or an extended regex matched against the whole ID)
+
+baseline: forge test passes, 164 tests
+C01 KILLED (src/ExecutorChecks.sol): drop: token-received trigger with an interval | first failure: [FAIL: next call did not revert as expected] test_revertsTriggerInvalidForAPaymentTriggerThatAlsoHasAnInterval() (gas: 326012)
+W01 KILLED (src/EngineRuleSet.sol): _unregister routes every non-received kind to the schedule list (the pre-fix code) | first failure: [FAIL: panic: arithmetic underflow or overflow (0x11)] test_W24_sharesOneSubscriptionPerOwnerAndTokenAndClosesItAfterTheLastCancel() (gas: 1140077)
+W03 KILLED (src/AlkawariEngine.sol): approval path accepts any log shape | first failure: [FAIL: EvmError: Revert] test_W03_ignoresAnErc721ShapedApprovalFromTheOwnerOnTheSameContract() (gas: 634023)
+W04 KILLED (src/EngineWatch.sol): watch path keys on topic2 instead of the owner in topic1 | first failure: [FAIL: assertion failed: 0 != 1] test_W00_subscribesToTheOwnersApprovalsOnTheTokenAndForwardsOnWatch() (gas: 701640)
+W05 KILLED (src/EngineWatch.sol): drop: revokes (value 0) are not forwarded | first failure: [FAIL: assertion failed: 1 != 0] test_W05_neverForwardsARevokeEvenWithAZeroThreshold() (gas: 664924)
+W06 KILLED (src/EngineWatch.sol): flip >= to >: approval threshold | first failure: [FAIL: assertion failed: 0 != 1] test_W00_subscribesToTheOwnersApprovalsOnTheTokenAndForwardsOnWatch() (gas: 706796)
+W07 KILLED (src/ExecutorChecks.sol): drop: money action on a watch trigger | first failure: [FAIL: next call did not revert as expected] test_W07_revertsAlertOnlyTriggerForEveryMoneyActionOnAnApprovalWatch() (gas: 329014)
+W08 KILLED (src/ExecutorChecks.sol): drop: watch trigger on another chain | first failure: [FAIL: next call did not revert as expected] test_W08_revertsWatchCrossChainForAnNftOnAnotherChain() (gas: 245194)
+W11 KILLED (src/AlkawariExecutor.sol): drop: WRONG_ENTRY for a non-watch rule in onWatch | first failure: [FAIL: Watched != expected RuleRefused] test_W11_onWatchRefusesAMoneyRuleWithWrongEntryAndMovesNothing() (gas: 400309)
+W12 KILLED (src/AlkawariExecutor.sol): skip: count a watch run | first failure: [FAIL: assertion failed: 0 != 1] test_W00_onWatchEmitsWatchedWithTheSpenderValueAndOriginAndCountsARun() (gas: 378393)
+W13 KILLED (src/ExecutorRuleBook.sol): flip >= to >: watch rules per owner | first failure: [FAIL: next call did not revert as expected] test_W13_revertsCapacityReachedOnAFifthWatchFromOneOwnerWhileAnotherOwnerCanCreate() (gas: 1030270)
+W14 KILLED (src/ExecutorRuleBook.sol): skip: free the owner's watch slot on cancel | first failure: [FAIL: assertion failed: 4 != 3] test_W14_freesAnOwnersWatchSlotWhenOneOfTheirWatchesIsCancelled() (gas: 877979)
+W15 KILLED (src/ExecutorRuleBook.sol): getRule returns createdAt as everySeconds | first failure: [FAIL: assertion failed: 1795000000 != 0; counterexample: calldata=0xe81f478e00000000000000000000000000000000000000000000000000000000000000000000000000000000000
+W16 KILLED (src/ExecutorChecks.sol): drop: watch trigger with an interval | first failure: [FAIL: next call did not revert as expected] test_W16_revertsTriggerInvalidForAnApprovalWatchWithAnInterval() (gas: 240095)
+W17 KILLED (src/ExecutorChecks.sol): drop: watched token must be an action token | first failure: [FAIL: next call did not revert as expected] test_W17_revertsTokenNotAllowedForAnApprovalWatchOnATokenThatIsNotAnActionToken() (gas: 239402)
+W19 KILLED (src/ExecutorConfig.sol): drop: trigger chain ID must fit 64 bits | first failure: [FAIL: next call did not revert as expected] test_W19_refusesATriggerTokenConfigWhoseChainIdDoesNotFitSixtyFourBits() (gas: 2755097)
+W20 KILLED (src/EngineRefs.sol): drop: engine same-chain check for watch registrations | first failure: [FAIL: Subscribed != expected RuleNotRegistered] test_W26_refusesAWatchLogForAnotherChainThanTheExecutors() (gas: 589750)
+W21 KILLED (src/EngineRefs.sol): drop: token-received registration needs the wildcard in topic1 | first failure: [FAIL: Subscribed != expected RuleNotRegistered] test_W26_refusesATokenReceivedLogWhoseTopic1IsNotTheWildcard() (gas: 609933)
+W22 KILLED (src/EngineRefs.sol): approval watch subscription on Transfer instead of Approval | first failure: [FAIL: assertion failed] test_W00_subscribesToTheOwnersApprovalsOnTheTokenAndForwardsOnWatch() (gas: 646748)
+W23 KILLED (src/EngineRefs.sol): engine never registers approval watches | first failure: [FAIL: assertion failed] test_W00_subscribesToTheOwnersApprovalsOnTheTokenAndForwardsOnWatch() (gas: 326875)
+W24 KILLED (src/AlkawariEngine.sol): approval counterparty taken from the owner topic | first failure: [FAIL: assertion failed: 0xb439592000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+W25 KILLED (src/EngineWatch.sol): drop: origin tx in the watch callback | first failure: [FAIL: assertion failed: 0xb439592000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+W26 KILLED (src/EngineWatch.sol): flip >= to >: expired watch ref still forwarded at its expiry second | first failure: [FAIL: assertion failed: 1 != 0] test_W25_dropsAnExpiredWatchOnTheNextApprovalAndClosesTheSubscription() (gas: 705610)
+W27 KILLED (src/ExecutorRuleBook.sol): getRule reports firstRunAt for non-schedule rules | first failure: [FAIL: assertion failed: 1795000000 != 0; counterexample: calldata=0xe81f478e00000000000000000000000000000000000000000000000000000000000000000000000000000000000
+W28 KILLED (src/ExecutorRuleBook.sol): drop: store the trigger chain | first failure: [FAIL: assertion failed: 0 != 84532; counterexample: calldata=0xe81f478e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+W29 KILLED (src/ExecutorRuleBook.sol): watch RuleCreated puts the owner in topic2 | first failure: [FAIL: assertion failed] test_W00_subscribesToTheOwnersApprovalsOnTheTokenAndForwardsOnWatch() (gas: 327715)
+W30 KILLED (src/EngineRefs.sol): drop: watch registration needs the wildcard in topic2 | first failure: [FAIL: Subscribed != expected RuleNotRegistered] test_W30_refusesAWatchLogWithTheOwnerInTopic1AndAnythingButTheWildcardInTopic2() (gas: 589460)
+W02 KILLED (src/AlkawariEngine.sol): NFT path accepts any Transfer shape the ERC-20 path did not take | first failure: [FAIL: assertion failed: 1 != 0] test_W02_ignoresTransferLogsFromTheOwnerWithAnErc20OrMalformedShape() (gas: 703917)
+W09 KILLED (src/ExecutorChecks.sol): drop: the 0xffffffff probe | first failure: [FAIL: next call did not revert as expected] test_W09_refusesNotAnNftForAContractThatSaysYesToEveryInterface() (gas: 366433)
+W10 KILLED (src/ExecutorChecks.sol): invert the ERC-721 answer | first failure: [FAIL: NotAnNft(0xA8452Ec99ce0C64f20701dB7dD3abDb607c00496)] test_W48_deploysADemoNftAndCreatesApprovalAndNftWatchRulesForTheSender() (gas: 5866016)
+W41 KILLED (src/ExecutorChecks.sol): drop: NFT watch with a threshold | first failure: [FAIL: next call did not revert as expected] test_W34_revertsTriggerInvalidForAnNftWatchWithAThresholdOrAnInterval() (gas: 265083)
+W42 KILLED (src/ExecutorChecks.sol): drop: gas bound on supportsInterface probes | first failure: [FAIL: assertion failed: 0x != 0x21443d1300000000000000000000000003a6a84cd762d9707a21605b548aaab891562aab] test_W33_aGasBurningSupportsInterfaceIsRefusedWithinA
+W43 KILLED (src/EngineRefs.sol): NFT watch subscription on Approval instead of Transfer | first failure: [FAIL: assertion failed] test_W31_anNftLeavingTheOwnersWalletReachesOnWatchWithTheReceiverAndTokenIdThenWatched() (gas: 611503)
+W44 KILLED (src/AlkawariEngine.sol): NFT receiver taken from the owner topic | first failure: [FAIL: assertion failed: 0xb439592000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+W45 KILLED (src/AlkawariEngine.sol): NFT value is not the tokenId | first failure: [FAIL: assertion failed: 0xb439592000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+W46 KILLED (src/ExecutorChecks.sol): NFT watches skip the watch checks and the owner cap | first failure: [FAIL: TriggerInvalid()] test_W48_deploysADemoNftAndCreatesApprovalAndNftWatchRulesForTheSender() (gas: 5850551)
+W47 KILLED (src/EngineRefs.sol): engine never registers NFT watches | first failure: [FAIL: assertion failed] test_W31_anNftLeavingTheOwnersWalletReachesOnWatchWithTheReceiverAndTokenIdThenWatched() (gas: 311558)
+
+score: 37 killed out of 37 compiled mutants (37 applied, 0 stillborn)
+survivors: none
