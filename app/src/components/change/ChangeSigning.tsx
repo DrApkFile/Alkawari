@@ -78,7 +78,7 @@ export function ChangeSigning({ target, wallet }: { readonly target: ChangeTarge
         <StepView chainId={plan.actionChainId} step={progress.create} onRecheck={(state) => { void flow.recheck("create", state); }} />
       </div>
       {outcome !== null && (
-        <div className={outcome.tone === "ok" ? `${OK} my-3` : outcome.tone === "bad" ? "my-3 rounded-[1.2rem] bg-red-50/70 ring-1 ring-red-700/25 px-4 py-3 text-red-900" : NOTICE} role="status">
+        <div className={outcome.tone === "ok" ? `${OK} my-3` : outcome.tone === "bad" ? "panel refusal my-3 rounded-[1.2rem] bg-red-50/70 ring-1 ring-red-700/25 px-4 py-3 text-red-900" : NOTICE} role="status">
           <p><strong>{outcome.headline}</strong></p>
           {outcome.detail !== null && <p>{outcome.detail}</p>}
         </div>
