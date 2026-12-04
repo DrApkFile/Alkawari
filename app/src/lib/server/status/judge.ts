@@ -98,19 +98,35 @@ export interface LastRun {
   readonly txHash: string;
 }
 
-export type LastRunRead = { readonly kind: "found"; readonly run: LastRun } | { readonly kind: "none"; readonly searched: string } | { readonly kind: "failed"; readonly error: string };
+export type LastRunRead =
+  | { readonly kind: "found"; readonly source: "chain" | "evidence"; readonly run: LastRun }
+  | { readonly kind: "none"; readonly searched: string; readonly recorded: LastRun }
+  | { readonly kind: "limited"; readonly reason: string; readonly recorded: LastRun }
+  | { readonly kind: "unread"; readonly error: string; readonly recorded: LastRun }
+  | { readonly kind: "failed"; readonly error: string };
+
+function runText(run: LastRun, nowSeconds: bigint): string {
+  const age = nowSeconds - run.executedAt;
+  return `${ago(age < 0n ? 0n : age)}: rule ${run.ruleId.toString()} on ${run.chainName} sent ${run.amountText}`;
+}
+
+function recordedText(run: LastRun, nowSeconds: bigint): string {
+  return `the last run on record (evidence/last-run.json) was ${runText(run, nowSeconds)}, tx ${run.txHash}`;
+}
 
 export function lastRunCheck(read: LastRunRead, nowSeconds: bigint): Check {
   const base = { id: "last-run", title: "Time since the last executed run" };
-  if (read.kind === "failed") return { ...base, level: "red", value: "not read", reason: `Could not search the chains: ${read.error}`, raw: null };
-  if (read.kind === "none") return { ...base, level: "amber", value: "no executed run found", reason: `No RuleExecuted followed the engine's recent forwards (${read.searched}).`, raw: null };
-  const age = nowSeconds - read.run.executedAt;
-  const old = age > LAST_RUN_AMBER_AFTER_SECONDS;
+  if (read.kind === "failed") return { ...base, level: "red", value: "not searched", reason: `The search is misconfigured: ${read.error}.`, raw: null };
+  if (read.kind === "limited") return { ...base, level: "amber", value: "not read just now", reason: `Searching was stopped: ${read.reason}; ${recordedText(read.recorded, nowSeconds)}.`, raw: null };
+  if (read.kind === "unread") return { ...base, level: "amber", value: "not read just now", reason: `A public RPC read failed (${read.error}); ${recordedText(read.recorded, nowSeconds)}.`, raw: null };
+  if (read.kind === "none") return { ...base, level: "amber", value: "no later run found", reason: `No RuleExecuted followed the engine's recent forwards (${read.searched}); ${recordedText(read.recorded, nowSeconds)}.`, raw: null };
+  const old = nowSeconds - read.run.executedAt > LAST_RUN_AMBER_AFTER_SECONDS;
+  const where = read.source === "evidence" ? " It is the run recorded in evidence/last-run.json; the engine forwarded nothing since that led to another execution." : "";
   return {
     ...base,
     level: old ? "amber" : "green",
-    value: `${ago(age < 0n ? 0n : age)}: rule ${read.run.ruleId.toString()} on ${read.run.chainName} sent ${read.run.amountText}`,
-    reason: `${old ? "No rule has executed in the last 24 h; rules run only when triggered." : "A rule executed recently."} Tx ${read.run.txHash}.`,
+    value: runText(read.run, nowSeconds),
+    reason: `${old ? "No rule has executed in the last 24 h; rules run only when triggered." : "A rule executed recently."}${where} Tx ${read.run.txHash}.`,
     raw: read.run.amountRaw,
   };
 }
