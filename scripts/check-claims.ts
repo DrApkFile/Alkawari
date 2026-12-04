@@ -10,6 +10,7 @@ import { slug } from "./proof/parse.ts";
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const REQUIRED_DOCUMENTS = ["README.md", "LIMITS.md"];
 const DOCS_DIR = "docs";
+const VISUAL_SPECS_DIR = "docs/design";
 const PROOF_PAGE = "app/src/app/(site)/proof/page.tsx";
 const PROOF_JSON = "evidence/proof.json";
 
@@ -23,6 +24,7 @@ function markdownFiles(dir: string): string[] {
   if (!existsSync(path)) return [];
   return readdirSync(path).flatMap((entry) => {
     const child = `${dir}/${entry}`;
+    if (child === VISUAL_SPECS_DIR) return [];
     if (statSync(join(ROOT, child)).isDirectory()) return markdownFiles(child);
     return child.endsWith(".md") ? [child] : [];
   });
