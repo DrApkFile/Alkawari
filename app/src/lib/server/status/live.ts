@@ -74,6 +74,7 @@ function liveIo(): StatusIo {
     nowMs: () => Date.now(),
     measured,
     hostedHealth: readHostedHealth,
+    sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
   };
 }
 

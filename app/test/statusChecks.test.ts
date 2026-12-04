@@ -45,9 +45,16 @@ describe("status checks are never blank: red or amber says why", () => {
 
   it("the last executed run shows its age and the amount in USDC", () => {
     const run = { executedAt: NOW_S - 1_800n, chainName: "Base Sepolia", ruleId: 1n, amountText: "1 USDC", amountRaw: "1000000 base units", txHash: "0xabc" };
-    expect(lastRunCheck({ kind: "found", run }, NOW_S)).toMatchObject({ level: "green", value: "30 min ago: rule 1 on Base Sepolia sent 1 USDC" });
-    expect(lastRunCheck({ kind: "found", run: { ...run, executedAt: NOW_S - 200_000n } }, NOW_S).level).toBe("amber");
-    expect(lastRunCheck({ kind: "none", searched: "x" }, NOW_S).level).toBe("amber");
+    expect(lastRunCheck({ kind: "found", source: "chain", run }, NOW_S)).toMatchObject({ level: "green", value: "30 min ago: rule 1 on Base Sepolia sent 1 USDC" });
+    expect(lastRunCheck({ kind: "found", source: "evidence", run: { ...run, executedAt: NOW_S - 200_000n } }, NOW_S).level).toBe("amber");
+    expect(lastRunCheck({ kind: "none", searched: "x", recorded: run }, NOW_S).level).toBe("amber");
+  });
+
+  it("a rate-limited or failed chain search is amber and names the last run on record; only a misconfigured search is red", () => {
+    const run = { executedAt: NOW_S - 1_800n, chainName: "Base Sepolia", ruleId: 1n, amountText: "1 USDC", amountRaw: "1000000 base units", txHash: "0xabc" };
+    expect(lastRunCheck({ kind: "limited", reason: "a public RPC rate-limited this server (HTTP 429) after 3 tries with back-off", recorded: run }, NOW_S)).toMatchObject({ level: "amber", reason: expect.stringContaining("HTTP 429") as unknown });
+    expect(lastRunCheck({ kind: "unread", error: "HTTP request failed.", recorded: run }, NOW_S)).toMatchObject({ level: "amber", reason: expect.stringContaining("30 min ago: rule 1 on Base Sepolia sent 1 USDC, tx 0xabc") as unknown });
+    expect(lastRunCheck({ kind: "failed", error: "no anchor" }, NOW_S).level).toBe("red");
   });
 
   it("the /break quota reports today's use without spending any", () => {
@@ -76,11 +83,11 @@ function executedLog(block: bigint): Log {
 
 describe("/api/status report", () => {
   it("reads every check and finds the last executed run from the engine's forward on its own chain", async () => {
-    const lasnaLatest = 9_871_000n;
+    const lasnaLatest = 9_921_000n;
     const io: StatusIo = {
-      source: (chainId) => ({ getLogs: (query) => Promise.resolve(chainId === 5318007 && query.fromBlock <= 9_870_143n && query.toBlock >= 9_870_143n ? [forwardLog(9_870_143n)] : chainId === 84532 ? [executedLog(query.toBlock)] : []) }),
-      latest: (chainId) => Promise.resolve(chainId === 5318007 ? { number: lasnaLatest, timestamp: NOW_S } : { number: 66_970_000n, timestamp: NOW_S }),
-      timeOf: (_chainId, block) => Promise.resolve(NOW_S - (66_970_000n - block) / 5n),
+      source: (chainId) => ({ getLogs: (query) => Promise.resolve(chainId === 5318007 && query.fromBlock <= 9_920_143n && query.toBlock >= 9_920_143n ? [forwardLog(9_920_143n)] : chainId === 84532 ? [executedLog(query.toBlock)] : []) }),
+      latest: (chainId) => Promise.resolve(chainId === 5318007 ? { number: lasnaLatest, timestamp: NOW_S } : { number: 67_270_000n, timestamp: NOW_S }),
+      timeOf: (chainId, block) => Promise.resolve(chainId === 5318007 ? NOW_S - (lasnaLatest - block) * 2n : NOW_S - (67_270_000n - block) / 5n),
       balance: () => Promise.resolve(10n ** 17n),
       debt: () => Promise.resolve(0n),
       groq: () => Promise.resolve({ kind: "answered", httpStatus: 200, latencyMs: 5 }),
@@ -89,6 +96,7 @@ describe("/api/status report", () => {
       nowMs: () => Number(NOW_S) * 1_000,
       measured: () => ({ maxCostWei: 1_000_000_000_000n, n: 4 }),
       hostedHealth: () => Promise.resolve({ kind: "not_configured" } as const),
+      sleep: () => Promise.resolve(),
     };
     const report = await buildReport(io);
     expect(report.checks.map((check) => check.id)).toEqual(["groq", "groq-quota", "rpc-1301", "rpc-84532", "rpc-5318007", "engine", "executor-1301", "executor-84532", "last-run", "engine-deployment-2", "notifier", "hosted-bot"]);

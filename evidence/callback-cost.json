@@ -1,52 +1,77 @@
 {
   "kind": "callback-cost",
-  "method": "Executor ETH balance at the callback block minus at the block before, read over public RPC, for each callback row of evidence/loops.csv. The proxy charges the executor in the callback transaction.",
-  "generatedAt": "2026-12-03T04:48:55.445Z",
-  "gitCommit": "623efea890de47405979dac8bb4be50afc01eadf",
+  "method": "Deployment 3: every transaction in evidence/proof.json sent to a chain's callback proxy that emitted an event from that chain's current executor (the prove-d3 runs: executed, refused and watch callbacks). Cost = the executor's ETH balance at the block before minus at the callback block, read over public RPC. The proxy charges the executor in the callback transaction.",
+  "generatedAt": "2026-12-04T09:08:05.280Z",
+  "gitCommit": "b38ab117be257ebcaf4e26ebe76719c8c7505911",
+  "deployment": 3,
   "chains": {
     "1301": {
-      "executor": "0x4288d19b5Cd84D69c78D1064F0C84DB95c18651a",
+      "executor": "0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372",
       "samples": [
         {
-          "run": "cross-chain-run-1",
-          "callbackTx": "0xd2a435feb40a8a2856be066acd73b8290e1e3527f5fe3b3adeec5f7875d3584a",
-          "block": "68947551",
-          "costWei": "341719950000"
+          "run": "d3-leash-and-cross-chain-run-2026-12-04",
+          "callbackTx": "0xa6015e89a3756b4cafe401e55dbcbbb59063559319c0b1c09f099c128e10db4a",
+          "block": "69511438",
+          "costWei": "313455450000"
+        },
+        {
+          "run": "d3-leash-and-cross-chain-run-2026-12-04",
+          "callbackTx": "0x2184c13f54df8aefef604c2b0dcee5354ddeeada7f1534d60c5071a61d29e4d1",
+          "block": "69511505",
+          "costWei": "280780500000"
+        },
+        {
+          "run": "d3-leash-and-cross-chain-run-2026-12-04",
+          "callbackTx": "0x69dd64edfae69fba677f78644ab029784118c7bf1491009b0a1bc98a869af7f7",
+          "block": "69511571",
+          "costWei": "205378800000"
         }
       ],
-      "n": 1,
-      "maxCostWei": "341719950000"
+      "n": 3,
+      "maxCostWei": "313455450000"
     },
     "84532": {
-      "executor": "0x697ee576c5909c06Cf2326924d31a8b0a2273750",
+      "executor": "0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487",
       "samples": [
         {
-          "run": "leash-run-1",
-          "callbackTx": "0xa422b7e43f071df6a99a4ed2afe1b7f11b55dc850ac849ef6d24cb2aee5a29bd",
-          "block": "64360220",
-          "costWei": "1366879800000"
+          "run": "d3-leash-and-cross-chain-run-2026-12-04",
+          "callbackTx": "0xf21145e94bf5be0662b4258f6abcd91ec6f9318338f984b6bf0f8e6215968a8f",
+          "block": "67209984",
+          "costWei": "1253821800000"
         },
         {
-          "run": "leash-run-1",
-          "callbackTx": "0x72de9952cbd32e65e496877abf0ea11cc2b9d5cad5f40a4f2c79f88d9ef28968",
-          "block": "64360383",
-          "costWei": "1123320000000"
+          "run": "d3-leash-and-cross-chain-run-2026-12-04",
+          "callbackTx": "0xa4916f6379c5d57f9be18a81433d53ebfdf4e129ead13f89952f02fdad03662c",
+          "block": "67210317",
+          "costWei": "1123122000000"
         },
         {
-          "run": "leash-run-1",
-          "callbackTx": "0x05b23a1bd4d3eb57d8417e9928a76049b82bb79180ffc5f24ab44eb45028300e",
-          "block": "64361208",
-          "costWei": "821686800000"
+          "run": "d3-leash-and-cross-chain-run-2026-12-04",
+          "callbackTx": "0x37ed707622ba4319d779152493c6c2c353ee32df750007d040811708f5c9fc11",
+          "block": "67210649",
+          "costWei": "821515200000"
         },
         {
-          "run": "cross-chain-run-1",
-          "callbackTx": "0xe5dd267227f10c536624d214198023651065863e19ce087fc441289565e76248",
-          "block": "64390546",
-          "costWei": "821686800000"
+          "run": "d3-nft-watch-run-2026-12-04",
+          "callbackTx": "0x2cf62c880b0ad7727c9f41c1c1e7480248258c448facdf3587c7a270f20f48ac",
+          "block": "67222164",
+          "costWei": "777397475085"
+        },
+        {
+          "run": "d3-approval-watch-run-2026-12-04",
+          "callbackTx": "0xc5400f098d328feeccb259cda10bdf89807dfc201772263bd8fe4944db76c90f",
+          "block": "67221129",
+          "costWei": "777117000000"
+        },
+        {
+          "run": "d3-approval-watch-run-2026-12-04",
+          "callbackTx": "0x63c1cc4928764fbf1671a523f8c04d53bebf2fef00af0f672545d575bd26c9b8",
+          "block": "67222246",
+          "costWei": "777117000000"
         }
       ],
-      "n": 4,
-      "maxCostWei": "1366879800000"
+      "n": 6,
+      "maxCostWei": "1253821800000"
     }
   }
 }

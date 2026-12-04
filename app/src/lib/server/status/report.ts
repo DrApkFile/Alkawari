@@ -4,7 +4,9 @@ import { CHAINS, currentDeploymentFor, LASNA_CHAIN_ID } from "../../chains.ts";
 import type { GroqSeen } from "./groqSeen.ts";
 import { engineCheck, executorCheck, groqCheck, groqQuotaCheck, lastRunCheck, notifierCheck, previousEngineCheck, rpcCheck, type GroqProbe, type Read } from "./judge.ts";
 import { hostedBotCheck, type HostedHealthRead } from "./hostedBot.ts";
+import { LAST_RUN_ANCHOR } from "./anchor.ts";
 import { findLastRun, type ChainIo } from "./lastRun.ts";
+import { LAST_RUN_BACKOFF_MS, LAST_RUN_MAX_REQUESTS } from "./thresholds.ts";
 import { overallOf, type Check, type StatusReport } from "./types.ts";
 
 export const SYSTEM_CONTRACT: Address = "0x8888888888888888888888888888888888888888";
@@ -24,6 +26,7 @@ export interface StatusIo extends ChainIo {
   readonly nowMs: () => number;
   readonly measured: (chainId: number) => Measured | null;
   readonly hostedHealth: () => Promise<HostedHealthRead>;
+  readonly sleep: (ms: number) => Promise<void>;
 }
 
 function message(error: unknown): string {
@@ -77,7 +80,7 @@ export async function buildReport(io: StatusIo): Promise<StatusReport> {
   const nowMs = io.nowMs();
   const nowSeconds = BigInt(Math.floor(nowMs / MS_PER_SECOND));
   const usage = io.breakUsage(nowMs);
-  const [groq, rpcs, executors, engine, lastRun, previous, hosted] = await Promise.all([io.groq(), rpcChecks(io, nowSeconds), executorChecks(io), engineChecks(io), findLastRun(io), previousEngines(io), io.hostedHealth()]);
+  const [groq, rpcs, executors, engine, lastRun, previous, hosted] = await Promise.all([io.groq(), rpcChecks(io, nowSeconds), executorChecks(io), engineChecks(io), findLastRun(io, LAST_RUN_ANCHOR, { maxRequests: LAST_RUN_MAX_REQUESTS, backoffMs: LAST_RUN_BACKOFF_MS, sleep: io.sleep }), previousEngines(io), io.hostedHealth()]);
   const checks = [groqCheck(groq), groqQuotaCheck(io.groqSeen(), usage.used, usage.cap, nowMs), ...rpcs, engine, ...executors, lastRunCheck(lastRun, nowSeconds), ...previous, notifierCheck(), hostedBotCheck(hosted, nowMs)];
   return { kind: "status", checkedAt: new Date(nowMs).toISOString(), overall: overallOf(checks), checks };
 }
