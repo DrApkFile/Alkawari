@@ -38,7 +38,7 @@ Every row with a Lasna reaction is regenerated from chain reads in [`evidence/lo
 
 **Rigour.** The executor's tests kill 55 of 57 hand-written mutants; the 2 survivors are argued equivalent ([C15](CLAIMS.md)). Seven executor invariants held over 512 runs at depth 200, 102,400 calls ([C16](CLAIMS.md), [`evidence/rigour/`](evidence/rigour/)).
 
-**Check it yourself.** In the app, `/proof` lists every live transaction behind a proven claim, and `/break` lets you attack the planner and see the verifier's verdict. The app is not hosted yet: run it locally (below) and open `http://localhost:3000/proof` and `http://localhost:3000/break`.
+**Check it yourself.** In the app, `/app` is where you write a rule, `/proof` lists every live transaction behind a proven claim, and `/break` lets you attack the planner and see the verifier's verdict. The app is not hosted yet: run it locally (below) and open `http://localhost:3000/proof` and `http://localhost:3000/break`.
 
 ## What's new
 

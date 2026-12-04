@@ -5,6 +5,7 @@ import { chromium, type Page } from "@playwright/test";
 import { DEMO_ADDRESS_BOOK } from "../app/src/lib/break/demo.ts";
 import { PREVIEW_OWNER } from "../app/src/lib/preview.ts";
 import { auditBreak, auditHome, auditProof, auditReceipt, auditStatus, DEPLOYMENT_2_RECEIPT_PATH, finish, JUDGE_SENTENCE, LEGACY_RECEIPT_PATH, RECEIPT_PATH, type PageResult } from "./judge-audit/pages.ts";
+import { auditLanding } from "./judge-audit/landing.ts";
 import { evidenceName, textFindings } from "./judge-audit/rules.ts";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
@@ -91,7 +92,8 @@ async function main() {
       pages.push(await auditPage(await context.newPage(), base, name, path, check));
       await context.close();
     };
-    await fresh("home page", "/", auditHome);
+    await fresh("landing page", "/", auditLanding);
+    await fresh("rule writer", "/app", auditHome);
     pages.push(await guarded("/api/plan with demo contacts", `${base}/api/plan`, () => auditPlanApi(base)));
     await fresh("/proof", "/proof", auditProof);
     await fresh("/break", "/break", auditBreak);

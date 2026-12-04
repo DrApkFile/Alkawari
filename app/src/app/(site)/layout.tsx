@@ -14,7 +14,8 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="en">
       <body>
         <nav className="topnav" aria-label="Main">
-          <Link href="/">Write a rule</Link>
+          <a href="/">Home</a>
+          <Link href="/app">Write a rule</Link>
           <Link href="/proof">For judges: proof</Link>
           <Link href="/break">Try to break it</Link>
           <Link href="/status">Status</Link>
