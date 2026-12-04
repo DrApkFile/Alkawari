@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { ModelRefusalReason } from "@alkawari/core";
 import type { ErrorResponse, PlannerRecordStatus, RefusedResponse, VerifiedResponse } from "../lib/planApi.ts";
 
@@ -53,12 +54,13 @@ export function VerifiedSummary({ plan }: { readonly plan: VerifiedResponse }) {
   );
 }
 
-export function RefusalView({ refusal }: { readonly refusal: RefusedResponse }) {
+export function RefusalView({ refusal, help = null }: { readonly refusal: RefusedResponse; readonly help?: ReactNode }) {
   const modelText = refusal.modelReason === null ? null : MODEL_REASON_TEXT[refusal.modelReason];
   return (
     <section className="panel refusal" aria-labelledby="refusal-title">
       <h2 id="refusal-title">Not created: {refusal.modelReason ?? refusal.code}</h2>
       {modelText !== null && <p>{modelText}</p>}
+      {help}
       <p>{refusal.message}</p>
       <p className="muted">{NEXT_STEP[refusal.nextAction]}</p>
       <p className="muted small">

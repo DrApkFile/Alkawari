@@ -7,7 +7,7 @@ export const ALLOWED_PHRASES: readonly AllowedPhrase[] = [
   { phrase: "429", why: "HTTP status code name" },
   { phrase: "(invariant 6)", why: "reference to invariant number 6 in CLAUDE.md, a label, not a measurement" },
   { phrase: "up to 30 s per attempt", why: "planner timeout setting (D23), configuration, not a result" },
-  { phrase: "send 10% of what I get paid to my savings", why: "the judge's example sentence the audit types, not a result" },
+  { phrase: "When I get USDC on Base, send 10% to my savings", why: "the judge's example sentence the audit types, not a result" },
   { phrase: "Unichain rule 2", why: "the name of the rule whose receipt the audit opens, a label" },
   { phrase: "at 390 px", why: "the audit's viewport width setting (CLAUDE.md mobile check)" },
   { phrase: "retried 3 × 5 s", why: "receipt read-back retry setting (READ_RETRIES, READ_RETRY_MS), configuration" },

@@ -116,7 +116,8 @@ test("no wallet: demo contacts and the DEMO preview wallet give a real summary a
   await page.goto("/app");
   await expect(page.getByLabel("Use demo contacts")).toBeChecked();
   await expect(page.getByTestId("demo-contacts")).toContainText(SAVINGS);
-  await page.locator("#sentence").fill("send 10% of what I get paid to my savings");
+  await page.getByTestId("examples").getByRole("button", { name: "When I get USDC on Base, send 10% to my savings", exact: true }).click();
+  await expect(page.locator("#sentence")).toHaveValue("When I get USDC on Base, send 10% to my savings");
   await page.getByRole("button", { name: "Plan it" }).click();
 
   await expect(page.locator(".summary")).toContainText(`to "savings" from your address book (${SAVINGS})`);
