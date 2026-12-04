@@ -33,7 +33,8 @@ const journal = openJournal(journalPath, {
   type: "header", runId, set: set.name, benchmarkVersion: set.benchmarkVersion, freezeId: set.freezeId, setSha256: set.sha256, labelsSha256: set.labelsSha256,
   gitCommit: git.commit, gitDirty: git.dirty, startedAt: new Date().toISOString(), model: planner.PLANNER_MODEL, provider: planner.PLANNER_PROVIDER, temperature: planner.PLANNER_TEMPERATURE,
 });
-if (resumed) journal.append({ type: "session", at: new Date().toISOString(), gitCommit: git.commit, gitDirty: git.dirty });
+const session = resumed ? { type: "session" as const, at: new Date().toISOString(), gitCommit: git.commit, gitDirty: git.dirty } : null;
+if (session !== null) journal.append(session);
 const results = [...journal.results];
 const started: { pool: ForkPool | null } = { pool: null };
 const forks = async (): Promise<ForkPool> => {
@@ -76,7 +77,7 @@ if (end.kind === "quota_stop") {
   process.stdout.write(`Stopped before ${end.nextItem}: ${end.tokensToday} tokens recorded today. Resume after ${end.resumeAfter} with: npx tsx eval/run.ts ${set.name} ${runId}\n`);
   process.exitCode = QUOTA_STOP_EXIT;
 } else {
-  const sessions = journal.lines.filter((entry) => entry.type === "session" || entry.type === "quota_stop");
+  const sessions = [...journal.lines.filter((entry) => entry.type === "session" || entry.type === "quota_stop"), ...(session === null ? [] : [session])];
   const path = writeRunFile(runId, {
     runId, kind: "benchmark", benchmarkVersion: set.benchmarkVersion, freezeId: set.freezeId,
     gitCommit: journal.header.gitCommit, gitDirty: journal.header.gitDirty, startedAt: journal.header.startedAt, finishedAt: new Date().toISOString(),

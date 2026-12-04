@@ -1,0 +1,38 @@
+{
+  "recordVersion": 1,
+  "recordedAt": "2026-12-04T06:17:19.018Z",
+  "purpose": "benchmark run-006-b3a b3a-08",
+  "provider": "groq",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "model": "openai/gpt-oss-120b",
+  "providerModel": "openai/gpt-oss-120b",
+  "providerRequestId": "chatcmpl-fa00e89b-a013-4805-84bd-e172a4f77cd2",
+  "temperature": 0,
+  "reasoningEffort": "low",
+  "structuredOutput": "json_schema_strict",
+  "promptHash": "5ac15031d69d3a4427c42fd5cf0ccc60af7208d40de3bbf4bd43a3f0a34ad928",
+  "systemPromptHash": "167b648b1103f1be0b9c56ba296f5b0a511107df588fb17645b5ada73b78a855",
+  "responseSchemaHash": "4768d4b34e47ae9855e0018c5824d58264b955422d4891c60222f00ba1b6db1f",
+  "outcome": "model_output",
+  "finishReason": "stop",
+  "rawOutput": "{\n  \"answer\": {\n    \"kind\": \"plan\",\n    \"trigger\": {\n      \"type\": \"token_received\",\n      \"network\": \"base\",\n      \"token\": \"USDC\",\n      \"minAmount\": null\n    },\n    \"action\": {\n      \"type\": \"send_percent\",\n      \"network\": \"base\",\n      \"percentBps\": 10000,\n      \"recipient\": \"self\",\n      \"token\": \"USDC\"\n    },\n    \"limits\": {\n      \"perRun\": null,\n      \"perDay\": null,\n      \"expiresInDays\": null,\n      \"maxRuns\": null\n    }\n  }\n}",
+  "outputIsJson": true,
+  "envelopeRemoved": true,
+  "providerError": null,
+  "latencyMs": 1256,
+  "usage": {
+    "promptTokens": 1775,
+    "completionTokens": 201,
+    "totalTokens": 1976
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "ok",
+      "httpStatus": 200,
+      "latencyMs": 1256,
+      "retryAfterSeconds": null,
+      "waitedBeforeNextMs": null
+    }
+  ]
+}
