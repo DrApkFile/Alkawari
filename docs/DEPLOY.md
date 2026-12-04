@@ -42,7 +42,7 @@ and checks; the wallet signs; the chain runs the rule. Turning the app off stops
    It opens the landing page `/` (the heading is shown at full opacity, "Make a
    promise" links to `/app`, the latency card shows a measured value, no sideways
    scroll), then the rule writer at `/app` (demo contacts, no wallet, the sentence
-   "send 10% of what I get paid to my savings"), calls `/api/plan` with the demo
+   "When I get USDC on Base, send 10% to my savings"), calls `/api/plan` with the demo
    contacts, and opens `/proof`,
    `/break`, `/status`, `/api/status` and the receipt of Unichain rule 2, at 390 px. It
    fails on anything empty, zero-sample, ✗, an error, an amount in base units or a

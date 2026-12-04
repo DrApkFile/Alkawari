@@ -8,7 +8,8 @@ export interface PageResult {
   readonly facts: Record<string, unknown>;
 }
 
-export const JUDGE_SENTENCE = "send 10% of what I get paid to my savings";
+export const JUDGE_SENTENCE = "When I get USDC on Base, send 10% to my savings";
+export const OLD_JUDGE_SENTENCE = "send 10% of what I get paid to my savings";
 export const RECEIPT_PATH = "/rule/3/84532/1/receipt?from=66958561";
 export const DEPLOYMENT_2_RECEIPT_PATH = "/rule/2/1301/2/receipt?from=69418870";
 export const LEGACY_RECEIPT_PATH = "/rule/1301/2/receipt?from=69418870";

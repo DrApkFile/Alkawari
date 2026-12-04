@@ -5,6 +5,9 @@ import type { AddressBookEntry } from "@alkawari/core";
 import { browserStore, loadBook, saveBook, type LoadResult } from "../lib/addressBook.ts";
 import { MAX_SENTENCE_CHARS, requestPlan, type PlanResponse } from "../lib/planApi.ts";
 import { DEMO_ADDRESS_BOOK } from "../lib/break/demo.ts";
+import { EXAMPLE_SENTENCES } from "../lib/exampleSentences.ts";
+import { sentenceGaps } from "../lib/sentenceGaps.ts";
+import { AmbiguousHelp } from "./AmbiguousHelp.tsx";
 import { PREVIEW_OWNER } from "../lib/preview.ts";
 import { AddressBookEditor } from "./AddressBookEditor.tsx";
 import { DemoContacts } from "./DemoContacts.tsx";
@@ -18,7 +21,7 @@ import { WalletBar } from "./WalletBar.tsx";
 type Draft =
   | { readonly phase: "typing" }
   | { readonly phase: "planning" }
-  | { readonly phase: "answered"; readonly response: PlanResponse }
+  | { readonly phase: "answered"; readonly response: PlanResponse; readonly sentence: string }
   | { readonly phase: "failed"; readonly message: string };
 
 export function Composer() {
@@ -47,11 +50,16 @@ export function Composer() {
   const owner = wallet.account ?? PREVIEW_OWNER;
   const activeBook: readonly AddressBookEntry[] = demo ? DEMO_ADDRESS_BOOK : book;
 
-  async function plan() {
+  async function plan(text: string) {
     setDraft({ phase: "planning" });
     setPreflightPassed(false);
-    const result = await requestPlan({ sentence, connectedAddress: owner, addressBook: [...activeBook] }, fetch);
-    setDraft(result.ok ? { phase: "answered", response: result.response } : { phase: "failed", message: result.message });
+    const result = await requestPlan({ sentence: text, connectedAddress: owner, addressBook: [...activeBook] }, fetch);
+    setDraft(result.ok ? { phase: "answered", response: result.response, sentence: text } : { phase: "failed", message: result.message });
+  }
+
+  function pick(text: string) {
+    setSentence(text);
+    void plan(text);
   }
 
   const response = draft.phase === "answered" ? draft.response : null;
@@ -65,7 +73,12 @@ export function Composer() {
       {!demo && <AddressBookEditor book={book} loadProblem={loadProblem} saveFailed={saveFailed} onChange={changeBook} />}
       <section className="panel" aria-labelledby="write-title">
         <h2 id="write-title">Write the promise</h2>
-        <label htmlFor="sentence" className="muted">One sentence. For example: When I get paid in USDC on Base Sepolia, send 10% of it to savings.</label>
+        <label htmlFor="sentence" className="muted">One sentence that names the token, the network, who gets paid and how much. Examples:</label>
+        <div className="chips" data-testid="examples">
+          {EXAMPLE_SENTENCES.map((text) => (
+            <button key={text} type="button" className="chip" onClick={() => { setSentence(text); setDraft({ phase: "typing" }); }}>{text}</button>
+          ))}
+        </div>
         <textarea
           id="sentence"
           value={sentence}
@@ -76,7 +89,7 @@ export function Composer() {
             if (draft.phase !== "planning") setDraft({ phase: "typing" });
           }}
         />
-        <button type="button" disabled={!canPlan} onClick={() => { void plan(); }}>
+        <button type="button" disabled={!canPlan} onClick={() => { void plan(sentence); }}>
           {draft.phase === "planning" ? "Planning…" : "Plan it"}
         </button>
         {wallet.account === null && (
@@ -84,7 +97,9 @@ export function Composer() {
         )}
       </section>
       {draft.phase === "failed" && <section className="panel refusal" role="alert"><p>{draft.message}</p></section>}
-      {response?.status === "refused" && <RefusalView refusal={response} />}
+      {response?.status === "refused" && draft.phase === "answered" && (
+        <RefusalView refusal={response} help={response.modelReason === "AMBIGUOUS" ? <AmbiguousHelp gaps={sentenceGaps(draft.sentence, activeBook)} onPick={pick} /> : null} />
+      )}
       {response?.status === "error" && <ErrorView error={response} />}
       {response?.status === "verified" && (
         <>

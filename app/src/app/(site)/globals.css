@@ -122,3 +122,4 @@ details.raw code { overflow-wrap: anywhere; }
 .level-green { color: var(--ok); }
 .level-amber { color: var(--warn-ink); }
 .level-red { color: var(--bad); }
+.gaps { border-left: 3px solid var(--rule); padding: 4px 0 4px 12px; margin: 8px 0; }
