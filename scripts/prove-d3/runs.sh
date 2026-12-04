@@ -15,10 +15,8 @@ for i in 1 2 3; do
   send_once "PAYMENT_$i" "payment $i: payer sends 0.5 USDC to the owner on Base" alkawari-payer base_sepolia $BASE_USDC "transfer(address,uint256)" "$ME" $PAYMENT
   if [ "$i" -lt 3 ]; then results "$i" 0; else results 2 1; fi
 done
-expect "Base rule refusal reason (8 = DAILY_CAP)" $REFUSED_DAILY_CAP \
-  bash -c "cast logs --address $EXECUTOR3_BASE '$REFUSED' $(uint_topic "$LEASH_RULE") --from-block $LEASH_RULE_FROM --rpc-url $BASE_LOGS --json | jq -r '.[0].data' | cast to-dec"
-expect "Unichain rule refusal reason (8 = DAILY_CAP)" $REFUSED_DAILY_CAP \
-  bash -c "cast logs --address $EXECUTOR3_UNI '$REFUSED' $(uint_topic "$CROSS_RULE") --from-block $CROSS_RULE_FROM --rpc-url $UNI_LOGS --json | jq -r '.[0].data' | cast to-dec"
+expect "Base rule refusal reason (8 = DAILY_CAP)" $REFUSED_DAILY_CAP refusal_reason "$BASE_LOGS" "$EXECUTOR3_BASE" "$LEASH_RULE" "$LEASH_RULE_FROM"
+expect "Unichain rule refusal reason (8 = DAILY_CAP)" $REFUSED_DAILY_CAP refusal_reason "$UNI_LOGS" "$EXECUTOR3_UNI" "$CROSS_RULE" "$CROSS_RULE_FROM"
 
 step "C.5 NFT alert: the owner sends DEMO #$NFT_TOKEN to the payer"
 send_once NFT_SENT "owner transfers DEMO #$NFT_TOKEN to the payer" alkawari-test base_sepolia "$DEMONFT" "transferFrom(address,address,uint256)" "$ME" "$PAYER" $NFT_TOKEN

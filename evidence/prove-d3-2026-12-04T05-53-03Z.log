@@ -1,0 +1,80 @@
+
+==== Before you start (evidence: evidence/prove-d3-2026-12-04T05-53-03Z.log) ====
+Password for the alkawari-test keystore: 
+Password for the alkawari-payer keystore: 
+05:55:31Z ok   owner keystore address = 0x2B40C3271B664f096D888569577dA82bFF6Cf234
+05:55:31Z ok   payer keystore address = 0x34B3A8f0F307DcE5985378864Ad8c266B2cC44A8
+05:55:35Z owner Base USDC 5000000, Unichain USDC 12000000; payer Base USDC 7000000
+
+==== C.6: cancel deployment 2's live rules, so proof payments don't run them ====
+05:55:43Z ok   deployment 2 rule 1 on base_sepolia is already cancelled
+05:55:51Z ok   deployment 2 rule 1 on unichain_sepolia is already cancelled
+
+==== Owner approvals to the deployment 3 executors (before the approval watch exists) ====
+05:55:52Z ok   owner allowance on base_sepolia already 5000000
+05:55:53Z ok   owner allowance on unichain_sepolia already 5000000
+
+==== Deployment 3 rules ====
+05:55:54Z ok   Base send-fixed rule (1 USDC a run, 2 a day): rule 1 (saved, matches on chain)
+05:56:08Z ok   engine 3 registered Base send-fixed rule (1 USDC a run, 2 a day): 1 after 0s
+     LOG  0x2b0f152d7d924b16ac7758183625aa3e8661a1b4cf9e352352b5461a3115b286 block 0x969aaf
+05:56:09Z ok   Unichain cross-chain rule (Base payment, Unichain USDC): rule 1 (saved, matches on chain)
+05:56:16Z ok   engine 3 registered Unichain cross-chain rule (Base payment, Unichain USDC): 1 after 0s
+     LOG  0xbefb89fd76cb44b95f87b5a87fc60b07e6368ff86f9beefecdf0ca6cc9fba6b5 block 0x969ac9
+05:56:52Z TX   Base DEMO NFT watch | 0x8b6df9260958a8d16b09f68191525cb82a2ecb59c4988586f90efb3ee86b6ce4 | run-1796363802711.json
+05:56:53Z ok   Base DEMO NFT watch: status 1, block 67209707
+05:56:54Z ok   Base DEMO NFT watch: ruleCount = 2
+05:56:57Z ok   Base DEMO NFT watch: the new rule found by its fields = 2
+05:56:57Z saved NFT_RULE_TX=0x8b6df9260958a8d16b09f68191525cb82a2ecb59c4988586f90efb3ee86b6ce4 to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+05:56:57Z saved NFT_RULE_FROM=67209707 to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+05:56:57Z saved NFT_RULE=2 to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+05:57:05Z ok   engine 3 registered Base DEMO NFT watch: 1 after 0s
+     LOG  0xfe29da00a282d1631ba1ab5644605eff6e44377ab830d6af27a889c4eea379cb block 0x973d48
+05:57:26Z TX   Base USDC approval watch (at least 2 USDC) | 0x61b83a6f79fb5a70f1876212b128a5f3a5f753eea1de65710d6f7f40aefcb120 | run-1796363844150.json
+05:57:26Z ok   Base USDC approval watch (at least 2 USDC): status 1, block 67209883
+05:57:27Z ok   Base USDC approval watch (at least 2 USDC): ruleCount = 3
+05:57:30Z ok   Base USDC approval watch (at least 2 USDC): the new rule found by its fields = 3
+05:57:30Z saved APPROVAL_RULE_TX=0x61b83a6f79fb5a70f1876212b128a5f3a5f753eea1de65710d6f7f40aefcb120 to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+05:57:30Z saved APPROVAL_RULE_FROM=67209883 to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+05:57:30Z saved APPROVAL_RULE=3 to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+05:57:38Z ok   engine 3 registered Base USDC approval watch (at least 2 USDC): 1 after 0s
+     LOG  0xa1d7e9b38fc57a89a6114348a63554e58de05e0b69633237c2907c846bd267cb block 0x973d68
+
+==== C.5 leash and cross-chain runs: the payer sends 0.5 USDC three times ====
+05:57:43Z TX   payment 1: payer sends 0.5 USDC to the owner on Base | 0xe2ae97e899d23977490ce1a7daef4480938db883616eca4c925b321755d0ce1e | sent on base_sepolia
+05:57:43Z saved PAYMENT_1_TX=0xe2ae97e899d23977490ce1a7daef4480938db883616eca4c925b321755d0ce1e to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+05:57:44Z ok   payment 1: payer sends 0.5 USDC to the owner on Base: status 1, block 67209976
+05:57:44Z saved PAYMENT_1=67209976 to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+05:58:42Z ok   Base rule 1 executed: 1 after 10s
+     LOG  0xf21145e94bf5be0662b4258f6abcd91ec6f9318338f984b6bf0f8e6215968a8f block 0x4018b00
+05:58:48Z ok   Unichain rule 1 executed: 1 after 0s
+     LOG  0xa6015e89a3756b4cafe401e55dbcbbb59063559319c0b1c09f099c128e10db4a block 0x424a90e
+05:58:49Z TX   payment 2: payer sends 0.5 USDC to the owner on Base | 0xd5d3887de3936d15e0c39216c67f0d0a372eeaa57ccf6f1ea57b598a0bfed3f6 | sent on base_sepolia
+05:58:49Z saved PAYMENT_2_TX=0xd5d3887de3936d15e0c39216c67f0d0a372eeaa57ccf6f1ea57b598a0bfed3f6 to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+05:58:50Z ok   payment 2: payer sends 0.5 USDC to the owner on Base: status 1, block 67210307
+05:58:50Z saved PAYMENT_2=67210307 to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+05:59:49Z ok   Base rule 1 executed: 2 after 10s
+     LOG  0xf21145e94bf5be0662b4258f6abcd91ec6f9318338f984b6bf0f8e6215968a8f block 0x4018b00
+     LOG  0xa4916f6379c5d57f9be18a81433d53ebfdf4e129ead13f89952f02fdad03662c block 0x4018c4d
+05:59:54Z ok   Unichain rule 1 executed: 2 after 0s
+     LOG  0xa6015e89a3756b4cafe401e55dbcbbb59063559319c0b1c09f099c128e10db4a block 0x424a90e
+     LOG  0x2184c13f54df8aefef604c2b0dcee5354ddeeada7f1534d60c5071a61d29e4d1 block 0x424a951
+05:59:56Z TX   payment 3: payer sends 0.5 USDC to the owner on Base | 0xf9844ad77153936935dfd5712bb476778aa4d54ba16465d739113e1033bd3426 | sent on base_sepolia
+05:59:56Z saved PAYMENT_3_TX=0xf9844ad77153936935dfd5712bb476778aa4d54ba16465d739113e1033bd3426 to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+05:59:56Z ok   payment 3: payer sends 0.5 USDC to the owner on Base: status 1, block 67210639
+05:59:56Z saved PAYMENT_3=67210639 to /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/.prove-d3.env
+06:00:20Z ok   Base rule 1 executed: 2 after 0s
+     LOG  0xf21145e94bf5be0662b4258f6abcd91ec6f9318338f984b6bf0f8e6215968a8f block 0x4018b00
+     LOG  0xa4916f6379c5d57f9be18a81433d53ebfdf4e129ead13f89952f02fdad03662c block 0x4018c4d
+06:00:26Z ok   Unichain rule 1 executed: 2 after 0s
+     LOG  0xa6015e89a3756b4cafe401e55dbcbbb59063559319c0b1c09f099c128e10db4a block 0x424a90e
+     LOG  0x2184c13f54df8aefef604c2b0dcee5354ddeeada7f1534d60c5071a61d29e4d1 block 0x424a951
+06:00:55Z ok   Base rule 1 refused: 1 after 0s
+     LOG  0x37ed707622ba4319d779152493c6c2c353ee32df750007d040811708f5c9fc11 block 0x4018d99
+06:01:06Z ok   Unichain rule 1 refused: 1 after 0s
+     LOG  0x69dd64edfae69fba677f78644ab029784118c7bf1491009b0a1bc98a869af7f7 block 0x424a993
+06:01:06Z wait Base rule refusal reason (8 = DAILY_CAP) read jq: error (at <stdin>:1): Cannot index object with number (0), expected 8; reading again in 5s in case the RPC is behind the write
+06:01:12Z wait Base rule refusal reason (8 = DAILY_CAP) read jq: error (at <stdin>:1): Cannot index object with number (0), expected 8; reading again in 5s in case the RPC is behind the write
+
+STOPPED: Base rule refusal reason (8 = DAILY_CAP) is jq: error (at <stdin>:1): Cannot index object with number (0), expected 8, on all 3 reads 5s apart
+Rerun the script: finished steps are found on chain and skipped.
