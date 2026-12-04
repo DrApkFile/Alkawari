@@ -19,7 +19,7 @@ Live loops on public testnets. Each link opens a block explorer.
 
 Every row is regenerated from chain reads in [`evidence/loops.csv`](evidence/loops.csv) by `npx tsx scripts/latency.ts`.
 
-**Latency.** From payment to result on Base Sepolia: median 1.1 s, range 1.0–1.2 s, n=4, from millisecond block timestamps. From Base Sepolia to Unichain Sepolia: 2 s, n=1, whole seconds ([C11](CLAIMS.md), [`evidence/latency.json`](evidence/latency.json)).
+**Latency.** From trigger to result on Base Sepolia: median 1.5 s, range 1.0–2.0 s, n=10, from millisecond block timestamps. From Base Sepolia to Unichain Sepolia: median 2.5 s, range 2–3 s, n=4, whole seconds ([C11](CLAIMS.md), [`evidence/latency.json`](evidence/latency.json)).
 
 **Benchmark B5.** 5/5 in-scope sentences became correct, working rules on forks, and 25/25 out-of-scope sentences were refused with a named reason. The set is small (n=30) and a model wrote the sentences ([C2](CLAIMS.md), [C3](CLAIMS.md), [`evidence/benchmark/run-001-b5.json`](evidence/benchmark/run-001-b5.json)).
 
