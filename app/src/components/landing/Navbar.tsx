@@ -3,6 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import { APP_HREF } from "./links.ts";
+import { MobileMenu } from "./MobileMenu.tsx";
 import { NavMenu } from "./NavMenu.tsx";
 
 export function Navbar() {
@@ -10,8 +11,9 @@ export function Navbar() {
     <nav aria-label="Main" className="flex items-center justify-between py-6 px-6 md:px-10 w-full relative z-10">
       <div className="flex-1 hidden md:block" />
       <NavMenu />
-      <div className="md:hidden">
+      <div className="md:hidden flex items-center gap-2">
         <span className="font-regular tracking-tighter text-xl text-[rgba(30,50,90,0.9)]">Alkawari</span>
+        <MobileMenu />
       </div>
       <div className="flex-1 flex justify-end">
         <motion.a
