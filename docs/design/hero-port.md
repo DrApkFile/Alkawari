@@ -12,11 +12,11 @@ lists every place it differs, and why.
 | `Hero`, `Navbar`, `HeroBadge`, `BottomLeftCard`, `BottomRightCorner` | `app/src/components/landing/` (plus `NavMenu`, `CornerMasks`, `HeroVideo`, `links.ts`, split to keep files short) |
 
 The landing page has its own root layout (`(landing)/layout.tsx`); every other page is
-under `(site)/layout.tsx` with the old `globals.css`. Tailwind is imported only in
-`landing.css` and scans only the landing files (`source(none)` plus two `@source`
-lines), so Preflight and the utilities never reach `/app`, `/proof`, `/break`,
-`/status` or the rule pages. Moving between the two layouts is a full page load, which
-Next.js does for separate root layouts.
+under `(site)/layout.tsx`. Each layout has its own Tailwind entry: `landing.css` scans
+only the landing files, `(site)/site.css` scans `components/`. Both import
+`app/src/app/brand.css` (the spec's `@font-face` with `font-display: swap`, the
+`@theme` font stack, `:root` and `body`). Moving between the two layouts is a full
+page load, which Next.js does for separate root layouts.
 
 ## Wording and links
 Only the strings and targets changed: badge "Set It and Forget It"; h1 "Promises the
@@ -64,3 +64,41 @@ the file has no sample; "See the proof" → `/proof`; "Documentation" → `docs/
   `/#write-title` and the rest in `OLD_APP_ANCHORS`) are sent to the same section on
   `/app` in the browser; a fragment never reaches the server, so this cannot be a
   server redirect.
+
+## The app pages (`/app`, `/rule/...`, `/proof`, `/break`, `/status`)
+The old `globals.css` is gone; these pages use the same language with Tailwind.
+- **Shell** (`components/site/SiteShell.tsx`): the spec's outer wrapper (`p-3 md:p-5
+  bg-[#f0f0f0]`) and a large container with the hero's radii (`rounded-[1.5rem]
+  md:rounded-[3rem]`). The container grows with the page instead of the hero's fixed
+  `h-screen`, and its background is a soft grey gradient sampled from the hero poster
+  (`.site-backdrop`) instead of the video, so long pages stay readable.
+- **Navbar**: the landing `Navbar` with its mobile menu. Its right slot holds the
+  wallet pill instead of "Make a promise" (that button shows from `xl` up, and the
+  mobile menu gets a "Make a promise" link). On these pages the "Alkawari" logo is a
+  link home, and sits in the spec's empty left spacer on desktop.
+- **Headers** (`ui/PageHeader.tsx`): the hero's h1 and subtitle classes and
+  animations, at a smaller top size (`md:text-6xl`, no `lg:text-[80px]`).
+- **Panels** (`ui/Panel.tsx`): `BottomLeftCard`'s glass (`bg-white/30 backdrop-blur-xl`,
+  `rounded-[1.5rem] md:rounded-[2.2rem]`) with a short fade-and-rise entrance; with
+  reduced motion only the fade stays (`MotionConfig reducedMotion="user"`).
+- **Buttons** (`ui/PillButton.tsx`): the spec's pills with the `ArrowUpRight` chip.
+  Primary is the navy "Book Demo" pill, secondary the white "Join Discord" pill; a
+  red pill is added for cancelling a rule, which the spec has no colour for.
+- **Status colours stay meaningful**: green, amber and red as soft glass tints
+  (`components/ui/styles.ts`). The summary sits on a brighter white card at a larger
+  size; NEW ADDRESS warnings are a bold amber block with a thicker border; refusals
+  are a red-tinted panel with a red edge; receipts keep the green edge. None of the
+  safety text is faded, animated away or shrunk below body size.
+- **Class names kept as markers** (`summary`, `ledger`, `ai-said`, `proof`, `raw`,
+  `level`, `columns`, `column`, `recorded`, `gaps`, `address`) so existing tests
+  and selectors still find them; they carry no CSS of their own.
+- **Links in page text** are underlined through one `@layer base` rule in `site.css`,
+  since Tailwind's Preflight removes underlines and a link inside a sentence must
+  still look like one.
+
+## Wallet (`components/wallet/`)
+Not in the spec. Built in the same language: the connect button is the navbar pill;
+the modal and the wallet menu use the dropdown glass (`bg-white/75`–`/85`,
+`backdrop-blur-xl`). On phones the pill hides the chain name for a supported chain
+(the menu and the pill's accessible name still give it) so the navbar fits 390 px;
+"Wrong network" is always shown, in red.

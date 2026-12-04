@@ -15,6 +15,9 @@ import { ruleHref } from "../lib/ruleParams.ts";
 import { ReadBackCheck } from "./receipt/ReadBackCheck.tsx";
 import { sendTx, switchToChain, type TxRequest } from "../lib/wallet.ts";
 import { TxView } from "./TxView.tsx";
+import { Panel } from "./ui/Panel.tsx";
+import { PillButton } from "./ui/PillButton.tsx";
+import { CODE, ERROR, H2, MUTED, NOTICE, OK, STEP } from "./ui/styles.ts";
 
 const RECHECK_TIMEOUT_MS = 5_000;
 
@@ -95,40 +98,40 @@ export function SignFlow({ plan, provider, account, preflightPassed }: Props) {
   const approveTx = plan.approve;
 
   return (
-    <section className="panel" aria-labelledby="sign-title">
-      <h2 id="sign-title">Sign</h2>
-      {blocker !== null && <p className="muted">{blocker}</p>}
+    <Panel labelledBy="sign-title">
+      <h2 id="sign-title" className={H2}>Sign</h2>
+      {blocker !== null && <p className={MUTED}>{blocker}</p>}
       {approveTx !== null && plan.approval !== null && (
-        <div className="step">
+        <div className={STEP}>
           <p>
-            1. Approve the executor <code>{plan.executor}</code> to take up to{" "}
+            1. Approve the executor <code className={CODE}>{plan.executor}</code> to take up to{" "}
             <strong>{tokenAmount(plan.approval.amount, plan.approval.decimals, plan.approval.symbol)}</strong>, the budget in the summary.
           </p>
-          <button type="button" disabled={!canApprove} onClick={() => { void send(approveTx, setApprove); }}>Sign approve</button>
+          <PillButton disabled={!canApprove} onClick={() => { void send(approveTx, setApprove); }}>Sign approve</PillButton>
           <TxView chainId={plan.actionChainId} step={approve} onRecheck={(state) => { void recheck(state, setApprove); }} />
         </div>
       )}
-      <div className="step">
+      <div className={STEP}>
         <p>{plan.approve === null ? "1." : "2."} Create the rule on {plan.actionChainName}.</p>
-        <button type="button" disabled={!canCreate} onClick={() => { void send(plan.createRule, setCreate); }}>Sign create rule</button>
+        <PillButton disabled={!canCreate} onClick={() => { void send(plan.createRule, setCreate); }}>Sign create rule</PillButton>
         <TxView chainId={plan.actionChainId} step={create} onRecheck={(state) => { void recheck(state, setCreate); }} />
       </div>
-      {message !== null && <p className="error" role="alert">{message}</p>}
+      {message !== null && <p className={`${ERROR} my-2`} role="alert">{message}</p>}
       {ruleId !== null && createTx !== null && createTx.state === "Confirmed" && (
-        <p className="ok">
+        <p className={`${OK} my-2`}>
           Rule {ruleId.toString()} created.{" "}
           <Link href={ruleHref(CURRENT_DEPLOYMENT, plan.actionChainId, ruleId, createTx.blockNumber)}>Follow it on chain</Link>
         </p>
       )}
-      {createTx?.state === "Confirmed" && ruleId === null && <p className="error">The transaction confirmed but carried no RuleCreated event for your wallet.</p>}
+      {createTx?.state === "Confirmed" && ruleId === null && <p className={ERROR}>The transaction confirmed but carried no RuleCreated event for your wallet.</p>}
       {signed !== null && !signed.saved && (
-        <p className="notice">This browser could not save the signed summary, so the receipt page will have nothing to compare. The check below still runs now.</p>
+        <p className={NOTICE}>This browser could not save the signed summary, so the receipt page will have nothing to compare. The check below still runs now.</p>
       )}
       {signed !== null && <ReadBackCheck record={signed.record} />}
       {signed !== null && (
         <p><Link href={ruleHref(deploymentOfRecord(signed.record), signed.record.chainId, signed.record.ruleId, signed.record.createdBlock, true)}>Open the receipt</Link></p>
       )}
-    </section>
+    </Panel>
   );
 }
 

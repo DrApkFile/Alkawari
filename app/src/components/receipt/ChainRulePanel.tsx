@@ -7,6 +7,9 @@ import { liveReadBackIo } from "../../lib/readback.ts";
 import { NOT_READABLE_YET, READ_RETRIES, readChainRuleOnce, sleepMs, withRetries, type ChainRuleRead } from "../../lib/receiptRead.ts";
 import { Raw } from "../common/Raw.tsx";
 import { Dash } from "../TxLink.tsx";
+import { Panel } from "../ui/Panel.tsx";
+import { PillButton } from "../ui/PillButton.tsx";
+import { CODE, FACTS, H2, MUTED_SMALL, NOTICE, STALE } from "../ui/styles.ts";
 
 interface Props {
   readonly deployment: number;
@@ -38,15 +41,15 @@ export function ChainRulePanel({ deployment, chainId, ruleId, createTx }: Props)
   }, [run]);
 
   return (
-    <section className="panel" aria-labelledby="chain-rule-title" data-testid="chain-rule">
-      <h2 id="chain-rule-title">The rule as the chain holds it</h2>
-      <p className="muted small">Read now from the executor on chain {chainId} with <code>getRule</code> and the creation transaction&rsquo;s <code>RuleCreated</code> event.</p>
+    <Panel labelledBy="chain-rule-title" testId="chain-rule">
+      <h2 id="chain-rule-title" className={H2}>The rule as the chain holds it</h2>
+      <p className={`${MUTED_SMALL} mb-3`}>Read now from the executor on chain {chainId} with <code className={CODE}>getRule</code> and the creation transaction&rsquo;s <code className={CODE}>RuleCreated</code> event.</p>
       {view.phase === "waiting" && <p>Looking for the creation transaction <Dash /></p>}
       {view.phase === "reading" && <p>{view.retry === 0 ? "Reading the rule…" : `Not readable yet; trying again (${view.retry} of ${READ_RETRIES})…`}</p>}
-      {view.phase === "done" && view.read.kind === "not_yet" && <p className="stale" role="status"><strong>{NOT_READABLE_YET}</strong> {view.read.message}</p>}
-      {view.phase === "done" && view.read.kind === "unreadable" && <p className="notice"><strong>Could not read:</strong> {view.read.message}</p>}
+      {view.phase === "done" && view.read.kind === "not_yet" && <p className={STALE} role="status"><strong>{NOT_READABLE_YET}</strong> {view.read.message}</p>}
+      {view.phase === "done" && view.read.kind === "unreadable" && <p className={NOTICE}><strong>Could not read:</strong> {view.read.message}</p>}
       {view.phase === "done" && view.read.kind === "ready" && (
-        <dl className="facts">
+        <dl className={`${FACTS} mb-3`}>
           {view.read.facts.map((fact) => (
             <Fragment key={fact.label}>
               <dt>{fact.label}</dt>
@@ -55,7 +58,7 @@ export function ChainRulePanel({ deployment, chainId, ruleId, createTx }: Props)
           ))}
         </dl>
       )}
-      <button type="button" className="secondary" disabled={view.phase === "reading" || createTx === null} onClick={() => { void run(); }}>Read again</button>
-    </section>
+      <PillButton variant="secondary" disabled={view.phase === "reading" || createTx === null} onClick={() => { void run(); }}>Read again</PillButton>
+    </Panel>
   );
 }

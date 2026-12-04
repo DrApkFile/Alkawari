@@ -63,6 +63,7 @@ test("B10 change at 390 px: the read-back rule goes to the planner, the diff and
   await page.goto(`/rule/84532/${RULE_ID.toString()}?from=${CREATED_BLOCK.toString()}`);
   await page.getByRole("button", { name: "Change this rule" }).click();
   await page.getByRole("region", { name: "Change this rule" }).getByRole("button", { name: "Connect wallet" }).click();
+  await page.getByRole("dialog", { name: "Choose a wallet" }).getByRole("button", { name: "Browser wallet (window.ethereum)" }).click();
   await page.locator("#change-sentence").fill("make it 3 a day");
   await page.getByRole("button", { name: "Plan the change" }).click();
 

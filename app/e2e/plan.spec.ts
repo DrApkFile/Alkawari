@@ -65,6 +65,7 @@ test("plan to summary: a sentence becomes the code-rendered summary, and pre-fli
   await page.goto("/app");
   await expect(page.getByText("Alkawari is Hausa for")).toBeVisible();
   await page.getByRole("region", { name: "Wallet" }).getByRole("button", { name: "Connect wallet" }).click();
+  await page.getByRole("dialog", { name: "Choose a wallet" }).getByRole("button", { name: "Browser wallet (window.ethereum)" }).click();
   await expect(page.getByText(OWNER)).toBeVisible();
 
   await expect(page.getByLabel("Use demo contacts")).toBeChecked();

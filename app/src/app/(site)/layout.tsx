@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
-import "./globals.css";
+import { SiteShell } from "../../components/site/SiteShell.tsx";
+import "./site.css";
 
 export const metadata = {
   title: "Alkawari",
@@ -13,14 +13,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en">
       <body>
-        <nav className="topnav" aria-label="Main">
-          <a href="/">Home</a>
-          <Link href="/app">Write a rule</Link>
-          <Link href="/proof">For judges: proof</Link>
-          <Link href="/break">Try to break it</Link>
-          <Link href="/status">Status</Link>
-        </nav>
-        {children}
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

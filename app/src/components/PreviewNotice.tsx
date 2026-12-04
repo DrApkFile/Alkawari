@@ -6,6 +6,8 @@ import { publicClient } from "../lib/clients.ts";
 import { shownAmount } from "../lib/format.ts";
 import { PREVIEW_NOTE, PREVIEW_OWNER, readPreviewFunds, type Erc20Reader, type PreviewFunds } from "../lib/preview.ts";
 import { Raw } from "./common/Raw.tsx";
+import { Panel } from "./ui/Panel.tsx";
+import { ADDRESS, SMALL, STALE, TAG } from "./ui/styles.ts";
 
 type Funds = { readonly phase: "reading" } | { readonly phase: "read"; readonly funds: PreviewFunds } | { readonly phase: "failed" };
 
@@ -29,18 +31,18 @@ export function PreviewNotice({ chainId, chainName }: { readonly chainId: number
   }, [chainId]);
 
   return (
-    <section className="panel" aria-label="Preview wallet" data-testid="preview-wallet">
-      <p className="tag">{PREVIEW_NOTE}</p>
-      <p>Previewing as <code className="address">{PREVIEW_OWNER}</code> (DEMO). Connect a wallet to sign.</p>
+    <Panel label="Preview wallet" testId="preview-wallet">
+      <p className={TAG}>{PREVIEW_NOTE}</p>
+      <p>Previewing as <code className={ADDRESS}>{PREVIEW_OWNER}</code> (DEMO). Connect a wallet to sign.</p>
       {chainId !== null && funds.phase === "read" && (
-        <p className="small">
+        <p className={`${SMALL} mt-2`}>
           On {chainName}: holds {shownAmount(funds.funds.balance, funds.funds.token).text}
           <Raw text={`${funds.funds.balance.toString()} base units`} />
           , executor approved for {shownAmount(funds.funds.allowance, funds.funds.token).text}
           <Raw text={`${funds.funds.allowance.toString()} base units`} />
         </p>
       )}
-      {chainId !== null && funds.phase === "failed" && <p className="small stale">Could not read the preview wallet&rsquo;s balance on {chainName}; nothing changed.</p>}
-    </section>
+      {chainId !== null && funds.phase === "failed" && <p className={`${SMALL} ${STALE} mt-2`}>Could not read the preview wallet&rsquo;s balance on {chainName}; nothing changed.</p>}
+    </Panel>
   );
 }

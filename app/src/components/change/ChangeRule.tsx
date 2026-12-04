@@ -8,8 +8,10 @@ import { findPending, type PendingChange } from "../../lib/change/pending.ts";
 import { buildReview, type ReviewResult } from "../../lib/change/review.ts";
 import { MAX_SENTENCE_CHARS, requestPlan, type PlanResponse, type VerifiedResponse } from "../../lib/planApi.ts";
 import { ErrorView, RefusalView } from "../PlanResult.tsx";
+import { Panel } from "../ui/Panel.tsx";
+import { PillButton } from "../ui/PillButton.tsx";
+import { ERROR, H2, MUTED, MUTED_SMALL, TEXTAREA } from "../ui/styles.ts";
 import { useWallet } from "../useWallet.ts";
-import { WalletChooser } from "../WalletChooser.tsx";
 import { ChangeReviewView } from "./ChangeReview.tsx";
 import { ChangeSigning } from "./ChangeSigning.tsx";
 import { useCurrentRule } from "./useCurrentRule.ts";
@@ -43,7 +45,7 @@ export function ChangeRule({ chainId, executor, abi, ruleId, createTx, lifecycle
   }, [chainId, ruleId]);
 
   if (pending !== null && pending !== "unreadable") {
-    if (lifecycle !== "Cancelled") return <section className="panel"><h2>Change in progress</h2><p className="muted">A change was started in this browser. Waiting for the chain to show the old rule cancelled (now: {lifecycle ?? "—"}).</p></section>;
+    if (lifecycle !== "Cancelled") return <Panel><h2 className={H2}>Change in progress</h2><p className={MUTED}>A change was started in this browser. Waiting for the chain to show the old rule cancelled (now: {lifecycle ?? "—"}).</p></Panel>;
     const startAt = BigInt(pending.startAt);
     const target = { chainId, executor, oldRuleId: ruleId, plan: pending.plan, startAt: startAt === SIGN_NOW ? null : startAt, cancelledEarlier: true };
     return <ChangeSigning target={target} wallet={wallet} />;
@@ -73,29 +75,30 @@ export function ChangeRule({ chainId, executor, abi, ruleId, createTx, lifecycle
 
   return (
     <>
-      <section className="panel" aria-labelledby="change-title">
-        <h2 id="change-title">Change this rule</h2>
+      <Panel labelledBy="change-title">
+        <h2 id="change-title" className={H2}>Change this rule</h2>
         {!open ? (
-          <button type="button" className="secondary" disabled={createTx === null} onClick={() => { setOpen(true); if (createTx !== null) void current.read(createTx, book); }}>
+          <PillButton variant="secondary" disabled={createTx === null} onClick={() => { setOpen(true); if (createTx !== null) void current.read(createTx, book); }}>
             Change this rule
-          </button>
+          </PillButton>
         ) : (
           <>
             {current.view.phase === "reading" && <p>Reading the current rule from the chain…</p>}
-            {current.view.phase === "failed" && <p className="error" role="alert">{current.view.message}</p>}
-            <label htmlFor="change-sentence" className="muted">Say what to change, for example: make it 3 a day.</label>
-            <textarea id="change-sentence" value={sentence} maxLength={MAX_SENTENCE_CHARS} rows={2} onChange={(event) => { setSentence(event.target.value); if (draft.phase !== "planning") setDraft({ phase: "typing" }); }} />
-            <button type="button" disabled={!canPlan} onClick={() => { void plan(); }}>{draft.phase === "planning" ? "Planning…" : "Plan the change"}</button>
-            {wallet.account === null && <button type="button" className="secondary" disabled={wallet.choices.length === 0} onClick={wallet.connect}>Connect wallet</button>}
-            <WalletChooser wallet={wallet} />
+            {current.view.phase === "failed" && <p className={ERROR} role="alert">{current.view.message}</p>}
+            <label htmlFor="change-sentence" className={MUTED}>Say what to change, for example: make it 3 a day.</label>
+            <textarea id="change-sentence" value={sentence} maxLength={MAX_SENTENCE_CHARS} rows={2} className={TEXTAREA} onChange={(event) => { setSentence(event.target.value); if (draft.phase !== "planning") setDraft({ phase: "typing" }); }} />
+            <div className="flex flex-wrap gap-2">
+              <PillButton disabled={!canPlan} onClick={() => { void plan(); }}>{draft.phase === "planning" ? "Planning…" : "Plan the change"}</PillButton>
+              {wallet.account === null && <PillButton variant="secondary" disabled={wallet.connecting} onClick={wallet.connect}>Connect wallet</PillButton>}
+            </div>
           </>
         )}
-        {createTx === null && <p className="muted small">Available once the rule&rsquo;s RuleCreated event has been read.</p>}
-      </section>
-      {draft.phase === "failed" && <section className="panel refusal" role="alert"><p>{draft.message}</p></section>}
+        {createTx === null && <p className={`${MUTED_SMALL} mt-2`}>Available once the rule&rsquo;s RuleCreated event has been read.</p>}
+      </Panel>
+      {draft.phase === "failed" && <Panel tone="refusal" role="alert"><p>{draft.message}</p></Panel>}
       {response?.status === "refused" && <RefusalView refusal={response} />}
       {response?.status === "error" && <ErrorView error={response} />}
-      {review !== null && !review.ok && <section className="panel refusal" role="alert"><p>{review.message}</p></section>}
+      {review !== null && !review.ok && <Panel tone="refusal" role="alert"><p>{review.message}</p></Panel>}
       {verified !== null && review?.ok === true && <ChangeReviewView review={review.review} plan={verified} chosen={chosen} paused={lifecycle === "Paused"} onChoose={setChosen} />}
       {verified !== null && review?.ok === true && chosen !== undefined && review.review.changes.length > 0 && (
         <ChangeSigning target={{ chainId, executor, oldRuleId: ruleId, plan: verified, startAt: chosen, cancelledEarlier: false }} wallet={wallet} />

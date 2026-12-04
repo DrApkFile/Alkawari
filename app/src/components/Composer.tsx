@@ -15,6 +15,9 @@ import { PreviewNotice } from "./PreviewNotice.tsx";
 import { ErrorView, RefusalView, VerifiedSummary } from "./PlanResult.tsx";
 import { Preflight } from "./Preflight.tsx";
 import { SignFlow } from "./SignFlow.tsx";
+import { Panel } from "./ui/Panel.tsx";
+import { PillButton } from "./ui/PillButton.tsx";
+import { ADDRESS, CHIP, CHIPS, H2, MUTED, MUTED_SMALL, TEXTAREA } from "./ui/styles.ts";
 import { useWallet } from "./useWallet.ts";
 import { WalletBar } from "./WalletBar.tsx";
 
@@ -71,12 +74,12 @@ export function Composer() {
       <WalletBar wallet={wallet} />
       <DemoContacts on={demo} onToggle={setDemo} />
       {!demo && <AddressBookEditor book={book} loadProblem={loadProblem} saveFailed={saveFailed} onChange={changeBook} />}
-      <section className="panel" aria-labelledby="write-title">
-        <h2 id="write-title">Write the promise</h2>
-        <label htmlFor="sentence" className="muted">One sentence that names the token, the network, who gets paid and how much. Examples:</label>
-        <div className="chips" data-testid="examples">
+      <Panel labelledBy="write-title">
+        <h2 id="write-title" className={H2}>Write the promise</h2>
+        <label htmlFor="sentence" className={MUTED}>One sentence that names the token, the network, who gets paid and how much. Examples:</label>
+        <div className={CHIPS} data-testid="examples">
           {EXAMPLE_SENTENCES.map((text) => (
-            <button key={text} type="button" className="chip" onClick={() => { setSentence(text); setDraft({ phase: "typing" }); }}>{text}</button>
+            <button key={text} type="button" className={CHIP} onClick={() => { setSentence(text); setDraft({ phase: "typing" }); }}>{text}</button>
           ))}
         </div>
         <textarea
@@ -84,19 +87,20 @@ export function Composer() {
           value={sentence}
           maxLength={MAX_SENTENCE_CHARS}
           rows={3}
+          className={TEXTAREA}
           onChange={(event) => {
             setSentence(event.target.value);
             if (draft.phase !== "planning") setDraft({ phase: "typing" });
           }}
         />
-        <button type="button" disabled={!canPlan} onClick={() => { void plan(sentence); }}>
+        <PillButton disabled={!canPlan} onClick={() => { void plan(sentence); }}>
           {draft.phase === "planning" ? "Planning…" : "Plan it"}
-        </button>
+        </PillButton>
         {wallet.account === null && (
-          <p className="muted small">No wallet connected: the plan is checked for the DEMO preview wallet <code>{PREVIEW_OWNER}</code>. Connect a wallet to plan for yours and sign.</p>
+          <p className={`${MUTED_SMALL} mt-3`}>No wallet connected: the plan is checked for the DEMO preview wallet <code className={ADDRESS}>{PREVIEW_OWNER}</code>. Connect a wallet to plan for yours and sign.</p>
         )}
-      </section>
-      {draft.phase === "failed" && <section className="panel refusal" role="alert"><p>{draft.message}</p></section>}
+      </Panel>
+      {draft.phase === "failed" && <Panel tone="refusal" role="alert"><p>{draft.message}</p></Panel>}
       {response?.status === "refused" && draft.phase === "answered" && (
         <RefusalView refusal={response} help={response.modelReason === "AMBIGUOUS" ? <AmbiguousHelp gaps={sentenceGaps(draft.sentence, activeBook)} onPick={pick} /> : null} />
       )}

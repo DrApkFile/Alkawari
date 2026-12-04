@@ -8,8 +8,10 @@ import { runPreflight, type StepResult } from "../../lib/preflight.ts";
 import { readReceipt, RECEIPT_TIMEOUT_MS, type TxState } from "../../lib/receipts.ts";
 import { sendTx, switchToChain } from "../../lib/wallet.ts";
 import { TxLink } from "../TxLink.tsx";
+import { Panel } from "../ui/Panel.tsx";
+import { PillButton } from "../ui/PillButton.tsx";
+import { BAD, CODE, ERROR, H2, MUTED, NOTICE, OK, STALE } from "../ui/styles.ts";
 import { useWallet } from "../useWallet.ts";
-import { WalletChooser } from "../WalletChooser.tsx";
 
 interface Props {
   readonly chainId: number;
@@ -55,30 +57,28 @@ export function CancelRule({ chainId, executor, ruleId, cancelled }: Props) {
     setTx(await readReceipt(chainId, hash, RECHECK_TIMEOUT_MS));
   }
 
-  if (cancelled) return <p className="muted">This rule is cancelled. It can&rsquo;t run again.</p>;
+  if (cancelled) return <p className={`${MUTED} my-4 px-2`}>This rule is cancelled. It can&rsquo;t run again.</p>;
 
   return (
-    <section className="panel" aria-labelledby="cancel-title">
-      <h2 id="cancel-title">Cancel</h2>
-      <p className="muted">Cancelling stops the rule for good. Alkawari simulates the call first; your wallet then asks you to sign.</p>
+    <Panel labelledBy="cancel-title">
+      <h2 id="cancel-title" className={H2}>Cancel</h2>
+      <p className={`${MUTED} mb-3`}>Cancelling stops the rule for good. Alkawari simulates the call first; your wallet then asks you to sign.</p>
       {wallet.account === null ? (
-        <button type="button" className="secondary" disabled={wallet.choices.length === 0} onClick={wallet.connect}>Connect wallet to cancel</button>
+        <PillButton variant="secondary" disabled={wallet.connecting} onClick={wallet.connect}>Connect wallet to cancel</PillButton>
       ) : (
-        <button type="button" className="danger" disabled={busy || tx !== null} onClick={() => { void cancel(); }}>Cancel this rule</button>
+        <PillButton variant="danger" disabled={busy || tx !== null} onClick={() => { void cancel(); }}>Cancel this rule</PillButton>
       )}
-      {check?.kind === "reverts" && <p className="bad">Cancel would revert: <code>{check.name}</code>. {check.message}</p>}
-      {check?.kind === "unchecked" && <p className="stale">{check.message}</p>}
-      {tx?.state === "Confirmed" && <p className="ok">Cancelled in block {tx.blockNumber.toString()}: <TxLink chainId={chainId} hash={tx.hash} />. The status above updates from the chain.</p>}
-      {tx?.state === "Failed" && <p className="bad">The cancel transaction reverted: <TxLink chainId={chainId} hash={tx.hash} />. Nothing changed.</p>}
+      {check?.kind === "reverts" && <p className={`${BAD} mt-2`}>Cancel would revert: <code className={CODE}>{check.name}</code>. {check.message}</p>}
+      {check?.kind === "unchecked" && <p className={`${STALE} mt-2`}>{check.message}</p>}
+      {tx?.state === "Confirmed" && <p className={`${OK} mt-2`}>Cancelled in block {tx.blockNumber.toString()}: <TxLink chainId={chainId} hash={tx.hash} />. The status above updates from the chain.</p>}
+      {tx?.state === "Failed" && <p className={`${BAD} mt-2`}>The cancel transaction reverted: <TxLink chainId={chainId} hash={tx.hash} />. Nothing changed.</p>}
       {tx?.state === "UNKNOWN" && (
-        <div className="notice">
+        <div className={`${NOTICE} space-y-2`}>
           <p><strong>UNKNOWN</strong>: <TxLink chainId={chainId} hash={tx.hash} /> was sent; no receipt yet. Do not send it again.</p>
-          <button type="button" className="secondary" onClick={() => { void recheck(tx.hash); }}>Read this transaction again</button>
+          <PillButton variant="secondary" onClick={() => { void recheck(tx.hash); }}>Read this transaction again</PillButton>
         </div>
       )}
-      {message !== null && <p className="error" role="alert">{message}</p>}
-      <WalletChooser wallet={wallet} />
-      {wallet.message !== null && <p className="error" role="alert">{wallet.message}</p>}
-    </section>
+      {message !== null && <p className={`${ERROR} mt-2`} role="alert">{message}</p>}
+    </Panel>
   );
 }
