@@ -1,0 +1,50 @@
+
+==== Deployment 3 proofs, read only (evidence: evidence/prove-d3-check-2026-12-04T06-45-25Z.log, git bc97b20) ====
+06:45:25Z      LEASH_RULE=1
+06:45:25Z      CROSS_RULE=1
+06:45:25Z      NFT_RULE=2
+06:45:25Z      APPROVAL_RULE=3
+06:45:25Z      PAYMENT_1_TX=0xe2ae97e899d23977490ce1a7daef4480938db883616eca4c925b321755d0ce1e
+06:45:25Z      PAYMENT_2_TX=0xd5d3887de3936d15e0c39216c67f0d0a372eeaa57ccf6f1ea57b598a0bfed3f6
+06:45:25Z      PAYMENT_3_TX=0xf9844ad77153936935dfd5712bb476778aa4d54ba16465d739113e1033bd3426
+06:45:25Z      NFT_SENT_TX=0xcf870830f3f4dead180473d403fe0cbcaef586d565bc6e8f3c4a8ba885389622
+06:45:25Z      APPROVAL_ABOVE_SENT_TX=0xe93b198a0a0dd0697d8f38ee3901b922af6703cee356c3b0cf85395f2a85d86b
+06:45:25Z      APPROVAL_BELOW_SENT_TX=0x7c287f221a60a366c14bc5f3cda4ef4fb90960fd8d054c5ccfb1d0ef480f88f9
+06:45:26Z ok   payment 1: status 1, block 67209976
+06:45:27Z ok   payment 2: status 1, block 67210307
+06:45:27Z ok   payment 3: status 1, block 67210639
+06:45:28Z ok   NFT transfer: status 1, block 67222155
+06:45:28Z ok   3 USDC approval: status 1, block 67222238
+06:45:29Z ok   1 USDC approval: status 1, block 67222260
+
+==== Final checks: read only, nothing is sent ====
+06:46:39Z Base_executed:
+06:46:39Z      triggerKey 0x163ae7e18e77fc3002f2e64714beb070a76a6f2386a7ec9a7bd23c45a876f381 tx 0xf21145e94bf5be0662b4258f6abcd91ec6f9318338f984b6bf0f8e6215968a8f block 67209984 data 0x00000000000000000000000000000000000000000000000000000000000f4240
+06:46:39Z      triggerKey 0x644b4ac0198f1ed09bae73d364fc8371307cdee3604283c06a5448e0b835a149 tx 0xa4916f6379c5d57f9be18a81433d53ebfdf4e129ead13f89952f02fdad03662c block 67210317 data 0x00000000000000000000000000000000000000000000000000000000000f4240
+06:46:39Z Unichain_executed:
+06:46:39Z      triggerKey 0x163ae7e18e77fc3002f2e64714beb070a76a6f2386a7ec9a7bd23c45a876f381 tx 0xa6015e89a3756b4cafe401e55dbcbbb59063559319c0b1c09f099c128e10db4a block 69511438 data 0x00000000000000000000000000000000000000000000000000000000000f4240
+06:46:39Z      triggerKey 0x644b4ac0198f1ed09bae73d364fc8371307cdee3604283c06a5448e0b835a149 tx 0x2184c13f54df8aefef604c2b0dcee5354ddeeada7f1534d60c5071a61d29e4d1 block 69511505 data 0x00000000000000000000000000000000000000000000000000000000000f4240
+06:46:39Z Base_refused:
+06:46:39Z      triggerKey 0xbc467b2566d28992dca5de8a9d67882d0772eac968346a5108eca033b0ebe19c tx 0x37ed707622ba4319d779152493c6c2c353ee32df750007d040811708f5c9fc11 block 67210649 data 0x0000000000000000000000000000000000000000000000000000000000000008
+06:46:39Z Unichain_refused:
+06:46:39Z      triggerKey 0xbc467b2566d28992dca5de8a9d67882d0772eac968346a5108eca033b0ebe19c tx 0x69dd64edfae69fba677f78644ab029784118c7bf1491009b0a1bc98a869af7f7 block 69511571 data 0x0000000000000000000000000000000000000000000000000000000000000008
+06:46:39Z ok   2 executions and 1 refusal on each chain
+06:46:39Z ok   every execution sent 1000000 (1 USDC)
+06:46:39Z ok   cross-chain: both rules executed on the same two trigger keys: 0x163ae7e18e77fc3002f2e64714beb070a76a6f2386a7ec9a7bd23c45a876f381 0x644b4ac0198f1ed09bae73d364fc8371307cdee3604283c06a5448e0b835a149 
+06:46:39Z ok   both refusals are on trigger key 0xbc467b2566d28992dca5de8a9d67882d0772eac968346a5108eca033b0ebe19c 
+06:46:39Z ok   Base refusal reason 8 (DAILY_CAP) in 0x37ed707622ba4319d779152493c6c2c353ee32df750007d040811708f5c9fc11
+06:46:39Z ok   Unichain refusal reason 8 (DAILY_CAP) in 0x69dd64edfae69fba677f78644ab029784118c7bf1491009b0a1bc98a869af7f7
+06:46:41Z ok   NFT watch: value of the Watched event from 0xcf870830f3f4dead180473d403fe0cbcaef586d565bc6e8f3c4a8ba885389622 = 1
+     LOG  callback 0x2cf62c880b0ad7727c9f41c1c1e7480248258c448facdf3587c7a270f20f48ac block 67222164 counterparty 0x34b3a8f0f307dce5985378864ad8c266b2cc44a8 origin 0xcf870830f3f4dead180473d403fe0cbcaef586d565bc6e8f3c4a8ba885389622
+06:46:43Z ok   approval watch: value of the Watched event from 0xe93b198a0a0dd0697d8f38ee3901b922af6703cee356c3b0cf85395f2a85d86b = 3000000
+     LOG  callback 0x63c1cc4928764fbf1671a523f8c04d53bebf2fef00af0f672545d575bd26c9b8 block 67222246 counterparty 0x34b3a8f0f307dce5985378864ad8c266b2cc44a8 origin 0xe93b198a0a0dd0697d8f38ee3901b922af6703cee356c3b0cf85395f2a85d86b
+06:46:46Z ok   approval watch: Watched events from the 1 USDC approval 0x7c287f221a60a366c14bc5f3cda4ef4fb90960fd8d054c5ccfb1d0ef480f88f9 = none
+06:46:46Z all Watched events of approval rule 3 (any approval of at least 2 USDC by the owner raises one):
+06:46:48Z      value 5000000 spender 0x9ca7a8d95ccd2673e080ba1b68d90c153b34b487 origin 0x99046c93795c4181530280c620f1f813192d7ae394a761d277fc7ed7dc2fbc00 callback 0xc5400f098d328feeccb259cda10bdf89807dfc201772263bd8fe4944db76c90f block 67221129
+06:46:48Z      value 3000000 spender 0x34b3a8f0f307dce5985378864ad8c266b2cc44a8 origin 0xe93b198a0a0dd0697d8f38ee3901b922af6703cee356c3b0cf85395f2a85d86b callback 0x63c1cc4928764fbf1671a523f8c04d53bebf2fef00af0f672545d575bd26c9b8 block 67222246
+
+==== C.5 alert-only refused on chain: an NFT trigger with a send action ====
+06:46:50Z ok   the live Base executor reverts AlertOnlyTrigger (simulated call, nothing sent)
+
+==== Done ====
+06:46:50Z Every check passed. Evidence: evidence/prove-d3-check-2026-12-04T06-45-25Z.log

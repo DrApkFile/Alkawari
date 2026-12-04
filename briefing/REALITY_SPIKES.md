@@ -51,10 +51,59 @@ Deployed by the user with `contracts/script/deploy3-all.sh` in two runs (logs `/
 - Engine 3 read on 2026-12-03: `owner` = deployer, `maxExecutors` 2, `executorCount` 2, balance 0.5 lREACT. Unichain `triggerEquivalent(84532, Base USDC)` = Unichain USDC.
 - **Both STOPPED lines were read-after-write lag, not failures.** Run one stopped after step C: the Unichain executor's balance read 0 just after its deploy; it reads 500,000,000,000,000 wei. Run two (which skipped A to C) stopped after the Unichain approval: the allowance read 0 right after a status-1 tx whose `Approval` log shows 5,000,000; it reads 5,000,000. The script now reads each check up to three times, five seconds apart, before stopping, and says when a later read matched.
 - Deploy broadcasts: `contracts/broadcast/Deploy.s.sol/5318007/` (`deployEngine-latest.json`, `addExecutor-latest.json` = step E, `run-1796313563316.json` = A, `run-1796313802250.json` = D, `run-1796313818224.json` = E), `84532/` (`deployExecutor-latest.json`, `deployDemoNft-latest.json`, `run-1796313579511.json` = B, `run-1796313830305.json` = F) and `1301/` (`deployExecutor-latest.json`, `run-1796313595112.json` = C). The preview approvals were `cast send`, so they have no broadcast file.
-- Not done yet: Sourcify verification (`scripts/verify.sh` now names these contracts), cancelling deployment 2's two live rules, the live proofs (`scripts/prove-d3.sh`), and withdrawing engine 2's lREACT.
+- Not done yet: Sourcify verification (`scripts/verify.sh` now names these contracts) and withdrawing engine 2's lREACT. Deployment 2's two live rules were cancelled and the live proofs ran on 2026-12-03 and 2026-12-04 (below).
+
+#### D3 setup for the live proofs (2026-12-03 to 2026-12-04)
+Sent by the user with `scripts/prove-d3.sh` (logs `evidence/prove-d3-2026-12-03T17-17-19Z.log`, `evidence/prove-d3-2026-12-04T05-53-03Z.log`, `evidence/prove-d3-2026-12-04T06-34-14Z.log`; each run stopped once, see the notes below). Each receipt was read over RPC on 2026-12-04: status 1, with the block and gas as listed. Owner `0x2B40…f234`, payer `0x34B3…C44A8`, recipient `0xA1dd…1D4b`.
+
+| Step | Chain | Tx | Block | Gas | Result |
+|---|---|---|---|---|---|
+| Cancel deployment 2 rule 1 | Base Sepolia | `0x1f218b9ae60a34b3c5a88ce9dcd99445bfa1f06ee43f96a2e1d66c39d7ef9866` | 66981983 | 30,881 | cancelled; later probes revert `RuleIsCancelled` |
+| Cancel deployment 2 rule 1 | Unichain Sepolia | `0xa8ec82a7dc5bbbf987208eb1d4e09f5f464601cb90fc4efb5d50ab967b8fbd99` | 69465842 | 30,881 | cancelled; later probes revert `RuleIsCancelled` |
+| Owner approves 5 USDC to the executor | Base Sepolia | `0xdccfc0becb9dbbaad385db50a94cf2fd97c87089f4b09b1b8c3a6e1862509022` | 66982022 | 55,437 | allowance 5,000,000 |
+| Owner approves 5 USDC to the executor | Unichain Sepolia | `0x3203042ec5a30cfd4d27281c51151308ccd40aa4899507b242b7ff1879ab037b` | 69465850 | 55,425 | allowance 5,000,000 |
+| Rule 1, send-fixed: 1 USDC a run, 2 a day | Base Sepolia | `0xaa6882419de8867e3e7db68832f375a3f44df531a3fa1877cbf7970d4b121933` | 66982221 | 288,070 | `RuleCreated` rule 1; registered on Lasna in `0x2b0f152d7d924b16ac7758183625aa3e8661a1b4cf9e352352b5461a3115b286` (block 9869999) |
+| Rule 1, cross-chain send-fixed: Base payment, Unichain USDC, same caps | Unichain Sepolia | `0x6f79bb0c387db50d67f3732a3f43b1e3971f3914d96cacbc4ea16fac25b9fd3c` | 69465913 | 287,494 | `RuleCreated` rule 1; registered on Lasna in `0xbefb89fd76cb44b95f87b5a87fc60b07e6368ff86f9beefecdf0ca6cc9fba6b5` (block 9870025) |
+| Rule 2, DEMO NFT watch | Base Sepolia | `0x8b6df9260958a8d16b09f68191525cb82a2ecb59c4988586f90efb3ee86b6ce4` | 67209707 | 213,979 | `RuleCreated` rule 2; registered on Lasna in `0xfe29da00a282d1631ba1ab5644605eff6e44377ab830d6af27a889c4eea379cb` (block 9911624) |
+| Rule 3, USDC approval watch, at least 2 USDC | Base Sepolia | `0x61b83a6f79fb5a70f1876212b128a5f3a5f753eea1de65710d6f7f40aefcb120` | 67209883 | 212,176 | `RuleCreated` rule 3; registered on Lasna in `0xa1d7e9b38fc57a89a6114348a63554e58de05e0b69633237c2907c846bd267cb` (block 9911656) |
+| Owner re-approves 5 USDC (two payments had used 2) | Base Sepolia | `0x99046c93795c4181530280c620f1f813192d7ae394a761d277fc7ed7dc2fbc00` | 67221122 | 38,337 | allowance 5,000,000; rule 3 already existed, so this raised an alert (approval watch run, row 1) |
+| Owner re-approves 5 USDC | Unichain Sepolia | `0xef44fe0516f0d68cdb471ab43bf9c193df3fa081aa12970471fd75f6f8c5311f` | 69513671 | 38,325 | allowance 5,000,000 |
+
+- The three stops, all in the script, none on chain: run one (2026-12-03) read Unichain `ruleCount` 0 right after the rule's status-1 tx (RPC lag; reads now retry). Run two stopped reading the refusal reason: one `eth_getLogs` call over the whole range returned an error object that `jq` indexed as an array. Run three stopped at "Watched events for rule 3 is 2, expected 1": the count included the alert from the 5 USDC re-approval above, which is correct behaviour. Watch events are now matched by origin tx and value.
+- Every result below was re-checked read only by `bash scripts/prove-d3-check.sh` at git 3429778: `evidence/prove-d3-check-2026-12-04T07-04-42Z.log` (earlier passing checks from a dirty tree: `…T06-45-25Z.log`, `…T06-59-19Z.log`).
+
+#### D3 leash and cross-chain run (2026-12-04)
+The payer sent 0.5 USDC to the owner three times on Base Sepolia. Each payment's Lasna reaction forwarded to both rule 1s: Base (paid in Base USDC) and Unichain (paid in Unichain USDC), each with 1 USDC a run and 2 a day. Each result's block and gas were read over RPC on 2026-12-04; trigger keys are shortened to their first 8 hex digits and printed in full in the check log.
+
+| # | Payment tx (0.5 USDC) | Lasna reaction | Base Sepolia result | Unichain Sepolia result | Trigger key |
+|---|---|---|---|---|---|
+| 1 | `0xe2ae97e899d23977490ce1a7daef4480938db883616eca4c925b321755d0ce1e` (block 67209976) | `0x1597afa2d49ccefdf722a174e4832da88f183a89271160237e394a3c3cb5f8dd` (block 9911673), two `TriggerForwarded` | `0xf21145e94bf5be0662b4258f6abcd91ec6f9318338f984b6bf0f8e6215968a8f` (block 67209984): executed, 1 USDC `Transfer` owner → recipient | `0xa6015e89a3756b4cafe401e55dbcbbb59063559319c0b1c09f099c128e10db4a` (block 69511438): executed, 1 USDC `Transfer` owner → recipient | `0x163ae7e1…` |
+| 2 | `0xd5d3887de3936d15e0c39216c67f0d0a372eeaa57ccf6f1ea57b598a0bfed3f6` (block 67210307) | `0xe11fa4d9b3ce1c6c0e26274bc01f5a6379cc330b41a06d52270f41f94ddb8cd1` (block 9911734), two `TriggerForwarded` | `0xa4916f6379c5d57f9be18a81433d53ebfdf4e129ead13f89952f02fdad03662c` (block 67210317): executed, 1 USDC; 2 USDC sent today, the daily cap | `0x2184c13f54df8aefef604c2b0dcee5354ddeeada7f1534d60c5071a61d29e4d1` (block 69511505): executed, 1 USDC; the daily cap | `0x644b4ac0…` |
+| 3 | `0xf9844ad77153936935dfd5712bb476778aa4d54ba16465d739113e1033bd3426` (block 67210639) | `0xf11240232cdd8f138b7be4ed072be949b50a9c5627a9db60872ef09a9ff02bf3` (block 9911796), two `TriggerForwarded` | `0x37ed707622ba4319d779152493c6c2c353ee32df750007d040811708f5c9fc11` (block 67210649): refused, reason 8 `DAILY_CAP`, no `Transfer` | `0x69dd64edfae69fba677f78644ab029784118c7bf1491009b0a1bc98a869af7f7` (block 69511571): refused, reason 8 `DAILY_CAP`, no `Transfer` | `0xbc467b25…` |
+
+Both rules executed on the same two trigger keys and refused on the same one (`0xbc467b2566d28992dca5de8a9d67882d0772eac968346a5108eca033b0ebe19c`). Latency for these triggers is in C11 (`evidence/loops.csv`, rows `d3-leash-cross-chain`).
+
+#### D3 NFT watch run (2026-12-04)
+Rule 2 watches the owner's DEMO NFT (`0x2CB6…cc68`) leaving their wallet. It can only alert: the executor refuses a send action on a watch trigger (`AlertOnlyTrigger`, checked by a simulated `createRule` in the check log; nothing sent).
+
+| Step | Chain | Tx | Block | Result |
+|---|---|---|---|---|
+| The owner transfers DEMO #1 to the payer | Base Sepolia | `0xcf870830f3f4dead180473d403fe0cbcaef586d565bc6e8f3c4a8ba885389622` | 67222155 | ERC-721 `Transfer` owner → payer, token ID 1 |
+| Reaction | Lasna | `0xcf8b3ee5107a770e1268a950fc38869fabe4494ca12175b49df6d7b236dd9fc8` | 9913912 | one `TriggerForwarded` (84532, Base executor, rule 2) |
+| Alert | Base Sepolia | `0x2cf62c880b0ad7727c9f41c1c1e7480248258c448facdf3587c7a270f20f48ac` | 67222164 | `Watched` rule 2: value 1 (token ID), counterparty the payer, origin tx `0xcf870830…9622` |
+
+#### D3 approval watch run (2026-12-04)
+Rule 3 watches the owner's Base USDC approvals of at least 2 USDC (2,000,000), to any spender.
+
+| Approval by the owner | Tx | Block | Lasna reaction | Result |
+|---|---|---|---|---|
+| 5 USDC to the Base executor (the setup re-approval) | `0x99046c93795c4181530280c620f1f813192d7ae394a761d277fc7ed7dc2fbc00` | 67221122 | `0x5e6a25e2e49d7f883b133e96e61c736809a8e0a4a452e548b1b8c33e72672298` (block 9913719) | `Watched` in `0xc5400f098d328feeccb259cda10bdf89807dfc201772263bd8fe4944db76c90f` (block 67221129): value 5,000,000, spender the executor |
+| 3 USDC to the payer | `0xe93b198a0a0dd0697d8f38ee3901b922af6703cee356c3b0cf85395f2a85d86b` | 67222238 | `0x9f9ec693829300ad6161ad0da8bac2dc0df3644aaed064da56c04098c905968f` (block 9913927) | `Watched` in `0x63c1cc4928764fbf1671a523f8c04d53bebf2fef00af0f672545d575bd26c9b8` (block 67222246): value 3,000,000, spender the payer |
+| 1 USDC to the payer (below the threshold) | `0x7c287f221a60a366c14bc5f3cda4ef4fb90960fd8d054c5ccfb1d0ef480f88f9` | 67222260 | none: engine 3 emitted no `TriggerForwarded` in Lasna blocks 9913920–9914100 (to 06:41:45 UTC) besides the 3 USDC one | no `Watched` event from this tx, read at 07:05 UTC; rule 3 has exactly the two events above |
+
 
 ### Second deployment: **retired** 2026-12-03, superseded by D47 (was active from 2026-11-27: D13 gas limit 1,000,000, D14 withdraw)
-Retired means the app now creates rules on deployment 3. Engine 2 and both executors are still on chain, its two live rules still run until cancelled, and every proof below stands.
+Retired means the app now creates rules on deployment 3. Engine 2 and both executors are still on chain; its two live rules were cancelled on 2026-12-03 (see D3 setup above), and every proof below stands.
 Each receipt below was checked over RPC on 2026-11-27: status 1, with the block and gas as listed.
 - Engine `0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372` (Lasna), deployed in `0xe203ffa8159610b774df8f4c1123ac638a02d54294ca58e6bd5520453e3f88d3` (block 9385865, 2,105,972 gas), funded with 0.3 lREACT.
 - Executor `0x697ee576c5909c06Cf2326924d31a8b0a2273750` (Base Sepolia), deployed in `0x7a8cb9bd47cc5a48359db0891f94f881ad1b8502182e3b8952da73d57c4921dd` (block 64356963, 2,194,563 gas), funded with 0.0001 ETH. Action and trigger token: Circle USDC `0x036CbD53842c5426634e7929541eC2318f3dCF7e`.
