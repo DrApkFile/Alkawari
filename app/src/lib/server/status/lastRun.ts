@@ -93,7 +93,7 @@ class Search {
     if (deployment === null || range === undefined || !isAddressEqual(deployment.executor, forward.executor)) return null;
     const at = await this.timeOf(LASNA_CHAIN_ID, forward.block);
     const high = await this.latest(forward.chainId);
-    const floor = BigInt(deployment.deployBlock);
+    const floor = deployment.deployBlock;
     const known = this.anchor.runs.find((run) => run.chainId === forward.chainId);
     const low: Point = known === undefined ? { number: floor, timestamp: await this.timeOf(forward.chainId, floor) } : { number: known.block, timestamp: known.timestamp };
     const span = high.number - low.number;
