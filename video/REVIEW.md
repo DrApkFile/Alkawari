@@ -23,3 +23,5 @@ Both delivery MP4s pass ffprobe: exactly 130.000 seconds, 1920 × 1080, 30 fps a
 Thirteen frames decoded from the finished main MP4 were inspected, covering every scene and the final hold. The timestamped copy was checked at 61 seconds; its corner reads 00:01:01.000 and leaves the Telegram cutaway unobscured. These decoded frames are saved under ../evidence/demo-video/review/decoded/.
 
 The final local render completed successfully in 31 minutes 44 seconds using one worker, screenshot capture and software GPU. HyperFrames warned that BeginFrame did not run; the final picture matches the reviewed composition frames. Sparse-keyframe warnings concern preview seeking and did not prevent delivery rendering. Generated logs retain these diagnostics.
+
+The complete repository gate passed from a clean clone of commit 146372b3414cbaf7bb13310d7dcd286293885e96. Its working tree was clean both before and after the run. Results include 912 passing unit tests with one skipped, 162 passing Foundry tests with two skipped, successful app/bot builds and bundle checks, and 20 passing browser tests. The generated gate report and full log are saved in ../evidence/demo-video/.
