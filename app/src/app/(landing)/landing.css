@@ -22,3 +22,13 @@
     display: none;
   }
 }
+
+.hero-haze {
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.55) 45%, rgba(255, 255, 255, 0.45) 65%, rgba(255, 255, 255, 0.2) 85%, rgba(255, 255, 255, 0) 100%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 65%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 65%, transparent 100%);
+}
+
+.hero-text-glow {
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.6);
+}

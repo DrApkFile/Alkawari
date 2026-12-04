@@ -50,11 +50,39 @@ the file has no sample; "See the proof" → `/proof`; "Documentation" → `docs/
   `ui-sans-serif, system-ui, sans-serif`.
 - **`aria-hidden` on decorative icons, the video and the masks**, and `aria-label="Main"`
   on the nav. Not in the spec; invisible.
-- **Kept as the spec has them, though they look unintended:** `font-regular` on the
-  mobile logo is not a Tailwind utility and does nothing; the chevrons'
+- **Kept as the spec has them, though they look unintended:** the chevrons'
   `group-hover:translate-x-0.5` responds to the section's `group`, so they nudge
-  whenever the pointer is anywhere over the hero; the subtitle's `opacity-80` is
-  overridden by motion's final inline `opacity: 1`.
+  whenever the pointer is anywhere over the hero.
+- **Readability over the video (2026-12-04).** The spec's grey h1 (`#5E6470`) had low
+  contrast against the grey sky, and the subtitle was unreadable where it crossed the
+  rocks, the chair and the golden table. Changed, design otherwise kept:
+  - a haze behind the badge, h1 and subtitle (`.hero-haze` in `landing.css`): a radial
+    white gradient, 55 % in the middle easing to 45 %, 20 % and then transparent, with
+    `backdrop-blur-sm` on that area only. A radial `mask-image` fades the blur as well,
+    so it has no edge and reads as haze, not a box. On phones it extends past the
+    container sides (`-inset-x-16`) so both ends of each subtitle line stay inside the
+    bright middle;
+  - h1 `rgba(30,50,90,0.9)` and subtitle `rgba(30,50,90,0.85)`, the navy of the badge
+    and buttons; the subtitle's `opacity-80` is gone;
+  - `text-shadow: 0 1px 12px rgba(255,255,255,0.6)` on both (`.hero-text-glow`);
+  - h1 `text-balance`, and `xl:whitespace-nowrap` so "Promises the Chain Keeps" is one
+    line on desktop (the text container widened from `max-w-4xl` to `max-w-5xl`);
+    subtitle `text-pretty`.
+
+  Measured with Playwright at 390 × 844 and 1440 × 900, with the video paused at 1 s,
+  5 s and 9 s and with the video blocked (poster): text made transparent, every pixel
+  behind the element's box sampled, and the contrast of the rendered colour against
+  each pixel computed (WCAG formula). Subtitle: median 6.1:1, 5th percentile 5.1:1 at
+  390 px and 5.5:1 at 1440 px; the darkest single pixel in the box is 4.3:1 at 390 px
+  and 4.9:1 at 1440 px (box corners, at the haze's edge). H1 (large text, AA needs
+  3:1): 5th percentile ≥ 6.0:1, darkest pixel 3.9:1. Before the change the same
+  frames had the subtitle crossing the rocks and the chair with no backdrop at all.
+  Screenshots of every frame, before and after: `docs/design/hero-readability/`.
+- **Logo.** The text "Alkawari" in the navbar is the supplied logo
+  (`app/public/logo.svg`, viewBox cropped to the drawing) from `md` up, and the
+  two-ring mark alone (`logo-mark.svg`) on phones so the wallet pill stays on one
+  line at 390 px. Both are one `<img alt="Alkawari">` inside a `<picture>`. The mark is
+  also the favicon (`app/src/app/icon.svg`).
 - **Mobile menu.** The spec hides the centre menu below `md` and offers no
   replacement. A "Menu" pill next to the mobile logo, styled like the badge
   (`bg-white/60 backdrop-blur-md border-white/20`, `rounded-full`), opens the same

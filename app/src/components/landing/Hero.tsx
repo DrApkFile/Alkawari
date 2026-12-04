@@ -16,13 +16,14 @@ export function Hero({ latency }: { readonly latency: LatencyFigure | null }) {
           <HeroVideo />
           <div className="relative z-10 w-full h-full flex flex-col items-center">
             <Navbar />
-            <div className="w-full flex flex-col items-center pt-8 px-6 text-center max-w-4xl">
+            <div className="relative w-full flex flex-col items-center pt-8 px-6 text-center max-w-5xl">
+              <div aria-hidden className="hero-haze pointer-events-none absolute -inset-x-16 -top-4 -bottom-16 md:-inset-x-12 backdrop-blur-sm -z-10" />
               <HeroBadge />
               <motion.h1
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-[80px] font-normal text-[#5E6470] mb-2 tracking-tight leading-[1.05]"
+                className="text-4xl sm:text-5xl md:text-6xl lg:text-[80px] font-normal text-[rgba(30,50,90,0.9)] hero-text-glow mb-2 tracking-tight leading-[1.05] text-balance xl:whitespace-nowrap"
               >
                 Promises the Chain Keeps
               </motion.h1>
@@ -30,7 +31,7 @@ export function Hero({ latency }: { readonly latency: LatencyFigure | null }) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
-                className="text-sm sm:text-base md:text-lg text-[#5E6470] opacity-80 leading-relaxed max-w-xl font-normal"
+                className="text-sm sm:text-base md:text-lg text-[rgba(30,50,90,0.85)] hero-text-glow leading-relaxed max-w-xl font-normal text-pretty"
               >
                 Type a money rule in your own words, sign a summary written by code, and Reactive Network keeps it running while you&rsquo;re offline.
               </motion.p>
