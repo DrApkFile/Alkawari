@@ -29,6 +29,14 @@
   mask-image: radial-gradient(closest-side, #000 65%, transparent 100%);
 }
 
+@media (max-width: 47.99rem) {
+  .hero-haze {
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0.45) 75%, rgba(255, 255, 255, 0.2) 92%, rgba(255, 255, 255, 0) 100%);
+    -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+  }
+}
+
 .hero-text-glow {
   text-shadow: 0 1px 12px rgba(255, 255, 255, 0.6);
 }
