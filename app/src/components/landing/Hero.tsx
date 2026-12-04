@@ -25,7 +25,7 @@ export function Hero({ latency }: { readonly latency: LatencyFigure | null }) {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="text-4xl sm:text-5xl md:text-6xl lg:text-[80px] font-normal text-[rgba(30,50,90,0.9)] hero-text-glow mb-2 tracking-tight leading-[1.05] text-balance xl:whitespace-nowrap"
               >
-                Promises the Chain Keeps
+                Promises the Chain <em className="italic">Keeps</em>
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0 }}

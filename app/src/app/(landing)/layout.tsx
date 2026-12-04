@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FONT_VARIABLES } from "../fonts.ts";
 import "./landing.css";
 
 export const metadata = {
@@ -10,7 +11,7 @@ export const viewport = { width: "device-width", initialScale: 1 };
 
 export default function LandingLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={FONT_VARIABLES}>
       <body>{children}</body>
     </html>
   );
