@@ -36,6 +36,18 @@ export function chunksNewestFirst(fromBlock: bigint, toBlock: bigint, range: big
   return chunks;
 }
 
+export function chunksOldestFirst(fromBlock: bigint, toBlock: bigint, range: bigint, maxChunks: number): Chunk[] {
+  if (range <= 0n) throw new Error("log range must be positive");
+  const chunks: Chunk[] = [];
+  let bottom = fromBlock;
+  while (bottom <= toBlock && chunks.length < maxChunks) {
+    const top = bottom + range - 1n < toBlock ? bottom + range - 1n : toBlock;
+    chunks.push({ fromBlock: bottom, toBlock: top });
+    bottom = top + 1n;
+  }
+  return chunks;
+}
+
 export async function scanChunks(source: LogSource, query: LogQuery, chunks: readonly Chunk[]): Promise<ScanResult> {
   const results: (readonly Log[] | null)[] = new Array<readonly Log[] | null>(chunks.length).fill(null);
   let failed: Chunk | null = null;
@@ -52,8 +64,8 @@ export async function scanChunks(source: LogSource, query: LogQuery, chunks: rea
   return {
     ok: failed === null,
     logs: results.slice(0, contiguous.length).flatMap((logs) => logs ?? []),
-    scannedFrom: contiguous.at(-1)?.fromBlock ?? null,
-    scannedTo: contiguous.at(0)?.toBlock ?? null,
+    scannedFrom: contiguous.reduce<bigint | null>((low, chunk) => (low === null || chunk.fromBlock < low ? chunk.fromBlock : low), null),
+    scannedTo: contiguous.reduce<bigint | null>((high, chunk) => (high === null || chunk.toBlock > high ? chunk.toBlock : high), null),
     failedChunk: failed,
   };
 }
@@ -67,4 +79,26 @@ export async function blockAtOrBefore(timestamp: bigint, low: bigint, high: bigi
     else hi = mid - 1n;
   }
   return lo;
+}
+
+export interface BlockPoint {
+  readonly number: bigint;
+  readonly timestamp: bigint;
+}
+
+export const BLOCK_NEAR_MAX_READS = 6;
+
+export async function blockNear(timestamp: bigint, low: BlockPoint, high: BlockPoint, marginSeconds: bigint, timeOf: (block: bigint) => Promise<bigint>): Promise<bigint> {
+  const target = timestamp - marginSeconds;
+  if (target <= low.timestamp || high.timestamp <= low.timestamp) return low.number;
+  const span = high.number - low.number;
+  const seconds = high.timestamp - low.timestamp;
+  const clamp = (block: bigint) => (block < low.number ? low.number : block > high.number ? high.number : block);
+  let guess = clamp(low.number + ((target - low.timestamp) * span) / seconds);
+  for (let read = 0; read < BLOCK_NEAR_MAX_READS; read += 1) {
+    const at = await timeOf(guess);
+    if (at <= timestamp) return guess;
+    guess = clamp(guess - ((at - target) * span) / seconds - 1n);
+  }
+  return low.number;
 }
