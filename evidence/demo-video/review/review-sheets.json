@@ -1,0 +1,11 @@
+{
+  "source": "video/.hyperframes/artifacts/snapshots/67a8a4d1-e849-44a0-9b52-a9795ee9b453",
+  "snapshotCommandExitCode": 143,
+  "capturedFrames": 101,
+  "sheets": [
+    "evidence/demo-video/review/beats.jpg",
+    "evidence/demo-video/review/seams.jpg",
+    "evidence/demo-video/review/phone.jpg"
+  ],
+  "method": "FFmpeg downsampled review grids from the unchanged HyperFrames snapshot files"
+}

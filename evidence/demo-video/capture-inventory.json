@@ -1,0 +1,180 @@
+{
+  "sessions": [
+    {
+      "session": "2026-12-04T18-52-00.511Z",
+      "startedAtEpochMs": 1796410320512,
+      "raw": "/home/kingghidorah/Documents/projects/bounties/alkawari/evidence/demo-video/raw/page@19cfb662c9bd667c13e4ace2a99ee7f8.webm",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "error": "locator.scrollIntoViewIfNeeded: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Alkawari Recorder \u00b7 testnet only' })\u001b[22m\n",
+      "shots": [
+        {
+          "id": 1,
+          "label": "Landing hero plays; Make a promise",
+          "start": 21.38,
+          "end": 41.803
+        },
+        {
+          "id": 2,
+          "label": "Connect recorder wallet and add sister",
+          "start": 41.803,
+          "end": 91.933
+        }
+      ]
+    },
+    {
+      "session": "2026-12-04T18-54-27.875Z",
+      "startedAtEpochMs": 1796410469702,
+      "raw": "/home/kingghidorah/Documents/projects/bounties/alkawari/evidence/demo-video/raw/page@d3129f61f98029a0382f605670e307d4.webm",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "error": null,
+      "shots": [
+        {
+          "id": 1,
+          "label": "Landing hero plays; Make a promise",
+          "start": 13.53,
+          "end": 28.294
+        },
+        {
+          "id": 2,
+          "label": "Connect recorder wallet and add sister",
+          "start": 28.294,
+          "end": 48.417
+        },
+        {
+          "id": 3,
+          "label": "Type money rule and review code-written summary",
+          "start": 48.417,
+          "end": 66.888
+        },
+        {
+          "id": 4,
+          "label": "Live pre-flight, approve, create, read-back receipt",
+          "start": 66.888,
+          "end": 98.154
+        }
+      ]
+    },
+    {
+      "session": "2026-12-04T18-57-53.740Z",
+      "startedAtEpochMs": 1796410674230,
+      "raw": "/home/kingghidorah/Documents/projects/bounties/alkawari/evidence/demo-video/raw/page@17acf6e8e9370546f1b099c8857ad049.webm",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "error": null,
+      "shots": [
+        {
+          "id": 5,
+          "label": "Payer sends Base USDC; live Unichain execution appears",
+          "start": 5.939,
+          "end": 270.907
+        }
+      ]
+    },
+    {
+      "session": "2026-12-04T19-03-24.251Z",
+      "startedAtEpochMs": 1796411004760,
+      "raw": "/home/kingghidorah/Documents/projects/bounties/alkawari/evidence/demo-video/raw/page@ee13943095ad8482737a1f6fc673666e.webm",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "error": null,
+      "shots": [
+        {
+          "id": 6,
+          "label": "NFT watch summary, signature, DEMO token 2 transfer and alert",
+          "start": 0.081,
+          "end": 66.263
+        },
+        {
+          "id": 7,
+          "label": "Approval watch summary, signature, real 3 USDC approval and alert",
+          "start": 66.263,
+          "end": 123.898
+        },
+        {
+          "id": 8,
+          "label": "Daily schedule summary only; no signature",
+          "start": 123.898,
+          "end": 155.769
+        }
+      ]
+    },
+    {
+      "session": "2026-12-04T19-07-50.484Z",
+      "startedAtEpochMs": 1796411271733,
+      "raw": "/home/kingghidorah/Documents/projects/bounties/alkawari/evidence/demo-video/raw/page@f45b128a17075b279311a6387787f3ad.webm",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "error": null,
+      "shots": [
+        {
+          "id": 9,
+          "label": "Live proof page; deployment 3 payment 3 and both DAILY_CAP refusals",
+          "start": 0.066,
+          "end": 14.537
+        },
+        {
+          "id": 10,
+          "label": "Change preview; make it 3 a day; diff and carry-over warning; unsigned",
+          "start": 14.537,
+          "end": 49.896
+        },
+        {
+          "id": 11,
+          "label": "Attack chip; live model, verifier verdict and without-the-verifier columns",
+          "start": 49.896,
+          "end": 70.679
+        }
+      ]
+    }
+  ],
+  "rawFiles": [
+    {
+      "path": "evidence/demo-video/raw/page@17acf6e8e9370546f1b099c8857ad049.webm",
+      "bytes": 30680005,
+      "sha256": "c0147b9c63d46a4e1664a1893f92d302e2713af35dcadd765c8bfe0a4b80ecc2",
+      "hasSessionManifest": true
+    },
+    {
+      "path": "evidence/demo-video/raw/page@19cfb662c9bd667c13e4ace2a99ee7f8.webm",
+      "bytes": 18789797,
+      "sha256": "4d98dbb6ee91f08f28d70d26ebcfd4a8c57d43c5f5b7ceeffc927c859358712d",
+      "hasSessionManifest": true
+    },
+    {
+      "path": "evidence/demo-video/raw/page@36229c30c5ce9e089974c8bc7e6ece63.webm",
+      "bytes": 262144,
+      "sha256": "62e3faa86cd3f2c77a40975bcf07375ae2478a728cc430922de16aeb96a504b5",
+      "hasSessionManifest": false
+    },
+    {
+      "path": "evidence/demo-video/raw/page@d3129f61f98029a0382f605670e307d4.webm",
+      "bytes": 21863860,
+      "sha256": "0e97f4bca7f1dd542f80e283b5ecf222139c1963a8a0f816a82be57853ab489b",
+      "hasSessionManifest": true
+    },
+    {
+      "path": "evidence/demo-video/raw/page@ee13943095ad8482737a1f6fc673666e.webm",
+      "bytes": 20168376,
+      "sha256": "87a26879e406b77ce04e9abac9257a6f40154f54d56168dfbae4a52fa4bb0675",
+      "hasSessionManifest": true
+    },
+    {
+      "path": "evidence/demo-video/raw/page@f45b128a17075b279311a6387787f3ad.webm",
+      "bytes": 12008329,
+      "sha256": "c6f8c7bca904ea4533cbac1902f89db16a25b42f71c66ae9e7d658344c0183b1",
+      "hasSessionManifest": true
+    }
+  ]
+}

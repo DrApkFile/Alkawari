@@ -1,0 +1,135 @@
+{
+  "ok": false,
+  "warnings": [
+    "whisper-cpp",
+    "TTS (Kokoro)",
+    "BGM (MusicGen)"
+  ],
+  "platform": "linux",
+  "arch": "x64",
+  "checks": [
+    {
+      "name": "Version",
+      "ok": true,
+      "detail": "0.10.15 (latest)",
+      "optional": true
+    },
+    {
+      "name": "CLI binary",
+      "ok": true,
+      "detail": "npx / bunx (temporary cache) · $HOME/.npm/_npx/92d1ff3a178a7b74/node_modules/hyperframes/bin/hyperframes.mjs"
+    },
+    {
+      "name": "Node.js",
+      "ok": true,
+      "detail": "v24.19.0 (linux x64)"
+    },
+    {
+      "name": "CPU",
+      "ok": true,
+      "detail": "4 cores · Intel(R) Core(TM) i3 CPU       M 370  @ 2.40GHz @ 1488MHz"
+    },
+    {
+      "name": "Memory",
+      "ok": false,
+      "detail": "7.5 GB total · 1.9 GB available",
+      "hint": "Low memory — renders may fail. Close other apps or increase RAM."
+    },
+    {
+      "name": "Disk",
+      "ok": true,
+      "detail": "77.3 GB free"
+    },
+    {
+      "name": "Frames cache",
+      "ok": true,
+      "detail": "/tmp/hyperframes-extract-cache-1000 · 3.1 GB free at /tmp · default"
+    },
+    {
+      "name": "Archive extractor",
+      "ok": true,
+      "detail": "unzip"
+    },
+    {
+      "name": "Settings lock",
+      "ok": true,
+      "detail": "Not locked"
+    },
+    {
+      "name": "/dev/shm",
+      "ok": true,
+      "detail": "3865 MB"
+    },
+    {
+      "name": "Environment",
+      "ok": true,
+      "detail": "non-TTY"
+    },
+    {
+      "name": "whisper-cpp",
+      "ok": false,
+      "detail": "Not found (optional — needed for transcription)",
+      "hint": "sudo apt-get install -y git cmake build-essential (Debian/Ubuntu; other distros: git, cmake and a C compiler, see https://github.com/ggml-org/whisper.cpp#building), then re-run",
+      "optional": true
+    },
+    {
+      "name": "TTS (Kokoro)",
+      "ok": false,
+      "detail": "Not installed (optional — local voice fallback)",
+      "hint": "pip install kokoro-onnx soundfile",
+      "optional": true
+    },
+    {
+      "name": "BGM (MusicGen)",
+      "ok": false,
+      "detail": "Not installed (optional — local music fallback)",
+      "hint": "pip install transformers torch soundfile numpy",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime-node",
+      "ok": true,
+      "detail": "Not installed (installs on first use)",
+      "optional": true
+    },
+    {
+      "name": "@google/genai",
+      "ok": true,
+      "detail": "Not installed (installs on first use)",
+      "optional": true
+    },
+    {
+      "name": "FFmpeg",
+      "ok": true,
+      "detail": "ffmpeg n9.0.2 at /usr/bin/ffmpeg; loudness numbers are only comparable on 8.0.1"
+    },
+    {
+      "name": "FFprobe",
+      "ok": true,
+      "detail": "ffprobe n9.0.2 at /usr/bin/ffprobe"
+    },
+    {
+      "name": "Chrome",
+      "ok": true,
+      "detail": "cache: $HOME/.cache/hyperframes/chrome/chrome-headless-shell/linux-158.0.8127.88/chrome-headless-shell-linux64/chrome-headless-shell"
+    },
+    {
+      "name": "Docker",
+      "ok": true,
+      "detail": "Docker version 29.9.0, build f415da838b",
+      "optional": true
+    },
+    {
+      "name": "Docker running",
+      "ok": true,
+      "detail": "Running",
+      "optional": true
+    }
+  ],
+  "_meta": {
+    "version": "0.10.15",
+    "latestVersion": "0.10.15",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-04T18:50:29.039Z"
+  }
+}

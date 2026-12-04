@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1920,height=1080"/><title>Alkawari — real testnet screen demo</title><script src="assets/vendor/gsap.min.js"></script><style>
+@font-face{font-family:Fraunces;src:url('assets/fonts/fraunces.woff2') format('woff2');font-style:normal;font-weight:100 900}
+@font-face{font-family:"Instrument Sans";src:url('assets/fonts/instrument-sans.woff2') format('woff2');font-style:normal;font-weight:400 700}
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#eff0f2}#root{position:relative;width:100%;height:100%;overflow:hidden;font-family:"Instrument Sans",sans-serif}.clip{position:absolute;inset:0}
+#testnet-tag{position:absolute;inset:auto;left:96px;top:996px;width:630px;height:58px;z-index:20;pointer-events:none}
+#testnet-tag>div{display:inline-flex;align-items:center;gap:12px;background:#1e325a;color:white;border-radius:12px;padding:12px 20px;font-size:28px;line-height:1.15}
+.live-dot{display:inline-block;width:10px;height:10px;background:#d2b46c;border-radius:50%}
+.phone{inset:auto;position:absolute;left:1420px;top:230px;width:420px;height:680px;z-index:10;pointer-events:none}
+.phone-inner{position:absolute;inset:0;border:8px solid #1d2739;border-radius:44px;background:#f7f8fa;box-shadow:0 18px 50px rgba(30,50,90,.24);overflow:hidden}
+.phone-speaker{position:absolute;left:156px;top:12px;width:92px;height:12px;border-radius:8px;background:#1d2739}
+.phone-title{position:absolute;left:24px;top:49px;right:24px;color:#1e325a;font:600 30px/1.2 "Instrument Sans",sans-serif;text-align:center}
+.phone-crop{position:absolute;left:12px;right:12px;top:104px;height:398px;overflow:hidden;background:#d3e0bc}
+.phone-crop img{display:block;width:100%;height:auto}
+.phone-label{position:absolute;left:8px;right:8px;top:520px;text-align:center;font:500 28px/1.35 "Instrument Sans",sans-serif;color:#1e325a;margin:0}
+.phone-label span{display:block}
+</style></head><body><div id="root" data-composition-id="main" data-start="0" data-duration="130" data-fps="30" data-width="1920" data-height="1080">
+<div id="scene-01" class="clip" data-composition-id="scene-01" data-composition-src="compositions/scene-01.html" data-start="0" data-duration="8" data-width="1920" data-height="1080" data-track-index="0" data-track-kind="graphics"></div>
+<div id="scene-02" class="clip" data-composition-id="scene-02" data-composition-src="compositions/scene-02.html" data-start="8" data-duration="10" data-width="1920" data-height="1080" data-track-index="0" data-track-kind="graphics"></div>
+<div id="scene-03" class="clip" data-composition-id="scene-03" data-composition-src="compositions/scene-03.html" data-start="18" data-duration="18" data-width="1920" data-height="1080" data-track-index="0" data-track-kind="graphics"></div>
+<div id="scene-04" class="clip" data-composition-id="scene-04" data-composition-src="compositions/scene-04.html" data-start="36" data-duration="12" data-width="1920" data-height="1080" data-track-index="0" data-track-kind="graphics"></div>
+<div id="scene-05" class="clip" data-composition-id="scene-05" data-composition-src="compositions/scene-05.html" data-start="48" data-duration="16" data-width="1920" data-height="1080" data-track-index="0" data-track-kind="graphics"></div>
+<div id="scene-06" class="clip" data-composition-id="scene-06" data-composition-src="compositions/scene-06.html" data-start="64" data-duration="11" data-width="1920" data-height="1080" data-track-index="0" data-track-kind="graphics"></div>
+<div id="scene-07" class="clip" data-composition-id="scene-07" data-composition-src="compositions/scene-07.html" data-start="75" data-duration="11" data-width="1920" data-height="1080" data-track-index="0" data-track-kind="graphics"></div>
+<div id="scene-08" class="clip" data-composition-id="scene-08" data-composition-src="compositions/scene-08.html" data-start="86" data-duration="4" data-width="1920" data-height="1080" data-track-index="0" data-track-kind="graphics"></div>
+<div id="scene-09" class="clip" data-composition-id="scene-09" data-composition-src="compositions/scene-09.html" data-start="90" data-duration="10" data-width="1920" data-height="1080" data-track-index="0" data-track-kind="graphics"></div>
+<div id="scene-10" class="clip" data-composition-id="scene-10" data-composition-src="compositions/scene-10.html" data-start="100" data-duration="10" data-width="1920" data-height="1080" data-track-index="0" data-track-kind="graphics"></div>
+<div id="scene-11" class="clip" data-composition-id="scene-11" data-composition-src="compositions/scene-11.html" data-start="110" data-duration="12" data-width="1920" data-height="1080" data-track-index="0" data-track-kind="graphics"></div>
+<div id="end-card" class="clip" data-composition-id="end-card" data-composition-src="compositions/end-card.html" data-start="122" data-duration="8" data-width="1920" data-height="1080" data-track-index="0" data-track-kind="graphics"></div>
+<div id="captions" class="clip" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="122" data-width="1920" data-height="1080" data-track-index="2" data-track-kind="captions"></div>
+<div id="telegram-pay-panel" class="clip" data-composition-id="telegram-pay-panel" data-composition-src="compositions/telegram-pay.html" data-start="58" data-duration="6" data-width="1920" data-height="1080" data-track-index="3" data-track-kind="graphics" style="z-index:10"></div>
+<div id="telegram-watch-panel" class="clip" data-composition-id="telegram-watch-panel" data-composition-src="compositions/telegram-watch.html" data-start="80" data-duration="6" data-width="1920" data-height="1080" data-track-index="3" data-track-kind="graphics" style="z-index:10"></div>
+<div id="telegram-cap-panel" class="clip" data-composition-id="telegram-cap-panel" data-composition-src="compositions/telegram-cap.html" data-start="95" data-duration="5" data-width="1920" data-height="1080" data-track-index="3" data-track-kind="graphics" style="z-index:10"></div>
+<div id="testnet-panel" class="clip" data-composition-id="testnet-panel" data-composition-src="compositions/testnet-tag.html" data-start="0" data-duration="130" data-width="1920" data-height="1080" data-track-index="4" data-track-kind="graphics" style="z-index:20"></div>
+<audio id="music-bed" class="clip" src="assets/music-bed.wav" data-start="0" data-duration="130" data-volume="0.12" data-fade-in="1" data-fade-out="2" data-track-index="5" data-track-kind="audio"></audio>
+<audio id="interaction-sfx" class="clip" src="assets/interaction-sfx.wav" data-start="0" data-duration="130" data-volume="1" data-track-index="6" data-track-kind="audio"></audio>
+</div><script>const tl=gsap.timeline({paused:true});
+
+window.__timelines["main"]=tl;</script></body></html>

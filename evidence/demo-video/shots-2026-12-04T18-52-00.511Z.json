@@ -1,0 +1,24 @@
+{
+  "session": "2026-12-04T18-52-00.511Z",
+  "startedAtEpochMs": 1796410320512,
+  "raw": "/home/kingghidorah/Documents/projects/bounties/alkawari/evidence/demo-video/raw/page@19cfb662c9bd667c13e4ace2a99ee7f8.webm",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "error": "locator.scrollIntoViewIfNeeded: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Alkawari Recorder · testnet only' })\u001b[22m\n",
+  "shots": [
+    {
+      "id": 1,
+      "label": "Landing hero plays; Make a promise",
+      "start": 21.38,
+      "end": 41.803
+    },
+    {
+      "id": 2,
+      "label": "Connect recorder wallet and add sister",
+      "start": 41.803,
+      "end": 91.933
+    }
+  ]
+}

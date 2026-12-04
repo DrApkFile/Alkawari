@@ -1,0 +1,91 @@
+<template>
+<style>
+#root{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#s07-camera{position:absolute;inset:0;width:1920px;height:1080px}
+#s07-footage{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+#s07-pointer{position:absolute;left:0;top:0;width:34px;height:34px;z-index:3;pointer-events:none;opacity:1}
+#s07-pointer svg{position:absolute;left:-7.083px;top:-4.25px;width:34px;height:34px;overflow:visible}
+#s07-camera .ripple{position:absolute;left:0;top:0;width:44px;height:44px;border:2px solid #b79851;border-radius:50%;background:rgba(183,152,81,.12);opacity:0;z-index:2;pointer-events:none}
+</style>
+<div id="root" data-composition-id="scene-07" data-duration="11" data-width="1920" data-height="1080">
+<div id="s07-camera" data-layout-allow-overflow>
+<video id="s07-footage" class="clip" src="assets/shots/shot-07.mp4" data-start="0" data-duration="11" data-track-index="0" muted playsinline></video>
+<div class="ripple" id="s07-ripple-0"></div><div class="ripple" id="s07-ripple-1"></div><div class="ripple" id="s07-ripple-2"></div><div class="ripple" id="s07-ripple-3"></div>
+<div id="s07-pointer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 L5 19 L9 15 L12 22 L15 20.5 L11.5 14 L18 14 Z" fill="white" stroke="#141414" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+</div>
+</div>
+<script>
+(() => {
+const tl = gsap.timeline({paused:true});
+tl.set("#s07-camera",{x:0,y:0,scale:1,transformOrigin:"0 0"},0);
+tl.set("#s07-pointer",{x:571,y:246.515625},0);
+tl.to("#s07-pointer",{x:571,y:246.515625,duration:0.05406,ease:"none"},0.00000);
+tl.to("#s07-pointer",{x:612.5833129882812,y:271.9349060058594,duration:0.01566,ease:"none"},0.05406);
+tl.to("#s07-pointer",{x:654.1666870117188,y:297.3541564941406,duration:0.00686,ease:"none"},0.06973);
+tl.to("#s07-pointer",{x:695.75,y:322.7734375,duration:0.00703,ease:"none"},0.07659);
+tl.to("#s07-pointer",{x:737.3333129882812,y:348.1927185058594,duration:0.00703,ease:"none"},0.08362);
+tl.to("#s07-pointer",{x:778.9166870117188,y:373.6119689941406,duration:0.00749,ease:"none"},0.09065);
+tl.to("#s07-pointer",{x:820.5,y:399.03125,duration:0.00669,ease:"none"},0.09815);
+tl.to("#s07-pointer",{x:862.0833129882812,y:424.4505310058594,duration:0.00720,ease:"none"},0.10484);
+tl.to("#s07-pointer",{x:903.6666870117188,y:449.8697814941406,duration:0.00661,ease:"none"},0.11204);
+tl.to("#s07-pointer",{x:945.25,y:475.2890625,duration:0.00741,ease:"none"},0.11865);
+tl.to("#s07-pointer",{x:986.8333129882812,y:500.7083435058594,duration:0.00720,ease:"none"},0.12606);
+tl.to("#s07-pointer",{x:1028.4166259765625,y:526.1276245117188,duration:0.00640,ease:"none"},0.13326);
+tl.to("#s07-pointer",{x:1070,y:551.546875,duration:0.00716,ease:"none"},0.13966);
+tl.to("#s07-pointer",{x:1070,y:551.5399780273438,duration:0.08813,ease:"none"},0.14682);
+tl.to("#s07-pointer",{x:1087.8333740234375,y:553.095947265625,duration:3.27651,ease:"none"},0.23773);
+tl.to("#s07-pointer",{x:1105.6666259765625,y:554.65185546875,duration:0.00648,ease:"none"},3.51423);
+tl.to("#s07-pointer",{x:1123.5,y:556.2078247070312,duration:0.00644,ease:"none"},3.52072);
+tl.to("#s07-pointer",{x:1159.1666259765625,y:559.3197021484375,duration:0.00581,ease:"none"},3.53036);
+tl.to("#s07-pointer",{x:1177,y:560.8756103515625,duration:0.00787,ease:"none"},3.53617);
+tl.to("#s07-pointer",{x:1194.8333740234375,y:562.4315795898438,duration:0.00720,ease:"none"},3.54404);
+tl.to("#s07-pointer",{x:1212.6666259765625,y:563.9874877929688,duration:0.00640,ease:"none"},3.55124);
+tl.to("#s07-pointer",{x:1230.5,y:565.54345703125,duration:0.00707,ease:"none"},3.55764);
+tl.to("#s07-pointer",{x:1248.3333740234375,y:567.099365234375,duration:0.00695,ease:"none"},3.56472);
+tl.to("#s07-pointer",{x:1266.1666259765625,y:568.6553344726562,duration:0.00699,ease:"none"},3.57166);
+tl.to("#s07-pointer",{x:1284,y:570.2112426757812,duration:0.00657,ease:"none"},3.57865);
+tl.to("#s07-pointer",{x:1301.8333740234375,y:571.7672119140625,duration:0.00712,ease:"none"},3.58522);
+tl.to("#s07-pointer",{x:1319.6666259765625,y:573.3231201171875,duration:0.00682,ease:"none"},3.59234);
+tl.to("#s07-pointer",{x:1337.5,y:574.8790893554688,duration:0.00712,ease:"none"},3.59916);
+tl.to("#s07-pointer",{x:1355.3333740234375,y:576.4349975585938,duration:0.00703,ease:"none"},3.60627);
+tl.to("#s07-pointer",{x:1373.1666259765625,y:577.990966796875,duration:0.00749,ease:"none"},3.61331);
+tl.to("#s07-pointer",{x:1391,y:579.546875,duration:0.08274,ease:"none"},3.62080);
+tl.to("#s07-pointer",{x:1391,y:579.5399780273438,duration:0.11309,ease:"none"},3.70354);
+tl.to("#s07-pointer",{x:1358.77783203125,y:594.9822387695312,duration:2.58361,ease:"none"},3.81844);
+tl.to("#s07-pointer",{x:1326.5555419921875,y:610.4244384765625,duration:0.06940,ease:"none"},6.40206);
+tl.to("#s07-pointer",{x:1262.111083984375,y:641.3088989257812,duration:0.00436,ease:"none"},6.47379);
+tl.to("#s07-pointer",{x:1229.888916015625,y:656.7510986328125,duration:0.00627,ease:"none"},6.47814);
+tl.to("#s07-pointer",{x:1197.6666259765625,y:672.193359375,duration:0.00642,ease:"none"},6.48441);
+tl.to("#s07-pointer",{x:1165.4444580078125,y:687.6355590820312,duration:0.00631,ease:"none"},6.49084);
+tl.to("#s07-pointer",{x:1133.22216796875,y:703.0777587890625,duration:0.00642,ease:"none"},6.49715);
+tl.to("#s07-pointer",{x:1101,y:718.52001953125,duration:0.00673,ease:"none"},6.50357);
+tl.to("#s07-pointer",{x:1068.77783203125,y:733.9622192382812,duration:0.00612,ease:"none"},6.51030);
+tl.to("#s07-pointer",{x:1036.5555419921875,y:749.4044189453125,duration:0.00681,ease:"none"},6.51642);
+tl.to("#s07-pointer",{x:1004.3333129882812,y:764.8466796875,duration:0.00616,ease:"none"},6.52322);
+tl.to("#s07-pointer",{x:972.111083984375,y:780.2888793945312,duration:0.00612,ease:"none"},6.52938);
+tl.to("#s07-pointer",{x:939.888916015625,y:795.7311401367188,duration:0.00658,ease:"none"},6.53550);
+tl.to("#s07-pointer",{x:907.6666870117188,y:811.17333984375,duration:0.00642,ease:"none"},6.54207);
+tl.to("#s07-pointer",{x:875.4444580078125,y:826.6155395507812,duration:0.00600,ease:"none"},6.54850);
+tl.to("#s07-pointer",{x:843.2222290039062,y:842.0578002929688,duration:0.00726,ease:"none"},6.55450);
+tl.to("#s07-pointer",{x:811,y:857.5,duration:0.00673,ease:"none"},6.56176);
+tl.to("#s07-pointer",{x:811,y:857.5,duration:0.13756,ease:"none"},6.56849);
+tl.to("#s07-pointer",{x:816.25,y:843.6666870117188,duration:0.72804,ease:"none"},6.70869);
+tl.to("#s07-pointer",{x:837.25,y:788.3333129882812,duration:0.01187,ease:"none"},7.43905);
+tl.to("#s07-pointer",{x:842.5,y:774.5,duration:0.01471,ease:"none"},7.45092);
+tl.to("#s07-pointer",{x:847.75,y:760.6666870117188,duration:0.01873,ease:"none"},7.46562);
+tl.to("#s07-pointer",{x:853,y:746.8333129882812,duration:0.01950,ease:"none"},7.48435);
+tl.to("#s07-pointer",{x:858.25,y:733,duration:0.02444,ease:"none"},7.50385);
+tl.to("#s07-pointer",{x:863.5,y:719.1666870117188,duration:0.02754,ease:"none"},7.52829);
+tl.to("#s07-pointer",{x:868.75,y:705.3333129882812,duration:0.02740,ease:"none"},7.55583);
+tl.to("#s07-pointer",{x:905.5,y:608.5,duration:0.02404,ease:"none"},7.58844);
+tl.fromTo("#s07-ripple-0",{x:1048,y:529,scale:0.35,opacity:0.5},{scale:1.4,opacity:0,duration:0.45,ease:"power2.out",immediateRender:false},0.23773);
+tl.fromTo("#s07-ripple-1",{x:1369,y:557,scale:0.35,opacity:0.5},{scale:1.4,opacity:0,duration:0.45,ease:"power2.out",immediateRender:false},3.81844);
+tl.fromTo("#s07-ripple-2",{x:789,y:835,scale:0.35,opacity:0.5},{scale:1.4,opacity:0,duration:0.45,ease:"power2.out",immediateRender:false},6.70869);
+tl.fromTo("#s07-ripple-3",{x:883,y:586,scale:0.35,opacity:0.5},{scale:1.4,opacity:0,duration:0.45,ease:"power2.out",immediateRender:false},7.61308);
+tl.to("#s07-camera",{scale:1.6,x:-944.0,y:-56.0,duration:0.65,ease:"power2.inOut"},4);
+tl.to("#s07-camera",{scale:1,x:0,y:0,duration:0.65,ease:"power2.inOut"},6.5);
+tl.to("#s07-camera",{scale:1.6,x:-720.0,y:-648.0000000000001,duration:0.65,ease:"power2.inOut"},8.2);
+window.__timelines["scene-07"]=tl;
+})();
+</script>
+</template>

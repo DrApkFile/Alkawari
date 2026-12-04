@@ -1,0 +1,9 @@
+{"shot":6,"name":"alert-summary-never-moves-money","seconds":25.685,"rect":{"x":706,"y":133,"width":768,"height":565.125}}
+{"shot":6,"name":"alert-receipt-match","seconds":34.147,"rect":{"x":730,"y":636,"width":720,"height":211.75}}
+{"shot":6,"name":"watch-before-trigger","seconds":48.447,"rect":{"x":600,"y":731.375,"width":720,"height":144}}
+{"shot":6,"name":"nft-alert-on-chain","seconds":61.215,"rect":{"x":624,"y":807.375,"width":652,"height":24}}
+{"shot":7,"name":"alert-summary-never-moves-money","seconds":82.892,"rect":{"x":706,"y":110.5,"width":768,"height":448.125}}
+{"shot":7,"name":"alert-receipt-match","seconds":91.064,"rect":{"x":730,"y":636.5,"width":720,"height":211.75}}
+{"shot":7,"name":"watch-before-trigger","seconds":99.882,"rect":{"x":600,"y":731.375,"width":720,"height":144}}
+{"shot":7,"name":"approval-alert-on-chain","seconds":118.852,"rect":{"x":624,"y":807.375,"width":672,"height":48}}
+{"shot":8,"name":"unsigned-schedule-summary","seconds":150.759,"rect":{"x":706,"y":110.5,"width":768,"height":565.125}}

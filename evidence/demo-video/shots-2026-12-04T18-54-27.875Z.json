@@ -1,0 +1,36 @@
+{
+  "session": "2026-12-04T18-54-27.875Z",
+  "startedAtEpochMs": 1796410469702,
+  "raw": "/home/kingghidorah/Documents/projects/bounties/alkawari/evidence/demo-video/raw/page@d3129f61f98029a0382f605670e307d4.webm",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "error": null,
+  "shots": [
+    {
+      "id": 1,
+      "label": "Landing hero plays; Make a promise",
+      "start": 13.53,
+      "end": 28.294
+    },
+    {
+      "id": 2,
+      "label": "Connect recorder wallet and add sister",
+      "start": 28.294,
+      "end": 48.417
+    },
+    {
+      "id": 3,
+      "label": "Type money rule and review code-written summary",
+      "start": 48.417,
+      "end": 66.888
+    },
+    {
+      "id": 4,
+      "label": "Live pre-flight, approve, create, read-back receipt",
+      "start": 66.888,
+      "end": 98.154
+    }
+  ]
+}

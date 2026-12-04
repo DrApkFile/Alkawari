@@ -1,0 +1,11 @@
+{
+  "name": "alkawari-screen-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.15 preview",
+    "check": "npx --yes hyperframes@0.10.15 check",
+    "render": "npx --yes hyperframes@0.10.15 render --fps 30 --quality delivery --workers 1 --low-memory-mode --frames-cache-dir .hyperframes/frames-cache --video-frame-format png -o out/alkawari-screen-2m10.mp4",
+    "share": "npx --yes hyperframes@0.10.15 share"
+  }
+}
