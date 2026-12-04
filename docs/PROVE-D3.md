@@ -46,6 +46,23 @@ Each wait polls every ten seconds for up to seven minutes.
 Run the self-run notifier (`npm run notifier`) while it runs, so the alerts also reach
 Telegram, and keep the hosted bot linked.
 
+## Checking afterwards, read only
+
+`bash scripts/prove-d3.sh` ends with the same final checks that `bash scripts/prove-d3-check.sh`
+runs on its own. That script asks for no password and refuses to send; it reads the saved
+hashes in `contracts/.prove-d3.env` and writes `evidence/prove-d3-check-<time>.log`. It checks:
+
+- each leash rule executed twice (1 USDC each) and refused once with reason 8 `DAILY_CAP`,
+  with no `Transfer` in either refusal tx;
+- the Base and Unichain rules executed and refused on the same trigger keys (cross-chain);
+- the NFT watch has a `Watched` event whose origin tx is the NFT transfer, with the token ID;
+- the approval watch has a `Watched` event whose origin tx is the 3 USDC approval, with value
+  3,000,000, and none whose origin tx is the 1 USDC approval.
+
+Watch events are matched by their origin tx and value, never counted: any approval of at
+least 2 USDC by the owner raises an alert, including the script's own re-approval of the
+executor.
+
 ## Afterwards
 
 Tell Claude it finished. The repository work (REALITY_SPIKES sections, CLAIMS rows, `/proof`,

@@ -8,6 +8,8 @@ QUIET_SECONDS=120
 RULE_VIEW="getRule(uint256)((address,uint8,uint8,bool,bool,uint16,uint32,address,uint64,uint32,address,uint64,uint256,uint256,uint256,uint256,bytes32,uint256,address,uint256,uint64,uint64,uint64))"
 RULE_CREATED="RuleCreated(uint256 indexed,address indexed,uint8,uint256,address,uint256,uint256,uint256,uint64,uint64,uint64)"
 
+source "$(dirname "${BASH_SOURCE[0]}")/watch.sh"
+
 step() { printf '\n==== %s ====\n' "$1"; }
 note() { printf '%s %s\n' "$(date -u +%H:%M:%SZ)" "$*"; }
 fail() { printf '\nSTOPPED: %s\nRerun the script: finished steps are found on chain and skipped.\n' "$1"; exit 1; }
@@ -112,22 +114,20 @@ created_tx() {
   return 1
 }
 
-reason_in_tx() {
-  local rpc=$1 hash=$2 executor=$3 rule=$4 data
-  data=$(cast receipt "$hash" --rpc-url "$rpc" --json | jq -r --arg a "$(lower "$executor")" --arg t0 "$(cast keccak 'RuleRefused(uint256,bytes32,uint8)')" --arg t1 "$(uint_topic "$rule")" \
-    '[.logs[] | select((.address | ascii_downcase) == $a and .topics[0] == $t0 and .topics[1] == $t1) | .data] | first // empty')
-  [ -n "$data" ] || { echo "no RuleRefused for rule $rule in $hash"; return 1; }
-  cast to-dec "$data"
+rule_events() {
+  local rpc=$1 executor=$2 sig=$3 rule=$4 from=$5 head out start end
+  head=$(cast block-number --rpc-url "$rpc") || return 1
+  for (( start = from; start <= head; start += LOG_RANGE )); do
+    end=$(( start + LOG_RANGE - 1 )); [ "$end" -gt "$head" ] && end=$head
+    out=$(cast logs --address "$executor" "$sig" "$(uint_topic "$rule")" --from-block "$start" --to-block "$end" --rpc-url "$rpc" --json 2>/dev/null) || return 1
+    echo "$out" | jq -e 'type == "array"' >/dev/null || return 1
+    echo "$out" | jq -r '.[] | "\(.topics[2]) \(.transactionHash) \(.blockNumber) \(.data) \(.topics[3] // "-")"'
+  done
 }
 
-refusal_reason() {
-  local rpc=$1 executor=$2 rule=$3 from=$4 hash
-  : > "$LOG_HASHES"
-  count_logs "$rpc" "$executor" "$REFUSED" "$from" "$(uint_topic "$rule")" >/dev/null || { echo "log read failed"; return 1; }
-  hash=$(awk 'NR == 1 { print $2 }' "$LOG_HASHES")
-  [ -n "$hash" ] || { echo "no RuleRefused log for rule $rule"; return 1; }
-  reason_in_tx "$rpc" "$hash" "$executor" "$rule"
-}
+word() { cast to-dec "0x${1:$(( 2 + $2 * 64 )):64}"; }
+lines_in() { if [ -z "$1" ]; then echo 0; else echo "$1" | wc -l | tr -d ' '; fi; }
+key_list() { echo "$1" | awk 'NF { print $1 }' | sort | tr '\n' ' '; }
 
 count_logs() {
   local rpc=$1 address=$2 sig=$3 from=$4; shift 4
