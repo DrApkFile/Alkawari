@@ -1,0 +1,72 @@
+{
+  "decodedAt": "2026-12-04T20:38:55.397222+00:00",
+  "source": "video/out/alkawari-screen-2m10.mp4",
+  "frames": [
+    {
+      "seconds": 2,
+      "path": "evidence/demo-video/review/decoded/frame-002.00.png",
+      "sha256": "63eede4c441a06ac2d66c976fff7bc9c91cfa7d6d1a7535d99a5712b12553d2f"
+    },
+    {
+      "seconds": 15,
+      "path": "evidence/demo-video/review/decoded/frame-015.00.png",
+      "sha256": "661a30bde2f02cc6cca8d3bd6cf80c992815dba7710e50061eba65a161794010"
+    },
+    {
+      "seconds": 31,
+      "path": "evidence/demo-video/review/decoded/frame-031.00.png",
+      "sha256": "cb04bb170af96e3f84ddc03e1a0cd4b3cbaa3f5b91f9671674e2718d504e8f01"
+    },
+    {
+      "seconds": 46,
+      "path": "evidence/demo-video/review/decoded/frame-046.00.png",
+      "sha256": "fd230af069f38f9a85c468d5d0cc5b11b05f94803ae43ae2ec82e20c69fdcc6c"
+    },
+    {
+      "seconds": 61,
+      "path": "evidence/demo-video/review/decoded/frame-061.00.png",
+      "sha256": "680ea5ec7a886ee47f3c6212735dcd754de9ad5861328131bf5c630b5fd7ab1a"
+    },
+    {
+      "seconds": 69.5,
+      "path": "evidence/demo-video/review/decoded/frame-069.50.png",
+      "sha256": "43f0496d94f33d89f11af65927ebb306f9b6b0260eb14e51a735e0c4d04b8ccc"
+    },
+    {
+      "seconds": 85,
+      "path": "evidence/demo-video/review/decoded/frame-085.00.png",
+      "sha256": "39d429577e5bf6a1a0508430b5cdbf511a293b29923d6dfc3b83f1e78774976b"
+    },
+    {
+      "seconds": 89,
+      "path": "evidence/demo-video/review/decoded/frame-089.00.png",
+      "sha256": "ea13df3f93aa32a5d807f38c67d5ceeb72628210f3317913ba583e16af83728c"
+    },
+    {
+      "seconds": 97.5,
+      "path": "evidence/demo-video/review/decoded/frame-097.50.png",
+      "sha256": "bc4a242e62272c07923efdfd46fdb9287b1513153b933be176a3aa6b15cae9bb"
+    },
+    {
+      "seconds": 108,
+      "path": "evidence/demo-video/review/decoded/frame-108.00.png",
+      "sha256": "2d168cc90265837cf26735dd7870373250e2e786eb67b21de9661cd393b408ae"
+    },
+    {
+      "seconds": 120,
+      "path": "evidence/demo-video/review/decoded/frame-120.00.png",
+      "sha256": "194cb0bafbb122ef6805a2d0d47fa3ac102b424162a360130efdb2b6bfd29bde"
+    },
+    {
+      "seconds": 127,
+      "path": "evidence/demo-video/review/decoded/frame-127.00.png",
+      "sha256": "34ad92a1c253cf7f19798c35b6abeeca4cda9d38746f04032ce1fe7d9b27f8ce"
+    },
+    {
+      "seconds": 129.75,
+      "path": "evidence/demo-video/review/decoded/frame-129.75.png",
+      "sha256": "7acf0128d9da9262ad1b2e7c21e4101882e1e9ae4f0c9981d641887112b6a7ac"
+    }
+  ],
+  "timestampFrame": "evidence/demo-video/review/decoded/timestamps-061.00.png"
+}

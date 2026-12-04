@@ -18,4 +18,8 @@ The alert section is the fastest passage because the fixed brief places two sign
 
 Telegram cutaways show the earlier live proof run. The recorder wallet was not linked to that chat. The daily schedule and rule-change previews were not signed. All requested product flows were captured live.
 
-The final MP4 duration, frame count, audio stream and decoded-frame checks are recorded separately in ../evidence/demo-video/output-verification.json after rendering.
+Both delivery MP4s pass ffprobe: exactly 130.000 seconds, 1920 × 1080, 30 fps and 3,900 video frames, with stereo 48 kHz AAC audio. File hashes and full probe output are in ../evidence/demo-video/output-verification.json.
+
+Thirteen frames decoded from the finished main MP4 were inspected, covering every scene and the final hold. The timestamped copy was checked at 61 seconds; its corner reads 00:01:01.000 and leaves the Telegram cutaway unobscured. These decoded frames are saved under ../evidence/demo-video/review/decoded/.
+
+The final local render completed successfully in 31 minutes 44 seconds using one worker, screenshot capture and software GPU. HyperFrames warned that BeginFrame did not run; the final picture matches the reviewed composition frames. Sparse-keyframe warnings concern preview seeking and did not prevent delivery rendering. Generated logs retain these diagnostics.
