@@ -1,4 +1,5 @@
 export const REPO_URL = "https://github.com/DrApkFile/Alkawari";
+export const HOME_HREF = "/";
 export const APP_HREF = "/app";
 export const PROOF_HREF = "/proof";
 export const DOCS_HREF = `${REPO_URL}/tree/master/docs`;

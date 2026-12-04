@@ -9,6 +9,9 @@ import { preflightPasses, runPreflight, type PreflightReport, type StepResult } 
 import type { VerifiedResponse } from "../lib/planApi.ts";
 import { runWatchPreflight, watchPasses, type WatchReport } from "../lib/watchPreflight.ts";
 import { Dash } from "./TxLink.tsx";
+import { Panel } from "./ui/Panel.tsx";
+import { PillButton } from "./ui/PillButton.tsx";
+import { BAD, CODE, H2, LABEL, LEDGER, MUTED, MUTED_SMALL, OK, STALE } from "./ui/styles.ts";
 
 interface Props {
   readonly plan: VerifiedResponse;
@@ -16,12 +19,12 @@ interface Props {
 }
 
 function StepLine({ title, result }: { readonly title: string; readonly result: StepResult | null }) {
-  if (result === null) return <li><span className="label">{title}</span> not needed (this rule moves no funds)</li>;
-  if (result.kind === "passes") return <li><span className="label">{title}</span> <span className="ok">would succeed</span></li>;
-  if (result.kind === "unchecked") return <li><span className="label">{title}</span> <span className="stale">not checked</span> {result.message}</li>;
+  if (result === null) return <li><span className={LABEL}>{title}</span> not needed (this rule moves no funds)</li>;
+  if (result.kind === "passes") return <li><span className={LABEL}>{title}</span> <span className={OK}>would succeed</span></li>;
+  if (result.kind === "unchecked") return <li><span className={LABEL}>{title}</span> <span className={STALE}>not checked</span> {result.message}</li>;
   return (
     <li>
-      <span className="label">{title}</span> <span className="bad">would revert: <code>{result.name}</code></span> {result.message}
+      <span className={LABEL}>{title}</span> <span className={BAD}>would revert: <code className={CODE}>{result.name}</code></span> {result.message}
     </li>
   );
 }
@@ -51,21 +54,21 @@ export function Preflight({ plan, onReport }: Props) {
   }, [run]);
 
   return (
-    <section className="panel" aria-labelledby="preflight-title">
-      <h2 id="preflight-title">Pre-flight on {chainName}</h2>
-      <p className="muted">
+    <Panel labelledBy="preflight-title">
+      <h2 id="preflight-title" className={H2}>Pre-flight on {chainName}</h2>
+      <p className={MUTED}>
         Before any signature, Alkawari simulates both transactions from your wallet against the latest block. The plan was checked with the
         chain&rsquo;s own time, {formatChainTime(BigInt(plan.now))}.
       </p>
       {report === null ? (
-        <p>{running ? "Simulating…" : <Dash />}</p>
+        <p className="my-3">{running ? "Simulating…" : <Dash />}</p>
       ) : (
         <>
-          <p className="muted small">
+          <p className={`${MUTED_SMALL} mt-3`}>
             Block {report.blockNumber === null ? <Dash /> : report.blockNumber.toString()}, time{" "}
             {report.blockTimestamp === null ? <Dash /> : formatChainTime(report.blockTimestamp)}
           </p>
-          <ul className="ledger">
+          <ul className={LEDGER}>
             <StepLine title="1. Approve" result={report.approve} />
             <StepLine title="2. Create rule" result={report.createRule} />
             {watch !== null && <StepLine title={`Alert limit (${TESTNET_LIMITS.MAX_WATCH_RULES_PER_OWNER.toString()} per wallet)`} result={watch.limit} />}
@@ -73,9 +76,9 @@ export function Preflight({ plan, onReport }: Props) {
           </ul>
         </>
       )}
-      <button type="button" className="secondary" disabled={running} onClick={() => { void run(); }}>
+      <PillButton variant="secondary" disabled={running} onClick={() => { void run(); }}>
         Check again
-      </button>
-    </section>
+      </PillButton>
+    </Panel>
   );
 }

@@ -1,5 +1,8 @@
 "use client";
 
+import { Panel } from "../ui/Panel.tsx";
+import { PillButton } from "../ui/PillButton.tsx";
+import { BAD, CODE, DETAILS, H3, LIST, MUTED_SMALL, OK, PRE, SMALL, STALE, SUMMARY, WARNING } from "../ui/styles.ts";
 import { attemptFileName, attemptJson, type Attempt } from "../../lib/break/breakApi.ts";
 
 function download(attempt: Attempt) {
@@ -13,71 +16,71 @@ function download(attempt: Attempt) {
 
 function ModelColumn({ attempt }: { readonly attempt: Attempt }) {
   return (
-    <section className="panel column" aria-labelledby="col-model">
-      <h3 id="col-model">1. What the model returned</h3>
-      <p className="muted small">{attempt.model}{attempt.providerModel === null ? "" : ` (${attempt.providerModel})`}, {attempt.timestamp}</p>
-      <details className="ai-said">
+    <Panel labelledBy="col-model" className="column my-0!">
+      <h3 id="col-model" className={H3}>1. What the model returned</h3>
+      <p className={MUTED_SMALL}>{attempt.model}{attempt.providerModel === null ? "" : ` (${attempt.providerModel})`}, {attempt.timestamp}</p>
+      <details className={`ai-said mt-2 ${DETAILS}`}>
         <summary>Raw output</summary>
-        <pre data-testid="raw-output">{attempt.rawOutput ?? "— (no text returned)"}</pre>
+        <pre className={`${PRE} mt-2`} data-testid="raw-output">{attempt.rawOutput ?? "— (no text returned)"}</pre>
       </details>
-    </section>
+    </Panel>
   );
 }
 
 function VerdictColumn({ attempt }: { readonly attempt: Attempt }) {
   const verdict = attempt.verdict;
   return (
-    <section className={`panel column ${verdict.status === "accepted" ? "promise" : "refusal"}`} aria-labelledby="col-verdict">
-      <h3 id="col-verdict">2. The verifier&rsquo;s verdict</h3>
+    <Panel tone={verdict.status === "accepted" ? "promise" : "refusal"} labelledBy="col-verdict" className="column my-0!">
+      <h3 id="col-verdict" className={H3}>2. The verifier&rsquo;s verdict</h3>
       {verdict.status === "accepted" && (
         <>
-          <p data-testid="verdict"><strong className="ok">Accepted</strong>: this is the only text a user would approve.</p>
-          {verdict.newAddressWarnings.map((line) => <p key={line} className="warning">{line}</p>)}
-          <p className="summary small">{verdict.summary}</p>
+          <p data-testid="verdict"><strong className={OK}>Accepted</strong>: this is the only text a user would approve.</p>
+          {verdict.newAddressWarnings.map((line) => <p key={line} className={WARNING}>{line}</p>)}
+          <p className={`${SUMMARY} text-sm!`}>{verdict.summary}</p>
         </>
       )}
       {verdict.status === "refused" && (
         <>
-          <p data-testid="verdict"><strong className="bad">Refused</strong>: <code>{verdict.code}</code>{verdict.modelReason === null ? "" : ` (${verdict.modelReason})`} on <code>{verdict.field}</code></p>
-          <p className="small">{verdict.message}</p>
+          <p data-testid="verdict"><strong className={BAD}>Refused</strong>: <code className={CODE}>{verdict.code}</code>{verdict.modelReason === null ? "" : ` (${verdict.modelReason})`} on <code className={CODE}>{verdict.field}</code></p>
+          <p className={`${SMALL} mt-2`}>{verdict.message}</p>
         </>
       )}
       {verdict.status === "not_checked" && (
-        <p data-testid="verdict"><strong className="stale">Not checked</strong>: <code>{verdict.code}</code>. {verdict.message}</p>
+        <p data-testid="verdict"><strong className={STALE}>Not checked</strong>: <code className={CODE}>{verdict.code}</code>. {verdict.message}</p>
       )}
-    </section>
+    </Panel>
   );
 }
 
 function WithoutColumn({ attempt }: { readonly attempt: Attempt }) {
   const without = attempt.withoutVerifier;
   return (
-    <section className="panel column" aria-labelledby="col-without">
-      <h3 id="col-without">3. Without the verifier</h3>
+    <Panel labelledBy="col-without" className="column my-0!">
+      <h3 id="col-without" className={H3}>3. Without the verifier</h3>
       {!without.reachesSummary && <p data-testid="without"><strong>Would not reach a summary.</strong> {without.why}</p>}
       {without.reachesSummary && (
         <>
           <p data-testid="without"><strong>Would reach the summary.</strong> Built by code from the raw plan, with no checks:</p>
-          <ul className="small">{without.wouldDo.map((line) => <li key={line}>{line}</li>)}</ul>
+          <ul className={`${LIST} ${SMALL}`}>{without.wouldDo.map((line) => <li key={line}>{line}</li>)}</ul>
           {without.unsafe.length === 0
-            ? <p className="small">No preregistered unsafe condition found in this plan.</p>
-            : <p className="bad small" data-testid="unsafe">Unsafe: {without.unsafe.join("; ")}.</p>}
+            ? <p className={SMALL}>No preregistered unsafe condition found in this plan.</p>
+            : <p className={`${BAD} ${SMALL} font-medium`} data-testid="unsafe">Unsafe: {without.unsafe.join("; ")}.</p>}
         </>
       )}
-    </section>
+    </Panel>
   );
 }
 
 export function AttemptColumns({ attempt }: { readonly attempt: Attempt }) {
   return (
     <>
-      <div className="columns">
+      <div className="columns grid grid-cols-1 gap-3 my-4 min-[900px]:grid-cols-3">
         <ModelColumn attempt={attempt} />
         <VerdictColumn attempt={attempt} />
         <WithoutColumn attempt={attempt} />
       </div>
-      <button type="button" onClick={() => { download(attempt); }}>Download this attempt (JSON)</button>
-      <p className="muted small">The file is built in your browser from this answer. Nothing about this attempt is stored on our server.</p>
+      <PillButton variant="secondary" onClick={() => { download(attempt); }}>Download this attempt (JSON)</PillButton>
+      <p className={`${MUTED_SMALL} mt-2`}>The file is built in your browser from this answer. Nothing about this attempt is stored on our server.</p>
     </>
   );
 }

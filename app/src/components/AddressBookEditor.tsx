@@ -3,6 +3,9 @@
 import { useState } from "react";
 import type { AddressBookEntry } from "@alkawari/core";
 import { checkEntry, type LoadResult } from "../lib/addressBook.ts";
+import { Panel } from "./ui/Panel.tsx";
+import { PillButton } from "./ui/PillButton.tsx";
+import { ADDRESS, ERROR, FIELD, H2, INPUT, LABEL, LEDGER, MUTED, NOTICE, ROW, TEXT_BUTTON } from "./ui/styles.ts";
 
 interface Props {
   readonly book: readonly AddressBookEntry[];
@@ -35,38 +38,38 @@ export function AddressBookEditor({ book, loadProblem, saveFailed, onChange }: P
   }
 
   return (
-    <section className="panel" aria-labelledby="book-title">
-      <h2 id="book-title">Address book</h2>
-      <p className="muted">Names you can use in a sentence, such as &ldquo;send 10% to savings&rdquo;. Kept only in this browser.</p>
-      {loadProblem !== null && <p className="notice" role="status">{PROBLEMS[loadProblem]}</p>}
-      {saveFailed && <p className="notice" role="status">The last change could not be saved in this browser. It applies until you close the page.</p>}
+    <Panel labelledBy="book-title">
+      <h2 id="book-title" className={H2}>Address book</h2>
+      <p className={`${MUTED} mb-2`}>Names you can use in a sentence, such as &ldquo;send 10% to savings&rdquo;. Kept only in this browser.</p>
+      {loadProblem !== null && <p className={NOTICE} role="status">{PROBLEMS[loadProblem]}</p>}
+      {saveFailed && <p className={NOTICE} role="status">The last change could not be saved in this browser. It applies until you close the page.</p>}
       {book.length === 0 ? (
-        <p className="muted">No entries yet.</p>
+        <p className={`${MUTED} my-2`}>No entries yet.</p>
       ) : (
-        <ul className="ledger">
+        <ul className={LEDGER}>
           {book.map((entry) => (
             <li key={entry.label}>
-              <span className="label">{entry.label}</span>
-              <code className="address">{entry.address}</code>
-              <button type="button" className="link" onClick={() => { onChange(book.filter((other) => other.label !== entry.label)); }}>
+              <span className={LABEL}>{entry.label}</span>
+              <code className={ADDRESS}>{entry.address}</code>
+              <button type="button" className={TEXT_BUTTON} onClick={() => { onChange(book.filter((other) => other.label !== entry.label)); }}>
                 Remove
               </button>
             </li>
           ))}
         </ul>
       )}
-      <div className="row">
-        <label>
+      <div className={ROW}>
+        <label className={FIELD}>
           Name
-          <input value={label} onChange={(event) => { setLabel(event.target.value); }} placeholder="savings" />
+          <input className={INPUT} value={label} onChange={(event) => { setLabel(event.target.value); }} placeholder="savings" />
         </label>
-        <label className="grow">
+        <label className={`${FIELD} flex-[1_1_220px]`}>
           Address
-          <input value={address} onChange={(event) => { setAddress(event.target.value); }} placeholder="0x…" spellCheck={false} />
+          <input className={INPUT} value={address} onChange={(event) => { setAddress(event.target.value); }} placeholder="0x…" spellCheck={false} />
         </label>
-        <button type="button" onClick={add}>Add</button>
+        <PillButton onClick={add}>Add</PillButton>
       </div>
-      {message !== null && <p className="error" role="alert">{message}</p>}
-    </section>
+      {message !== null && <p className={`${ERROR} mt-2`} role="alert">{message}</p>}
+    </Panel>
   );
 }

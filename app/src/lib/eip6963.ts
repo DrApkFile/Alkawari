@@ -4,11 +4,13 @@ import { z } from "zod";
 export const ANNOUNCE_EVENT = "eip6963:announceProvider";
 export const REQUEST_EVENT = "eip6963:requestProvider";
 export const FALLBACK_ID = "window.ethereum";
+export const INSTALL_WALLET_URL = "https://ethereum.org/en/wallets/find-wallet/";
 export const FALLBACK_NOTE = "No wallet announced itself (EIP-6963), so Alkawari is using window.ethereum.";
 
 export interface WalletChoice {
   readonly id: string;
   readonly name: string;
+  readonly rdns: string;
   readonly icon: string | null;
   readonly provider: EIP1193Provider;
   readonly fallback: boolean;
@@ -29,7 +31,7 @@ export function parseAnnouncement(detail: unknown): WalletChoice | null {
   const info = infoSchema.safeParse(Reflect.get(detail, "info"));
   const provider: unknown = Reflect.get(detail, "provider");
   if (!info.success || !isProvider(provider)) return null;
-  return { id: info.data.uuid, name: info.data.name, icon: safeIcon(info.data.icon), provider, fallback: false };
+  return { id: info.data.uuid, name: info.data.name, rdns: info.data.rdns, icon: safeIcon(info.data.icon), provider, fallback: false };
 }
 
 export function addAnnounced(list: readonly WalletChoice[], choice: WalletChoice): readonly WalletChoice[] {
@@ -39,7 +41,7 @@ export function addAnnounced(list: readonly WalletChoice[], choice: WalletChoice
 export function walletChoices(announced: readonly WalletChoice[], injected: unknown): readonly WalletChoice[] {
   if (announced.length > 0) return announced;
   if (!isProvider(injected)) return [];
-  return [{ id: FALLBACK_ID, name: "Browser wallet (window.ethereum)", icon: null, provider: injected, fallback: true }];
+  return [{ id: FALLBACK_ID, name: "Browser wallet (window.ethereum)", rdns: FALLBACK_ID, icon: null, provider: injected, fallback: true }];
 }
 
 export function listenForWallets(target: EventTarget, onWallet: (choice: WalletChoice) => void): () => void {

@@ -1,12 +1,15 @@
 import { TxLink } from "../../../components/TxLink.tsx";
+import { PageHeader } from "../../../components/ui/PageHeader.tsx";
+import { Panel } from "../../../components/ui/Panel.tsx";
+import { CODE, H2, LABEL, LEDGER, MAIN, MUTED_SMALL, PROOF_TABLE } from "../../../components/ui/styles.ts";
 import { Deployments } from "../../../components/proof/Deployments.tsx";
 import { cellParts, PROOF, type ProofRun, type ProofTx } from "../../../lib/proof.ts";
 
 function Tx({ tx }: { readonly tx: ProofTx }) {
-  if (tx.chainId === null) return <code title="no receipt on Base Sepolia, Unichain Sepolia or Lasna: not a transaction">{tx.hash}</code>;
+  if (tx.chainId === null) return <code className={CODE} title="no receipt on Base Sepolia, Unichain Sepolia or Lasna: not a transaction">{tx.hash}</code>;
   return (
     <>
-      <TxLink chainId={tx.chainId} hash={tx.hash} /> <span className="small muted">({tx.chainName}, block {tx.blockNumber}, {tx.status})</span>
+      <TxLink chainId={tx.chainId} hash={tx.hash} /> <span className={MUTED_SMALL}>({tx.chainName}, block {tx.blockNumber}, {tx.status})</span>
     </>
   );
 }
@@ -21,18 +24,18 @@ function Cell({ text, txs }: { readonly text: string; readonly txs: readonly Pro
 
 function Run({ run }: { readonly run: ProofRun }) {
   return (
-    <section className="panel" aria-labelledby={run.anchor}>
-      <h2 id={run.anchor}>{run.title}</h2>
-      <ul className="ledger">
+    <Panel labelledBy={run.anchor}>
+      <h2 id={run.anchor} className={H2}>{run.title}</h2>
+      <ul className={LEDGER}>
         {run.claims.map((claim) => (
           <li key={claim.id}>
-            <span className="label">{claim.id}</span>
+            <span className={LABEL}>{claim.id}</span>
             <span>{claim.claim}</span>
           </li>
         ))}
       </ul>
       {run.header !== null ? (
-        <table className="proof">
+        <table className={PROOF_TABLE}>
           <thead>
             <tr>{run.header.map((cell, index) => <th key={index}>{cell}</th>)}</tr>
           </thead>
@@ -43,28 +46,25 @@ function Run({ run }: { readonly run: ProofRun }) {
           </tbody>
         </table>
       ) : (
-        <ul className="ledger">
+        <ul className={LEDGER}>
           {run.lines.map((line, row) => (
             <li key={row}><span><Cell text={line.cells.join(" ")} txs={line.txs} /></span></li>
           ))}
         </ul>
       )}
-    </section>
+    </Panel>
   );
 }
 
 export default function ProofPage() {
   return (
-    <main>
-      <header className="masthead">
-        <h1>Proof</h1>
-        <p className="lede">
-          Runs on the public testnets, each tied to a claim marked proven in the repository&rsquo;s claims file. Every link opens the transaction on a
-          block explorer, so you can check it without trusting this page.
-        </p>
-      </header>
-      <p className="muted small">
-        Read-only. {PROOF.note} Generated {PROOF.generatedAt} at commit <code>{PROOF.gitCommit}</code>.
+    <main className={MAIN}>
+      <PageHeader title="Proof">
+        Runs on the public testnets, each tied to a claim marked proven in the repository&rsquo;s claims file. Every link opens the transaction on a
+        block explorer, so you can check it without trusting this page.
+      </PageHeader>
+      <p className={`${MUTED_SMALL} my-3`}>
+        Read-only. {PROOF.note} Generated {PROOF.generatedAt} at commit <code className={CODE}>{PROOF.gitCommit}</code>.
       </p>
       <Deployments />
       {PROOF.runs.map((run) => (

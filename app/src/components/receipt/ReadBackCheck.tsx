@@ -7,6 +7,9 @@ import { liveReadBackIo } from "../../lib/readback.ts";
 import type { ReceiptCheck } from "../../lib/receiptCheck.ts";
 import { NOT_READABLE_YET, READ_RETRIES, readReceiptOnce, sleepMs, withRetries } from "../../lib/receiptRead.ts";
 import type { SignedRecord } from "../../lib/signedRules.ts";
+import { Panel } from "../ui/Panel.tsx";
+import { PillButton } from "../ui/PillButton.tsx";
+import { BAD, CODE, H2, LABEL, LEDGER, MUTED_SMALL, NOTICE, OK, STALE } from "../ui/styles.ts";
 
 interface Props {
   readonly record: SignedRecord;
@@ -17,30 +20,30 @@ type View = { readonly phase: "reading"; readonly retry: number } | { readonly p
 function Mismatch({ check }: { readonly check: Extract<ReceiptCheck, { kind: "mismatch" }> }) {
   return (
     <>
-      <p className="bad"><strong>✗ does not match the chain</strong></p>
+      <p className={`${BAD} text-lg my-2`}><strong>✗ does not match the chain</strong></p>
       {check.fieldChanges.length > 0 && (
-        <ul className="ledger">
+        <ul className={LEDGER}>
           {check.fieldChanges.map((change) => (
             <li key={change.field}>
-              <span className="label">{change.label}</span>
+              <span className={LABEL}>{change.label}</span>
               <span>you signed: {change.before}</span>
-              <span className="bad">on chain: {change.after}</span>
+              <span className={BAD}>on chain: {change.after}</span>
             </li>
           ))}
         </ul>
       )}
       {check.onlyLocalText && (
-        <p className="notice">
+        <p className={NOTICE}>
           Every on-chain value equals what you signed. The text differs only in words Alkawari fills in from this browser: an address-book
           name, or which limits were defaults.
         </p>
       )}
-      <ul className="ledger">
+      <ul className={LEDGER}>
         {check.lineChanges.map((change) => (
           <li key={change.line}>
-            <span className="label">Line {change.line}</span>
+            <span className={LABEL}>Line {change.line}</span>
             <span>signed: {change.signed ?? "(no line)"}</span>
-            <span className="bad">from chain: {change.chain ?? "(no line)"}</span>
+            <span className={BAD}>from chain: {change.chain ?? "(no line)"}</span>
           </li>
         ))}
       </ul>
@@ -70,20 +73,20 @@ export function ReadBackCheck({ record }: Props) {
   }, [run]);
 
   return (
-    <section className="panel" aria-labelledby="readback-title" data-testid="readback">
-      <h2 id="readback-title">Read back from the chain</h2>
-      <p className="muted small">
-        Alkawari reads rule {record.ruleId} from the executor on chain {record.chainId} (<code>getRule</code> and its <code>RuleCreated</code>{" "}
+    <Panel labelledBy="readback-title" testId="readback">
+      <h2 id="readback-title" className={H2}>Read back from the chain</h2>
+      <p className={`${MUTED_SMALL} mb-3`}>
+        Alkawari reads rule {record.ruleId} from the executor on chain {record.chainId} (<code className={CODE}>getRule</code> and its <code className={CODE}>RuleCreated</code>{" "}
         event), renders it with the same code that wrote your summary, and compares the two byte for byte.
       </p>
       {view.phase === "reading" && <p>{view.retry === 0 ? "Reading the rule back…" : `Not readable yet; trying again (${view.retry} of ${READ_RETRIES})…`}</p>}
-      {view.phase === "done" && view.check.kind === "match" && <p className="ok"><strong>✓ matches the chain</strong></p>}
+      {view.phase === "done" && view.check.kind === "match" && <p className={`${OK} text-lg my-2`}><strong>✓ matches the chain</strong></p>}
       {view.phase === "done" && view.check.kind === "mismatch" && <Mismatch check={view.check} />}
       {view.phase === "done" && view.check.kind === "not_yet" && (
-        <p className="stale" role="status"><strong>{NOT_READABLE_YET}</strong> {view.check.message} Nothing changed.</p>
+        <p className={STALE} role="status"><strong>{NOT_READABLE_YET}</strong> {view.check.message} Nothing changed.</p>
       )}
-      {view.phase === "done" && view.check.kind === "unreadable" && <p className="notice"><strong>Could not compare:</strong> {view.check.message}</p>}
-      <button type="button" className="secondary" disabled={view.phase === "reading"} onClick={() => { void run(); }}>Read again</button>
-    </section>
+      {view.phase === "done" && view.check.kind === "unreadable" && <p className={NOTICE}><strong>Could not compare:</strong> {view.check.message}</p>}
+      <PillButton variant="secondary" disabled={view.phase === "reading"} onClick={() => { void run(); }}>Read again</PillButton>
+    </Panel>
   );
 }

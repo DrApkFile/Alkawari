@@ -1,0 +1,21 @@
+@import "tailwindcss" source(none);
+@import "../brand.css";
+@source "../../components";
+@source "./";
+
+@layer base {
+  main a {
+    text-decoration-line: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: rgba(30, 50, 90, 0.35);
+  }
+
+  main a:hover {
+    text-decoration-color: rgba(30, 50, 90, 0.9);
+  }
+}
+
+.site-backdrop {
+  background-color: #d7dae1;
+  background-image: radial-gradient(120% 60% at 70% 0%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 60%), linear-gradient(180deg, #e3e5ea 0%, #d3d6dd 45%, #c8ccd4 100%);
+}

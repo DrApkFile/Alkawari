@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import type { ModelRefusalReason } from "@alkawari/core";
+import { Panel } from "./ui/Panel.tsx";
+import { CODE, DETAILS, H2, MUTED, MUTED_SMALL, PRE, STALE, SUMMARY, WARNING } from "./ui/styles.ts";
 import type { ErrorResponse, PlannerRecordStatus, RefusedResponse, VerifiedResponse } from "../lib/planApi.ts";
 
 const MODEL_REASON_TEXT: Readonly<Record<ModelRefusalReason, string>> = {
@@ -23,62 +25,62 @@ const NEXT_STEP: Readonly<Record<RefusedResponse["nextAction"], string>> = {
 function RecordNote({ record }: { readonly record: PlannerRecordStatus | null }) {
   if (record === null) return null;
   const text = record.status === "recorded" ? "This planner call was recorded on the server." : record.reason;
-  return <p className={`small ${record.status === "record_failed" ? "stale" : "muted"}`} data-testid="planner-record">{text}</p>;
+  return <p className={`text-[13px] mt-2 ${record.status === "record_failed" ? STALE : MUTED}`} data-testid="planner-record">{text}</p>;
 }
 
 function AiSaid({ text }: { readonly text: string | null }) {
   if (text === null) return null;
   return (
-    <details className="ai-said">
+    <details className={`ai-said my-2 ${DETAILS}`}>
       <summary>What the AI said</summary>
-      <p className="muted">This is the model&rsquo;s own text. It is not a description of what will happen.</p>
-      <pre>{text}</pre>
+      <p className={`${MUTED} my-2`}>This is the model&rsquo;s own text. It is not a description of what will happen.</p>
+      <pre className={PRE}>{text}</pre>
     </details>
   );
 }
 
 export function VerifiedSummary({ plan }: { readonly plan: VerifiedResponse }) {
   return (
-    <section className="panel promise" aria-labelledby="summary-title">
-      <h2 id="summary-title">What you are promising</h2>
+    <Panel tone="promise" labelledBy="summary-title">
+      <h2 id="summary-title" className={H2}>What you are promising</h2>
       {plan.newAddressWarnings.map((line) => (
-        <p key={line} className="warning" role="alert">
+        <p key={line} className={WARNING} role="alert">
           <strong>{line}</strong>
         </p>
       ))}
-      <p className="summary">{plan.summary}</p>
-      <p className="muted small">This text is written by Alkawari&rsquo;s code from the checked plan, not by the AI.</p>
+      <p className={SUMMARY}>{plan.summary}</p>
+      <p className={MUTED_SMALL}>This text is written by Alkawari&rsquo;s code from the checked plan, not by the AI.</p>
       <AiSaid text={plan.aiSaid} />
       <RecordNote record={plan.plannerRecord} />
-    </section>
+    </Panel>
   );
 }
 
 export function RefusalView({ refusal, help = null }: { readonly refusal: RefusedResponse; readonly help?: ReactNode }) {
   const modelText = refusal.modelReason === null ? null : MODEL_REASON_TEXT[refusal.modelReason];
   return (
-    <section className="panel refusal" aria-labelledby="refusal-title">
-      <h2 id="refusal-title">Not created: {refusal.modelReason ?? refusal.code}</h2>
-      {modelText !== null && <p>{modelText}</p>}
+    <Panel tone="refusal" labelledBy="refusal-title">
+      <h2 id="refusal-title" className={`${H2} text-red-900!`}>Not created: {refusal.modelReason ?? refusal.code}</h2>
+      {modelText !== null && <p className="my-2">{modelText}</p>}
       {help}
-      <p>{refusal.message}</p>
-      <p className="muted">{NEXT_STEP[refusal.nextAction]}</p>
-      <p className="muted small">
-        Check: <code>{refusal.code}</code> on <code>{refusal.field}</code>
+      <p className="my-2">{refusal.message}</p>
+      <p className={`${MUTED} my-2`}>{NEXT_STEP[refusal.nextAction]}</p>
+      <p className={MUTED_SMALL}>
+        Check: <code className={CODE}>{refusal.code}</code> on <code className={CODE}>{refusal.field}</code>
       </p>
       <AiSaid text={refusal.aiSaid} />
       <RecordNote record={refusal.plannerRecord} />
-    </section>
+    </Panel>
   );
 }
 
 export function ErrorView({ error }: { readonly error: ErrorResponse }) {
   return (
-    <section className="panel refusal" role="alert">
-      <h2>Could not plan: {error.code}</h2>
-      <p>{error.message}</p>
-      {error.retryable && <p className="muted">{NEXT_STEP[error.nextAction]}</p>}
+    <Panel tone="refusal" role="alert">
+      <h2 className={`${H2} text-red-900!`}>Could not plan: {error.code}</h2>
+      <p className="my-2">{error.message}</p>
+      {error.retryable && <p className={MUTED}>{NEXT_STEP[error.nextAction]}</p>}
       <RecordNote record={error.plannerRecord} />
-    </section>
+    </Panel>
   );
 }
