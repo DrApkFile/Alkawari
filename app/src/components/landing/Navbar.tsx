@@ -7,16 +7,21 @@ import { APP_HREF, HOME_HREF } from "./links.ts";
 import { MobileMenu } from "./MobileMenu.tsx";
 import { NavMenu } from "./NavMenu.tsx";
 
-const LOGO = "font-regular tracking-tighter text-xl text-[rgba(30,50,90,0.9)]";
+const LOGO = (
+  <picture className="block">
+    <source media="(min-width: 48rem)" srcSet="/logo.svg" />
+    <img src="/logo-mark.svg" alt="Alkawari" className="block h-8 md:h-9 w-auto" />
+  </picture>
+);
 
 export function Navbar({ right = null }: { readonly right?: ReactNode }) {
   const site = right !== null;
   return (
     <nav aria-label="Main" className={`flex items-center justify-between py-6 w-full relative z-10 ${site ? "px-4 sm:px-6 md:px-10 gap-2" : "px-6 md:px-10"}`}>
-      <div className="flex-1 hidden md:block">{site && <a href={HOME_HREF} className={LOGO}>Alkawari</a>}</div>
+      <div className="flex-1 hidden md:block">{site && <a href={HOME_HREF} className="shrink-0">{LOGO}</a>}</div>
       <NavMenu />
       <div className="md:hidden flex items-center gap-2">
-        {site ? <a href={HOME_HREF} className={LOGO}>Alkawari</a> : <span className={LOGO}>Alkawari</span>}
+        {site ? <a href={HOME_HREF} className="shrink-0">{LOGO}</a> : <span className="shrink-0">{LOGO}</span>}
         <MobileMenu appLink={site} />
       </div>
       <div className="flex-1 flex justify-end">{right ?? <MakeAPromise />}</div>
