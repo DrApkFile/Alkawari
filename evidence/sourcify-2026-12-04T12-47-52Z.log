@@ -1,0 +1,80 @@
+Sourcify verification run 2026-12-04T12-47-52Z
+git commit: 511781a410264884f675396277af9b4dfd5edce2
+contracts tree clean: yes
+forge: forge Version: 1.10.0
+command: bash scripts/verify.sh
+
+== src/AlkawariEngine.sol:AlkawariEngine at 0x1222F30d72E3f02393De018B0F918891a7e725CE on chain 5318007
+Start verifying contract `0x1222F30d72E3f02393De018B0F918891a7e725CE` deployed on 5318007
+Compiler version: 0.8.30
+Optimizations:    200
+Constructor args: 0x0000000000000000000000000000000000000000000000000000000000000000
+
+Verifying on sourcify...
+Submitting verification for [AlkawariEngine] 0x1222F30d72E3f02393De018B0F918891a7e725CE.
+Submitted contract for verification:
+	Verification Job ID: `cdad04ad-f9f4-49f8-8294-ffe59327920b`
+	URL: https://sourcify.dev/server/verify-ui/jobs/cdad04ad-f9f4-49f8-8294-ffe59327920b
+cdad04ad-f9f4-49f8-8294-ffe59327920b	https://sourcify.dev/server/verify-ui/jobs/cdad04ad-f9f4-49f8-8294-ffe59327920b
+
+Waiting for sourcify verification result...
+Warning: Verification is still pending...; waiting 5 seconds before trying again (4 tries remaining)
+Contract successfully verified:
+Status: `exact_match`
+== src/AlkawariExecutor.sol:AlkawariExecutor at 0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487 on chain 84532
+Start verifying contract `0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487` deployed on base-sepolia
+Compiler version: 0.8.30
+Optimizations:    200
+Constructor args: 0x000000000000000000000000476f44b11f5c942c58f4c8e3d0300e57107435850000000000000000000000001222f30d72e3f02393de018b0f918891a7e725ce000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e00000000000000000000000000000000000000000000000000000000000000001000000000000000000000000036cbd53842c5426634e7929541ec2318f3dcf7e00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000014a34000000000000000000000000036cbd53842c5426634e7929541ec2318f3dcf7e000000000000000000000000036cbd53842c5426634e7929541ec2318f3dcf7e0000000000000000000000000000000000000000000000000000000000000006
+
+Verifying on sourcify...
+Submitting verification for [AlkawariExecutor] 0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487.
+Submitted contract for verification:
+	Verification Job ID: `116f4540-bc0d-454c-bd46-fe4c7ea4c560`
+	URL: https://sourcify.dev/server/verify-ui/jobs/116f4540-bc0d-454c-bd46-fe4c7ea4c560
+116f4540-bc0d-454c-bd46-fe4c7ea4c560	https://sourcify.dev/server/verify-ui/jobs/116f4540-bc0d-454c-bd46-fe4c7ea4c560
+
+Waiting for sourcify verification result...
+Warning: Verification is still pending...; waiting 5 seconds before trying again (4 tries remaining)
+Contract successfully verified:
+Status: `exact_match`
+== src/AlkawariExecutor.sol:AlkawariExecutor at 0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372 on chain 1301
+Start verifying contract `0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372` deployed on unichain-sepolia
+Compiler version: 0.8.30
+Optimizations:    200
+Constructor args: 0x000000000000000000000000775c9b990ade401060b78d0e98684eef8d2466c10000000000000000000000001222f30d72e3f02393de018b0f918891a7e725ce000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000000100000000000000000000000031d0220469e10c4e71834a79b1f276d740d3768f0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000051500000000000000000000000031d0220469e10c4e71834a79b1f276d740d3768f00000000000000000000000031d0220469e10c4e71834a79b1f276d740d3768f00000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000014a34000000000000000000000000036cbd53842c5426634e7929541ec2318f3dcf7e00000000000000000000000031d0220469e10c4e71834a79b1f276d740d3768f0000000000000000000000000000000000000000000000000000000000000006
+
+Verifying on sourcify...
+Submitting verification for [AlkawariExecutor] 0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372.
+Submitted contract for verification:
+	Verification Job ID: `153cd4cd-d74d-4997-b117-127c0cdda0ce`
+	URL: https://sourcify.dev/server/verify-ui/jobs/153cd4cd-d74d-4997-b117-127c0cdda0ce
+153cd4cd-d74d-4997-b117-127c0cdda0ce	https://sourcify.dev/server/verify-ui/jobs/153cd4cd-d74d-4997-b117-127c0cdda0ce
+
+Waiting for sourcify verification result...
+Warning: Verification is still pending...; waiting 5 seconds before trying again (4 tries remaining)
+Contract successfully verified:
+Status: `exact_match`
+== src/demo/DemoNFT.sol:DemoNFT at 0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68 on chain 84532
+Start verifying contract `0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68` deployed on base-sepolia
+Compiler version: 0.8.30
+Optimizations:    200
+
+Verifying on sourcify...
+Submitting verification for [DemoNFT] 0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68.
+Submitted contract for verification:
+	Verification Job ID: `569d7664-71dc-446e-ad2b-e209d48cd583`
+	URL: https://sourcify.dev/server/verify-ui/jobs/569d7664-71dc-446e-ad2b-e209d48cd583
+569d7664-71dc-446e-ad2b-e209d48cd583	https://sourcify.dev/server/verify-ui/jobs/569d7664-71dc-446e-ad2b-e209d48cd583
+
+Waiting for sourcify verification result...
+Warning: Verification is still pending...; waiting 5 seconds before trying again (4 tries remaining)
+Contract successfully verified:
+Status: `exact_match`
+exit: 0
+
+read back from https://sourcify.dev/server/v2/contract/<chain>/<address> at 2026-12-04T12:48:49Z:
+5318007 0x1222F30d72E3f02393De018B0F918891a7e725CE {"match":"exact_match","creationMatch":"exact_match","runtimeMatch":"exact_match","verifiedAt":"2026-12-04T12:48:07Z"}
+84532 0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487 {"match":"exact_match","creationMatch":"exact_match","runtimeMatch":"exact_match","verifiedAt":"2026-12-04T12:48:14Z"}
+1301 0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372 {"match":"exact_match","creationMatch":"exact_match","runtimeMatch":"exact_match","verifiedAt":"2026-12-04T12:48:22Z"}
+84532 0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68 {"match":"exact_match","creationMatch":"exact_match","runtimeMatch":"exact_match","verifiedAt":"2026-12-04T12:48:27Z"}
