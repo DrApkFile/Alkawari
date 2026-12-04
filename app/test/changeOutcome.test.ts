@@ -7,7 +7,7 @@ const RECEIPT = { status: "success", logs: [] } as unknown as TransactionReceipt
 const ok: StepState = { phase: "done", tx: { state: "Confirmed", hash: HASH, blockNumber: 5n, receipt: RECEIPT } };
 const reverted: StepState = { phase: "done", tx: { state: "Failed", hash: HASH, blockNumber: 5n } };
 const unknown: StepState = { phase: "done", tx: { state: "UNKNOWN", hash: HASH } };
-const declined: StepState = { phase: "declined", message: "You declined send the transaction in your wallet. Nothing was sent." };
+const declined: StepState = { phase: "declined", message: "You declined to send the transaction in your wallet. Nothing was sent." };
 const idle: StepState = { phase: "idle" };
 
 const progress = (over: Partial<ChangeProgress>): ChangeProgress => ({ cancel: idle, approve: idle, create: idle, startAt: null, newRuleId: null, ...over });
@@ -15,10 +15,10 @@ const progress = (over: Partial<ChangeProgress>): ChangeProgress => ({ cancel: i
 describe("B06 partial failure after the cancel is never hidden", () => {
   it.each([
     ["the create reverts", { create: reverted }, "Creating the new rule reverted on chain."],
-    ["the create is declined in the wallet", { create: declined }, "Creating the new rule: You declined send the transaction in your wallet. Nothing was sent."],
+    ["the create is declined in the wallet", { create: declined }, "Creating the new rule: You declined to send the transaction in your wallet. Nothing was sent."],
     ["the create has no receipt yet", { create: unknown }, "Creating the new rule was sent but has no receipt yet (UNKNOWN). Do not send it again; read it again first."],
     ["the approval reverts", { approve: reverted }, "The approval reverted on chain."],
-    ["the approval is declined", { approve: declined }, "The approval: You declined send the transaction in your wallet. Nothing was sent."],
+    ["the approval is declined", { approve: declined }, "The approval: You declined to send the transaction in your wallet. Nothing was sent."],
   ] as const)("B06 shows 'old rule cancelled, new rule not created' when %s", (_name, over, detail) => {
     expect(changeOutcome(progress({ cancel: ok, ...over }))).toEqual({ tone: "bad", headline: PARTIAL_FAILURE, detail });
   });

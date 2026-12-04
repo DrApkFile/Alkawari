@@ -7,7 +7,7 @@ workers_dev = true
 crons = ["* * * * *"]
 
 [vars]
-APP_ORIGIN = "http://localhost:3000"
+APP_ORIGIN = "https://alkawari.vercel.app"
 BOT_USERNAME = "alkawarialertsbot"
 ALKAWARI_DEPLOYMENT = "3"
 

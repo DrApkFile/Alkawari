@@ -21,7 +21,7 @@ function errorCode(error: unknown): number | null {
 }
 
 function walletMessage(error: unknown, what: string): string {
-  if (errorCode(error) === USER_REJECTED) return `You declined ${what} in your wallet. Nothing was sent.`;
+  if (errorCode(error) === USER_REJECTED) return `You declined to ${what} in your wallet. Nothing was sent.`;
   const detail = error instanceof Error ? error.message.split("\n")[0] ?? "" : "";
   return `The wallet could not ${what}${detail === "" ? "" : `: ${detail}`}. If you saw no confirmation, nothing was sent.`;
 }
