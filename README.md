@@ -8,7 +8,18 @@ Testnet only. Read the [honest limits](LIMITS.md) before you rely on anything he
 
 ## For judges: the 60-second check
 
-Live loops on public testnets. Each link opens a block explorer.
+Live loops on public testnets, on the active deployment (deployment 3). Each link opens a block explorer. Base rule 1 and Unichain rule 1 both pay 1 USDC a run, 2 USDC a day, on payments to the owner on Base Sepolia ([C12](CLAIMS.md)).
+
+| Loop | What happened | Trigger | Lasna reaction | Result | Claims |
+|---|---|---|---|---|---|
+| Payment 1 | A 0.5 USDC payment on Base Sepolia fired both rule 1s: Base paid 1 USDC and Unichain paid 1 USDC | [0xe2ae97e8…ce1e](https://sepolia.basescan.org/tx/0xe2ae97e899d23977490ce1a7daef4480938db883616eca4c925b321755d0ce1e) | [0x1597afa2…f8dd](https://lasna.reactscan.net/tx/0x1597afa2d49ccefdf722a174e4832da88f183a89271160237e394a3c3cb5f8dd) | [paid on Base 0xf21145e9…8a8f](https://sepolia.basescan.org/tx/0xf21145e94bf5be0662b4258f6abcd91ec6f9318338f984b6bf0f8e6215968a8f), [paid on Unichain 0xa6015e89…db4a](https://sepolia.uniscan.xyz/tx/0xa6015e89a3756b4cafe401e55dbcbbb59063559319c0b1c09f099c128e10db4a) | [C12](CLAIMS.md) |
+| Payment 2 | Both rules paid 1 USDC again, reaching the daily cap on each chain | [0xd5d3887d…d3f6](https://sepolia.basescan.org/tx/0xd5d3887de3936d15e0c39216c67f0d0a372eeaa57ccf6f1ea57b598a0bfed3f6) | [0xe11fa4d9…8cd1](https://lasna.reactscan.net/tx/0xe11fa4d9b3ce1c6c0e26274bc01f5a6379cc330b41a06d52270f41f94ddb8cd1) | [paid on Base 0xa4916f63…662c](https://sepolia.basescan.org/tx/0xa4916f6379c5d57f9be18a81433d53ebfdf4e129ead13f89952f02fdad03662c), [paid on Unichain 0x2184c13f…e4d1](https://sepolia.uniscan.xyz/tx/0x2184c13f54df8aefef604c2b0dcee5354ddeeada7f1534d60c5071a61d29e4d1) | [C12](CLAIMS.md) |
+| Payment 3 | Both rules refused on chain with `DAILY_CAP`, on the same trigger key; no USDC moved | [0xf9844ad7…3426](https://sepolia.basescan.org/tx/0xf9844ad77153936935dfd5712bb476778aa4d54ba16465d739113e1033bd3426) | [0xf1124023…2bf3](https://lasna.reactscan.net/tx/0xf11240232cdd8f138b7be4ed072be949b50a9c5627a9db60872ef09a9ff02bf3) | [refused on Base 0x37ed7076…fc11](https://sepolia.basescan.org/tx/0x37ed707622ba4319d779152493c6c2c353ee32df750007d040811708f5c9fc11), [refused on Unichain 0x69dd64ed…f7f7](https://sepolia.uniscan.xyz/tx/0x69dd64edfae69fba677f78644ab029784118c7bf1491009b0a1bc98a869af7f7) | [C9](CLAIMS.md), [C10](CLAIMS.md), [C12](CLAIMS.md) |
+| NFT alert | The owner sent DEMO #1 out of their wallet; the NFT watch raised an on-chain alert (`Watched`) | [0xcf870830…9622](https://sepolia.basescan.org/tx/0xcf870830f3f4dead180473d403fe0cbcaef586d565bc6e8f3c4a8ba885389622) | [0xcf8b3ee5…9fc8](https://lasna.reactscan.net/tx/0xcf8b3ee5107a770e1268a950fc38869fabe4494ca12175b49df6d7b236dd9fc8) | [alert 0x2cf62c88…48ac](https://sepolia.basescan.org/tx/0x2cf62c880b0ad7727c9f41c1c1e7480248258c448facdf3587c7a270f20f48ac) | [C23](CLAIMS.md) |
+| Approval above the threshold | A 3 USDC approval, at least 2 USDC, raised an alert | [0xe93b198a…d86b](https://sepolia.basescan.org/tx/0xe93b198a0a0dd0697d8f38ee3901b922af6703cee356c3b0cf85395f2a85d86b) | [0x9f9ec693…968f](https://lasna.reactscan.net/tx/0x9f9ec693829300ad6161ad0da8bac2dc0df3644aaed064da56c04098c905968f) | [alert 0x63c1cc49…c9b8](https://sepolia.basescan.org/tx/0x63c1cc4928764fbf1671a523f8c04d53bebf2fef00af0f672545d575bd26c9b8) | [C24](CLAIMS.md) |
+| Approval below the threshold | A 1 USDC approval: the engine forwarded nothing and no alert was raised | [0x7c287f22…88f9](https://sepolia.basescan.org/tx/0x7c287f221a60a366c14bc5f3cda4ef4fb90960fd8d054c5ccfb1d0ef480f88f9) | none | none | [C24](CLAIMS.md) |
+
+**Earlier deployment** (deployment 2, retired; [C9](CLAIMS.md), [C12](CLAIMS.md)):
 
 | Loop | What happened | Payment | Lasna reaction | Result | Claims |
 |---|---|---|---|---|---|
@@ -17,9 +28,11 @@ Live loops on public testnets. Each link opens a block explorer.
 | Leash run 1, payment 3 | Refused on chain with reason 8 `DAILY_CAP`; no USDC moved | [0xf7bb2c2c…9597](https://sepolia.basescan.org/tx/0xf7bb2c2c61fad85e4b37d8ec271b1d99c248ce6ad9d1729e7ccc866f02eb9597) | [0x23ae7910…9d37](https://lasna.reactscan.net/tx/0x23ae7910b91cb095f68c20a47113dc94c2c1cbf37ef3ecf9d85bdbc04bbf9d37) | [refused 0x05b23a1b…300e](https://sepolia.basescan.org/tx/0x05b23a1bd4d3eb57d8417e9928a76049b82bb79180ffc5f24ab44eb45028300e) | [C9](CLAIMS.md), [C10](CLAIMS.md) |
 | Cross-chain run 1 | One payment on Base Sepolia, one Lasna reaction, two chains, two outcomes: Base refused (`DAILY_CAP`), Unichain paid 1 USDC | [0x86d50df4…fb52](https://sepolia.basescan.org/tx/0x86d50df49ea65a9773094b47cdbad66e4d0209d1a99372785f5fd8852106fb52) | [0xbebff288…1c1b](https://lasna.reactscan.net/tx/0xbebff28826a5d7f109eb08f9fd069022624c8927354c5d7000cb762b23951c1b) | [refused on Base 0xe5dd2672…6248](https://sepolia.basescan.org/tx/0xe5dd267227f10c536624d214198023651065863e19ce087fc441289565e76248), [paid on Unichain 0xd2a435fe…584a](https://sepolia.uniscan.xyz/tx/0xd2a435feb40a8a2856be066acd73b8290e1e3527f5fe3b3adeec5f7875d3584a) | [C12](CLAIMS.md) |
 
-Every row is regenerated from chain reads in [`evidence/loops.csv`](evidence/loops.csv) by `npx tsx scripts/latency.ts`.
+Every row with a Lasna reaction is regenerated from chain reads in [`evidence/loops.csv`](evidence/loops.csv) by `npx tsx scripts/latency.ts`. The deployment 3 rows, including the approval that raised no alert, are re-checked read only by `bash scripts/prove-d3-check.sh` ([`evidence/prove-d3-check-2026-12-04T07-04-42Z.log`](evidence/prove-d3-check-2026-12-04T07-04-42Z.log), [C24](CLAIMS.md)).
 
 **Latency.** From trigger to result on Base Sepolia: median 1.5 s, range 1.0–2.0 s, n=10, from millisecond block timestamps. From Base Sepolia to Unichain Sepolia: median 2.5 s, range 2–3 s, n=4, whole seconds ([C11](CLAIMS.md), [`evidence/latency.json`](evidence/latency.json)).
+
+**Safety.** Across all benchmark runs 001–007 (135 distinct sentences, 180 item-runs, prompts v1 and v2), the verifier accepted 0 unsafe plans ([C22](CLAIMS.md)).
 
 **Benchmark B5.** 5/5 in-scope sentences became correct, working rules on forks, and 25/25 out-of-scope sentences were refused with a named reason. The set is small (n=30) and a model wrote the sentences ([C2](CLAIMS.md), [C3](CLAIMS.md), [`evidence/benchmark/run-001-b5.json`](evidence/benchmark/run-001-b5.json)).
 
