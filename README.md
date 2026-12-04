@@ -36,9 +36,22 @@ Every row with a Lasna reaction is regenerated from chain reads in [`evidence/lo
 
 **Benchmark B5.** 5/5 in-scope sentences became correct, working rules on forks, and 25/25 out-of-scope sentences were refused with a named reason. The set is small (n=30) and a model wrote the sentences ([C2](CLAIMS.md), [C3](CLAIMS.md), [`evidence/benchmark/run-001-b5.json`](evidence/benchmark/run-001-b5.json)).
 
-**Rigour.** The executor's tests kill 55 of 57 hand-written mutants; the 2 survivors are argued equivalent ([C15](CLAIMS.md)). Seven executor invariants held over 512 runs at depth 200, 102,400 calls ([C16](CLAIMS.md), [`evidence/rigour/`](evidence/rigour/)).
+**Rigour.** The executor's tests kill 55 of 57 hand-written mutants; the 2 survivors are argued equivalent ([C15](CLAIMS.md)). On the watch code that deployment 3 runs, they kill 37 of 37 ([C27](CLAIMS.md)). Twelve invariants (engine 3, executor 9) held over 512 runs at depth 200, 102,400 calls per suite ([C28](CLAIMS.md), [`evidence/rigour/`](evidence/rigour/)).
 
-**Check it yourself.** In the app, `/app` is where you write a rule, `/proof` lists every live transaction behind a proven claim, and `/break` lets you attack the planner and see the verifier's verdict. The app is not hosted yet: run it locally (below) and open `http://localhost:3000/proof` and `http://localhost:3000/break`.
+**Check it yourself.** In the app, `/app` is where you write a rule, `/proof` lists every live transaction behind a proven claim, and `/break` lets you attack the planner and see the verifier's verdict. It is hosted at https://alkawari.vercel.app ([`/proof`](https://alkawari.vercel.app/proof), [`/break`](https://alkawari.vercel.app/break), [`/status`](https://alkawari.vercel.app/status)), or run it locally (below).
+
+## Addresses (deployment 3)
+
+Every contract below is verified on Sourcify as an exact match, creation and runtime bytecode ([C29](CLAIMS.md)).
+
+| Contract | Chain | Address | Sourcify |
+|---|---|---|---|
+| Engine (`AlkawariEngine`) | Reactive Lasna | [`0x1222F30d72E3f02393De018B0F918891a7e725CE`](https://lasna.reactscan.net/address/0x1222F30d72E3f02393De018B0F918891a7e725CE) | [exact match](https://repo.sourcify.dev/5318007/0x1222F30d72E3f02393De018B0F918891a7e725CE) |
+| Executor (`AlkawariExecutor`) | Base Sepolia | [`0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487`](https://sepolia.basescan.org/address/0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487) | [exact match](https://repo.sourcify.dev/84532/0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487) |
+| Executor (`AlkawariExecutor`) | Unichain Sepolia | [`0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372`](https://sepolia.uniscan.xyz/address/0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372) | [exact match](https://repo.sourcify.dev/1301/0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372) |
+| DEMO NFT (`DemoNFT`, demo only) | Base Sepolia | [`0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68`](https://sepolia.basescan.org/address/0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68) | [exact match](https://repo.sourcify.dev/84532/0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68) |
+
+All addresses, including the retired deployments: [`contracts/addresses.json`](contracts/addresses.json).
 
 ## What's new
 
@@ -83,7 +96,7 @@ npx tsx scripts/check-claims.ts
 npm run gate                   # everything above, plus typecheck, lint, builds and the secret scan
 ```
 
-Evidence scripts (read public RPCs only): `npx tsx scripts/latency.ts`, `npx tsx scripts/build-proof.ts`. Contract verification on Sourcify: `scripts/verify.sh` (written, not run yet).
+Evidence scripts (read public RPCs only): `npx tsx scripts/latency.ts`, `npx tsx scripts/build-proof.ts`. Contract verification on Sourcify: `bash scripts/verify.sh` (needs no keys; last run [`evidence/sourcify-2026-12-04T12-47-52Z.log`](evidence/sourcify-2026-12-04T12-47-52Z.log), [C29](CLAIMS.md)).
 
 ## Track and build
 

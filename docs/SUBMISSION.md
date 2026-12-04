@@ -88,6 +88,10 @@ Contracts (deployment 3):
 - Engine, Lasna: [0x1222F30d72E3f02393De018B0F918891a7e725CE](https://lasna.reactscan.net/address/0x1222F30d72E3f02393De018B0F918891a7e725CE)
 - Executor, Base Sepolia: [0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487](https://sepolia.basescan.org/address/0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487)
 - Executor, Unichain Sepolia: [0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372](https://sepolia.uniscan.xyz/address/0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372)
+- DEMO NFT (demo only), Base Sepolia: [0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68](https://sepolia.basescan.org/address/0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68)
+
+All four are verified on Sourcify as exact matches (C29); links in the README's
+"Addresses" section.
 
 Measured from chain timestamps (C11): median **1.5 s** from payment to result on Base
 (n=10) and **2.5 s** from a Base payment to a result on Unichain (n=4).
