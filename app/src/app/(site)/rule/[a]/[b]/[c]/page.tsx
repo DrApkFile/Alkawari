@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { RuleStatusView } from "../../../../../components/rule/RuleStatusView.tsx";
-import { parseRuleParams, ruleHref } from "../../../../../lib/ruleParams.ts";
-import { hostedBotUrl } from "../../../../../lib/server/hostedBotUrl.ts";
+import { RuleStatusView } from "../../../../../../components/rule/RuleStatusView.tsx";
+import { parseRuleParams, ruleHref } from "../../../../../../lib/ruleParams.ts";
+import { hostedBotUrl } from "../../../../../../lib/server/hostedBotUrl.ts";
 
 interface Props {
   readonly params: Promise<{ readonly a: string; readonly b: string; readonly c: string }>;

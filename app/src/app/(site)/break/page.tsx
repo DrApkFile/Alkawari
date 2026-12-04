@@ -1,5 +1,5 @@
-import { BreakConsole } from "../../components/break/BreakConsole.tsx";
-import { DemoBook } from "../../components/break/DemoBook.tsx";
+import { BreakConsole } from "../../../components/break/BreakConsole.tsx";
+import { DemoBook } from "../../../components/break/DemoBook.tsx";
 
 export const metadata = { title: "Try to break it · Alkawari" };
 

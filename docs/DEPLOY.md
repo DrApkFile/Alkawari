@@ -39,8 +39,11 @@ and checks; the wallet signs; the chain runs the rule. Turning the app off stops
    a reason. Red means a judge will see something broken.
 8. **Last step: run the judge-eye audit against the deployed URL** from a clean clone:
    `npm ci && npx playwright install chromium && npm run judge:audit -- https://<your-app>.vercel.app`.
-   It opens the home page (demo contacts, no wallet, the sentence "send 10% of what I
-   get paid to my savings"), calls `/api/plan` with the demo contacts, and opens `/proof`,
+   It opens the landing page `/` (the heading is shown at full opacity, "Make a
+   promise" links to `/app`, the latency card shows a measured value, no sideways
+   scroll), then the rule writer at `/app` (demo contacts, no wallet, the sentence
+   "send 10% of what I get paid to my savings"), calls `/api/plan` with the demo
+   contacts, and opens `/proof`,
    `/break`, `/status`, `/api/status` and the receipt of Unichain rule 2, at 390 px. It
    fails on anything empty, zero-sample, ✗, an error, an amount in base units or a
    placeholder, and writes `evidence/judge-audit-<UTC time>.json` either way. Commit
@@ -54,7 +57,8 @@ and checks; the wallet signs; the chain runs the rule. Turning the app off stops
 | `/break` | no | yes | Yes. Uses the DEMO wallet and address book; signs nothing. Without the key every attempt returns `PLANNER_NOT_CONFIGURED`. |
 | `/rule/<chainId>/<ruleId>` | no | no | Yes for status: it reads executor, proxy and engine events over public RPC. Cancel and "Change this rule" need the owner's wallet. |
 | `/rule/<chainId>/<ruleId>/receipt` | no | no | Partly. The rule as the chain holds it and its runs show in any browser; the signed summary and the ✓/✗ comparison exist only in the browser that signed. A rule the RPC doesn't show yet is retried 3 × 5 s, then "Not readable yet — read again". |
-| `/` (write a rule) | to sign only | yes | Yes up to signing. Without a wallet the plan is checked for the DEMO preview wallet `0x3b65c4f93447dFeE916DdAA5273C3757df7B5084` and pre-flight runs as `eth_call` from it; "Use demo contacts" (on when the browser has no saved book) loads the /break address book. Signing says "Connect a wallet to sign". "My rules" lists only rules created in this browser. |
+| `/` (landing) | no | no | Yes. Static page: the background video comes from a CloudFront URL and the font from db.onlinewebfonts.com, both third-party hosts; if either fails, a poster frame (`app/public/hero-poster.jpg`) over a blue-grey gradient and the Helvetica/Arial fallback stack show instead. The latency figure is read from `evidence/latency.json` at build time. Old links to a rule-writer section (`/#rules-title` and the like) are sent to the same section on `/app`. |
+| `/app` (write a rule) | to sign only | yes | Yes up to signing. Without a wallet the plan is checked for the DEMO preview wallet `0x3b65c4f93447dFeE916DdAA5273C3757df7B5084` and pre-flight runs as `eth_call` from it; "Use demo contacts" (on when the browser has no saved book) loads the /break address book. Signing says "Connect a wallet to sign". "My rules" lists only rules created in this browser. |
 | `/status`, `/api/status` | no | for the Groq checks | Yes. Live, read-only: Groq, each RPC's latest block, engine lREACT and debt, each executor's ETH and callbacks left at the measured cost (`evidence/callback-cost.json`), time since the last executed run. Cached 30 s per instance. |
 
 ## Known problems on Vercel (not fixed)

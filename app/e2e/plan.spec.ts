@@ -62,7 +62,7 @@ test("plan to summary: a sentence becomes the code-rendered summary, and pre-fli
     await route.fulfill({ status: reply.httpStatus, contentType: "application/json", body: JSON.stringify(reply.body) });
   });
 
-  await page.goto("/");
+  await page.goto("/app");
   await expect(page.getByText("Alkawari is Hausa for")).toBeVisible();
   await page.getByRole("region", { name: "Wallet" }).getByRole("button", { name: "Connect wallet" }).click();
   await expect(page.getByText(OWNER)).toBeVisible();
@@ -113,7 +113,7 @@ test("no wallet: demo contacts and the DEMO preview wallet give a real summary a
     await route.fulfill({ status: reply.httpStatus, contentType: "application/json", body: JSON.stringify(reply.body) });
   });
 
-  await page.goto("/");
+  await page.goto("/app");
   await expect(page.getByLabel("Use demo contacts")).toBeChecked();
   await expect(page.getByTestId("demo-contacts")).toContainText(SAVINGS);
   await page.locator("#sentence").fill("send 10% of what I get paid to my savings");

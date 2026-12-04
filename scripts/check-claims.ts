@@ -10,7 +10,7 @@ import { slug } from "./proof/parse.ts";
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const REQUIRED_DOCUMENTS = ["README.md", "LIMITS.md"];
 const DOCS_DIR = "docs";
-const PROOF_PAGE = "app/src/app/proof/page.tsx";
+const PROOF_PAGE = "app/src/app/(site)/proof/page.tsx";
 const PROOF_JSON = "evidence/proof.json";
 
 const read = (path: string) => readFileSync(join(ROOT, path), "utf8");

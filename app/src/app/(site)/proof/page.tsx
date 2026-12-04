@@ -1,6 +1,6 @@
-import { TxLink } from "../../components/TxLink.tsx";
-import { Deployments } from "../../components/proof/Deployments.tsx";
-import { cellParts, PROOF, type ProofRun, type ProofTx } from "../../lib/proof.ts";
+import { TxLink } from "../../../components/TxLink.tsx";
+import { Deployments } from "../../../components/proof/Deployments.tsx";
+import { cellParts, PROOF, type ProofRun, type ProofTx } from "../../../lib/proof.ts";
 
 function Tx({ tx }: { readonly tx: ProofTx }) {
   if (tx.chainId === null) return <code title="no receipt on Base Sepolia, Unichain Sepolia or Lasna: not a transaction">{tx.hash}</code>;

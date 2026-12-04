@@ -105,7 +105,7 @@ In `app/.env.local`, add the line below, then restart or rebuild the app:
 HOSTED_BOT_URL=https://alkawari-hosted-bot.<your-subdomain>.workers.dev
 ```
 
-The "Get alerts on Telegram" panel appears on the home page and on each rule page. `/status`
+The "Get alerts on Telegram" panel appears on the rule writer (`/app`) and on each rule page. `/status`
 gains a "Hosted Telegram bot" check. It turns green once a cron run has finished cleanly
 within the last few minutes and the chains are caught up.
 

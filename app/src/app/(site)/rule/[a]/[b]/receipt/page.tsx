@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { legacyRuleHref } from "../../../../../lib/ruleParams.ts";
+import { legacyRuleHref } from "../../../../../../lib/ruleParams.ts";
 
 interface Props {
   readonly params: Promise<{ readonly a: string; readonly b: string }>;

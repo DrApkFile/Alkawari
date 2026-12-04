@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { StatusView } from "../../components/status/StatusView.tsx";
-import { statusReport } from "../../lib/server/status/live.ts";
+import { StatusView } from "../../../components/status/StatusView.tsx";
+import { statusReport } from "../../../lib/server/status/live.ts";
 
 export const dynamic = "force-dynamic";
 

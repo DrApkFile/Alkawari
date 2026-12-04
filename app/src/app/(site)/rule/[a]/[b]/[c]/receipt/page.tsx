@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ReceiptView } from "../../../../../../components/receipt/ReceiptView.tsx";
-import { parseRuleParams, ruleHref } from "../../../../../../lib/ruleParams.ts";
+import { ReceiptView } from "../../../../../../../components/receipt/ReceiptView.tsx";
+import { parseRuleParams, ruleHref } from "../../../../../../../lib/ruleParams.ts";
 
 interface Props {
   readonly params: Promise<{ readonly a: string; readonly b: string; readonly c: string }>;
