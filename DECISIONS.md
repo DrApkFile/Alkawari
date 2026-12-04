@@ -416,3 +416,12 @@ Decision:
 - `scripts/verify.sh` names deployment 3's engine, both executors and the DEMO NFT, and checks their constructor arguments against the broadcast files (`CHECK_ONLY=1` stops there).
 - deploy3-all.sh reads every check up to three times, five seconds apart: both stops in the user's runs were RPC read-after-write lag.
 Consequences: deployment 2's two live rules still run until `prove-d3.sh` cancels them.
+
+## D53: The hosted bot answers the hosted app at https://alkawari.vercel.app
+Context: the app went live at `https://alkawari.vercel.app` on 2026-12-04. The hosted bot's link endpoints answer only `APP_ORIGIN` (D50), which was still `http://localhost:3000`, so the hosted app's "Get alerts on Telegram" would have been refused.
+Decision: `packages/hosted-bot/wrangler.toml` sets `APP_ORIGIN = "https://alkawari.vercel.app"`. Redeployed with `npx wrangler deploy` on 2026-12-04 (wrangler 4.170.0, version `07baee5a-02f2-4b00-a61f-6db83f9a6571`).
+Checked afterwards:
+- `GET /health`: deployment 3 found, last cron run ok, both chains at lag 0, 1 linked wallet, 9 sent in the last 24 h.
+- Preflight `OPTIONS /link/start` from `Origin: https://alkawari.vercel.app`: 204 with `access-control-allow-origin: https://alkawari.vercel.app`; from any other origin: 403 `ORIGIN`. The first preflight right after the deploy still got 403 (old version still serving); the next three got 204.
+- In a headless Chromium at 390 px on `https://alkawari.vercel.app` (the deploy then live, rule writer at `/`), with a test wallet that answers accounts and declines `personal_sign`: "Get alerts on Telegram" sent `POST /link/start` (200, allowed origin), then the page asked for the signature and showed the decline. No CORS error in the console. Nothing was linked: the code it created expires unused.
+Consequences: a local app on `http://localhost:3000` can no longer use the hosted bot; local runs use the self-run notifier, or set `APP_ORIGIN` back for a local Worker. The decline message read "You declined sign the message"; the wallet messages now say "declined to".

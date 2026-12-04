@@ -27,7 +27,7 @@ function flow(post: PostJson, signOk = true) {
   let now = NOW;
   const deps = {
     client: hostedBotClient("https://bot.test/", post),
-    sign: () => Promise.resolve(signOk ? { ok: true as const, value: "0xsig" } : { ok: false as const, message: "You declined sign the message in your wallet. Nothing was sent." }),
+    sign: () => Promise.resolve(signOk ? { ok: true as const, value: "0xsig" } : { ok: false as const, message: "You declined to sign the message in your wallet. Nothing was sent." }),
     open: (url: string) => { opened.push(url); },
     wait: (ms: number) => { now += ms; return Promise.resolve(); },
     nowMs: () => now,
@@ -49,7 +49,7 @@ describe("the Get alerts on Telegram flow", () => {
   it("a declined signature fails with the wallet's reason and never calls verify", async () => {
     const { post, calls } = service([]);
     const { deps } = flow(post, false);
-    expect(await runLinkFlow(deps, WALLET)).toEqual({ phase: "failed", reason: "You declined sign the message in your wallet. Nothing was sent." });
+    expect(await runLinkFlow(deps, WALLET)).toEqual({ phase: "failed", reason: "You declined to sign the message in your wallet. Nothing was sent." });
     expect(calls).toEqual(["/link/start"]);
   });
 
