@@ -34,7 +34,7 @@ export function SidebarContacts({ contacts }: { readonly contacts: Contacts }) {
           </button>
         )}
       </div>
-      <div id="demo-contacts-title" className="flex items-center gap-2 px-2 h-8 text-[12px]">
+      <div id="demo-contacts-title" className="flex items-center gap-2 px-2 h-9 text-[13px]">
         <input id="demo-switch" type="checkbox" role="switch" className={SWITCH} checked={demo} onChange={(event) => { contacts.setDemo(event.target.checked); }} />
         <label htmlFor="demo-switch" className="cursor-pointer">Use demo contacts</label>
         <span className="rounded-md bg-amber-300/50 text-amber-950 px-1.5 text-[10px] font-medium tracking-wider">DEMO</span>
@@ -43,7 +43,7 @@ export function SidebarContacts({ contacts }: { readonly contacts: Contacts }) {
       {!demo && contacts.loadProblem !== null && <p className={NOTE} role="status">{PROBLEMS[contacts.loadProblem]}</p>}
       {!demo && contacts.saveFailed && <p className={NOTE} role="status">The last change could not be saved in this browser. It applies until you close the page.</p>}
       {shown.length === 0 ? (
-        <p className="px-2 py-1 text-[12px] text-[rgba(30,50,90,0.6)]">No contacts yet</p>
+        <p className="px-2 py-1 text-[13px] text-[rgba(30,50,90,0.6)]">No contacts yet</p>
       ) : (
         <ul className={demo ? "" : "ledger"} data-testid={demo ? "demo-contacts" : "contacts"}>
           {shown.map((entry) => (

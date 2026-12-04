@@ -63,7 +63,7 @@ export function SidebarRules() {
         <InfoTip label="About My promises">Rules created in this browser. Each status dot is read from the chain. Rules made with this wallet in another browser are not listed yet.</InfoTip>
       </div>
       {rules.length === 0 ? (
-        <p className="px-2 py-1 text-[12px] text-[rgba(30,50,90,0.6)]">No promises yet</p>
+        <p className="px-2 py-1 text-[13px] text-[rgba(30,50,90,0.6)]">No promises yet</p>
       ) : (
         <ul data-testid="my-promises">
           {rules.map((rule) => {

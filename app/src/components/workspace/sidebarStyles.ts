@@ -1,4 +1,4 @@
-export const SECTION_LABEL = "text-[11px] font-medium uppercase tracking-[0.08em] text-[rgba(30,50,90,0.6)]";
+export const SECTION_LABEL = "font-sans text-[11px] font-medium uppercase tracking-[0.08em] text-[rgba(30,50,90,0.6)]";
 export const SECTION_TITLE = `px-2 ${SECTION_LABEL}`;
 export const ROW = "flex w-full min-h-9 items-center gap-2 rounded-xl px-2 text-left text-[13px] text-[rgba(30,50,90,0.9)] hover:bg-white/55 aria-[current=page]:bg-white/70 transition-colors cursor-pointer no-underline!";
 export const SIDEBAR_ITEM = ROW;

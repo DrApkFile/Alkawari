@@ -14,8 +14,9 @@ lists every place it differs, and why.
 The landing page has its own root layout (`(landing)/layout.tsx`); every other page is
 under `(site)/layout.tsx`. Each layout has its own Tailwind entry: `landing.css` scans
 only the landing files, `(site)/site.css` scans `components/`. Both import
-`app/src/app/brand.css` (the spec's `@font-face` with `font-display: swap`, the
-`@theme` font stack, `:root` and `body`). Moving between the two layouts is a full
+`app/src/app/brand.css` (the `@theme` font stacks, `:root`, `body` and the heading and
+code font rules); both root layouts put the `next/font` variables from
+`app/src/app/fonts.ts` on `<html>`. Moving between the two layouts is a full
 page load, which Next.js does for separate root layouts.
 
 ## Wording and links
@@ -44,10 +45,27 @@ the file has no sample; "See the proof" → `/proof`; "Documentation" → `docs/
   that frame behind it. With `prefers-reduced-motion: reduce` the video is hidden
   (CSS) and paused (JS) and the poster shows; motion animations follow the same
   setting through `MotionConfig reducedMotion="user"` (fades stay, movement goes).
-- **Font.** The `@font-face` is the spec's plus `font-display: swap` (the one change
-  the user asked for), so text shows in the fallback until the font arrives. The
-  theme stack adds "Helvetica Neue", Helvetica, Arial before the spec's
-  `ui-sans-serif, system-ui, sans-serif`.
+- **Fonts (changed 2026-12-04).** The spec's `@font-face` hotlinked "Helvetica Regular"
+  from db.onlinewebfonts.com. It is removed: a third party served a font file to every
+  visitor (availability, privacy and integrity outside our control), and the licence
+  of a Helvetica copy redistributed by that site could not be established. The site
+  now uses three open-licence (SIL OFL) Google fonts through `next/font/google`, which
+  downloads them at build time and serves them from our own domain
+  (`/_next/static/media/`), all with `display: "swap"`:
+  - headings h1–h3: Fraunces, variable, axes `SOFT` 100, `WONK` 1 and automatic
+    `opsz`, normal and italic. One accent word per major heading is italic
+    ("Promises the Chain *Keeps*", "What should your money *promise*?"); h1 has
+    -0.02em tracking on top of the existing `tracking-tight`;
+  - interface and body: Instrument Sans, variable;
+  - code, addresses and hashes: Martian Mono 400 at 0.92em.
+  Next 16.4.6 types reject weight ranges such as `"300 400"`, so the two variable fonts
+  load their full `wght` axis (`briefing/knowledge/frameworks.md`); headings render at
+  400 (the `font-normal` utilities already on them), within the asked 300–400.
+  Re-measured with `app/e2e/tools/hero-contrast.ts`: subtitle darkest pixel 4.68:1 at
+  390 px and 4.92:1 at 1440 px (unchanged, since the box keeps its line count). H1: one
+  line at 1440 px (797 px wide in a 1024 px container), two balanced lines at 390 px,
+  no sideways scroll. Screenshots: `docs/design/hero-readability/hero-390.png` and
+  `hero-1440.png`.
 - **`aria-hidden` on decorative icons, the video and the masks**, and `aria-label="Main"`
   on the nav. Not in the spec; invisible.
 - **Kept as the spec has them, though they look unintended:** the chevrons'
@@ -137,17 +155,30 @@ The old `globals.css` is gone; these pages use the same language with Tailwind.
 `/app` is a chat-style workspace, not a page of panels. `SiteShell` drops the navbar on
 `/app` only; the workspace fills the viewport inside the same `#f0f0f0` frame and
 `.site-backdrop` gradient.
-- **Sidebar** (`Sidebar.tsx`): `BottomLeftCard` glass (`bg-white/30 backdrop-blur-xl`,
-  `md:rounded-[2.2rem]`), full height. Logo mark plus "Alkawari" linking home; a navy
-  "New promise" pill that clears the thread; "My promises" (rules made in this
-  browser, with the code-written summary saved at signing, a chain badge, a status dot
-  read from `getRule` and the chain's latest block time, and links to the status and
-  receipt pages); Contacts (demo toggle with its DEMO label, compact list, "Add
-  contact" opens a glass modal that also rejects a mixed-case address whose checksum
-  does not match); "Alerts on Telegram" opens the existing hosted-bot panel in a glass
-  modal; Proof, Try to break it, Status; the wallet pill (its menu opens upwards) with
-  the connected address. Below `md` it is a drawer (`bg-white/80`) opened by a menu
-  button; a link to an old sidebar anchor (`#rules-title` and the like) opens it.
+- **Sidebar** (`Sidebar.tsx`, rebuilt 2026-12-04 after it read as cluttered): flush to
+  the frame's left edge, 260 px, `bg-white/40 backdrop-blur-xl` with a hairline right
+  border, 13 px Instrument Sans, rows of about 36 px with `rounded-xl` hover, section
+  labels in small caps at 60 % navy. A `PanelLeft` button collapses it to a 64 px icon
+  rail on desktop (a width transition, off with reduced motion); below `md` it is a
+  drawer opened by a menu button, and a link to an old sidebar anchor
+  (`#rules-title` and the like) opens it. Top: logo and "Alkawari" in Fraunces, then a
+  subtle "+ New promise" row. My promises: rows with the status dot (read from
+  `getRule` and the chain's latest block time), the code-written summary saved at
+  signing, a chain chip, and a receipt icon; "No promises yet"; the explanation sits
+  in an Info tooltip. Contacts: header with a count and an inline +, which opens the
+  add-contact glass modal (it also rejects a mixed-case address whose checksum does not
+  match); rows with an initials avatar, the name and a short address in Martian Mono,
+  the full address on hover, copy on click, remove on hover. The demo toggle is a
+  switch with the DEMO chip and its warning in a tooltip; the safety notice stays
+  visible as an amber "Using DEMO contacts" chip above the composer whenever demo
+  contacts are on. Telegram alerts row with a status dot: "Linked" once the link flow
+  on this page finishes, otherwise "Not linked here", because the bot can only be
+  asked about a link code, not a wallet, so the page cannot know about a link made
+  earlier. The panel stays mounted when closed so a flow in progress continues.
+  Bottom: Proof, Try to break it, Status icon rows, then the account row: address
+  avatar, short address, chain badge and the wallet menu (opens upwards, with
+  Disconnect), or a compact "Connect wallet" row. The list of wallets found is in the
+  connect modal only.
 - **Not built:** listing the connected wallet's rules made in other browsers needs a
   `RuleCreated` log scan by owner (Base Sepolia allows 200-block log ranges), so the
   sidebar says so instead. Listed in `ROADMAP.md`.
@@ -170,7 +201,9 @@ The old `globals.css` is gone; these pages use the same language with Tailwind.
   thread exists the composer is pinned under it.
 - **Motion:** cards keep the panel fade-and-rise and the bubble a short rise, under
   `MotionConfig reducedMotion="user"`.
-- Screenshots (`app/e2e/tools/workspace-shots.ts`): `docs/design/workspace/`.
+- Screenshots (`app/e2e/tools/workspace-shots.ts`): `docs/design/workspace/` (empty,
+  thread and refusal at 1440 px; sidebar collapsed and with a connected wallet; empty,
+  thread and drawer at 390 px).
 
 ## Wallet (`components/wallet/`)
 Not in the spec. Built in the same language: the connect button is the navbar pill;

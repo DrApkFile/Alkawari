@@ -64,3 +64,12 @@ Recorded the first time each was hit. Installed versions are the source of truth
 - `simulateCalls(client, { account, blockNumber, calls })` sends `eth_simulateV1` with one block whose calls are `[...calls, { to: zeroAddress }]`, and drops the last result. A mock RPC must answer one result per call it is sent, or viem returns fewer results than calls. Both public testnet RPCs (sepolia.base.org, sepolia.unichain.org) answered `eth_simulateV1` on 2026-12-01, and state carries from call to call (a second `cancelRule` of the same rule reverted `RuleIsCancelled`).
 - A failed call's `result.data` is the raw revert data; `decodeErrorResult` decodes it with the executor's error ABI.
 - `z.discriminatedUnion` throws `Duplicate discriminator value` at first parse when two branches share a literal; use `z.union` for that case.
+
+## next/font/google in Next 16.4.6 (found 2026-12-04)
+- The docs describe `weight: "100 900"` ranges for variable fonts, but the generated
+  types for `Fraunces` and `Instrument_Sans` only accept a single weight, an array, or
+  `"variable"`. A range string is a type error. Use `weight: "variable"` (the whole
+  `wght` axis ships) and keep the weights actually used in CSS.
+- `axes` (e.g. `["SOFT", "WONK", "opsz"]` for Fraunces) needs the variable weight.
+- Fonts are downloaded at build time and served from `/_next/static/media/`; the build
+  needs network access to Google Fonts.

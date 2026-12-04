@@ -40,9 +40,22 @@ async function mock(page: Page) {
   });
 }
 
-async function shoot(base: string, width: number, height: number, name: string, act: (page: Page) => Promise<void>) {
+const FAKE_WALLET = `
+  window.ethereum = {
+    request: async ({ method }) => {
+      if (method === "eth_requestAccounts" || method === "eth_accounts") return ["0x2B40C3271B664f096D888569577dA82bFF6Cf234"];
+      if (method === "eth_chainId") return "0x14a34";
+      throw Object.assign(new Error("not available in screenshots"), { code: 4200 });
+    },
+    on: () => {},
+    removeListener: () => {},
+  };
+`;
+
+async function shoot(base: string, width: number, height: number, name: string, act: (page: Page) => Promise<void>, wallet = false) {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+  if (wallet) await page.addInitScript(FAKE_WALLET);
   await mock(page);
   await page.goto(`${base}/app`);
   await act(page);
@@ -72,4 +85,18 @@ await shoot(base, 390, 844, "drawer-390", async (page) => {
   await page.getByRole("complementary", { name: "Workspace" }).waitFor();
 });
 await shoot(base, 390, 844, "empty-390", async (page) => { await page.getByRole("heading", { name: "What should your money promise?" }).waitFor(); });
+await shoot(base, 1440, 900, "sidebar-collapsed-1440", async (page) => {
+  await page.getByRole("button", { name: "Collapse sidebar" }).click();
+  await page.locator("aside[data-collapsed=true]").waitFor();
+});
+await shoot(base, 1440, 900, "sidebar-wallet-1440", async (page) => {
+  await page.getByRole("region", { name: "Wallet" }).getByRole("button", { name: "Connect wallet" }).click();
+  await page.getByRole("dialog", { name: "Choose a wallet" }).getByRole("button", { name: "Browser wallet (window.ethereum)" }).click();
+  await page.getByRole("button", { name: /^Wallet 0x/ }).click();
+  await page.getByRole("menuitem", { name: "Disconnect" }).waitFor();
+}, true);
+await shoot(base, 390, 844, "thread-390", async (page) => {
+  await plan(page, EXAMPLE);
+  await page.getByText("would succeed").first().waitFor();
+});
 process.stdout.write(`wrote screenshots to ${OUT}\n`);

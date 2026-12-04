@@ -19,7 +19,7 @@ export function EmptyState({ value, onChange, onSend, planning, walletConnected,
   return (
     <div className="min-h-full flex flex-col items-center justify-center gap-5 px-1 py-8 max-w-2xl mx-auto w-full">
       <motion.h1 initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-3xl sm:text-4xl md:text-5xl text-center tracking-tight leading-[1.1] text-[rgba(30,50,90,0.9)] text-balance">
-        What should your money promise?
+        What should your money <em className="italic">promise</em>?
       </motion.h1>
       <p className="text-center text-[14px] md:text-base text-[#5E6470] max-w-lg text-pretty">
         <em>Alkawari</em> is Hausa for &ldquo;promise&rdquo;. One sentence that names the token, the network, who gets paid and how much. You read exactly what it will do, then sign.
