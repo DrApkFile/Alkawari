@@ -31,5 +31,4 @@
 - Hosted bot: smart-contract wallet linking (ERC-1271 / ERC-6492 signature checks); unlinking from the app as well as by /stop; a measured CPU time per cron run on Cloudflare.
 - Notifier evidence (DESIGN-watch C.5): a script that records Telegram `message_id`s and a hash of the chat ID for a live alert. Not built, and no live delivery is recorded.
 - Notifier for previous deployments: it watches only the current deployment's executors.
-- Landing page: a menu on phones. Below `md` the hero hides the centre nav (as its spec does), so a phone reaches `/app`, `/proof`, the docs and the README from the landing page but not `/break` or `/status`.
 - Landing page: self-host the hero video and the Helvetica font so `/` makes no third-party requests (today CloudFront and db.onlinewebfonts.com).

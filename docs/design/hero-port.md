@@ -44,10 +44,10 @@ the file has no sample; "See the proof" → `/proof`; "Documentation" → `docs/
   that frame behind it. With `prefers-reduced-motion: reduce` the video is hidden
   (CSS) and paused (JS) and the poster shows; motion animations follow the same
   setting through `MotionConfig reducedMotion="user"` (fades stay, movement goes).
-- **Font.** The `@font-face` is verbatim. The theme stack adds "Helvetica Neue",
-  Helvetica, Arial before the spec's `ui-sans-serif, system-ui, sans-serif`.
-  `font-display` is not set because the block must stay exact, so a slow font host
-  can hide text for up to the browser's block period (about 3 s).
+- **Font.** The `@font-face` is the spec's plus `font-display: swap` (the one change
+  the user asked for), so text shows in the fallback until the font arrives. The
+  theme stack adds "Helvetica Neue", Helvetica, Arial before the spec's
+  `ui-sans-serif, system-ui, sans-serif`.
 - **`aria-hidden` on decorative icons, the video and the masks**, and `aria-label="Main"`
   on the nav. Not in the spec; invisible.
 - **Kept as the spec has them, though they look unintended:** `font-regular` on the
@@ -55,9 +55,11 @@ the file has no sample; "See the proof" → `/proof`; "Documentation" → `docs/
   `group-hover:translate-x-0.5` responds to the section's `group`, so they nudge
   whenever the pointer is anywhere over the hero; the subtitle's `opacity-80` is
   overridden by motion's final inline `opacity: 1`.
-- **Mobile has no menu.** The spec hides the centre menu below `md` and offers no
-  replacement, so on a phone the landing page reaches `/app`, `/proof`, the docs and
-  the README only. Listed in `ROADMAP.md`.
+- **Mobile menu.** The spec hides the centre menu below `md` and offers no
+  replacement. A "Menu" pill next to the mobile logo, styled like the badge
+  (`bg-white/60 backdrop-blur-md border-white/20`, `rounded-full`), opens the same
+  links in a glass panel (`bg-white/80 backdrop-blur-xl`, `rounded-[1.5rem]`);
+  Escape closes it.
 - **Old links.** `/` used to be the rule writer. Links to its sections (`/#rules-title`,
   `/#write-title` and the rest in `OLD_APP_ANCHORS`) are sent to the same section on
   `/app` in the browser; a fragment never reaches the server, so this cannot be a
