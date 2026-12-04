@@ -30,7 +30,7 @@ test("AMBIGUOUS at 390 px: code lists the missing token and network, and one cli
   await expect(help.locator("[data-detail]")).toHaveText(["the token (USDC)", "the network (Base or Unichain)"]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   await help.getByRole("button", { name: FIXED, exact: true }).click();
-  await expect(page.locator("#sentence")).toHaveValue(FIXED);
+  await expect(page.getByTestId("user-sentence")).toHaveText([`You wrote: ${OLD}`, `You wrote: ${FIXED}`]);
   await expect(page.locator(".summary")).toContainText('to "savings" from your address book');
   expect(sentences).toEqual([OLD, FIXED]);
 });

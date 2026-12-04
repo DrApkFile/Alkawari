@@ -63,21 +63,32 @@ test("plan to summary: a sentence becomes the code-rendered summary, and pre-fli
   });
 
   await page.goto("/app");
-  await expect(page.getByText("Alkawari is Hausa for")).toBeVisible();
-  await page.getByRole("region", { name: "Wallet" }).getByRole("button", { name: "Connect wallet" }).click();
+  await expect(page.getByRole("heading", { name: "What should your money promise?" })).toBeVisible();
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const sidebar = page.getByRole("complementary", { name: "Workspace" });
+  await sidebar.getByRole("region", { name: "Wallet" }).getByRole("button", { name: "Connect wallet" }).click();
   await page.getByRole("dialog", { name: "Choose a wallet" }).getByRole("button", { name: "Browser wallet (window.ethereum)" }).click();
-  await expect(page.getByText(OWNER)).toBeVisible();
+  await expect(sidebar.getByText(OWNER)).toBeVisible();
 
   await expect(page.getByLabel("Use demo contacts")).toBeChecked();
   await page.getByLabel("Use demo contacts").uncheck();
-  await page.getByPlaceholder("savings").fill("savings");
-  await page.getByPlaceholder("0x…").fill(SAVINGS.toLowerCase());
-  await page.getByRole("button", { name: "Add" }).click();
-  await expect(page.locator(".ledger").getByText(SAVINGS)).toBeVisible();
+  await sidebar.getByRole("button", { name: "Add contact" }).click();
+  const dialog = page.getByRole("dialog", { name: "Add contact" });
+  await dialog.getByPlaceholder("savings").fill("savings");
+  await dialog.getByPlaceholder("0x…").fill(SAVINGS.toLowerCase());
+  await dialog.getByRole("button", { name: "Add" }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByTestId("contacts")).toContainText("savings");
+  await expect(page.getByTestId("contacts")).toContainText(SAVINGS);
+  await sidebar.getByRole("button", { name: "Close menu" }).click();
 
   await page.locator("#sentence").fill(SENTENCE);
-  await page.getByRole("button", { name: "Plan it" }).click();
+  await page.locator("#sentence").press("Enter");
+  await expect(page.getByTestId("user-sentence")).toContainText(SENTENCE);
+  await expect(page.locator("#sentence")).toHaveValue("");
 
+  await expect(page.getByRole("heading", { name: "Checked plan: summary written by code" })).toBeVisible();
+  await expect(page.getByTestId("approval-budget")).toContainText("6,000 USDC");
   const summary = page.locator(".summary");
   await expect(summary).toContainText(`send 10% of that payment, rounded down, in USDC on Base Sepolia to "savings" from your address book (${SAVINGS})`);
   await expect(summary).toContainText("approve the Alkawari executor on Base Sepolia to take up to 6,000 USDC");
@@ -115,8 +126,10 @@ test("no wallet: demo contacts and the DEMO preview wallet give a real summary a
   });
 
   await page.goto("/app");
+  await page.getByRole("button", { name: "Open menu" }).click();
   await expect(page.getByLabel("Use demo contacts")).toBeChecked();
   await expect(page.getByTestId("demo-contacts")).toContainText(SAVINGS);
+  await page.getByRole("button", { name: "Close menu" }).click();
   await page.getByTestId("examples").getByRole("button", { name: "When I get USDC on Base, send 10% to my savings", exact: true }).click();
   await expect(page.locator("#sentence")).toHaveValue("When I get USDC on Base, send 10% to my savings");
   await page.getByRole("button", { name: "Plan it" }).click();

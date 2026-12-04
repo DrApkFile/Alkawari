@@ -2,6 +2,7 @@
 
 import { X } from "lucide-react";
 import { MotionConfig } from "motion/react";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { MakeAPromise, Navbar } from "../landing/Navbar.tsx";
 import { useWallet } from "../useWallet.ts";
@@ -22,9 +23,16 @@ function WalletMessage() {
 }
 
 export function SiteShell({ children }: { readonly children: ReactNode }) {
+  const workspace = usePathname() === "/app";
   return (
     <MotionConfig reducedMotion="user">
       <WalletProvider>
+        {workspace ? (
+          <div className="w-full h-dvh p-3 md:p-5 bg-[#f0f0f0] overflow-hidden flex flex-col">
+            <WalletMessage />
+            {children}
+          </div>
+        ) : (
         <div className="w-full min-h-screen p-3 md:p-5 bg-[#f0f0f0]">
           <div className="site-backdrop relative w-full max-w-[1536px] min-h-[calc(100vh-1.5rem)] md:min-h-[calc(100vh-2.5rem)] mx-auto rounded-[1.5rem] md:rounded-[3rem] flex flex-col">
             <Navbar right={<div className="flex items-center gap-3"><MakeAPromise className="hidden xl:flex" /><WalletPill /></div>} />
@@ -32,6 +40,7 @@ export function SiteShell({ children }: { readonly children: ReactNode }) {
             {children}
           </div>
         </div>
+        )}
       </WalletProvider>
     </MotionConfig>
   );

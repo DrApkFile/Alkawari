@@ -78,6 +78,15 @@ the file has no sample; "See the proof" → `/proof`; "Documentation" → `docs/
   3:1): 5th percentile ≥ 6.0:1, darkest pixel 3.9:1. Before the change the same
   frames had the subtitle crossing the rocks and the chair with no backdrop at all.
   Screenshots of every frame, before and after: `docs/design/hero-readability/`.
+- **Wider haze at the subtitle's corners on phones (2026-12-04, second pass).** Below
+  `md` only, the haze keeps its 55 % middle out to 50 % of the radius (was 45 %), 45 % at
+  75 % (was 65 %) and 20 % at 92 % (was 85 %), and the blur mask stays solid to 78 % (was
+  65 %). Desktop is unchanged. `app/e2e/tools/hero-contrast.ts` measures the subtitle as
+  above (text and glow made transparent, every pixel in its box, rendered navy at 0.85
+  over each pixel) and writes `docs/design/hero-readability/contrast.json`; it also
+  re-measures the old phone haze in the same run. At 390 × 844, darkest pixel: before
+  4.32–4.36:1, after 4.68–4.72:1 (≥ 4.5:1 on every frame and the poster); 5th
+  percentile 5.07 → 5.85; median 6.12 → 6.21. At 1440 × 900: darkest 4.92–5.0:1.
 - **Logo.** The text "Alkawari" in the navbar is the supplied logo
   (`app/public/logo.svg`, viewBox cropped to the drawing) from `md` up, and the
   two-ring mark alone (`logo-mark.svg`) on phones so the wallet pill stays on one
@@ -123,6 +132,45 @@ The old `globals.css` is gone; these pages use the same language with Tailwind.
 - **Links in page text** are underlined through one `@layer base` rule in `site.css`,
   since Tailwind's Preflight removes underlines and a link inside a sentence must
   still look like one.
+
+## `/app` workspace (`components/workspace/`)
+`/app` is a chat-style workspace, not a page of panels. `SiteShell` drops the navbar on
+`/app` only; the workspace fills the viewport inside the same `#f0f0f0` frame and
+`.site-backdrop` gradient.
+- **Sidebar** (`Sidebar.tsx`): `BottomLeftCard` glass (`bg-white/30 backdrop-blur-xl`,
+  `md:rounded-[2.2rem]`), full height. Logo mark plus "Alkawari" linking home; a navy
+  "New promise" pill that clears the thread; "My promises" (rules made in this
+  browser, with the code-written summary saved at signing, a chain badge, a status dot
+  read from `getRule` and the chain's latest block time, and links to the status and
+  receipt pages); Contacts (demo toggle with its DEMO label, compact list, "Add
+  contact" opens a glass modal that also rejects a mixed-case address whose checksum
+  does not match); "Alerts on Telegram" opens the existing hosted-bot panel in a glass
+  modal; Proof, Try to break it, Status; the wallet pill (its menu opens upwards) with
+  the connected address. Below `md` it is a drawer (`bg-white/80`) opened by a menu
+  button; a link to an old sidebar anchor (`#rules-title` and the like) opens it.
+- **Not built:** listing the connected wallet's rules made in other browsers needs a
+  `RuleCreated` log scan by owner (Base Sepolia allows 200-block log ranges), so the
+  sidebar says so instead. Listed in `ROADMAP.md`.
+- **Empty state:** "What should your money promise?" in the hero's navy, the composer
+  (rounded `bg-white/70` glass, round navy send button with `ArrowUpRight`; Enter
+  sends, Shift+Enter adds a line, IME composition is respected), the verified example
+  chips (they fill the composer; nothing is planned until you send), the testnet note
+  and the DEMO preview-wallet note.
+- **Thread:** your sentence is a right-aligned navy bubble. Below it come cards, not
+  bubbles: "Checked plan: summary written by code" (the summary in larger type, the
+  approval budget, NEW ADDRESS lines as a bold amber block, "What the AI said (the
+  model's words)" collapsed), the preview-wallet card when no wallet is connected,
+  Pre-flight, Sign (with tx links and the read-back "✓ matches the chain" and receipt
+  link, unchanged). A refusal is the red card with its code, the code-written list of
+  what is missing (AMBIGUOUS) or the verified examples, each one click to plan. Only the
+  newest turn is live; earlier turns, and every turn restored after a reload, show a
+  compact copy of the code summary and "Plan it again", never a sign button, so a stale
+  plan cannot be signed. The thread is kept in `localStorage` (`alkawari.thread.v1`,
+  Zod-checked on read, every access in try/catch); "New promise" clears it. Once a
+  thread exists the composer is pinned under it.
+- **Motion:** cards keep the panel fade-and-rise and the bubble a short rise, under
+  `MotionConfig reducedMotion="user"`.
+- Screenshots (`app/e2e/tools/workspace-shots.ts`): `docs/design/workspace/`.
 
 ## Wallet (`components/wallet/`)
 Not in the spec. Built in the same language: the connect button is the navbar pill;

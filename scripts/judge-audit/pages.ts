@@ -41,10 +41,14 @@ async function settle(check: () => Promise<void>, failures: string[], what: stri
 }
 
 export async function auditHome(page: Page, result: PageResult): Promise<void> {
+  const menu = page.getByRole("button", { name: "Open menu" });
+  await settle(() => menu.waitFor({ timeout: SHORT_MS }), result.failures, "the 'Open menu' button");
+  await menu.click().catch(() => undefined);
   const toggle = page.getByLabel("Use demo contacts");
   await settle(() => toggle.waitFor({ timeout: SHORT_MS }), result.failures, "the 'Use demo contacts' toggle");
   if (!(await eventually(() => toggle.isChecked(), HYDRATE_MS))) result.failures.push("demo contacts are not on by default for a fresh browser");
   result.facts["demoContacts"] = await page.getByTestId("demo-contacts").innerText().catch(() => null);
+  await page.getByRole("button", { name: "Close menu" }).click().catch(() => undefined);
   await page.locator("#sentence").fill(JUDGE_SENTENCE);
   await page.getByRole("button", { name: "Plan it" }).click();
   await settle(() => page.locator(".summary, .refusal").first().waitFor({ timeout: LONG_MS }), result.failures, "a summary");

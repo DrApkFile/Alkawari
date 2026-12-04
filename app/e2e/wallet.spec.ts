@@ -36,14 +36,15 @@ const calls = (page: Page) => page.evaluate(() => Reflect.get(window, "__calls")
 const emit = (page: Page, event: string, value: unknown) => page.evaluate(([name, payload]) => { (Reflect.get(window, "__emit") as (e: unknown, v: unknown) => void)(name, payload); }, [event, value] as const);
 
 async function connect(page: Page) {
-  await page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Connect wallet" }).click();
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page.getByRole("region", { name: "Wallet" }).getByRole("button", { name: "Connect wallet" }).click();
   const dialog = page.getByRole("dialog", { name: "Choose a wallet" });
   await expect(dialog.getByRole("button", { name: "Testwallet" }).locator("img")).toHaveAttribute("src", ICON);
   await dialog.getByRole("button", { name: "Testwallet" }).click();
   await expect(dialog).toHaveCount(0);
 }
 
-test("wallet at 390 px: connect from the navbar, follow an account switch and an unsupported chain live, switch network, then disconnect for real", async ({ page }) => {
+test("wallet at 390 px: connect from the sidebar drawer, follow an account switch and an unsupported chain live, switch network, then disconnect for real", async ({ page }) => {
   await page.addInitScript(ANNOUNCED_WALLET);
   await page.goto("/app");
   await connect(page);
@@ -78,7 +79,8 @@ test("wallet at 390 px: connect from the navbar, follow an account switch and an
   await emit(page, "accountsChanged", [OWNER]);
   await expect(region.getByRole("button", { name: "Connect wallet" })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("button", { name: "Connect wallet" })).toBeVisible();
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.getByRole("region", { name: "Wallet" }).getByRole("button", { name: "Connect wallet" })).toBeVisible();
   expect(await calls(page)).toEqual([]);
 });
 

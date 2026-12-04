@@ -45,7 +45,7 @@ function ConnectButton() {
   );
 }
 
-export function WalletPill() {
+export function WalletPill({ up = false }: { readonly up?: boolean }) {
   const wallet = useWallet();
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -89,7 +89,7 @@ export function WalletPill() {
         <Badge badge={badge} />
         <ChevronDown className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
       </motion.button>
-      {open && <WalletMenu id={menuId} wallet={wallet} account={account} badge={badge} onClose={() => { setOpen(false); }} />}
+      {open && <WalletMenu id={menuId} wallet={wallet} account={account} badge={badge} onClose={() => { setOpen(false); }} up={up} />}
     </div>
   );
 }

@@ -13,11 +13,12 @@ interface Props {
   readonly account: Address;
   readonly badge: ChainBadge;
   readonly onClose: () => void;
+  readonly up?: boolean;
 }
 
 type Copied = "idle" | "copied" | "failed";
 
-export function WalletMenu({ id, wallet, account, badge, onClose }: Props) {
+export function WalletMenu({ id, wallet, account, badge, onClose, up = false }: Props) {
   const [copied, setCopied] = useState<Copied>("idle");
   const explorer = addressUrl(wallet.chainId, account);
 
@@ -26,7 +27,7 @@ export function WalletMenu({ id, wallet, account, badge, onClose }: Props) {
   }
 
   return (
-    <div id={id} role="menu" aria-label="Wallet" className={`absolute right-0 top-full mt-2 z-30 w-[min(18rem,calc(100vw-1.5rem))] p-2 ${GLASS_MENU}`}>
+    <div id={id} role="menu" aria-label="Wallet" className={`absolute z-30 ${up ? "left-0 bottom-full mb-2" : "right-0 top-full mt-2"} w-[min(18rem,calc(100vw-1.5rem))] p-2 ${GLASS_MENU}`}>
       <div className="px-3 pt-1 pb-2">
         <p className="text-[13px] text-[rgba(30,50,90,0.95)]">{wallet.chosen?.name ?? "Wallet"}</p>
         <p className="font-mono text-[12px] text-[#5E6470] wrap-anywhere">{account}</p>
