@@ -17,6 +17,7 @@ const LONG_MS = 90_000;
 const SHORT_MS = 45_000;
 const POLL_MS = 250;
 const HYDRATE_MS = 10_000;
+const CLICK_MS = 2_000;
 
 async function visibleAlerts(page: Page): Promise<string[]> {
   const texts = await page.locator("[role=alert]:visible").allInnerTexts();
@@ -43,8 +44,12 @@ async function settle(check: () => Promise<void>, failures: string[], what: stri
 export async function auditHome(page: Page, result: PageResult): Promise<void> {
   const menu = page.getByRole("button", { name: "Open menu" });
   await settle(() => menu.waitFor({ timeout: SHORT_MS }), result.failures, "the 'Open menu' button");
-  await menu.click().catch(() => undefined);
   const toggle = page.getByLabel("Use demo contacts");
+  await eventually(async () => {
+    if (await toggle.isVisible()) return true;
+    await menu.click({ timeout: CLICK_MS }).catch(() => null);
+    return toggle.isVisible();
+  }, HYDRATE_MS);
   await settle(() => toggle.waitFor({ timeout: SHORT_MS }), result.failures, "the 'Use demo contacts' toggle");
   if (!(await eventually(() => toggle.isChecked(), HYDRATE_MS))) result.failures.push("demo contacts are not on by default for a fresh browser");
   result.facts["demoContacts"] = await page.getByTestId("demo-contacts").innerText().catch(() => null);
