@@ -112,6 +112,23 @@ created_tx() {
   return 1
 }
 
+reason_in_tx() {
+  local rpc=$1 hash=$2 executor=$3 rule=$4 data
+  data=$(cast receipt "$hash" --rpc-url "$rpc" --json | jq -r --arg a "$(lower "$executor")" --arg t0 "$(cast keccak 'RuleRefused(uint256,bytes32,uint8)')" --arg t1 "$(uint_topic "$rule")" \
+    '[.logs[] | select((.address | ascii_downcase) == $a and .topics[0] == $t0 and .topics[1] == $t1) | .data] | first // empty')
+  [ -n "$data" ] || { echo "no RuleRefused for rule $rule in $hash"; return 1; }
+  cast to-dec "$data"
+}
+
+refusal_reason() {
+  local rpc=$1 executor=$2 rule=$3 from=$4 hash
+  : > "$LOG_HASHES"
+  count_logs "$rpc" "$executor" "$REFUSED" "$from" "$(uint_topic "$rule")" >/dev/null || { echo "log read failed"; return 1; }
+  hash=$(awk 'NR == 1 { print $2 }' "$LOG_HASHES")
+  [ -n "$hash" ] || { echo "no RuleRefused log for rule $rule"; return 1; }
+  reason_in_tx "$rpc" "$hash" "$executor" "$rule"
+}
+
 count_logs() {
   local rpc=$1 address=$2 sig=$3 from=$4; shift 4
   local head out total=0 start=$from end
