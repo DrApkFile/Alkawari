@@ -15,25 +15,14 @@ for i in 1 2 3; do
   send_once "PAYMENT_$i" "payment $i: payer sends 0.5 USDC to the owner on Base" alkawari-payer base_sepolia $BASE_USDC "transfer(address,uint256)" "$ME" $PAYMENT
   if [ "$i" -lt 3 ]; then results "$i" 0; else results 2 1; fi
 done
-expect "Base rule refusal reason (8 = DAILY_CAP)" $REFUSED_DAILY_CAP refusal_reason "$BASE_LOGS" "$EXECUTOR3_BASE" "$LEASH_RULE" "$LEASH_RULE_FROM"
-expect "Unichain rule refusal reason (8 = DAILY_CAP)" $REFUSED_DAILY_CAP refusal_reason "$UNI_LOGS" "$EXECUTOR3_UNI" "$CROSS_RULE" "$CROSS_RULE_FROM"
 
 step "C.5 NFT alert: the owner sends DEMO #$NFT_TOKEN to the payer"
 send_once NFT_SENT "owner transfers DEMO #$NFT_TOKEN to the payer" alkawari-test base_sepolia "$DEMONFT" "transferFrom(address,address,uint256)" "$ME" "$PAYER" $NFT_TOKEN
-wait_logs "Base rule $NFT_RULE watched the NFT leaving" 1 "$BASE_LOGS" "$EXECUTOR3_BASE" "$WATCHED" "$NFT_RULE_FROM" "$(uint_topic "$NFT_RULE")"
+wait_watch "Base rule $NFT_RULE watched the NFT transfer $NFT_SENT_TX (token ID)" $NFT_TOKEN "$BASE_LOGS" "$EXECUTOR3_BASE" "$NFT_RULE" "$NFT_RULE_FROM" "$NFT_SENT_TX"
 
 step "C.5 approval alert: 3 USDC (above the 2 USDC threshold), then 1 USDC (below it)"
 send_once APPROVAL_ABOVE_SENT "owner approves the payer for 3 USDC" alkawari-test base_sepolia $BASE_USDC "approve(address,uint256)" "$PAYER" $APPROVAL_ABOVE
-wait_logs "Base rule $APPROVAL_RULE watched the 3 USDC approval" 1 "$BASE_LOGS" "$EXECUTOR3_BASE" "$WATCHED" "$APPROVAL_RULE_FROM" "$(uint_topic "$APPROVAL_RULE")"
+wait_watch "Base rule $APPROVAL_RULE watched the 3 USDC approval $APPROVAL_ABOVE_SENT_TX" $APPROVAL_ABOVE "$BASE_LOGS" "$EXECUTOR3_BASE" "$APPROVAL_RULE" "$APPROVAL_RULE_FROM" "$APPROVAL_ABOVE_SENT_TX"
 send_once APPROVAL_BELOW_SENT "owner approves the payer for 1 USDC" alkawari-test base_sepolia $BASE_USDC "approve(address,uint256)" "$PAYER" $APPROVAL_BELOW
-note "waiting ${QUIET_SECONDS}s: the 1 USDC approval must not be watched"
-sleep $QUIET_SECONDS
-: > "$LOG_HASHES"
-expect "Watched events for rule $APPROVAL_RULE (still only the 3 USDC one)" 1 \
-  count_logs "$BASE_LOGS" "$EXECUTOR3_BASE" "$WATCHED" "$APPROVAL_RULE_FROM" "$(uint_topic "$APPROVAL_RULE")"
 
-step "C.5 alert-only refused on chain: an NFT trigger with a send action"
-expiry=$(( $(date +%s) + 86400 ))
-probe=$(cast call "$EXECUTOR3_BASE" "createRule((uint8,uint256,address,uint256,uint64,uint8,address,address,uint256,uint16,uint256,uint256,uint64,uint32))" \
-  "(3,84532,$DEMONFT,0,0,2,$BASE_USDC,$RECIPIENT,$ONE_USDC,0,$ONE_USDC,$((2 * ONE_USDC)),$expiry,0)" --from "$ME" --rpc-url base_sepolia 2>&1 || true)
-if echo "$probe" | grep -q "$(cast sig 'AlertOnlyTrigger()')"; then note "ok   the live Base executor reverts AlertOnlyTrigger (simulated call, nothing sent)"; else fail "expected AlertOnlyTrigger, got: $probe"; fi
+source "$ROOT/scripts/prove-d3/checks.sh"
