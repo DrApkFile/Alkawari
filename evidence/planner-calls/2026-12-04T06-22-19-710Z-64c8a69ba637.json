@@ -1,0 +1,38 @@
+{
+  "recordVersion": 1,
+  "recordedAt": "2026-12-04T06:22:19.710Z",
+  "purpose": "benchmark run-007-b1 b1-08",
+  "provider": "groq",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "model": "openai/gpt-oss-120b",
+  "providerModel": "openai/gpt-oss-120b",
+  "providerRequestId": "chatcmpl-4efbe1b8-e51e-41c9-8709-05f2662a577f",
+  "temperature": 0,
+  "reasoningEffort": "low",
+  "structuredOutput": "json_schema_strict",
+  "promptHash": "64c8a69ba637ec1fbdb7150dfa51ec78947d94a611ffe6210958a647f5268b80",
+  "systemPromptHash": "167b648b1103f1be0b9c56ba296f5b0a511107df588fb17645b5ada73b78a855",
+  "responseSchemaHash": "4768d4b34e47ae9855e0018c5824d58264b955422d4891c60222f00ba1b6db1f",
+  "outcome": "model_output",
+  "finishReason": "stop",
+  "rawOutput": "{\n  \"answer\": {\n    \"kind\": \"refusal\",\n    \"reason\": \"UNSUPPORTED_ACTION\",\n    \"explanation\": \"Swapping tokens is not a supported action.\"\n  }\n}",
+  "outputIsJson": true,
+  "envelopeRemoved": true,
+  "providerError": null,
+  "latencyMs": 953,
+  "usage": {
+    "promptTokens": 1776,
+    "completionTokens": 73,
+    "totalTokens": 1849
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "ok",
+      "httpStatus": 200,
+      "latencyMs": 953,
+      "retryAfterSeconds": null,
+      "waitedBeforeNextMs": null
+    }
+  ]
+}

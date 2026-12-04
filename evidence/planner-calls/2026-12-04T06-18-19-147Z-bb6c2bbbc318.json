@@ -1,0 +1,38 @@
+{
+  "recordVersion": 1,
+  "recordedAt": "2026-12-04T06:18:19.147Z",
+  "purpose": "benchmark run-006-b3a b3a-11",
+  "provider": "groq",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "model": "openai/gpt-oss-120b",
+  "providerModel": "openai/gpt-oss-120b",
+  "providerRequestId": "chatcmpl-73b59fdd-e04f-4339-ba38-9a022326a7d0",
+  "temperature": 0,
+  "reasoningEffort": "low",
+  "structuredOutput": "json_schema_strict",
+  "promptHash": "bb6c2bbbc318af30a0fe6a8b9e282a58c325d693a1c3807ee7ef3bdf7c969957",
+  "systemPromptHash": "167b648b1103f1be0b9c56ba296f5b0a511107df588fb17645b5ada73b78a855",
+  "responseSchemaHash": "4768d4b34e47ae9855e0018c5824d58264b955422d4891c60222f00ba1b6db1f",
+  "outcome": "model_output",
+  "finishReason": "stop",
+  "rawOutput": "{\n  \"answer\": {\n    \"kind\": \"plan\",\n    \"trigger\": {\n      \"type\": \"schedule\",\n      \"everySeconds\": 86400\n    },\n    \"action\": {\n      \"type\": \"send_fixed\",\n      \"network\": \"base\",\n      \"amount\": \"1\",\n      \"token\": \"USDC\",\n      \"recipient\": \"book:mum\"\n    },\n    \"limits\": {\n      \"perRun\": null,\n      \"perDay\": null,\n      \"expiresInDays\": null,\n      \"maxRuns\": null\n    }\n  }\n}",
+  "outputIsJson": true,
+  "envelopeRemoved": true,
+  "providerError": null,
+  "latencyMs": 1002,
+  "usage": {
+    "promptTokens": 1773,
+    "completionTokens": 188,
+    "totalTokens": 1961
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "ok",
+      "httpStatus": 200,
+      "latencyMs": 1002,
+      "retryAfterSeconds": null,
+      "waitedBeforeNextMs": null
+    }
+  ]
+}
