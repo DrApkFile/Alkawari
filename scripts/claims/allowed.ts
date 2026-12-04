@@ -12,4 +12,8 @@ export const ALLOWED_PHRASES: readonly AllowedPhrase[] = [
   { phrase: "at 390 px", why: "the audit's viewport width setting (CLAUDE.md mobile check)" },
   { phrase: "retried 3 × 5 s", why: "receipt read-back retry setting (READ_RETRIES, READ_RETRY_MS), configuration" },
   { phrase: "Cached 30 s per instance", why: "status cache setting (STATUS_CACHE_MS), configuration" },
+  { phrase: "deployment 3", why: "the name of the active deployment, a label (docs/DEPLOY-3.md)" },
+  { phrase: "under 3 minutes", why: "the hackathon's demo video length rule, not a result" },
+  { phrase: "make it 3 a day", why: "an example change sentence, not a result" },
+  { phrase: "gpt-oss-120b", why: "the planner model's name" },
 ];
