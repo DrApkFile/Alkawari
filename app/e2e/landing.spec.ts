@@ -27,7 +27,7 @@ test("old deep link to a rule-writer section on / goes to the same section on /a
   await page.route("https://d8j0ntlcm91z4.cloudfront.net/**", (route) => route.abort());
   await page.goto("/#rules-title");
   await page.waitForURL("**/app#rules-title");
-  await expect(page.getByRole("heading", { name: "Rules made in this browser" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "My promises" })).toBeVisible();
 });
 
 test("landing at 390 px: the Menu pill opens links to /break, /proof and /status without sideways scroll", async ({ page }) => {
