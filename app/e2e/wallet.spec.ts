@@ -49,14 +49,14 @@ test("wallet at 390 px: connect from the sidebar drawer, follow an account switc
   await page.goto("/app");
   await connect(page);
   const region = page.getByRole("region", { name: "Wallet" });
-  await expect(region.getByText(OWNER)).toBeVisible();
+  await expect(region.getByRole("button", { name: `Wallet ${OWNER}, Base Sepolia` })).toBeVisible();
   const pill = page.getByRole("button", { name: /^Wallet 0x/ });
   await expect(pill).toHaveAttribute("aria-label", `Wallet ${OWNER}, Base Sepolia`);
   await expect(page.getByTestId("wallet-short")).toHaveText("0x2B40…f234");
 
   await emit(page, "accountsChanged", [SECOND.toLowerCase()]);
-  await expect(region.getByText(SECOND)).toBeVisible();
-  await expect(region.getByText(OWNER)).toHaveCount(0);
+  await expect(region.getByRole("button", { name: new RegExp(`^Wallet ${SECOND}`) })).toBeVisible();
+  await expect(region.getByRole("button", { name: new RegExp(`^Wallet ${OWNER}`) })).toHaveCount(0);
 
   await emit(page, "chainChanged", "0x1");
   await expect(page.getByTestId("chain-badge")).toHaveText("Wrong network");
@@ -71,7 +71,7 @@ test("wallet at 390 px: connect from the sidebar drawer, follow an account switc
   await expect(page.getByRole("menuitem", { name: "View on explorer" })).toHaveAttribute("href", `https://sepolia.uniscan.xyz/address/${SECOND}`);
   await page.getByRole("menuitem", { name: "Disconnect" }).click();
   await expect(region.getByRole("button", { name: "Connect wallet" })).toBeVisible();
-  await expect(region.getByText(SECOND)).toHaveCount(0);
+  await expect(region.getByRole("button", { name: new RegExp(`^Wallet ${SECOND}`) })).toHaveCount(0);
   await expect(page.getByRole("alert").filter({ hasText: /wallet/i })).toHaveCount(0);
   expect(await calls(page)).toContain("wallet_revokePermissions");
   expect(await page.evaluate(() => localStorage.getItem("alkawari.wallet.v1"))).toBeNull();

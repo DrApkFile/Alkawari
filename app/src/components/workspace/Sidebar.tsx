@@ -1,16 +1,18 @@
 "use client";
 
-import { Activity, Plus, ShieldCheck, Swords, X } from "lucide-react";
+import { Activity, PanelLeft, Plus, ShieldCheck, Swords, X } from "lucide-react";
 import { HOME_HREF } from "../landing/links.ts";
 import { SidebarContacts } from "./SidebarContacts.tsx";
 import { SidebarRules } from "./SidebarRules.tsx";
 import { SidebarTelegram } from "./SidebarTelegram.tsx";
 import { SidebarWallet } from "./SidebarWallet.tsx";
-import { SIDEBAR_ITEM } from "./sidebarStyles.ts";
+import { ICON, ROW } from "./sidebarStyles.ts";
 import type { Contacts } from "./useContacts.ts";
 
 interface Props {
   readonly open: boolean;
+  readonly collapsed: boolean;
+  readonly onCollapse: (collapsed: boolean) => void;
   readonly onClose: () => void;
   readonly onNew: () => void;
   readonly contacts: Contacts;
@@ -23,40 +25,55 @@ const LINKS = [
   { href: "/status", label: "Status", Icon: Activity },
 ] as const;
 
-export function Sidebar({ open, onClose, onNew, contacts, botServiceUrl }: Props) {
+export function Sidebar({ open, collapsed, onCollapse, onClose, onNew, contacts, botServiceUrl }: Props) {
+  const rail = collapsed && !open;
+  const center = rail ? "md:justify-center" : "";
   return (
     <>
       {open && <div className="md:hidden fixed inset-0 z-30 bg-[rgba(30,50,90,0.25)]" aria-hidden onClick={onClose} />}
       <aside
         id="workspace-sidebar"
         aria-label="Workspace"
-        className={`${open ? "flex" : "hidden"} md:flex flex-col gap-4 w-[min(19rem,calc(100vw-2rem))] md:w-72 shrink-0 bg-white/30 backdrop-blur-xl rounded-[1.5rem] md:rounded-[2.2rem] p-3 text-[rgba(30,50,90,0.9)] max-md:fixed max-md:z-40 max-md:inset-y-3 max-md:left-3 max-md:bg-white/80 md:h-full`}
+        data-collapsed={rail ? "true" : "false"}
+        className={`${open ? "flex" : "hidden"} md:flex flex-col gap-2 shrink-0 p-2 text-[13px] text-[rgba(30,50,90,0.9)] bg-white/40 backdrop-blur-xl border-r border-[rgba(30,50,90,0.1)] max-md:fixed max-md:z-40 max-md:inset-y-0 max-md:left-0 max-md:w-[min(17rem,calc(100vw-3rem))] max-md:bg-white/85 md:h-full md:transition-[width] md:duration-200 motion-reduce:transition-none ${rail ? "md:w-16" : "md:w-[260px]"}`}
       >
-        <div className="flex items-center justify-between gap-2 px-1 pt-1">
-          <a href={HOME_HREF} className="flex items-center gap-2 no-underline!">
-            <img src="/logo-mark.svg" alt="" className="h-8 w-auto" />
-            <span className="text-lg tracking-tight">Alkawari</span>
-          </a>
-          <button type="button" aria-label="Close menu" onClick={onClose} className="md:hidden p-1.5 rounded-full hover:bg-white/60 cursor-pointer"><X className="w-4 h-4" aria-hidden /></button>
+        <div className={`flex items-center gap-2 h-10 px-1 ${center}`}>
+          {!rail && (
+            <a href={HOME_HREF} className="flex flex-1 min-w-0 items-center gap-2 no-underline!">
+              <img src="/logo-mark.svg" alt="" className="h-7 w-auto" />
+              <span className="font-display text-[19px] tracking-tight">Alkawari</span>
+            </a>
+          )}
+          <button type="button" aria-label={rail ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!rail} aria-controls="workspace-sidebar" onClick={() => { onCollapse(!collapsed); }} className="hidden md:flex p-2 rounded-xl hover:bg-white/55 cursor-pointer">
+            <PanelLeft className={ICON} aria-hidden />
+          </button>
+          <button type="button" aria-label="Close menu" onClick={onClose} className="md:hidden p-2 rounded-xl hover:bg-white/55 cursor-pointer"><X className={ICON} aria-hidden /></button>
         </div>
-        <button type="button" onClick={onNew} className="flex items-center gap-2 w-fit rounded-full bg-[rgba(30,50,90,0.85)] hover:bg-[rgba(30,50,90,1)] text-white pl-1.5 pr-4 py-1.5 text-[14px] cursor-pointer transition-colors">
-          <span className="bg-white/20 p-1 rounded-full"><Plus className="w-4 h-4" aria-hidden /></span> New promise
+        <button type="button" onClick={onNew} aria-label="New promise" title={rail ? "New promise" : undefined} className={`${ROW} ${center} font-medium`}>
+          <Plus className={ICON} aria-hidden />
+          {!rail && <span>New promise</span>}
         </button>
-        <div className="flex-1 min-h-0 overflow-y-auto space-y-5 pr-1">
-          <SidebarRules />
-          <SidebarContacts contacts={contacts} />
+        {!rail && (
+          <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden space-y-4 py-2">
+            <SidebarRules />
+            <SidebarContacts contacts={contacts} />
+          </div>
+        )}
+        {rail && <div className="flex-1" />}
+        <div className="space-y-0.5 border-t border-[rgba(30,50,90,0.1)] pt-2">
           <section aria-labelledby="telegram-title">
             <h2 id="telegram-title" className="sr-only">Alerts</h2>
-            <SidebarTelegram botServiceUrl={botServiceUrl} />
+            <SidebarTelegram botServiceUrl={botServiceUrl} rail={rail} />
           </section>
-        </div>
-        <div className="border-t border-[rgba(30,50,90,0.12)] pt-2 space-y-2">
           <nav aria-label="Site">
             {LINKS.map(({ href, label, Icon }) => (
-              <a key={href} href={href} className={`${SIDEBAR_ITEM} py-1.5!`}><Icon className="w-4 h-4" aria-hidden /> {label}</a>
+              <a key={href} href={href} aria-label={label} title={rail ? label : undefined} className={`${ROW} ${center} text-[rgba(30,50,90,0.75)]`}>
+                <Icon className={ICON} aria-hidden />
+                {!rail && <span>{label}</span>}
+              </a>
             ))}
           </nav>
-          <SidebarWallet />
+          <SidebarWallet rail={rail} />
         </div>
       </aside>
     </>

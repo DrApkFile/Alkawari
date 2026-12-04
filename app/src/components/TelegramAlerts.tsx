@@ -38,7 +38,7 @@ function StepView({ step }: { readonly step: LinkStep }) {
   }
 }
 
-export function TelegramAlerts({ botServiceUrl }: { readonly botServiceUrl: string | null }) {
+export function TelegramAlerts({ botServiceUrl, onStep }: { readonly botServiceUrl: string | null; readonly onStep?: (step: LinkStep) => void }) {
   const wallet = useWallet();
   const [step, setStep] = useState<LinkStep>({ phase: "idle" });
   const baseUrl = botServiceUrl;
@@ -53,7 +53,10 @@ export function TelegramAlerts({ botServiceUrl }: { readonly botServiceUrl: stri
       open: (url) => { window.open(url, "_blank", "noopener,noreferrer"); },
       wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
       nowMs: () => Date.now(),
-      report: setStep,
+      report: (next) => {
+        setStep(next);
+        onStep?.(next);
+      },
     }, account);
   }
 
