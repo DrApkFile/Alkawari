@@ -68,7 +68,8 @@ test("plan to summary: a sentence becomes the code-rendered summary, and pre-fli
   const sidebar = page.getByRole("complementary", { name: "Workspace" });
   await sidebar.getByRole("region", { name: "Wallet" }).getByRole("button", { name: "Connect wallet" }).click();
   await page.getByRole("dialog", { name: "Choose a wallet" }).getByRole("button", { name: "Browser wallet (window.ethereum)" }).click();
-  await expect(sidebar.getByText(OWNER)).toBeVisible();
+  await expect(sidebar.getByRole("button", { name: `Wallet ${OWNER}, Base Sepolia` })).toBeVisible();
+  await expect(sidebar.getByTestId("wallet-short")).toHaveText("0x2B40…f234");
 
   await expect(page.getByLabel("Use demo contacts")).toBeChecked();
   await page.getByLabel("Use demo contacts").uncheck();

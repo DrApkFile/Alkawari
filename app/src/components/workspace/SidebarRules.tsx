@@ -1,15 +1,17 @@
 "use client";
 
+import { ReceiptText } from "lucide-react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { chainInfo, deploymentFor } from "../../lib/chains.ts";
 import { readRules, type RulePointer } from "../../lib/myRules.ts";
 import { liveReadBackIo } from "../../lib/readback.ts";
 import { DOT_TEXT, ruleDot, type Dot } from "../../lib/ruleDot.ts";
 import { ruleHref } from "../../lib/ruleParams.ts";
 import { deploymentOfRecord, readSigned, signedStore, type SignedRecord } from "../../lib/signedRules.ts";
-import { MUTED_SMALL } from "../ui/styles.ts";
-import { SECTION_TITLE } from "./sidebarStyles.ts";
+import { InfoTip } from "./InfoTip.tsx";
+import { CHAIN_CHIP, ROW, SECTION_LABEL } from "./sidebarStyles.ts";
 
 const DOT_TONE: Readonly<Record<Dot, string>> = {
   active: "bg-emerald-600",
@@ -36,6 +38,7 @@ function summaryOf(rule: RulePointer, signed: readonly SignedRecord[]): string {
 }
 
 export function SidebarRules() {
+  const pathname = usePathname();
   const [rules, setRules] = useState<readonly RulePointer[]>([]);
   const [signed, setSigned] = useState<readonly SignedRecord[]>([]);
   const [dots, setDots] = useState<Readonly<Record<string, Dot>>>({});
@@ -55,31 +58,34 @@ export function SidebarRules() {
 
   return (
     <section aria-labelledby="rules-title">
-      <h2 id="rules-title" className={SECTION_TITLE}>My promises</h2>
+      <div className="flex items-center gap-1 px-2 h-7">
+        <h2 id="rules-title" className={SECTION_LABEL}>My promises</h2>
+        <InfoTip label="About My promises">Rules created in this browser. Each status dot is read from the chain. Rules made with this wallet in another browser are not listed yet.</InfoTip>
+      </div>
       {rules.length === 0 ? (
-        <p className={`${MUTED_SMALL} px-2`}>None yet. Rules you create in this browser are listed here; their status is read from the chain.</p>
+        <p className="px-2 py-1 text-[12px] text-[rgba(30,50,90,0.6)]">No promises yet</p>
       ) : (
-        <ul className="space-y-1" data-testid="my-promises">
+        <ul data-testid="my-promises">
           {rules.map((rule) => {
             const dot = dots[keyOf(rule)] ?? "unknown";
-            const chain = chainInfo(rule.chainId)?.name ?? `chain ${rule.chainId}`;
+            const href = ruleHref(deploymentOfRecord(rule), rule.chainId, rule.ruleId, rule.fromBlock);
+            const chain = chainInfo(rule.chainId)?.name.replace(" Sepolia", "") ?? `chain ${rule.chainId}`;
             return (
-              <li key={keyOf(rule)} className="rounded-[1rem] px-2 py-1.5 hover:bg-white/40">
-                <Link href={ruleHref(deploymentOfRecord(rule), rule.chainId, rule.ruleId, rule.fromBlock)} className="flex items-start gap-2 no-underline!">
-                  <span title={DOT_TEXT[dot]} className={`mt-1.5 w-2 h-2 shrink-0 rounded-full ${DOT_TONE[dot]}`} aria-hidden />
-                  <span className="min-w-0 text-[13px] leading-snug line-clamp-2 wrap-anywhere">{summaryOf(rule, signed)}</span>
+              <li key={keyOf(rule)} className="group relative">
+                <Link href={href} aria-current={pathname === href.split("?")[0] ? "page" : undefined} className={`${ROW} pr-8`} title={summaryOf(rule, signed)}>
+                  <span title={DOT_TEXT[dot]} className={`w-2 h-2 shrink-0 rounded-full ${DOT_TONE[dot]}`} aria-hidden />
+                  <span className="min-w-0 flex-1 truncate">{summaryOf(rule, signed)}</span>
                   <span className="sr-only">, {DOT_TEXT[dot]}</span>
+                  <span className={CHAIN_CHIP}>{chain}</span>
                 </Link>
-                <div className="flex items-center gap-2 pl-4 mt-0.5 text-[11px] text-[#5E6470]">
-                  <span className="rounded-full bg-white/60 px-2 py-0.5">{chain}</span>
-                  <Link href={ruleHref(deploymentOfRecord(rule), rule.chainId, rule.ruleId, rule.fromBlock, true)}>Receipt</Link>
-                </div>
+                <Link href={ruleHref(deploymentOfRecord(rule), rule.chainId, rule.ruleId, rule.fromBlock, true)} aria-label={`Receipt for rule ${rule.ruleId}`} title="Receipt" className="absolute right-1 top-1/2 -translate-y-1/2 p-1 rounded-lg hover:bg-white/80">
+                  <ReceiptText className="w-3.5 h-3.5" aria-hidden />
+                </Link>
               </li>
             );
           })}
         </ul>
       )}
-      <p className={`${MUTED_SMALL} px-2 mt-1`}>Rules made elsewhere with this wallet are not listed yet.</p>
     </section>
   );
 }

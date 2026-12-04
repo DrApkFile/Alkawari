@@ -6,6 +6,7 @@ import { PREVIEW_OWNER } from "../../lib/preview.ts";
 import { useWallet } from "../useWallet.ts";
 import { ChatComposer } from "./ChatComposer.tsx";
 import { EarlierTurn } from "./EarlierTurn.tsx";
+import { DemoChip } from "./DemoChip.tsx";
 import { EmptyState } from "./EmptyState.tsx";
 import { LiveTurn } from "./LiveTurn.tsx";
 import { Sidebar } from "./Sidebar.tsx";
@@ -21,6 +22,7 @@ export function Workspace({ botServiceUrl }: { readonly botServiceUrl: string | 
   const thread = useThread(wallet.account ?? PREVIEW_OWNER, contacts.active);
   const [draft, setDraft] = useState("");
   const [drawer, setDrawer] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const end = useRef<HTMLDivElement>(null);
   const turns = thread.turns;
   const last = turns.at(-1);
@@ -41,9 +43,9 @@ export function Workspace({ botServiceUrl }: { readonly botServiceUrl: string | 
   }
 
   return (
-    <div className="site-backdrop relative w-full max-w-[1536px] mx-auto flex-1 min-h-0 rounded-[1.5rem] md:rounded-[3rem] flex gap-3 p-2 md:p-3 text-[rgba(30,50,90,0.9)]">
-      <Sidebar open={drawer} onClose={() => { setDrawer(false); }} onNew={fresh} contacts={contacts} botServiceUrl={botServiceUrl} />
-      <main className="flex-1 min-w-0 flex flex-col">
+    <div className="site-backdrop relative w-full max-w-[1536px] mx-auto flex-1 min-h-0 rounded-[1.5rem] md:rounded-[2.2rem] overflow-hidden flex text-[rgba(30,50,90,0.9)]">
+      <Sidebar open={drawer} collapsed={collapsed} onCollapse={setCollapsed} onClose={() => { setDrawer(false); }} onNew={fresh} contacts={contacts} botServiceUrl={botServiceUrl} />
+      <main className="flex-1 min-w-0 flex flex-col p-2 md:p-4">
         <div className="md:hidden flex items-center gap-2 px-1 pb-2">
           <button type="button" aria-label="Open menu" aria-expanded={drawer} aria-controls="workspace-sidebar" onClick={() => { setDrawer(true); }} className="p-2 rounded-full bg-white/60 backdrop-blur-md border border-white/20 cursor-pointer">
             <Menu className="w-5 h-5" aria-hidden />
@@ -52,7 +54,7 @@ export function Workspace({ botServiceUrl }: { readonly botServiceUrl: string | 
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-1 md:px-6">
           {turns.length === 0 ? (
-            <EmptyState value={draft} onChange={setDraft} onSend={() => { send(draft); }} planning={thread.planning} walletConnected={wallet.account !== null} />
+            <EmptyState demo={contacts.demo} value={draft} onChange={setDraft} onSend={() => { send(draft); }} planning={thread.planning} walletConnected={wallet.account !== null} />
           ) : (
             <div className="max-w-3xl mx-auto pb-6" aria-live="polite">
               {turns.map((turn) => (
@@ -68,6 +70,7 @@ export function Workspace({ botServiceUrl }: { readonly botServiceUrl: string | 
         </div>
         {turns.length > 0 && (
           <div className="max-w-3xl w-full mx-auto pt-2 px-1">
+            {contacts.demo && <DemoChip />}
             <ChatComposer value={draft} onChange={setDraft} onSend={() => { send(draft); }} planning={thread.planning} big={false} />
             <p className="text-center text-[11px] text-[#5E6470] mt-1.5">Testnet only. The summary you approve is written by code from the checked plan, never by the AI.</p>
           </div>

@@ -23,6 +23,11 @@ async function mockPlanner(page: Page, sentences: string[]) {
   });
 }
 
+async function plan(page: Page, sentence: string) {
+  await page.locator("#sentence").fill(sentence);
+  await page.locator("#sentence").press("Enter");
+}
+
 const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
 test("A-WS1 empty state at 390 px: greeting, composer, verified chips, testnet and DEMO notes; Shift+Enter adds a line and plans nothing", async ({ page }) => {
@@ -85,10 +90,18 @@ test("A-WS4 mobile drawer at 390 px opens without sideways scroll; Add contact r
   await expect(sidebar).toBeVisible();
   for (const name of ["My promises", "Contacts"]) await expect(sidebar.getByRole("heading", { name })).toBeVisible();
   for (const name of ["Proof", "Try to break it", "Status"]) await expect(sidebar.getByRole("link", { name })).toBeVisible();
-  await expect(sidebar.getByRole("button", { name: "Alerts on Telegram" })).toBeVisible();
+  await sidebar.getByRole("button", { name: "Telegram alerts, Not linked here" }).click();
+  const telegram = page.getByRole("dialog", { name: "Telegram alerts" });
+  await expect(telegram.getByRole("heading", { name: "Alerts on Telegram" })).toBeVisible();
+  await telegram.getByRole("button", { name: "Close" }).click();
+  await expect(telegram).toBeHidden();
+  await expect(sidebar.getByRole("region", { name: "Wallet" }).getByRole("button", { name: "Connect wallet" })).toBeVisible();
   expect(await overflow(page)).toBeLessThanOrEqual(0);
 
+  await expect(page.getByTestId("demo-chip")).toHaveCount(1);
   await page.getByLabel("Use demo contacts").uncheck();
+  await expect(page.getByTestId("demo-chip")).toHaveCount(0);
+  await expect(sidebar.getByTestId("contacts-count")).toHaveText("0");
   await sidebar.getByRole("button", { name: "Add contact" }).click();
   const dialog = page.getByRole("dialog", { name: "Add contact" });
   await dialog.getByPlaceholder("savings").fill("rent");
@@ -99,8 +112,42 @@ test("A-WS4 mobile drawer at 390 px opens without sideways scroll; Add contact r
   await dialog.getByRole("button", { name: "Add" }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page.getByTestId("contacts")).toContainText("rent");
+  await expect(sidebar.getByTestId("contacts-count")).toHaveText("1");
+  await expect(sidebar.getByRole("button", { name: "Copy rent's address 0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed" })).toContainText("0x5aAe…eAed");
   expect(await page.evaluate(() => localStorage.getItem("alkawari.addressBook.v1"))).toContain("0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed");
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   await sidebar.getByRole("button", { name: "Close menu" }).click();
   await expect(sidebar).toBeHidden();
+  await expect(page.getByTestId("demo-chip")).toHaveCount(0);
+});
+
+test("A-WS5 the DEMO contacts chip sits above the composer whenever demo contacts are on, in the empty state and in a thread", async ({ page }) => {
+  await mockPlanner(page, []);
+  await page.goto("/app");
+  await expect(page.getByTestId("demo-chip")).toHaveText("Using DEMO contacts: names pay fixed demo addresses");
+  await plan(page, EXAMPLE);
+  await expect(page.locator(".summary")).toBeVisible();
+  await expect(page.getByTestId("demo-chip")).toBeVisible();
+  const [chip, composer] = await Promise.all([page.getByTestId("demo-chip").boundingBox(), page.locator("#sentence").boundingBox()]);
+  expect(chip !== null && composer !== null && chip.y < composer.y).toBe(true);
+});
+
+test.describe("desktop", () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+
+  test("A-WS6 the sidebar collapses to an icon rail and expands again, keeping New promise, links, Telegram and the account row", async ({ page }) => {
+    await page.goto("/app");
+    const sidebar = page.getByRole("complementary", { name: "Workspace" });
+    await expect(sidebar.getByRole("heading", { name: "My promises" })).toBeVisible();
+    const wide = await sidebar.boundingBox();
+    await sidebar.getByRole("button", { name: "Collapse sidebar" }).click();
+    await expect(sidebar).toHaveAttribute("data-collapsed", "true");
+    await expect(sidebar.getByRole("heading", { name: "My promises" })).toHaveCount(0);
+    await expect.poll(async () => (await sidebar.boundingBox())?.width ?? 0).toBeLessThan(80);
+    for (const name of ["New promise", "Proof", "Try to break it", "Status", "Connect wallet"]) await expect(sidebar.getByRole(name === "New promise" || name === "Connect wallet" ? "button" : "link", { name })).toBeVisible();
+    await expect(sidebar.getByRole("button", { name: /^Telegram alerts/ })).toBeVisible();
+    await sidebar.getByRole("button", { name: "Expand sidebar" }).click();
+    await expect(sidebar.getByRole("heading", { name: "My promises" })).toBeVisible();
+    await expect.poll(async () => (await sidebar.boundingBox())?.width ?? 0).toBe(wide?.width ?? 260);
+  });
 });
