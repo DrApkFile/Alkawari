@@ -1,0 +1,1876 @@
+{
+  "musicSourceSha256": "f286f61680effea21e15cd831da048c0f8aeda9f96dc9890ba38af482c8c2b55",
+  "musicSourceDuration": 105.038344,
+  "musicRepeatCrossfadeSeconds": 6,
+  "duration": 130,
+  "sampleRate": 48000,
+  "musicGain": 0.12,
+  "fadeInSeconds": 1,
+  "fadeOutSeconds": 2,
+  "sfxSynthesis": {
+    "click": "anoisesrc=color=white:seed=8314:sample_rate=48000:duration=0.035,highpass=f=1400,lowpass=f=6500,afade=t=out:st=0:d=0.035,volume=0.09",
+    "keydown": "aevalsrc=sin(2*PI*2300*t)*exp(-450*t):d=0.015:s=48000,volume=0.025"
+  },
+  "events": [
+    {
+      "type": "click",
+      "time": 6.911489944326044,
+      "shot": 1
+    },
+    {
+      "type": "click",
+      "time": 8.984240506329114,
+      "shot": 2
+    },
+    {
+      "type": "click",
+      "time": 10.674683544303798,
+      "shot": 2
+    },
+    {
+      "type": "click",
+      "time": 11.563101265822787,
+      "shot": 2
+    },
+    {
+      "type": "click",
+      "time": 12.528461504315999,
+      "shot": 2
+    },
+    {
+      "type": "click",
+      "time": 13.099930001638986,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 13.136783285074303,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 13.231958007812501,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 13.2972027972028,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 13.363356711647729,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 13.424265700120193,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 13.488111888111888,
+      "shot": 2
+    },
+    {
+      "type": "click",
+      "time": 14.28363643192745,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.315244789390299,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.347272795563809,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.377832201977713,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.412307760598777,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.447762271907777,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.494055944055942,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.538531536822553,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.578950980659965,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.611538461538464,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.648601398601398,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.700909125054633,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.733426607572117,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.769860071569052,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.798321746612762,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.833356609211101,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.86965041794143,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.906153880299389,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.951398601398601,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 14.98384608555507,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.018111819820804,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.058741258741259,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.10013982599432,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.137622411767916,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.171468497322989,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.206573358282343,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.250769299060313,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.287832236123254,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.337272761418271,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.376573426573424,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.406223707932693,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.446363670509179,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.48440556026005,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.528741327032341,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.564056012347027,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.594895070749562,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.620769196623687,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.65482510653409,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.691258741258741,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.728601330310312,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.761328637183126,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.8006993006993,
+      "shot": 2
+    },
+    {
+      "type": "keydown",
+      "time": 15.835804161658654,
+      "shot": 2
+    },
+    {
+      "type": "click",
+      "time": 16.697972096263108,
+      "shot": 2
+    },
+    {
+      "type": "click",
+      "time": 18.583725840506737,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 18.65125877748396,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 18.73077788112108,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 18.82842302841278,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 18.926944893134845,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 19.041253857398083,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 19.135877957761487,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 19.22718861344303,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 19.334773381034797,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 19.420529431059162,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 19.501510523464145,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 19.59438047522129,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 19.698456945600537,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 19.790937192296365,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 19.87133348919421,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 19.95299668441408,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 20.034659641718775,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 20.128698946575035,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 20.225954150890242,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 20.321552751822107,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 20.4152996589248,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 20.508754168273914,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 20.61146667093856,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 20.693909276281058,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 20.789313024682272,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 20.88812728715791,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 20.96969293715486,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 21.056326180439946,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 21.147734381344403,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 21.247035894104272,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 21.346142554333483,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 21.45450696996305,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 21.54357646466928,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 21.649602174100615,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 21.733409222988058,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 21.81331826960167,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 21.9087217800877,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 22.00129933409128,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 22.100698392074058,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 22.19298354832406,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 22.279031996101995,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 22.404937421963822,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 22.506383026306438,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 22.605002436251418,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 22.685885983433487,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 22.768718531752473,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 22.860516437718246,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 22.950170490016443,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 23.035829232733064,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 23.11612798440799,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 23.22878034528788,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 23.322040002106338,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 23.41237615721942,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 23.49881431005867,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 23.579503004710084,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 23.66633110052582,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 23.743803895718287,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 23.828195502197698,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 23.922527204807537,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 24.00945260793101,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 24.10709751730753,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 24.193340817616125,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 24.286015916842615,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 24.393990627410872,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 24.487542681982905,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 24.584602795852277,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 24.72756221957731,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 24.82442748091603,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 24.91846678577229,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 25.013285738666355,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 25.116485253700056,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 25.21802816535041,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 25.340912782199123,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 25.437875588760757,
+      "shot": 3
+    },
+    {
+      "type": "keydown",
+      "time": 25.523631638785123,
+      "shot": 3
+    },
+    {
+      "type": "click",
+      "time": 26.944453467597853,
+      "shot": 3
+    },
+    {
+      "type": "click",
+      "time": 38.409265599825964,
+      "shot": 4
+    },
+    {
+      "type": "click",
+      "time": 40.68,
+      "shot": 4
+    },
+    {
+      "type": "click",
+      "time": 64.19654583333333,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.22632336832682,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.26810498250326,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.31010163167318,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.35514420166015,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.38850498250325,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.42620163167318,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.45809329833985,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.48951920166016,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.52413414916992,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.56476920166016,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.60368414916992,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.63614918416341,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.67943586832682,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.7237616841634,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.75579664916992,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.79546413167317,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.83172753499349,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.8766625,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.9116,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.94628668416341,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 64.98244248250326,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.01437001749674,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.0454375,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.08514085083007,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.11606503499348,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.16264836832683,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.19507753499349,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.22958496500651,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.26247998250325,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.2948375,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.32855670166016,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.36349420166016,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.39982916666666,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.43903079833984,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.47622581583659,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.50793831583658,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.54434501749674,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.57390751749675,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.61260751749674,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.64707916666667,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.68079836832682,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.71759918416342,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.75397001749674,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.79055579833984,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.82864664916993,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.86204329833984,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.89540416666667,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.93134501749674,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 65.96682001749674,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.01508749999999,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.05084918416341,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.08750670166016,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.12462998250325,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.15619918416341,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.19425416666667,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.22836748250326,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.2661,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.30196920166016,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.33128079833985,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.36711413167318,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.40903913167318,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.44788251749675,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.48070579833984,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.51607336832683,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.54947001749674,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.5816125,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.61447164916993,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.65001829833984,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.6834508158366,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.72043079833985,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.75500996500651,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.79116585083008,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.8342375,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.87408414916992,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.90909329833984,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.94507001749675,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 66.97853831583659,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.0166650349935,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.05504248250325,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.09560579833985,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.12710335083008,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.16476413167318,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.19930751749675,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.23822246500652,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.2698275349935,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.30014248250326,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.32913170166016,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.36338831583659,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.40008170166016,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.43326331583658,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.47178414916992,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.50890751749674,
+      "shot": 6
+    },
+    {
+      "type": "keydown",
+      "time": 67.55197916666667,
+      "shot": 6
+    },
+    {
+      "type": "click",
+      "time": 68.101125,
+      "shot": 6
+    },
+    {
+      "type": "click",
+      "time": 70.98477879749645,
+      "shot": 6
+    },
+    {
+      "type": "click",
+      "time": 72.16700571637836,
+      "shot": 6
+    },
+    {
+      "type": "click",
+      "time": 75.23772625411183,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.25713682154606,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.30202107319079,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.33578947368422,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.37941046463816,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.42084210526316,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.46054738898026,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.50244212582237,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.54223159950658,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.58694736842105,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.63204204358553,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.67717896792763,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.7204630962171,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.76972625411184,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.810568359375,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.84484210526315,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.8919158100329,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.93595785361842,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 75.98732627467105,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.02484210526316,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.06311574835526,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.10383151726974,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.15061050575657,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.19115789473683,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.22711574835526,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.27204204358553,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.30795785361842,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.34922101151315,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.40079995888158,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.43760002055922,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.47907370476973,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.51519993832237,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.56021052631579,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.60130520148026,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.64058943256579,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.68463157894736,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.72277888569079,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.76042105263157,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.79861050575657,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.84404204358552,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.89035783305921,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.934189453125,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 76.977810546875,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.02909467516447,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.06901048519737,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.10976840049342,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.14825256990132,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.1861052631579,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.22479995888158,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.26042105263157,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.29768421052631,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.33679995888157,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.386189453125,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.43267362253289,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.46960002055921,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.50850524259869,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.55023159950657,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.59132627467105,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.626568359375,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.67065265213816,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.7058947368421,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.74913682154606,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.79187366365132,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.84101048519737,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.87882103207237,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.92345261101973,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.95924208470394,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 77.99823159950658,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 78.0422736430921,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 78.08084210526316,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 78.11907370476973,
+      "shot": 7
+    },
+    {
+      "type": "keydown",
+      "time": 78.15877888569078,
+      "shot": 7
+    },
+    {
+      "type": "click",
+      "time": 78.81844212582237,
+      "shot": 7
+    },
+    {
+      "type": "click",
+      "time": 81.70869431751179,
+      "shot": 7
+    },
+    {
+      "type": "click",
+      "time": 82.61308499755859,
+      "shot": 7
+    },
+    {
+      "type": "click",
+      "time": 86.01790002441406,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.03022503662109,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.05204998779297,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.07287500000001,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.09382501220703,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.1155,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.1416000366211,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.16660003662109,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.18717498779297,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.21265002441406,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.23795001220702,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.25882501220704,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.2805,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.30465002441406,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.32929998779298,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.35002502441407,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.37182501220704,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.39910003662109,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.41967498779297,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.44265002441406,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.4717250366211,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.4972250366211,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.51845001220704,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.53875,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.5635,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.58922503662109,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.61354998779296,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.63590002441407,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.65917498779297,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.68627502441407,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.70977502441406,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.737,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.75915002441405,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.78295001220704,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.80687499999999,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.83015002441405,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.85315002441406,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.87679998779296,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.9001000366211,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.9299750366211,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.95417498779297,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 86.981,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 87.01082501220702,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 87.03942498779297,
+      "shot": 8
+    },
+    {
+      "type": "keydown",
+      "time": 87.066,
+      "shot": 8
+    },
+    {
+      "type": "click",
+      "time": 87.46910003662109,
+      "shot": 8
+    },
+    {
+      "type": "click",
+      "time": 100.56951526884191,
+      "shot": 10
+    },
+    {
+      "type": "click",
+      "time": 101.4181976217831,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 101.44832465533088,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 101.50831989889706,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 101.57193879825368,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 101.64192465533088,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 101.69783053768383,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 101.75275294117647,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 101.80726107536765,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 101.86601401654411,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 101.92290350413603,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 101.97710112591912,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 102.03067759650736,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 102.08746345358456,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 102.14321401654412,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 102.20911051240809,
+      "shot": 10
+    },
+    {
+      "type": "keydown",
+      "time": 102.26242815946691,
+      "shot": 10
+    },
+    {
+      "type": "click",
+      "time": 103.8315717141544,
+      "shot": 10
+    },
+    {
+      "type": "click",
+      "time": 111.25966666666666,
+      "shot": 11
+    },
+    {
+      "type": "click",
+      "time": 113.60893343098958,
+      "shot": 11
+    }
+  ]
+}

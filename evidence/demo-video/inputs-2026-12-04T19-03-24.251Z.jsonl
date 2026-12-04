@@ -1,0 +1,863 @@
+{"type":"pointermove","epochMs":1796411012802.5,"x":17.86111068725586,"y":5.222222328186035,"key":null,"target":"","shot":6,"sessionSeconds":8.0425}
+{"type":"pointermove","epochMs":1796411013074.3,"x":35.72222137451172,"y":10.44444465637207,"key":null,"target":"","shot":6,"sessionSeconds":8.314300048828125}
+{"type":"pointermove","epochMs":1796411013295.8,"x":53.58333206176758,"y":15.666666984558105,"key":null,"target":"","shot":6,"sessionSeconds":8.535800048828126}
+{"type":"pointermove","epochMs":1796411013519.5,"x":71.44444274902344,"y":20.88888931274414,"key":null,"target":"","shot":6,"sessionSeconds":8.7595}
+{"type":"pointermove","epochMs":1796411013532.5,"x":89.30555725097656,"y":26.11111068725586,"key":null,"target":"","shot":6,"sessionSeconds":8.7725}
+{"type":"pointermove","epochMs":1796411013547.9,"x":107.16666412353516,"y":31.33333396911621,"key":null,"target":"","shot":6,"sessionSeconds":8.78789990234375}
+{"type":"pointermove","epochMs":1796411013560.6,"x":125.02777862548828,"y":36.55555725097656,"key":null,"target":"","shot":6,"sessionSeconds":8.80060009765625}
+{"type":"pointermove","epochMs":1796411013578.8,"x":142.88888549804688,"y":41.77777862548828,"key":null,"target":"","shot":6,"sessionSeconds":8.818800048828125}
+{"type":"pointermove","epochMs":1796411013596.6,"x":160.75,"y":47,"key":null,"target":"","shot":6,"sessionSeconds":8.83660009765625}
+{"type":"pointermove","epochMs":1796411013613.4,"x":178.61111450195312,"y":52.22222137451172,"key":null,"target":"","shot":6,"sessionSeconds":8.85339990234375}
+{"type":"pointermove","epochMs":1796411013630.2,"x":196.47222900390625,"y":57.44444274902344,"key":null,"target":"Workspace","shot":6,"sessionSeconds":8.870199951171875}
+{"type":"pointermove","epochMs":1796411013645.6,"x":214.3333282470703,"y":62.66666793823242,"key":null,"target":"","shot":6,"sessionSeconds":8.88560009765625}
+{"type":"pointermove","epochMs":1796411013660.8,"x":232.19444274902344,"y":67.88888549804688,"key":null,"target":"","shot":6,"sessionSeconds":8.900800048828126}
+{"type":"pointermove","epochMs":1796411013680,"x":250.05555725097656,"y":73.11111450195312,"key":null,"target":"Workspace","shot":6,"sessionSeconds":8.92}
+{"type":"pointermove","epochMs":1796411013698.3,"x":267.9166564941406,"y":78.33333587646484,"key":null,"target":"New promise","shot":6,"sessionSeconds":8.938300048828125}
+{"type":"pointermove","epochMs":1796411013712.2,"x":285.77777099609375,"y":83.55555725097656,"key":null,"target":"","shot":6,"sessionSeconds":8.952199951171876}
+{"type":"pointermove","epochMs":1796411013929.2,"x":303.6388854980469,"y":88.77777862548828,"key":null,"target":"","shot":6,"sessionSeconds":9.169199951171874}
+{"type":"pointermove","epochMs":1796411014142.7,"x":321.5,"y":94,"key":null,"target":"New promise","shot":6,"sessionSeconds":9.382699951171874}
+{"type":"pointermove","epochMs":1796411014385.6,"x":321.5,"y":94,"key":null,"target":"New promise","shot":6,"sessionSeconds":9.62560009765625}
+{"type":"click","epochMs":1796411014394,"x":321,"y":94,"key":null,"target":"New promise","shot":6,"sessionSeconds":9.634}
+{"type":"pointermove","epochMs":1796411015075,"x":363.0833435058594,"y":119.41927337646484,"key":null,"target":"","shot":6,"sessionSeconds":10.315}
+{"type":"pointermove","epochMs":1796411015272.2,"x":404.6666564941406,"y":144.8385467529297,"key":null,"target":"","shot":6,"sessionSeconds":10.512199951171874}
+{"type":"pointermove","epochMs":1796411015475.1,"x":446.25,"y":170.2578125,"key":null,"target":"Workspace","shot":6,"sessionSeconds":10.71510009765625}
+{"type":"pointermove","epochMs":1796411015671.9,"x":487.8333435058594,"y":195.6770782470703,"key":null,"target":"","shot":6,"sessionSeconds":10.91189990234375}
+{"type":"pointermove","epochMs":1796411015864.2,"x":529.4166870117188,"y":221.0963592529297,"key":null,"target":"","shot":6,"sessionSeconds":11.104199951171875}
+{"type":"pointermove","epochMs":1796411015881.8,"x":571,"y":246.515625,"key":null,"target":"","shot":6,"sessionSeconds":11.121800048828124}
+{"type":"pointermove","epochMs":1796411015903.8,"x":612.5833129882812,"y":271.9349060058594,"key":null,"target":"","shot":6,"sessionSeconds":11.143800048828124}
+{"type":"pointermove","epochMs":1796411015910.7,"x":654.1666870117188,"y":297.3541564941406,"key":null,"target":"","shot":6,"sessionSeconds":11.150699951171875}
+{"type":"pointermove","epochMs":1796411015927.9,"x":695.75,"y":322.7734375,"key":null,"target":"","shot":6,"sessionSeconds":11.16789990234375}
+{"type":"pointermove","epochMs":1796411015944.1,"x":737.3333129882812,"y":348.1927185058594,"key":null,"target":"","shot":6,"sessionSeconds":11.18410009765625}
+{"type":"pointermove","epochMs":1796411015961.7,"x":778.9166870117188,"y":373.6119689941406,"key":null,"target":"","shot":6,"sessionSeconds":11.201699951171875}
+{"type":"pointermove","epochMs":1796411015979.4,"x":820.5,"y":399.03125,"key":null,"target":"","shot":6,"sessionSeconds":11.21939990234375}
+{"type":"pointermove","epochMs":1796411015994.7,"x":862.0833129882812,"y":424.4505310058594,"key":null,"target":"","shot":6,"sessionSeconds":11.234699951171875}
+{"type":"pointermove","epochMs":1796411016010.7,"x":903.6666870117188,"y":449.8697814941406,"key":null,"target":"","shot":6,"sessionSeconds":11.250699951171875}
+{"type":"pointermove","epochMs":1796411016027.8,"x":945.25,"y":475.2890625,"key":null,"target":"","shot":6,"sessionSeconds":11.267800048828125}
+{"type":"pointermove","epochMs":1796411016045.6,"x":986.8333129882812,"y":500.7083435058594,"key":null,"target":"sentence","shot":6,"sessionSeconds":11.28560009765625}
+{"type":"pointermove","epochMs":1796411016060.6,"x":1028.4166259765625,"y":526.1276245117188,"key":null,"target":"sentence","shot":6,"sessionSeconds":11.30060009765625}
+{"type":"pointermove","epochMs":1796411016077.5,"x":1070,"y":551.546875,"key":null,"target":"sentence","shot":6,"sessionSeconds":11.3175}
+{"type":"pointermove","epochMs":1796411016297.1,"x":1070,"y":551.5399780273438,"key":null,"target":"sentence","shot":6,"sessionSeconds":11.53710009765625}
+{"type":"click","epochMs":1796411016308.5,"x":1070,"y":551,"key":null,"target":"sentence","shot":6,"sessionSeconds":11.5485}
+{"type":"keydown","epochMs":1796411016391.6,"x":1070,"y":551,"key":"A","target":"sentence","shot":6,"sessionSeconds":11.63160009765625}
+{"type":"input","epochMs":1796411016403.6,"x":1070,"y":551,"key":"A","target":"sentence","shot":6,"sessionSeconds":11.64360009765625}
+{"type":"keydown","epochMs":1796411016508.2,"x":1070,"y":551,"key":"l","target":"sentence","shot":6,"sessionSeconds":11.748199951171875}
+{"type":"input","epochMs":1796411016510.9,"x":1070,"y":551,"key":"l","target":"sentence","shot":6,"sessionSeconds":11.75089990234375}
+{"type":"keydown","epochMs":1796411016625.4,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":11.86539990234375}
+{"type":"input","epochMs":1796411016629.2,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":11.869199951171876}
+{"type":"keydown","epochMs":1796411016751.1,"x":1070,"y":551,"key":"r","target":"sentence","shot":6,"sessionSeconds":11.99110009765625}
+{"type":"input","epochMs":1796411016756.8,"x":1070,"y":551,"key":"r","target":"sentence","shot":6,"sessionSeconds":11.996800048828124}
+{"type":"keydown","epochMs":1796411016844.2,"x":1070,"y":551,"key":"t","target":"sentence","shot":6,"sessionSeconds":12.084199951171875}
+{"type":"input","epochMs":1796411016849.4,"x":1070,"y":551,"key":"t","target":"sentence","shot":6,"sessionSeconds":12.08939990234375}
+{"type":"keydown","epochMs":1796411016949.4,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":12.18939990234375}
+{"type":"input","epochMs":1796411016952.9,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":12.19289990234375}
+{"type":"keydown","epochMs":1796411017038.4,"x":1070,"y":551,"key":"m","target":"sentence","shot":6,"sessionSeconds":12.27839990234375}
+{"type":"input","epochMs":1796411017040.6,"x":1070,"y":551,"key":"m","target":"sentence","shot":6,"sessionSeconds":12.28060009765625}
+{"type":"keydown","epochMs":1796411017126.1,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":12.36610009765625}
+{"type":"input","epochMs":1796411017131.2,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":12.371199951171874}
+{"type":"keydown","epochMs":1796411017222.7,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":12.462699951171874}
+{"type":"input","epochMs":1796411017225.2,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":12.465199951171876}
+{"type":"keydown","epochMs":1796411017336.1,"x":1070,"y":551,"key":"w","target":"sentence","shot":6,"sessionSeconds":12.57610009765625}
+{"type":"input","epochMs":1796411017341.4,"x":1070,"y":551,"key":"w","target":"sentence","shot":6,"sessionSeconds":12.58139990234375}
+{"type":"keydown","epochMs":1796411017444.7,"x":1070,"y":551,"key":"h","target":"sentence","shot":6,"sessionSeconds":12.684699951171876}
+{"type":"input","epochMs":1796411017452,"x":1070,"y":551,"key":"h","target":"sentence","shot":6,"sessionSeconds":12.692}
+{"type":"keydown","epochMs":1796411017535.3,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":12.775300048828125}
+{"type":"input","epochMs":1796411017542.9,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":12.78289990234375}
+{"type":"keydown","epochMs":1796411017656.1,"x":1070,"y":551,"key":"n","target":"sentence","shot":6,"sessionSeconds":12.89610009765625}
+{"type":"input","epochMs":1796411017661.3,"x":1070,"y":551,"key":"n","target":"sentence","shot":6,"sessionSeconds":12.901300048828125}
+{"type":"keydown","epochMs":1796411017779.8,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":13.019800048828126}
+{"type":"input","epochMs":1796411017785.4,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":13.02539990234375}
+{"type":"keydown","epochMs":1796411017869.2,"x":1070,"y":551,"key":"m","target":"sentence","shot":6,"sessionSeconds":13.109199951171876}
+{"type":"input","epochMs":1796411017876.6,"x":1070,"y":551,"key":"m","target":"sentence","shot":6,"sessionSeconds":13.11660009765625}
+{"type":"keydown","epochMs":1796411017979.9,"x":1070,"y":551,"key":"y","target":"sentence","shot":6,"sessionSeconds":13.21989990234375}
+{"type":"input","epochMs":1796411017988.2,"x":1070,"y":551,"key":"y","target":"sentence","shot":6,"sessionSeconds":13.228199951171876}
+{"type":"keydown","epochMs":1796411018081.1,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":13.32110009765625}
+{"type":"input","epochMs":1796411018085.5,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":13.3255}
+{"type":"keydown","epochMs":1796411018206.5,"x":1070,"y":551,"key":"D","target":"sentence","shot":6,"sessionSeconds":13.4465}
+{"type":"input","epochMs":1796411018213.5,"x":1070,"y":551,"key":"D","target":"sentence","shot":6,"sessionSeconds":13.4535}
+{"type":"keydown","epochMs":1796411018304,"x":1070,"y":551,"key":"E","target":"sentence","shot":6,"sessionSeconds":13.544}
+{"type":"input","epochMs":1796411018307.4,"x":1070,"y":551,"key":"E","target":"sentence","shot":6,"sessionSeconds":13.54739990234375}
+{"type":"keydown","epochMs":1796411018400.8,"x":1070,"y":551,"key":"M","target":"sentence","shot":6,"sessionSeconds":13.640800048828124}
+{"type":"input","epochMs":1796411018413.1,"x":1070,"y":551,"key":"M","target":"sentence","shot":6,"sessionSeconds":13.65310009765625}
+{"type":"keydown","epochMs":1796411018501.7,"x":1070,"y":551,"key":"O","target":"sentence","shot":6,"sessionSeconds":13.741699951171874}
+{"type":"input","epochMs":1796411018506.7,"x":1070,"y":551,"key":"O","target":"sentence","shot":6,"sessionSeconds":13.746699951171875}
+{"type":"keydown","epochMs":1796411018590.8,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":13.830800048828126}
+{"type":"input","epochMs":1796411018595.6,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":13.83560009765625}
+{"type":"keydown","epochMs":1796411018677.5,"x":1070,"y":551,"key":"N","target":"sentence","shot":6,"sessionSeconds":13.9175}
+{"type":"input","epochMs":1796411018685.6,"x":1070,"y":551,"key":"N","target":"sentence","shot":6,"sessionSeconds":13.92560009765625}
+{"type":"keydown","epochMs":1796411018788.3,"x":1070,"y":551,"key":"F","target":"sentence","shot":6,"sessionSeconds":14.028300048828125}
+{"type":"input","epochMs":1796411018796,"x":1070,"y":551,"key":"F","target":"sentence","shot":6,"sessionSeconds":14.036}
+{"type":"keydown","epochMs":1796411018874.6,"x":1070,"y":551,"key":"T","target":"sentence","shot":6,"sessionSeconds":14.11460009765625}
+{"type":"input","epochMs":1796411018877.9,"x":1070,"y":551,"key":"T","target":"sentence","shot":6,"sessionSeconds":14.11789990234375}
+{"type":"keydown","epochMs":1796411019004.6,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":14.24460009765625}
+{"type":"input","epochMs":1796411019010.3,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":14.250300048828125}
+{"type":"keydown","epochMs":1796411019095.1,"x":1070,"y":551,"key":"0","target":"sentence","shot":6,"sessionSeconds":14.33510009765625}
+{"type":"input","epochMs":1796411019099.1,"x":1070,"y":551,"key":"0","target":"sentence","shot":6,"sessionSeconds":14.33910009765625}
+{"type":"keydown","epochMs":1796411019191.4,"x":1070,"y":551,"key":"x","target":"sentence","shot":6,"sessionSeconds":14.43139990234375}
+{"type":"input","epochMs":1796411019197.2,"x":1070,"y":551,"key":"x","target":"sentence","shot":6,"sessionSeconds":14.437199951171875}
+{"type":"keydown","epochMs":1796411019283.2,"x":1070,"y":551,"key":"2","target":"sentence","shot":6,"sessionSeconds":14.523199951171875}
+{"type":"input","epochMs":1796411019286.5,"x":1070,"y":551,"key":"2","target":"sentence","shot":6,"sessionSeconds":14.5265}
+{"type":"keydown","epochMs":1796411019373.5,"x":1070,"y":551,"key":"C","target":"sentence","shot":6,"sessionSeconds":14.6135}
+{"type":"input","epochMs":1796411019380.5,"x":1070,"y":551,"key":"C","target":"sentence","shot":6,"sessionSeconds":14.6205}
+{"type":"keydown","epochMs":1796411019467.6,"x":1070,"y":551,"key":"B","target":"sentence","shot":6,"sessionSeconds":14.70760009765625}
+{"type":"input","epochMs":1796411019475.5,"x":1070,"y":551,"key":"B","target":"sentence","shot":6,"sessionSeconds":14.7155}
+{"type":"keydown","epochMs":1796411019565.1,"x":1070,"y":551,"key":"6","target":"sentence","shot":6,"sessionSeconds":14.80510009765625}
+{"type":"input","epochMs":1796411019569.6,"x":1070,"y":551,"key":"6","target":"sentence","shot":6,"sessionSeconds":14.80960009765625}
+{"type":"keydown","epochMs":1796411019666.5,"x":1070,"y":551,"key":"B","target":"sentence","shot":6,"sessionSeconds":14.9065}
+{"type":"input","epochMs":1796411019673.5,"x":1070,"y":551,"key":"B","target":"sentence","shot":6,"sessionSeconds":14.9135}
+{"type":"keydown","epochMs":1796411019775.9,"x":1070,"y":551,"key":"1","target":"sentence","shot":6,"sessionSeconds":15.01589990234375}
+{"type":"input","epochMs":1796411019784.8,"x":1070,"y":551,"key":"1","target":"sentence","shot":6,"sessionSeconds":15.024800048828125}
+{"type":"keydown","epochMs":1796411019879.7,"x":1070,"y":551,"key":"6","target":"sentence","shot":6,"sessionSeconds":15.119699951171874}
+{"type":"input","epochMs":1796411019885.6,"x":1070,"y":551,"key":"6","target":"sentence","shot":6,"sessionSeconds":15.12560009765625}
+{"type":"keydown","epochMs":1796411019968.2,"x":1070,"y":551,"key":"8","target":"sentence","shot":6,"sessionSeconds":15.208199951171874}
+{"type":"input","epochMs":1796411019973.8,"x":1070,"y":551,"key":"8","target":"sentence","shot":6,"sessionSeconds":15.213800048828125}
+{"type":"keydown","epochMs":1796411020069.8,"x":1070,"y":551,"key":"7","target":"sentence","shot":6,"sessionSeconds":15.309800048828125}
+{"type":"input","epochMs":1796411020073,"x":1070,"y":551,"key":"7","target":"sentence","shot":6,"sessionSeconds":15.313}
+{"type":"keydown","epochMs":1796411020152.3,"x":1070,"y":551,"key":"C","target":"sentence","shot":6,"sessionSeconds":15.392300048828124}
+{"type":"input","epochMs":1796411020159.2,"x":1070,"y":551,"key":"C","target":"sentence","shot":6,"sessionSeconds":15.399199951171875}
+{"type":"keydown","epochMs":1796411020260.3,"x":1070,"y":551,"key":"2","target":"sentence","shot":6,"sessionSeconds":15.500300048828125}
+{"type":"input","epochMs":1796411020267.5,"x":1070,"y":551,"key":"2","target":"sentence","shot":6,"sessionSeconds":15.5075}
+{"type":"keydown","epochMs":1796411020356.5,"x":1070,"y":551,"key":"5","target":"sentence","shot":6,"sessionSeconds":15.5965}
+{"type":"input","epochMs":1796411020368.2,"x":1070,"y":551,"key":"5","target":"sentence","shot":6,"sessionSeconds":15.608199951171875}
+{"type":"keydown","epochMs":1796411020450.6,"x":1070,"y":551,"key":"2","target":"sentence","shot":6,"sessionSeconds":15.69060009765625}
+{"type":"input","epochMs":1796411020457.4,"x":1070,"y":551,"key":"2","target":"sentence","shot":6,"sessionSeconds":15.69739990234375}
+{"type":"keydown","epochMs":1796411020553.3,"x":1070,"y":551,"key":"0","target":"sentence","shot":6,"sessionSeconds":15.793300048828126}
+{"type":"input","epochMs":1796411020561.4,"x":1070,"y":551,"key":"0","target":"sentence","shot":6,"sessionSeconds":15.80139990234375}
+{"type":"keydown","epochMs":1796411020654.8,"x":1070,"y":551,"key":"B","target":"sentence","shot":6,"sessionSeconds":15.894800048828126}
+{"type":"input","epochMs":1796411020663.1,"x":1070,"y":551,"key":"B","target":"sentence","shot":6,"sessionSeconds":15.90310009765625}
+{"type":"keydown","epochMs":1796411020756.9,"x":1070,"y":551,"key":"0","target":"sentence","shot":6,"sessionSeconds":15.99689990234375}
+{"type":"input","epochMs":1796411020760.5,"x":1070,"y":551,"key":"0","target":"sentence","shot":6,"sessionSeconds":16.0005}
+{"type":"keydown","epochMs":1796411020863.2,"x":1070,"y":551,"key":"b","target":"sentence","shot":6,"sessionSeconds":16.103199951171874}
+{"type":"input","epochMs":1796411020871,"x":1070,"y":551,"key":"b","target":"sentence","shot":6,"sessionSeconds":16.111}
+{"type":"keydown","epochMs":1796411020956.4,"x":1070,"y":551,"key":"7","target":"sentence","shot":6,"sessionSeconds":16.19639990234375}
+{"type":"input","epochMs":1796411020958.3,"x":1070,"y":551,"key":"7","target":"sentence","shot":6,"sessionSeconds":16.198300048828123}
+{"type":"keydown","epochMs":1796411021049.5,"x":1070,"y":551,"key":"F","target":"sentence","shot":6,"sessionSeconds":16.2895}
+{"type":"input","epochMs":1796411021055.3,"x":1070,"y":551,"key":"F","target":"sentence","shot":6,"sessionSeconds":16.295300048828125}
+{"type":"keydown","epochMs":1796411021149.8,"x":1070,"y":551,"key":"9","target":"sentence","shot":6,"sessionSeconds":16.389800048828125}
+{"type":"input","epochMs":1796411021152,"x":1070,"y":551,"key":"9","target":"sentence","shot":6,"sessionSeconds":16.392}
+{"type":"keydown","epochMs":1796411021248.8,"x":1070,"y":551,"key":"4","target":"sentence","shot":6,"sessionSeconds":16.488800048828125}
+{"type":"input","epochMs":1796411021257.3,"x":1070,"y":551,"key":"4","target":"sentence","shot":6,"sessionSeconds":16.497300048828127}
+{"type":"keydown","epochMs":1796411021383.5,"x":1070,"y":551,"key":"6","target":"sentence","shot":6,"sessionSeconds":16.6235}
+{"type":"input","epochMs":1796411021389.4,"x":1070,"y":551,"key":"6","target":"sentence","shot":6,"sessionSeconds":16.62939990234375}
+{"type":"keydown","epochMs":1796411021483.3,"x":1070,"y":551,"key":"0","target":"sentence","shot":6,"sessionSeconds":16.723300048828126}
+{"type":"input","epochMs":1796411021489.3,"x":1070,"y":551,"key":"0","target":"sentence","shot":6,"sessionSeconds":16.729300048828126}
+{"type":"keydown","epochMs":1796411021585.6,"x":1070,"y":551,"key":"4","target":"sentence","shot":6,"sessionSeconds":16.82560009765625}
+{"type":"input","epochMs":1796411021591.2,"x":1070,"y":551,"key":"4","target":"sentence","shot":6,"sessionSeconds":16.831199951171875}
+{"type":"keydown","epochMs":1796411021689.2,"x":1070,"y":551,"key":"B","target":"sentence","shot":6,"sessionSeconds":16.929199951171874}
+{"type":"input","epochMs":1796411021691.9,"x":1070,"y":551,"key":"B","target":"sentence","shot":6,"sessionSeconds":16.93189990234375}
+{"type":"keydown","epochMs":1796411021777.3,"x":1070,"y":551,"key":"9","target":"sentence","shot":6,"sessionSeconds":17.017300048828126}
+{"type":"input","epochMs":1796411021784.4,"x":1070,"y":551,"key":"9","target":"sentence","shot":6,"sessionSeconds":17.02439990234375}
+{"type":"keydown","epochMs":1796411021883.5,"x":1070,"y":551,"key":"B","target":"sentence","shot":6,"sessionSeconds":17.1235}
+{"type":"input","epochMs":1796411021886.4,"x":1070,"y":551,"key":"B","target":"sentence","shot":6,"sessionSeconds":17.12639990234375}
+{"type":"keydown","epochMs":1796411021978.7,"x":1070,"y":551,"key":"C","target":"sentence","shot":6,"sessionSeconds":17.218699951171875}
+{"type":"input","epochMs":1796411021983.8,"x":1070,"y":551,"key":"C","target":"sentence","shot":6,"sessionSeconds":17.223800048828124}
+{"type":"keydown","epochMs":1796411022084,"x":1070,"y":551,"key":"7","target":"sentence","shot":6,"sessionSeconds":17.324}
+{"type":"input","epochMs":1796411022088.8,"x":1070,"y":551,"key":"7","target":"sentence","shot":6,"sessionSeconds":17.328800048828125}
+{"type":"keydown","epochMs":1796411022184.1,"x":1070,"y":551,"key":"6","target":"sentence","shot":6,"sessionSeconds":17.42410009765625}
+{"type":"input","epochMs":1796411022186.3,"x":1070,"y":551,"key":"6","target":"sentence","shot":6,"sessionSeconds":17.426300048828125}
+{"type":"keydown","epochMs":1796411022265.9,"x":1070,"y":551,"key":"D","target":"sentence","shot":6,"sessionSeconds":17.50589990234375}
+{"type":"input","epochMs":1796411022271.8,"x":1070,"y":551,"key":"D","target":"sentence","shot":6,"sessionSeconds":17.511800048828125}
+{"type":"keydown","epochMs":1796411022365.9,"x":1070,"y":551,"key":"4","target":"sentence","shot":6,"sessionSeconds":17.60589990234375}
+{"type":"input","epochMs":1796411022373.7,"x":1070,"y":551,"key":"4","target":"sentence","shot":6,"sessionSeconds":17.613699951171874}
+{"type":"keydown","epochMs":1796411022482.9,"x":1070,"y":551,"key":"c","target":"sentence","shot":6,"sessionSeconds":17.72289990234375}
+{"type":"input","epochMs":1796411022487.7,"x":1070,"y":551,"key":"c","target":"sentence","shot":6,"sessionSeconds":17.727699951171875}
+{"type":"keydown","epochMs":1796411022591.3,"x":1070,"y":551,"key":"1","target":"sentence","shot":6,"sessionSeconds":17.831300048828126}
+{"type":"input","epochMs":1796411022599.3,"x":1070,"y":551,"key":"1","target":"sentence","shot":6,"sessionSeconds":17.839300048828125}
+{"type":"keydown","epochMs":1796411022682.9,"x":1070,"y":551,"key":"D","target":"sentence","shot":6,"sessionSeconds":17.92289990234375}
+{"type":"input","epochMs":1796411022689.3,"x":1070,"y":551,"key":"D","target":"sentence","shot":6,"sessionSeconds":17.929300048828125}
+{"type":"keydown","epochMs":1796411022781.6,"x":1070,"y":551,"key":"a","target":"sentence","shot":6,"sessionSeconds":18.02160009765625}
+{"type":"input","epochMs":1796411022786.1,"x":1070,"y":551,"key":"a","target":"sentence","shot":6,"sessionSeconds":18.02610009765625}
+{"type":"keydown","epochMs":1796411022874.8,"x":1070,"y":551,"key":"c","target":"sentence","shot":6,"sessionSeconds":18.114800048828126}
+{"type":"input","epochMs":1796411022880.6,"x":1070,"y":551,"key":"c","target":"sentence","shot":6,"sessionSeconds":18.12060009765625}
+{"type":"keydown","epochMs":1796411022964.5,"x":1070,"y":551,"key":"c","target":"sentence","shot":6,"sessionSeconds":18.2045}
+{"type":"input","epochMs":1796411022966.2,"x":1070,"y":551,"key":"c","target":"sentence","shot":6,"sessionSeconds":18.206199951171875}
+{"type":"keydown","epochMs":1796411023056.2,"x":1070,"y":551,"key":"6","target":"sentence","shot":6,"sessionSeconds":18.296199951171875}
+{"type":"input","epochMs":1796411023064.4,"x":1070,"y":551,"key":"6","target":"sentence","shot":6,"sessionSeconds":18.30439990234375}
+{"type":"keydown","epochMs":1796411023155.4,"x":1070,"y":551,"key":"8","target":"sentence","shot":6,"sessionSeconds":18.39539990234375}
+{"type":"input","epochMs":1796411023159.4,"x":1070,"y":551,"key":"8","target":"sentence","shot":6,"sessionSeconds":18.39939990234375}
+{"type":"keydown","epochMs":1796411023248.7,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":18.488699951171874}
+{"type":"input","epochMs":1796411023256.8,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":18.496800048828124}
+{"type":"keydown","epochMs":1796411023351.9,"x":1070,"y":551,"key":"l","target":"sentence","shot":6,"sessionSeconds":18.59189990234375}
+{"type":"input","epochMs":1796411023354.7,"x":1070,"y":551,"key":"l","target":"sentence","shot":6,"sessionSeconds":18.594699951171876}
+{"type":"keydown","epochMs":1796411023448.4,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":18.68839990234375}
+{"type":"input","epochMs":1796411023454.1,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":18.69410009765625}
+{"type":"keydown","epochMs":1796411023549.3,"x":1070,"y":551,"key":"a","target":"sentence","shot":6,"sessionSeconds":18.789300048828125}
+{"type":"input","epochMs":1796411023555.5,"x":1070,"y":551,"key":"a","target":"sentence","shot":6,"sessionSeconds":18.7955}
+{"type":"keydown","epochMs":1796411023669.5,"x":1070,"y":551,"key":"v","target":"sentence","shot":6,"sessionSeconds":18.9095}
+{"type":"input","epochMs":1796411023674.3,"x":1070,"y":551,"key":"v","target":"sentence","shot":6,"sessionSeconds":18.914300048828125}
+{"type":"keydown","epochMs":1796411023780.7,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":19.020699951171874}
+{"type":"input","epochMs":1796411023784.7,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":19.024699951171876}
+{"type":"keydown","epochMs":1796411023878.4,"x":1070,"y":551,"key":"s","target":"sentence","shot":6,"sessionSeconds":19.11839990234375}
+{"type":"input","epochMs":1796411023884.2,"x":1070,"y":551,"key":"s","target":"sentence","shot":6,"sessionSeconds":19.124199951171875}
+{"type":"keydown","epochMs":1796411023978.8,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":19.218800048828125}
+{"type":"input","epochMs":1796411023987,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":19.227}
+{"type":"keydown","epochMs":1796411024072.2,"x":1070,"y":551,"key":"m","target":"sentence","shot":6,"sessionSeconds":19.312199951171873}
+{"type":"input","epochMs":1796411024075,"x":1070,"y":551,"key":"m","target":"sentence","shot":6,"sessionSeconds":19.315}
+{"type":"keydown","epochMs":1796411024178.6,"x":1070,"y":551,"key":"y","target":"sentence","shot":6,"sessionSeconds":19.41860009765625}
+{"type":"input","epochMs":1796411024189.8,"x":1070,"y":551,"key":"y","target":"sentence","shot":6,"sessionSeconds":19.429800048828124}
+{"type":"keydown","epochMs":1796411024285.7,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":19.525699951171877}
+{"type":"input","epochMs":1796411024289.2,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":19.529199951171876}
+{"type":"keydown","epochMs":1796411024398.9,"x":1070,"y":551,"key":"w","target":"sentence","shot":6,"sessionSeconds":19.63889990234375}
+{"type":"input","epochMs":1796411024402,"x":1070,"y":551,"key":"w","target":"sentence","shot":6,"sessionSeconds":19.642}
+{"type":"keydown","epochMs":1796411024486.8,"x":1070,"y":551,"key":"a","target":"sentence","shot":6,"sessionSeconds":19.726800048828125}
+{"type":"input","epochMs":1796411024492.4,"x":1070,"y":551,"key":"a","target":"sentence","shot":6,"sessionSeconds":19.73239990234375}
+{"type":"keydown","epochMs":1796411024591.9,"x":1070,"y":551,"key":"l","target":"sentence","shot":6,"sessionSeconds":19.83189990234375}
+{"type":"input","epochMs":1796411024597.4,"x":1070,"y":551,"key":"l","target":"sentence","shot":6,"sessionSeconds":19.83739990234375}
+{"type":"keydown","epochMs":1796411024688.3,"x":1070,"y":551,"key":"l","target":"sentence","shot":6,"sessionSeconds":19.928300048828124}
+{"type":"input","epochMs":1796411024691.5,"x":1070,"y":551,"key":"l","target":"sentence","shot":6,"sessionSeconds":19.9315}
+{"type":"keydown","epochMs":1796411024796.9,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":20.03689990234375}
+{"type":"input","epochMs":1796411024802.5,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":20.0425}
+{"type":"keydown","epochMs":1796411024885.1,"x":1070,"y":551,"key":"t","target":"sentence","shot":6,"sessionSeconds":20.12510009765625}
+{"type":"input","epochMs":1796411024888.2,"x":1070,"y":551,"key":"t","target":"sentence","shot":6,"sessionSeconds":20.128199951171876}
+{"type":"keydown","epochMs":1796411024969.7,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":20.209699951171874}
+{"type":"input","epochMs":1796411024974.5,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":20.2145}
+{"type":"keydown","epochMs":1796411025050.6,"x":1070,"y":551,"key":"o","target":"sentence","shot":6,"sessionSeconds":20.29060009765625}
+{"type":"input","epochMs":1796411025055.8,"x":1070,"y":551,"key":"o","target":"sentence","shot":6,"sessionSeconds":20.295800048828124}
+{"type":"keydown","epochMs":1796411025146.2,"x":1070,"y":551,"key":"n","target":"sentence","shot":6,"sessionSeconds":20.386199951171875}
+{"type":"input","epochMs":1796411025151.7,"x":1070,"y":551,"key":"n","target":"sentence","shot":6,"sessionSeconds":20.391699951171876}
+{"type":"keydown","epochMs":1796411025248.6,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":20.48860009765625}
+{"type":"input","epochMs":1796411025253.6,"x":1070,"y":551,"key":" ","target":"sentence","shot":6,"sessionSeconds":20.49360009765625}
+{"type":"keydown","epochMs":1796411025341.2,"x":1070,"y":551,"key":"B","target":"sentence","shot":6,"sessionSeconds":20.581199951171875}
+{"type":"input","epochMs":1796411025348.9,"x":1070,"y":551,"key":"B","target":"sentence","shot":6,"sessionSeconds":20.58889990234375}
+{"type":"keydown","epochMs":1796411025448.7,"x":1070,"y":551,"key":"a","target":"sentence","shot":6,"sessionSeconds":20.688699951171873}
+{"type":"input","epochMs":1796411025456.5,"x":1070,"y":551,"key":"a","target":"sentence","shot":6,"sessionSeconds":20.6965}
+{"type":"keydown","epochMs":1796411025552.3,"x":1070,"y":551,"key":"s","target":"sentence","shot":6,"sessionSeconds":20.792300048828125}
+{"type":"input","epochMs":1796411025559.6,"x":1070,"y":551,"key":"s","target":"sentence","shot":6,"sessionSeconds":20.79960009765625}
+{"type":"keydown","epochMs":1796411025672.5,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":20.9125}
+{"type":"input","epochMs":1796411025676.4,"x":1070,"y":551,"key":"e","target":"sentence","shot":6,"sessionSeconds":20.91639990234375}
+{"type":"pointermove","epochMs":1796411026273.4,"x":1087.8333740234375,"y":553.095947265625,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.51339990234375}
+{"type":"pointermove","epochMs":1796411026283.3,"x":1105.6666259765625,"y":554.65185546875,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.523300048828126}
+{"type":"pointermove","epochMs":1796411026296.2,"x":1123.5,"y":556.2078247070312,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.536199951171874}
+{"type":"pointermove","epochMs":1796411026311.7,"x":1141.3333740234375,"y":557.7637329101562,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.551699951171877}
+{"type":"pointermove","epochMs":1796411026327.3,"x":1159.1666259765625,"y":559.3197021484375,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.567300048828123}
+{"type":"pointermove","epochMs":1796411026343.8,"x":1177,"y":560.8756103515625,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.583800048828124}
+{"type":"pointermove","epochMs":1796411026360.6,"x":1194.8333740234375,"y":562.4315795898438,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.60060009765625}
+{"type":"pointermove","epochMs":1796411026571.7,"x":1212.6666259765625,"y":563.9874877929688,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.811699951171875}
+{"type":"pointermove","epochMs":1796411026578.5,"x":1230.5,"y":565.54345703125,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.8185}
+{"type":"pointermove","epochMs":1796411026593.9,"x":1248.3333740234375,"y":567.099365234375,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.83389990234375}
+{"type":"pointermove","epochMs":1796411026610.5,"x":1266.1666259765625,"y":568.6553344726562,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.8505}
+{"type":"pointermove","epochMs":1796411026628.4,"x":1284,"y":570.2112426757812,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.86839990234375}
+{"type":"pointermove","epochMs":1796411026644.8,"x":1301.8333740234375,"y":571.7672119140625,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.884800048828126}
+{"type":"pointermove","epochMs":1796411026660.8,"x":1319.6666259765625,"y":573.3231201171875,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.900800048828124}
+{"type":"pointermove","epochMs":1796411026678.2,"x":1337.5,"y":574.8790893554688,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.918199951171875}
+{"type":"pointermove","epochMs":1796411026693.5,"x":1355.3333740234375,"y":576.4349975585938,"key":null,"target":"sentence","shot":6,"sessionSeconds":21.9335}
+{"type":"pointermove","epochMs":1796411026712.6,"x":1373.1666259765625,"y":577.990966796875,"key":null,"target":"Plan it","shot":6,"sessionSeconds":21.95260009765625}
+{"type":"pointermove","epochMs":1796411026733.4,"x":1391,"y":579.546875,"key":null,"target":"","shot":6,"sessionSeconds":21.97339990234375}
+{"type":"pointermove","epochMs":1796411027194.8,"x":1391,"y":579.5399780273438,"key":null,"target":"","shot":6,"sessionSeconds":22.434800048828127}
+{"type":"click","epochMs":1796411027205,"x":1391,"y":579,"key":null,"target":"","shot":6,"sessionSeconds":22.445}
+{"type":"scroll","epochMs":1796411033728,"x":1391,"y":579,"key":null,"target":"","shot":6,"sessionSeconds":28.968}
+{"type":"pointermove","epochMs":1796411033935.6,"x":1358.77783203125,"y":595.010009765625,"key":null,"target":"","shot":6,"sessionSeconds":29.17560009765625}
+{"type":"pointermove","epochMs":1796411033944,"x":1326.5555419921875,"y":610.47998046875,"key":null,"target":"","shot":6,"sessionSeconds":29.184}
+{"type":"pointermove","epochMs":1796411033959.9,"x":1294.3333740234375,"y":625.9500122070312,"key":null,"target":"","shot":6,"sessionSeconds":29.19989990234375}
+{"type":"pointermove","epochMs":1796411033977.1,"x":1262.111083984375,"y":641.4199829101562,"key":null,"target":"","shot":6,"sessionSeconds":29.21710009765625}
+{"type":"pointermove","epochMs":1796411033993.2,"x":1229.888916015625,"y":656.8900146484375,"key":null,"target":"","shot":6,"sessionSeconds":29.233199951171876}
+{"type":"pointermove","epochMs":1796411034009.8,"x":1197.6666259765625,"y":672.3599853515625,"key":null,"target":"","shot":6,"sessionSeconds":29.249800048828124}
+{"type":"pointermove","epochMs":1796411034026.6,"x":1165.4444580078125,"y":687.8300170898438,"key":null,"target":"","shot":6,"sessionSeconds":29.26660009765625}
+{"type":"pointermove","epochMs":1796411034043.2,"x":1133.22216796875,"y":703.2999877929688,"key":null,"target":"","shot":6,"sessionSeconds":29.283199951171873}
+{"type":"pointermove","epochMs":1796411034060.5,"x":1101,"y":718.77001953125,"key":null,"target":"","shot":6,"sessionSeconds":29.3005}
+{"type":"pointermove","epochMs":1796411034076.9,"x":1068.77783203125,"y":734.239990234375,"key":null,"target":"","shot":6,"sessionSeconds":29.31689990234375}
+{"type":"pointermove","epochMs":1796411034093.4,"x":1036.5555419921875,"y":749.7100219726562,"key":null,"target":"","shot":6,"sessionSeconds":29.33339990234375}
+{"type":"pointermove","epochMs":1796411034110.9,"x":1004.3333129882812,"y":765.1799926757812,"key":null,"target":"sign-title","shot":6,"sessionSeconds":29.35089990234375}
+{"type":"pointermove","epochMs":1796411034126.5,"x":972.111083984375,"y":780.6500244140625,"key":null,"target":"sign-title","shot":6,"sessionSeconds":29.3665}
+{"type":"pointermove","epochMs":1796411034144,"x":939.888916015625,"y":796.1199951171875,"key":null,"target":"","shot":6,"sessionSeconds":29.384}
+{"type":"pointermove","epochMs":1796411034160.5,"x":907.6666870117188,"y":811.5900268554688,"key":null,"target":"","shot":6,"sessionSeconds":29.4005}
+{"type":"pointermove","epochMs":1796411034176.7,"x":875.4444580078125,"y":827.0599975585938,"key":null,"target":"","shot":6,"sessionSeconds":29.416699951171875}
+{"type":"pointermove","epochMs":1796411034196,"x":843.2222290039062,"y":842.530029296875,"key":null,"target":"","shot":6,"sessionSeconds":29.436}
+{"type":"pointermove","epochMs":1796411034210.5,"x":811,"y":858,"key":null,"target":"","shot":6,"sessionSeconds":29.4505}
+{"type":"pointermove","epochMs":1796411034579.3,"x":811,"y":858,"key":null,"target":"","shot":6,"sessionSeconds":29.819300048828126}
+{"type":"click","epochMs":1796411034605.8,"x":811,"y":858,"key":null,"target":"","shot":6,"sessionSeconds":29.845800048828124}
+{"type":"scroll","epochMs":1796411038277.8,"x":811,"y":858,"key":null,"target":"","shot":6,"sessionSeconds":33.51780004882813}
+{"type":"pointermove","epochMs":1796411040600.8,"x":816.25,"y":844.111083984375,"key":null,"target":"","shot":6,"sessionSeconds":35.84080004882812}
+{"type":"pointermove","epochMs":1796411040609.7,"x":821.5,"y":830.2222290039062,"key":null,"target":"","shot":6,"sessionSeconds":35.84969995117188}
+{"type":"pointermove","epochMs":1796411040629.3,"x":826.75,"y":816.3333129882812,"key":null,"target":"","shot":6,"sessionSeconds":35.86930004882812}
+{"type":"pointermove","epochMs":1796411040646.2,"x":832,"y":802.4444580078125,"key":null,"target":"","shot":6,"sessionSeconds":35.886199951171875}
+{"type":"pointermove","epochMs":1796411040866.7,"x":837.25,"y":788.5555419921875,"key":null,"target":"","shot":6,"sessionSeconds":36.106699951171876}
+{"type":"pointermove","epochMs":1796411041213.1,"x":842.5,"y":774.6666870117188,"key":null,"target":"","shot":6,"sessionSeconds":36.45310009765625}
+{"type":"pointermove","epochMs":1796411041566.4,"x":847.75,"y":760.7777709960938,"key":null,"target":"","shot":6,"sessionSeconds":36.80639990234375}
+{"type":"pointermove","epochMs":1796411041935,"x":853,"y":746.888916015625,"key":null,"target":"","shot":6,"sessionSeconds":37.175}
+{"type":"pointermove","epochMs":1796411042304.5,"x":858.25,"y":733,"key":null,"target":"","shot":6,"sessionSeconds":37.5445}
+{"type":"pointermove","epochMs":1796411042700.7,"x":863.5,"y":719.111083984375,"key":null,"target":"","shot":6,"sessionSeconds":37.94069995117187}
+{"type":"pointermove","epochMs":1796411043101.8,"x":868.75,"y":705.2222290039062,"key":null,"target":"","shot":6,"sessionSeconds":38.34180004882813}
+{"type":"pointermove","epochMs":1796411043120.2,"x":874,"y":691.3333129882812,"key":null,"target":"readback-title","shot":6,"sessionSeconds":38.36019995117187}
+{"type":"pointermove","epochMs":1796411043129.5,"x":879.25,"y":677.4444580078125,"key":null,"target":"readback-title","shot":6,"sessionSeconds":38.3695}
+{"type":"pointermove","epochMs":1796411043143,"x":884.5,"y":663.5555419921875,"key":null,"target":"readback-title","shot":6,"sessionSeconds":38.383}
+{"type":"pointermove","epochMs":1796411043162.9,"x":889.75,"y":649.6666870117188,"key":null,"target":"","shot":6,"sessionSeconds":38.40289990234375}
+{"type":"pointermove","epochMs":1796411043176.3,"x":895,"y":635.7777709960938,"key":null,"target":"","shot":6,"sessionSeconds":38.41630004882813}
+{"type":"pointermove","epochMs":1796411043193.7,"x":900.25,"y":621.888916015625,"key":null,"target":"","shot":6,"sessionSeconds":38.433699951171874}
+{"type":"pointermove","epochMs":1796411043214.5,"x":905.5,"y":608,"key":null,"target":"","shot":6,"sessionSeconds":38.4545}
+{"type":"pointermove","epochMs":1796411043644.9,"x":905.5,"y":608,"key":null,"target":"","shot":6,"sessionSeconds":38.88489990234375}
+{"type":"click","epochMs":1796411043656.8,"x":905,"y":608,"key":null,"target":"","shot":6,"sessionSeconds":38.896800048828126}
+{"type":"pointermove","epochMs":1796411072329.9,"x":873.0555419921875,"y":579.4444580078125,"key":null,"target":"","shot":7,"sessionSeconds":67.56989990234375}
+{"type":"pointermove","epochMs":1796411072634,"x":840.611083984375,"y":550.888916015625,"key":null,"target":"","shot":7,"sessionSeconds":67.874}
+{"type":"pointermove","epochMs":1796411072871.8,"x":808.1666870117188,"y":522.3333129882812,"key":null,"target":"","shot":7,"sessionSeconds":68.11180004882813}
+{"type":"pointermove","epochMs":1796411072881.2,"x":775.7222290039062,"y":493.77777099609375,"key":null,"target":"","shot":7,"sessionSeconds":68.12119995117187}
+{"type":"pointermove","epochMs":1796411072894.2,"x":743.2777709960938,"y":465.22222900390625,"key":null,"target":"","shot":7,"sessionSeconds":68.13419995117188}
+{"type":"pointermove","epochMs":1796411072908.5999,"x":710.8333129882812,"y":436.6666564941406,"key":null,"target":"","shot":7,"sessionSeconds":68.14859985351562}
+{"type":"pointermove","epochMs":1796411072925.3,"x":678.388916015625,"y":408.1111145019531,"key":null,"target":"","shot":7,"sessionSeconds":68.16530004882813}
+{"type":"pointermove","epochMs":1796411072942.0999,"x":645.9444580078125,"y":379.5555419921875,"key":null,"target":"","shot":7,"sessionSeconds":68.18209985351562}
+{"type":"pointermove","epochMs":1796411072958.8,"x":613.5,"y":351,"key":null,"target":"","shot":7,"sessionSeconds":68.19880004882812}
+{"type":"pointermove","epochMs":1796411072975.2,"x":581.0555419921875,"y":322.4444580078125,"key":null,"target":"","shot":7,"sessionSeconds":68.21519995117187}
+{"type":"pointermove","epochMs":1796411072991.8,"x":548.611083984375,"y":293.8888854980469,"key":null,"target":"","shot":7,"sessionSeconds":68.23180004882812}
+{"type":"pointermove","epochMs":1796411073008.8,"x":516.1666870117188,"y":265.3333435058594,"key":null,"target":"","shot":7,"sessionSeconds":68.24880004882813}
+{"type":"pointermove","epochMs":1796411073025.2,"x":483.72222900390625,"y":236.77777099609375,"key":null,"target":"","shot":7,"sessionSeconds":68.26519995117188}
+{"type":"pointermove","epochMs":1796411073043.0999,"x":451.27777099609375,"y":208.22222900390625,"key":null,"target":"Workspace","shot":7,"sessionSeconds":68.28309985351562}
+{"type":"pointermove","epochMs":1796411073060.5999,"x":418.8333435058594,"y":179.6666717529297,"key":null,"target":"Receipt for rule 4","shot":7,"sessionSeconds":68.30059985351562}
+{"type":"pointermove","epochMs":1796411073242.0999,"x":386.3888854980469,"y":151.11111450195312,"key":null,"target":"","shot":7,"sessionSeconds":68.48209985351562}
+{"type":"pointermove","epochMs":1796411073474.9,"x":353.9444580078125,"y":122.55555725097656,"key":null,"target":"","shot":7,"sessionSeconds":68.71489990234375}
+{"type":"pointermove","epochMs":1796411073488.3,"x":321.5,"y":94,"key":null,"target":"New promise","shot":7,"sessionSeconds":68.72830004882813}
+{"type":"pointermove","epochMs":1796411073746.9,"x":321.5,"y":94,"key":null,"target":"New promise","shot":7,"sessionSeconds":68.98689990234375}
+{"type":"click","epochMs":1796411073759.5999,"x":321,"y":94,"key":null,"target":"New promise","shot":7,"sessionSeconds":68.99959985351562}
+{"type":"pointermove","epochMs":1796411074444.3,"x":363.0833435058594,"y":119.41927337646484,"key":null,"target":"","shot":7,"sessionSeconds":69.68430004882812}
+{"type":"pointermove","epochMs":1796411074631.2,"x":404.6666564941406,"y":144.8385467529297,"key":null,"target":"","shot":7,"sessionSeconds":69.87119995117187}
+{"type":"pointermove","epochMs":1796411074831.7,"x":446.25,"y":170.2578125,"key":null,"target":"Workspace","shot":7,"sessionSeconds":70.07169995117188}
+{"type":"pointermove","epochMs":1796411074849,"x":487.8333435058594,"y":195.6770782470703,"key":null,"target":"","shot":7,"sessionSeconds":70.089}
+{"type":"pointermove","epochMs":1796411075075,"x":529.4166870117188,"y":221.0963592529297,"key":null,"target":"","shot":7,"sessionSeconds":70.315}
+{"type":"pointermove","epochMs":1796411075288.4,"x":571,"y":246.515625,"key":null,"target":"","shot":7,"sessionSeconds":70.52839990234375}
+{"type":"pointermove","epochMs":1796411075325.5999,"x":612.5833129882812,"y":271.9349060058594,"key":null,"target":"","shot":7,"sessionSeconds":70.56559985351562}
+{"type":"pointermove","epochMs":1796411075341.9,"x":654.1666870117188,"y":297.3541564941406,"key":null,"target":"","shot":7,"sessionSeconds":70.58189990234375}
+{"type":"pointermove","epochMs":1796411075358.5999,"x":695.75,"y":322.7734375,"key":null,"target":"","shot":7,"sessionSeconds":70.59859985351562}
+{"type":"pointermove","epochMs":1796411075375.3,"x":737.3333129882812,"y":348.1927185058594,"key":null,"target":"","shot":7,"sessionSeconds":70.61530004882812}
+{"type":"pointermove","epochMs":1796411075393.0999,"x":778.9166870117188,"y":373.6119689941406,"key":null,"target":"","shot":7,"sessionSeconds":70.63309985351563}
+{"type":"pointermove","epochMs":1796411075409,"x":820.5,"y":399.03125,"key":null,"target":"","shot":7,"sessionSeconds":70.649}
+{"type":"pointermove","epochMs":1796411075426.0999,"x":862.0833129882812,"y":424.4505310058594,"key":null,"target":"","shot":7,"sessionSeconds":70.66609985351562}
+{"type":"pointermove","epochMs":1796411075441.8,"x":903.6666870117188,"y":449.8697814941406,"key":null,"target":"","shot":7,"sessionSeconds":70.68180004882812}
+{"type":"pointermove","epochMs":1796411075459.4,"x":945.25,"y":475.2890625,"key":null,"target":"","shot":7,"sessionSeconds":70.69939990234376}
+{"type":"pointermove","epochMs":1796411075476.5,"x":986.8333129882812,"y":500.7083435058594,"key":null,"target":"sentence","shot":7,"sessionSeconds":70.7165}
+{"type":"pointermove","epochMs":1796411075491.7,"x":1028.4166259765625,"y":526.1276245117188,"key":null,"target":"sentence","shot":7,"sessionSeconds":70.73169995117188}
+{"type":"pointermove","epochMs":1796411075508.7,"x":1070,"y":551.546875,"key":null,"target":"sentence","shot":7,"sessionSeconds":70.74869995117187}
+{"type":"pointermove","epochMs":1796411075718,"x":1070,"y":551.5399780273438,"key":null,"target":"sentence","shot":7,"sessionSeconds":70.958}
+{"type":"click","epochMs":1796411075724.5999,"x":1070,"y":551,"key":null,"target":"sentence","shot":7,"sessionSeconds":70.96459985351562}
+{"type":"keydown","epochMs":1796411075770.7,"x":1070,"y":551,"key":"A","target":"sentence","shot":7,"sessionSeconds":71.01069995117187}
+{"type":"input","epochMs":1796411075782.4,"x":1070,"y":551,"key":"A","target":"sentence","shot":7,"sessionSeconds":71.02239990234375}
+{"type":"keydown","epochMs":1796411075877.3,"x":1070,"y":551,"key":"l","target":"sentence","shot":7,"sessionSeconds":71.11730004882813}
+{"type":"input","epochMs":1796411075879.9,"x":1070,"y":551,"key":"l","target":"sentence","shot":7,"sessionSeconds":71.11989990234375}
+{"type":"keydown","epochMs":1796411075957.5,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":71.1975}
+{"type":"input","epochMs":1796411075963.5,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":71.2035}
+{"type":"keydown","epochMs":1796411076061.0999,"x":1070,"y":551,"key":"r","target":"sentence","shot":7,"sessionSeconds":71.30109985351562}
+{"type":"input","epochMs":1796411076067.2,"x":1070,"y":551,"key":"r","target":"sentence","shot":7,"sessionSeconds":71.30719995117188}
+{"type":"keydown","epochMs":1796411076159.5,"x":1070,"y":551,"key":"t","target":"sentence","shot":7,"sessionSeconds":71.3995}
+{"type":"input","epochMs":1796411076164.8,"x":1070,"y":551,"key":"t","target":"sentence","shot":7,"sessionSeconds":71.40480004882812}
+{"type":"keydown","epochMs":1796411076253.8,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":71.49380004882812}
+{"type":"input","epochMs":1796411076258.9,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":71.49889990234375}
+{"type":"keydown","epochMs":1796411076353.3,"x":1070,"y":551,"key":"m","target":"sentence","shot":7,"sessionSeconds":71.59330004882813}
+{"type":"input","epochMs":1796411076362.2,"x":1070,"y":551,"key":"m","target":"sentence","shot":7,"sessionSeconds":71.60219995117187}
+{"type":"keydown","epochMs":1796411076447.8,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":71.68780004882812}
+{"type":"input","epochMs":1796411076455.4,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":71.69539990234375}
+{"type":"keydown","epochMs":1796411076554,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":71.794}
+{"type":"input","epochMs":1796411076561.5999,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":71.80159985351563}
+{"type":"keydown","epochMs":1796411076661.0999,"x":1070,"y":551,"key":"i","target":"sentence","shot":7,"sessionSeconds":71.90109985351563}
+{"type":"input","epochMs":1796411076669.8,"x":1070,"y":551,"key":"i","target":"sentence","shot":7,"sessionSeconds":71.90980004882813}
+{"type":"keydown","epochMs":1796411076768.3,"x":1070,"y":551,"key":"f","target":"sentence","shot":7,"sessionSeconds":72.00830004882812}
+{"type":"input","epochMs":1796411076778.4,"x":1070,"y":551,"key":"f","target":"sentence","shot":7,"sessionSeconds":72.01839990234375}
+{"type":"keydown","epochMs":1796411076871.0999,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":72.11109985351563}
+{"type":"input","epochMs":1796411076877.7,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":72.11769995117187}
+{"type":"keydown","epochMs":1796411076988.0999,"x":1070,"y":551,"key":"I","target":"sentence","shot":7,"sessionSeconds":72.22809985351563}
+{"type":"input","epochMs":1796411076993.5,"x":1070,"y":551,"key":"I","target":"sentence","shot":7,"sessionSeconds":72.2335}
+{"type":"keydown","epochMs":1796411077085.0999,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":72.32509985351562}
+{"type":"input","epochMs":1796411077089.0999,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":72.32909985351563}
+{"type":"keydown","epochMs":1796411077166.5,"x":1070,"y":551,"key":"a","target":"sentence","shot":7,"sessionSeconds":72.4065}
+{"type":"input","epochMs":1796411077175.4,"x":1070,"y":551,"key":"a","target":"sentence","shot":7,"sessionSeconds":72.41539990234375}
+{"type":"keydown","epochMs":1796411077278.3,"x":1070,"y":551,"key":"p","target":"sentence","shot":7,"sessionSeconds":72.51830004882812}
+{"type":"input","epochMs":1796411077284.7,"x":1070,"y":551,"key":"p","target":"sentence","shot":7,"sessionSeconds":72.52469995117187}
+{"type":"keydown","epochMs":1796411077382.9,"x":1070,"y":551,"key":"p","target":"sentence","shot":7,"sessionSeconds":72.62289990234375}
+{"type":"input","epochMs":1796411077389.0999,"x":1070,"y":551,"key":"p","target":"sentence","shot":7,"sessionSeconds":72.62909985351563}
+{"type":"keydown","epochMs":1796411077504.9,"x":1070,"y":551,"key":"r","target":"sentence","shot":7,"sessionSeconds":72.74489990234375}
+{"type":"input","epochMs":1796411077512.5999,"x":1070,"y":551,"key":"r","target":"sentence","shot":7,"sessionSeconds":72.75259985351562}
+{"type":"keydown","epochMs":1796411077594,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":72.834}
+{"type":"input","epochMs":1796411077601.3,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":72.84130004882813}
+{"type":"keydown","epochMs":1796411077684.9,"x":1070,"y":551,"key":"v","target":"sentence","shot":7,"sessionSeconds":72.92489990234375}
+{"type":"input","epochMs":1796411077691.0999,"x":1070,"y":551,"key":"v","target":"sentence","shot":7,"sessionSeconds":72.93109985351562}
+{"type":"keydown","epochMs":1796411077781.5999,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":73.02159985351562}
+{"type":"input","epochMs":1796411077787.7,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":73.02769995117187}
+{"type":"keydown","epochMs":1796411077892.7,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":73.13269995117187}
+{"type":"input","epochMs":1796411077895.5,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":73.1355}
+{"type":"keydown","epochMs":1796411077989,"x":1070,"y":551,"key":"a","target":"sentence","shot":7,"sessionSeconds":73.229}
+{"type":"input","epochMs":1796411077994.4,"x":1070,"y":551,"key":"a","target":"sentence","shot":7,"sessionSeconds":73.23439990234375}
+{"type":"keydown","epochMs":1796411078074.4,"x":1070,"y":551,"key":"n","target":"sentence","shot":7,"sessionSeconds":73.31439990234375}
+{"type":"input","epochMs":1796411078077.2,"x":1070,"y":551,"key":"n","target":"sentence","shot":7,"sessionSeconds":73.31719995117187}
+{"type":"keydown","epochMs":1796411078181.0999,"x":1070,"y":551,"key":"y","target":"sentence","shot":7,"sessionSeconds":73.42109985351563}
+{"type":"input","epochMs":1796411078184.0999,"x":1070,"y":551,"key":"y","target":"sentence","shot":7,"sessionSeconds":73.42409985351563}
+{"type":"keydown","epochMs":1796411078266.4,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":73.50639990234374}
+{"type":"input","epochMs":1796411078272.5,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":73.5125}
+{"type":"keydown","epochMs":1796411078364.4,"x":1070,"y":551,"key":"n","target":"sentence","shot":7,"sessionSeconds":73.60439990234374}
+{"type":"input","epochMs":1796411078377.5,"x":1070,"y":551,"key":"n","target":"sentence","shot":7,"sessionSeconds":73.6175}
+{"type":"keydown","epochMs":1796411078486.9,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":73.72689990234375}
+{"type":"input","epochMs":1796411078492.5999,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":73.73259985351562}
+{"type":"keydown","epochMs":1796411078574.3,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":73.81430004882813}
+{"type":"input","epochMs":1796411078582.3,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":73.82230004882813}
+{"type":"keydown","epochMs":1796411078672.8,"x":1070,"y":551,"key":"t","target":"sentence","shot":7,"sessionSeconds":73.91280004882813}
+{"type":"input","epochMs":1796411078677.7,"x":1070,"y":551,"key":"t","target":"sentence","shot":7,"sessionSeconds":73.91769995117187}
+{"type":"keydown","epochMs":1796411078758.5999,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":73.99859985351563}
+{"type":"input","epochMs":1796411078763,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":74.003}
+{"type":"keydown","epochMs":1796411078865.5,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":74.1055}
+{"type":"input","epochMs":1796411078872.5999,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":74.11259985351562}
+{"type":"keydown","epochMs":1796411078963.0999,"x":1070,"y":551,"key":"s","target":"sentence","shot":7,"sessionSeconds":74.20309985351562}
+{"type":"input","epochMs":1796411078970.3,"x":1070,"y":551,"key":"s","target":"sentence","shot":7,"sessionSeconds":74.21030004882813}
+{"type":"keydown","epochMs":1796411079056.4,"x":1070,"y":551,"key":"p","target":"sentence","shot":7,"sessionSeconds":74.29639990234375}
+{"type":"input","epochMs":1796411079065.7,"x":1070,"y":551,"key":"p","target":"sentence","shot":7,"sessionSeconds":74.30569995117187}
+{"type":"keydown","epochMs":1796411079161,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":74.401}
+{"type":"input","epochMs":1796411079167.5,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":74.4075}
+{"type":"keydown","epochMs":1796411079251.5999,"x":1070,"y":551,"key":"n","target":"sentence","shot":7,"sessionSeconds":74.49159985351562}
+{"type":"input","epochMs":1796411079256.8,"x":1070,"y":551,"key":"n","target":"sentence","shot":7,"sessionSeconds":74.49680004882812}
+{"type":"keydown","epochMs":1796411079341,"x":1070,"y":551,"key":"d","target":"sentence","shot":7,"sessionSeconds":74.581}
+{"type":"input","epochMs":1796411079344.0999,"x":1070,"y":551,"key":"d","target":"sentence","shot":7,"sessionSeconds":74.58409985351562}
+{"type":"keydown","epochMs":1796411079431.7,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":74.67169995117187}
+{"type":"input","epochMs":1796411079437.7,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":74.67769995117187}
+{"type":"keydown","epochMs":1796411079539.5999,"x":1070,"y":551,"key":"2","target":"sentence","shot":7,"sessionSeconds":74.77959985351562}
+{"type":"input","epochMs":1796411079548,"x":1070,"y":551,"key":"2","target":"sentence","shot":7,"sessionSeconds":74.788}
+{"type":"keydown","epochMs":1796411079649.5999,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":74.88959985351562}
+{"type":"input","epochMs":1796411079658.7,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":74.89869995117188}
+{"type":"keydown","epochMs":1796411079753.7,"x":1070,"y":551,"key":"U","target":"sentence","shot":7,"sessionSeconds":74.99369995117188}
+{"type":"input","epochMs":1796411079762.7,"x":1070,"y":551,"key":"U","target":"sentence","shot":7,"sessionSeconds":75.00269995117188}
+{"type":"keydown","epochMs":1796411079857.3,"x":1070,"y":551,"key":"S","target":"sentence","shot":7,"sessionSeconds":75.09730004882813}
+{"type":"input","epochMs":1796411079868,"x":1070,"y":551,"key":"S","target":"sentence","shot":7,"sessionSeconds":75.108}
+{"type":"keydown","epochMs":1796411079979.0999,"x":1070,"y":551,"key":"D","target":"sentence","shot":7,"sessionSeconds":75.21909985351563}
+{"type":"input","epochMs":1796411079987.9,"x":1070,"y":551,"key":"D","target":"sentence","shot":7,"sessionSeconds":75.22789990234375}
+{"type":"keydown","epochMs":1796411080073.9,"x":1070,"y":551,"key":"C","target":"sentence","shot":7,"sessionSeconds":75.31389990234375}
+{"type":"input","epochMs":1796411080082.2,"x":1070,"y":551,"key":"C","target":"sentence","shot":7,"sessionSeconds":75.32219995117188}
+{"type":"keydown","epochMs":1796411080170.7,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":75.41069995117188}
+{"type":"input","epochMs":1796411080175.9,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":75.41589990234375}
+{"type":"keydown","epochMs":1796411080262.0999,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":75.50209985351563}
+{"type":"input","epochMs":1796411080265,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":75.505}
+{"type":"keydown","epochMs":1796411080352,"x":1070,"y":551,"key":"r","target":"sentence","shot":7,"sessionSeconds":75.592}
+{"type":"input","epochMs":1796411080359.2,"x":1070,"y":551,"key":"r","target":"sentence","shot":7,"sessionSeconds":75.59919995117187}
+{"type":"keydown","epochMs":1796411080443.9,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":75.68389990234375}
+{"type":"input","epochMs":1796411080448.8,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":75.68880004882813}
+{"type":"keydown","epochMs":1796411080528.5,"x":1070,"y":551,"key":"m","target":"sentence","shot":7,"sessionSeconds":75.7685}
+{"type":"input","epochMs":1796411080530.5999,"x":1070,"y":551,"key":"m","target":"sentence","shot":7,"sessionSeconds":75.77059985351562}
+{"type":"keydown","epochMs":1796411080617,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":75.857}
+{"type":"input","epochMs":1796411080622.5,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":75.8625}
+{"type":"keydown","epochMs":1796411080709.9,"x":1070,"y":551,"key":"r","target":"sentence","shot":7,"sessionSeconds":75.94989990234374}
+{"type":"input","epochMs":1796411080713.3,"x":1070,"y":551,"key":"r","target":"sentence","shot":7,"sessionSeconds":75.95330004882813}
+{"type":"keydown","epochMs":1796411080827.2,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":76.06719995117187}
+{"type":"input","epochMs":1796411080829,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":76.069}
+{"type":"keydown","epochMs":1796411080937.5999,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":76.17759985351563}
+{"type":"input","epochMs":1796411080945.5,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":76.1855}
+{"type":"keydown","epochMs":1796411081025.3,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":76.26530004882812}
+{"type":"input","epochMs":1796411081031.0999,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":76.27109985351562}
+{"type":"keydown","epochMs":1796411081117.7,"x":1070,"y":551,"key":"f","target":"sentence","shot":7,"sessionSeconds":76.35769995117188}
+{"type":"input","epochMs":1796411081119.8,"x":1070,"y":551,"key":"f","target":"sentence","shot":7,"sessionSeconds":76.35980004882812}
+{"type":"keydown","epochMs":1796411081216.8,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":76.45680004882813}
+{"type":"input","epochMs":1796411081221.2,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":76.46119995117188}
+{"type":"keydown","epochMs":1796411081314.4,"x":1070,"y":551,"key":"m","target":"sentence","shot":7,"sessionSeconds":76.55439990234375}
+{"type":"input","epochMs":1796411081318.3,"x":1070,"y":551,"key":"m","target":"sentence","shot":7,"sessionSeconds":76.55830004882813}
+{"type":"keydown","epochMs":1796411081398.0999,"x":1070,"y":551,"key":"y","target":"sentence","shot":7,"sessionSeconds":76.63809985351563}
+{"type":"input","epochMs":1796411081404.8,"x":1070,"y":551,"key":"y","target":"sentence","shot":7,"sessionSeconds":76.64480004882813}
+{"type":"keydown","epochMs":1796411081502.8,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":76.74280004882813}
+{"type":"input","epochMs":1796411081504.7,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":76.74469995117188}
+{"type":"keydown","epochMs":1796411081586.5,"x":1070,"y":551,"key":"U","target":"sentence","shot":7,"sessionSeconds":76.8265}
+{"type":"input","epochMs":1796411081592.2,"x":1070,"y":551,"key":"U","target":"sentence","shot":7,"sessionSeconds":76.83219995117187}
+{"type":"keydown","epochMs":1796411081689.2,"x":1070,"y":551,"key":"S","target":"sentence","shot":7,"sessionSeconds":76.92919995117188}
+{"type":"input","epochMs":1796411081694,"x":1070,"y":551,"key":"S","target":"sentence","shot":7,"sessionSeconds":76.934}
+{"type":"keydown","epochMs":1796411081790.7,"x":1070,"y":551,"key":"D","target":"sentence","shot":7,"sessionSeconds":77.03069995117187}
+{"type":"input","epochMs":1796411081797.3,"x":1070,"y":551,"key":"D","target":"sentence","shot":7,"sessionSeconds":77.03730004882813}
+{"type":"keydown","epochMs":1796411081907.4,"x":1070,"y":551,"key":"C","target":"sentence","shot":7,"sessionSeconds":77.14739990234375}
+{"type":"input","epochMs":1796411081909.8,"x":1070,"y":551,"key":"C","target":"sentence","shot":7,"sessionSeconds":77.14980004882813}
+{"type":"keydown","epochMs":1796411081997.2,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":77.23719995117187}
+{"type":"input","epochMs":1796411082008.0999,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":77.24809985351563}
+{"type":"keydown","epochMs":1796411082103.2,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":77.34319995117187}
+{"type":"input","epochMs":1796411082107.8,"x":1070,"y":551,"key":"o","target":"sentence","shot":7,"sessionSeconds":77.34780004882812}
+{"type":"keydown","epochMs":1796411082188.2,"x":1070,"y":551,"key":"n","target":"sentence","shot":7,"sessionSeconds":77.42819995117188}
+{"type":"input","epochMs":1796411082194.0999,"x":1070,"y":551,"key":"n","target":"sentence","shot":7,"sessionSeconds":77.43409985351562}
+{"type":"keydown","epochMs":1796411082280.8,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":77.52080004882812}
+{"type":"input","epochMs":1796411082288,"x":1070,"y":551,"key":" ","target":"sentence","shot":7,"sessionSeconds":77.528}
+{"type":"keydown","epochMs":1796411082385.4,"x":1070,"y":551,"key":"B","target":"sentence","shot":7,"sessionSeconds":77.62539990234374}
+{"type":"input","epochMs":1796411082387.5,"x":1070,"y":551,"key":"B","target":"sentence","shot":7,"sessionSeconds":77.6275}
+{"type":"keydown","epochMs":1796411082477,"x":1070,"y":551,"key":"a","target":"sentence","shot":7,"sessionSeconds":77.717}
+{"type":"input","epochMs":1796411082480.0999,"x":1070,"y":551,"key":"a","target":"sentence","shot":7,"sessionSeconds":77.72009985351562}
+{"type":"keydown","epochMs":1796411082567.8,"x":1070,"y":551,"key":"s","target":"sentence","shot":7,"sessionSeconds":77.80780004882813}
+{"type":"input","epochMs":1796411082573.9,"x":1070,"y":551,"key":"s","target":"sentence","shot":7,"sessionSeconds":77.81389990234375}
+{"type":"keydown","epochMs":1796411082662.0999,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":77.90209985351562}
+{"type":"input","epochMs":1796411082670.4,"x":1070,"y":551,"key":"e","target":"sentence","shot":7,"sessionSeconds":77.91039990234376}
+{"type":"pointermove","epochMs":1796411083506.3,"x":1087.8333740234375,"y":553.095947265625,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.74630004882812}
+{"type":"pointermove","epochMs":1796411083521.7,"x":1105.6666259765625,"y":554.65185546875,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.76169995117188}
+{"type":"pointermove","epochMs":1796411083537,"x":1123.5,"y":556.2078247070312,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.777}
+{"type":"pointermove","epochMs":1796411083544.5999,"x":1141.3333740234375,"y":557.7637329101562,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.78459985351563}
+{"type":"pointermove","epochMs":1796411083558.4,"x":1159.1666259765625,"y":559.3197021484375,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.79839990234375}
+{"type":"pointermove","epochMs":1796411083577.0999,"x":1177,"y":560.8756103515625,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.81709985351563}
+{"type":"pointermove","epochMs":1796411083594.2,"x":1194.8333740234375,"y":562.4315795898438,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.83419995117187}
+{"type":"pointermove","epochMs":1796411083609.4,"x":1212.6666259765625,"y":563.9874877929688,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.84939990234375}
+{"type":"pointermove","epochMs":1796411083626.2,"x":1230.5,"y":565.54345703125,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.86619995117188}
+{"type":"pointermove","epochMs":1796411083642.7,"x":1248.3333740234375,"y":567.099365234375,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.88269995117187}
+{"type":"pointermove","epochMs":1796411083659.3,"x":1266.1666259765625,"y":568.6553344726562,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.89930004882812}
+{"type":"pointermove","epochMs":1796411083674.9,"x":1284,"y":570.2112426757812,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.91489990234375}
+{"type":"pointermove","epochMs":1796411083691.8,"x":1301.8333740234375,"y":571.7672119140625,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.93180004882812}
+{"type":"pointermove","epochMs":1796411083708,"x":1319.6666259765625,"y":573.3231201171875,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.948}
+{"type":"pointermove","epochMs":1796411083724.9,"x":1337.5,"y":574.8790893554688,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.96489990234375}
+{"type":"pointermove","epochMs":1796411083741.5999,"x":1355.3333740234375,"y":576.4349975585938,"key":null,"target":"sentence","shot":7,"sessionSeconds":78.98159985351562}
+{"type":"pointermove","epochMs":1796411083759.4,"x":1373.1666259765625,"y":577.990966796875,"key":null,"target":"Plan it","shot":7,"sessionSeconds":78.99939990234375}
+{"type":"pointermove","epochMs":1796411083955.9,"x":1391,"y":579.546875,"key":null,"target":"","shot":7,"sessionSeconds":79.19589990234375}
+{"type":"pointermove","epochMs":1796411084224.5,"x":1391,"y":579.5399780273438,"key":null,"target":"","shot":7,"sessionSeconds":79.4645}
+{"type":"click","epochMs":1796411084228.8,"x":1391,"y":579,"key":null,"target":"","shot":7,"sessionSeconds":79.46880004882813}
+{"type":"scroll","epochMs":1796411090925.0999,"x":1391,"y":579,"key":null,"target":"","shot":7,"sessionSeconds":86.16509985351563}
+{"type":"pointermove","epochMs":1796411090942.3,"x":1358.77783203125,"y":594.9822387695312,"key":null,"target":"","shot":7,"sessionSeconds":86.18230004882813}
+{"type":"pointermove","epochMs":1796411091123.8,"x":1326.5555419921875,"y":610.4244384765625,"key":null,"target":"","shot":7,"sessionSeconds":86.36380004882812}
+{"type":"pointermove","epochMs":1796411091129.9,"x":1294.3333740234375,"y":625.8666381835938,"key":null,"target":"","shot":7,"sessionSeconds":86.36989990234375}
+{"type":"pointermove","epochMs":1796411091141.3,"x":1262.111083984375,"y":641.3088989257812,"key":null,"target":"","shot":7,"sessionSeconds":86.38130004882812}
+{"type":"pointermove","epochMs":1796411091157.7,"x":1229.888916015625,"y":656.7510986328125,"key":null,"target":"","shot":7,"sessionSeconds":86.39769995117187}
+{"type":"pointermove","epochMs":1796411091174.5,"x":1197.6666259765625,"y":672.193359375,"key":null,"target":"","shot":7,"sessionSeconds":86.4145}
+{"type":"pointermove","epochMs":1796411091191,"x":1165.4444580078125,"y":687.6355590820312,"key":null,"target":"","shot":7,"sessionSeconds":86.431}
+{"type":"pointermove","epochMs":1796411091207.8,"x":1133.22216796875,"y":703.0777587890625,"key":null,"target":"","shot":7,"sessionSeconds":86.44780004882813}
+{"type":"pointermove","epochMs":1796411091225.4,"x":1101,"y":718.52001953125,"key":null,"target":"","shot":7,"sessionSeconds":86.46539990234375}
+{"type":"pointermove","epochMs":1796411091241.4,"x":1068.77783203125,"y":733.9622192382812,"key":null,"target":"","shot":7,"sessionSeconds":86.48139990234375}
+{"type":"pointermove","epochMs":1796411091259.2,"x":1036.5555419921875,"y":749.4044189453125,"key":null,"target":"","shot":7,"sessionSeconds":86.49919995117187}
+{"type":"pointermove","epochMs":1796411091275.3,"x":1004.3333129882812,"y":764.8466796875,"key":null,"target":"sign-title","shot":7,"sessionSeconds":86.51530004882812}
+{"type":"pointermove","epochMs":1796411091291.3,"x":972.111083984375,"y":780.2888793945312,"key":null,"target":"sign-title","shot":7,"sessionSeconds":86.53130004882813}
+{"type":"pointermove","epochMs":1796411091308.5,"x":939.888916015625,"y":795.7311401367188,"key":null,"target":"","shot":7,"sessionSeconds":86.5485}
+{"type":"pointermove","epochMs":1796411091325.3,"x":907.6666870117188,"y":811.17333984375,"key":null,"target":"","shot":7,"sessionSeconds":86.56530004882812}
+{"type":"pointermove","epochMs":1796411091341,"x":875.4444580078125,"y":826.6155395507812,"key":null,"target":"","shot":7,"sessionSeconds":86.581}
+{"type":"pointermove","epochMs":1796411091360,"x":843.2222290039062,"y":842.0578002929688,"key":null,"target":"","shot":7,"sessionSeconds":86.6}
+{"type":"pointermove","epochMs":1796411091377.5999,"x":811,"y":857.5,"key":null,"target":"","shot":7,"sessionSeconds":86.61759985351563}
+{"type":"pointermove","epochMs":1796411092162.5999,"x":811,"y":857.5,"key":null,"target":"","shot":7,"sessionSeconds":87.40259985351562}
+{"type":"click","epochMs":1796411092180.0999,"x":811,"y":857,"key":null,"target":"","shot":7,"sessionSeconds":87.42009985351562}
+{"type":"scroll","epochMs":1796411095213.0999,"x":811,"y":857,"key":null,"target":"","shot":7,"sessionSeconds":90.45309985351562}
+{"type":"pointermove","epochMs":1796411097494.5999,"x":816.25,"y":843.6666870117188,"key":null,"target":"","shot":7,"sessionSeconds":92.73459985351562}
+{"type":"pointermove","epochMs":1796411097507.3,"x":821.5,"y":829.8333129882812,"key":null,"target":"","shot":7,"sessionSeconds":92.74730004882812}
+{"type":"pointermove","epochMs":1796411097526,"x":826.75,"y":816,"key":null,"target":"","shot":7,"sessionSeconds":92.766}
+{"type":"pointermove","epochMs":1796411097541,"x":832,"y":802.1666870117188,"key":null,"target":"","shot":7,"sessionSeconds":92.781}
+{"type":"pointermove","epochMs":1796411097778.3,"x":837.25,"y":788.3333129882812,"key":null,"target":"","shot":7,"sessionSeconds":93.01830004882812}
+{"type":"pointermove","epochMs":1796411098072.5,"x":842.5,"y":774.5,"key":null,"target":"","shot":7,"sessionSeconds":93.3125}
+{"type":"pointermove","epochMs":1796411098447.0999,"x":847.75,"y":760.6666870117188,"key":null,"target":"","shot":7,"sessionSeconds":93.68709985351562}
+{"type":"pointermove","epochMs":1796411098837.0999,"x":853,"y":746.8333129882812,"key":null,"target":"","shot":7,"sessionSeconds":94.07709985351562}
+{"type":"pointermove","epochMs":1796411099325.8,"x":858.25,"y":733,"key":null,"target":"","shot":7,"sessionSeconds":94.56580004882812}
+{"type":"pointermove","epochMs":1796411099876.7,"x":863.5,"y":719.1666870117188,"key":null,"target":"","shot":7,"sessionSeconds":95.11669995117188}
+{"type":"pointermove","epochMs":1796411100424.7,"x":868.75,"y":705.3333129882812,"key":null,"target":"","shot":7,"sessionSeconds":95.66469995117187}
+{"type":"pointermove","epochMs":1796411100438.9,"x":874,"y":691.5,"key":null,"target":"readback-title","shot":7,"sessionSeconds":95.67889990234374}
+{"type":"pointermove","epochMs":1796411100453.5,"x":879.25,"y":677.6666870117188,"key":null,"target":"readback-title","shot":7,"sessionSeconds":95.6935}
+{"type":"pointermove","epochMs":1796411100462.3,"x":884.5,"y":663.8333129882812,"key":null,"target":"readback-title","shot":7,"sessionSeconds":95.70230004882812}
+{"type":"pointermove","epochMs":1796411100475.9,"x":889.75,"y":650,"key":null,"target":"","shot":7,"sessionSeconds":95.71589990234375}
+{"type":"pointermove","epochMs":1796411100491.2,"x":895,"y":636.1666870117188,"key":null,"target":"","shot":7,"sessionSeconds":95.73119995117187}
+{"type":"pointermove","epochMs":1796411100509.0999,"x":900.25,"y":622.3333129882812,"key":null,"target":"","shot":7,"sessionSeconds":95.74909985351563}
+{"type":"pointermove","epochMs":1796411100528.8,"x":905.5,"y":608.5,"key":null,"target":"","shot":7,"sessionSeconds":95.76880004882813}
+{"type":"pointermove","epochMs":1796411101009.5999,"x":905.5,"y":608.5,"key":null,"target":"","shot":7,"sessionSeconds":96.24959985351562}
+{"type":"click","epochMs":1796411101021.7,"x":905,"y":608,"key":null,"target":"","shot":7,"sessionSeconds":96.26169995117188}
+{"type":"pointermove","epochMs":1796411130285.3,"x":873.0555419921875,"y":579.9166870117188,"key":null,"target":"","shot":8,"sessionSeconds":125.52530004882813}
+{"type":"pointermove","epochMs":1796411130632,"x":840.611083984375,"y":551.3333129882812,"key":null,"target":"","shot":8,"sessionSeconds":125.872}
+{"type":"pointermove","epochMs":1796411130963,"x":808.1666870117188,"y":522.75,"key":null,"target":"","shot":8,"sessionSeconds":126.203}
+{"type":"pointermove","epochMs":1796411130980.9001,"x":775.7222290039062,"y":494.1666564941406,"key":null,"target":"","shot":8,"sessionSeconds":126.22090014648437}
+{"type":"pointermove","epochMs":1796411130996.3,"x":743.2777709960938,"y":465.5833435058594,"key":null,"target":"","shot":8,"sessionSeconds":126.23630004882813}
+{"type":"pointermove","epochMs":1796411131013.3,"x":710.8333129882812,"y":437,"key":null,"target":"","shot":8,"sessionSeconds":126.25330004882812}
+{"type":"pointermove","epochMs":1796411131030.1,"x":678.388916015625,"y":408.4166564941406,"key":null,"target":"","shot":8,"sessionSeconds":126.27010009765625}
+{"type":"pointermove","epochMs":1796411131042.7,"x":645.9444580078125,"y":379.8333435058594,"key":null,"target":"","shot":8,"sessionSeconds":126.28269995117188}
+{"type":"pointermove","epochMs":1796411131060.6,"x":613.5,"y":351.25,"key":null,"target":"","shot":8,"sessionSeconds":126.30060009765624}
+{"type":"pointermove","epochMs":1796411131076.2,"x":581.0555419921875,"y":322.6666564941406,"key":null,"target":"","shot":8,"sessionSeconds":126.31619995117188}
+{"type":"pointermove","epochMs":1796411131089.7,"x":548.611083984375,"y":294.0833435058594,"key":null,"target":"","shot":8,"sessionSeconds":126.32969995117188}
+{"type":"pointermove","epochMs":1796411131106.7,"x":516.1666870117188,"y":265.5,"key":null,"target":"","shot":8,"sessionSeconds":126.34669995117187}
+{"type":"pointermove","epochMs":1796411131124.4001,"x":483.72222900390625,"y":236.9166717529297,"key":null,"target":"","shot":8,"sessionSeconds":126.36440014648437}
+{"type":"pointermove","epochMs":1796411131140.8,"x":451.27777099609375,"y":208.3333282470703,"key":null,"target":"Workspace","shot":8,"sessionSeconds":126.38080004882812}
+{"type":"pointermove","epochMs":1796411131162,"x":418.8333435058594,"y":179.75,"key":null,"target":"Receipt for rule 5","shot":8,"sessionSeconds":126.402}
+{"type":"pointermove","epochMs":1796411131454.5,"x":386.3888854980469,"y":151.1666717529297,"key":null,"target":"","shot":8,"sessionSeconds":126.6945}
+{"type":"pointermove","epochMs":1796411131889.8,"x":353.9444580078125,"y":122.58333587646484,"key":null,"target":"","shot":8,"sessionSeconds":127.12980004882813}
+{"type":"pointermove","epochMs":1796411131912.9001,"x":321.5,"y":94,"key":null,"target":"New promise","shot":8,"sessionSeconds":127.15290014648437}
+{"type":"pointermove","epochMs":1796411132404.6,"x":321.5,"y":94,"key":null,"target":"New promise","shot":8,"sessionSeconds":127.64460009765625}
+{"type":"click","epochMs":1796411132436.5,"x":321,"y":94,"key":null,"target":"New promise","shot":8,"sessionSeconds":127.6765}
+{"type":"pointermove","epochMs":1796411133453.6,"x":327.1944580078125,"y":105.11111450195312,"key":null,"target":"New promise","shot":8,"sessionSeconds":128.69360009765626}
+{"type":"pointermove","epochMs":1796411133687.9001,"x":332.8888854980469,"y":116.22222137451172,"key":null,"target":"Workspace","shot":8,"sessionSeconds":128.92790014648438}
+{"type":"pointermove","epochMs":1796411133923,"x":338.5833435058594,"y":127.33333587646484,"key":null,"target":"","shot":8,"sessionSeconds":129.163}
+{"type":"pointermove","epochMs":1796411134161.8,"x":344.27777099609375,"y":138.44444274902344,"key":null,"target":"","shot":8,"sessionSeconds":129.40180004882814}
+{"type":"pointermove","epochMs":1796411134406.1,"x":349.97222900390625,"y":149.55555725097656,"key":null,"target":"","shot":8,"sessionSeconds":129.64610009765624}
+{"type":"pointermove","epochMs":1796411134672.6,"x":355.6666564941406,"y":160.6666717529297,"key":null,"target":"","shot":8,"sessionSeconds":129.91260009765625}
+{"type":"pointermove","epochMs":1796411134896.7,"x":361.3611145019531,"y":171.77777099609375,"key":null,"target":"","shot":8,"sessionSeconds":130.13669995117186}
+{"type":"pointermove","epochMs":1796411135138.9001,"x":367.0555419921875,"y":182.88888549804688,"key":null,"target":"","shot":8,"sessionSeconds":130.37890014648437}
+{"type":"pointermove","epochMs":1796411135164.6,"x":372.75,"y":194,"key":null,"target":"","shot":8,"sessionSeconds":130.40460009765624}
+{"type":"pointermove","epochMs":1796411135399.6,"x":378.4444580078125,"y":205.11111450195312,"key":null,"target":"","shot":8,"sessionSeconds":130.63960009765626}
+{"type":"pointermove","epochMs":1796411135644.1,"x":384.1388854980469,"y":216.22222900390625,"key":null,"target":"","shot":8,"sessionSeconds":130.88410009765624}
+{"type":"pointermove","epochMs":1796411135891.8,"x":389.8333435058594,"y":227.3333282470703,"key":null,"target":"","shot":8,"sessionSeconds":131.13180004882813}
+{"type":"pointermove","epochMs":1796411135916.5,"x":395.52777099609375,"y":238.44444274902344,"key":null,"target":"","shot":8,"sessionSeconds":131.1565}
+{"type":"pointermove","epochMs":1796411136160.4001,"x":401.22222900390625,"y":249.55555725097656,"key":null,"target":"","shot":8,"sessionSeconds":131.40040014648437}
+{"type":"pointermove","epochMs":1796411136441,"x":406.9166564941406,"y":260.6666564941406,"key":null,"target":"","shot":8,"sessionSeconds":131.681}
+{"type":"pointermove","epochMs":1796411136709.6,"x":412.6111145019531,"y":271.77777099609375,"key":null,"target":"","shot":8,"sessionSeconds":131.94960009765626}
+{"type":"pointermove","epochMs":1796411136748.2,"x":418.3055419921875,"y":282.8888854980469,"key":null,"target":"Add contact","shot":8,"sessionSeconds":131.98819995117188}
+{"type":"pointermove","epochMs":1796411137078.8,"x":424,"y":294,"key":null,"target":"","shot":8,"sessionSeconds":132.31880004882814}
+{"type":"pointermove","epochMs":1796411137499.6,"x":424,"y":294,"key":null,"target":"","shot":8,"sessionSeconds":132.73960009765625}
+{"type":"click","epochMs":1796411137515,"x":424,"y":294,"key":null,"target":"","shot":8,"sessionSeconds":132.755}
+{"type":"pointermove","epochMs":1796411138225,"x":418.3055419921875,"y":304.15277099609375,"key":null,"target":"","shot":8,"sessionSeconds":133.465}
+{"type":"pointermove","epochMs":1796411138252.7,"x":412.6111145019531,"y":314.3055419921875,"key":null,"target":"","shot":8,"sessionSeconds":133.4926999511719}
+{"type":"pointermove","epochMs":1796411138263.4001,"x":406.9166564941406,"y":324.4583435058594,"key":null,"target":"","shot":8,"sessionSeconds":133.50340014648438}
+{"type":"pointermove","epochMs":1796411138272.6,"x":401.22222900390625,"y":334.6111145019531,"key":null,"target":"","shot":8,"sessionSeconds":133.51260009765625}
+{"type":"pointermove","epochMs":1796411138289.7,"x":395.52777099609375,"y":344.7638854980469,"key":null,"target":"","shot":8,"sessionSeconds":133.52969995117186}
+{"type":"pointermove","epochMs":1796411138310.4001,"x":389.8333435058594,"y":354.9166564941406,"key":null,"target":"","shot":8,"sessionSeconds":133.55040014648438}
+{"type":"pointermove","epochMs":1796411138339.9001,"x":384.1388854980469,"y":365.0694580078125,"key":null,"target":"","shot":8,"sessionSeconds":133.57990014648436}
+{"type":"pointermove","epochMs":1796411138390.5,"x":378.4444580078125,"y":375.22222900390625,"key":null,"target":"Add contact","shot":8,"sessionSeconds":133.6305}
+{"type":"pointermove","epochMs":1796411138408.1,"x":372.75,"y":385.375,"key":null,"target":"Add contact","shot":8,"sessionSeconds":133.64810009765625}
+{"type":"pointermove","epochMs":1796411138430.5,"x":367.0555419921875,"y":395.52777099609375,"key":null,"target":"","shot":8,"sessionSeconds":133.6705}
+{"type":"pointermove","epochMs":1796411138439.2,"x":361.3611145019531,"y":405.6805419921875,"key":null,"target":"","shot":8,"sessionSeconds":133.67919995117188}
+{"type":"pointermove","epochMs":1796411138459.1,"x":355.6666564941406,"y":415.8333435058594,"key":null,"target":"","shot":8,"sessionSeconds":133.69910009765624}
+{"type":"pointermove","epochMs":1796411138478,"x":349.97222900390625,"y":425.9861145019531,"key":null,"target":"Add contact","shot":8,"sessionSeconds":133.718}
+{"type":"pointermove","epochMs":1796411138500.7,"x":344.27777099609375,"y":436.1388854980469,"key":null,"target":"","shot":8,"sessionSeconds":133.74069995117188}
+{"type":"pointermove","epochMs":1796411138516.3,"x":338.5833435058594,"y":446.2916564941406,"key":null,"target":"","shot":8,"sessionSeconds":133.75630004882814}
+{"type":"pointermove","epochMs":1796411138527.5,"x":332.8888854980469,"y":456.4444580078125,"key":null,"target":"","shot":8,"sessionSeconds":133.7675}
+{"type":"pointermove","epochMs":1796411138542.1,"x":327.1944580078125,"y":466.59722900390625,"key":null,"target":"","shot":8,"sessionSeconds":133.78210009765624}
+{"type":"pointermove","epochMs":1796411138556.3,"x":321.5,"y":476.75,"key":null,"target":"","shot":8,"sessionSeconds":133.79630004882813}
+{"type":"pointermove","epochMs":1796411138780.4001,"x":321.5,"y":476.75,"key":null,"target":"","shot":8,"sessionSeconds":134.02040014648438}
+{"type":"click","epochMs":1796411138799.9001,"x":321,"y":476,"key":null,"target":"","shot":8,"sessionSeconds":134.03990014648437}
+{"type":"keydown","epochMs":1796411138855.9001,"x":321,"y":476,"key":"s","target":"","shot":8,"sessionSeconds":134.09590014648438}
+{"type":"input","epochMs":1796411138862.6,"x":321,"y":476,"key":"s","target":"","shot":8,"sessionSeconds":134.10260009765625}
+{"type":"keydown","epochMs":1796411138949.5,"x":321,"y":476,"key":"a","target":"","shot":8,"sessionSeconds":134.1895}
+{"type":"input","epochMs":1796411138956.6,"x":321,"y":476,"key":"a","target":"","shot":8,"sessionSeconds":134.19660009765624}
+{"type":"keydown","epochMs":1796411139042.4001,"x":321,"y":476,"key":"v","target":"","shot":8,"sessionSeconds":134.28240014648438}
+{"type":"input","epochMs":1796411139044.6,"x":321,"y":476,"key":"v","target":"","shot":8,"sessionSeconds":134.28460009765624}
+{"type":"keydown","epochMs":1796411139143.1,"x":321,"y":476,"key":"i","target":"","shot":8,"sessionSeconds":134.38310009765624}
+{"type":"input","epochMs":1796411139148.5,"x":321,"y":476,"key":"i","target":"","shot":8,"sessionSeconds":134.3885}
+{"type":"keydown","epochMs":1796411139236.5,"x":321,"y":476,"key":"n","target":"","shot":8,"sessionSeconds":134.4765}
+{"type":"input","epochMs":1796411139240.5,"x":321,"y":476,"key":"n","target":"","shot":8,"sessionSeconds":134.4805}
+{"type":"keydown","epochMs":1796411139334,"x":321,"y":476,"key":"g","target":"","shot":8,"sessionSeconds":134.574}
+{"type":"input","epochMs":1796411139338.9001,"x":321,"y":476,"key":"g","target":"","shot":8,"sessionSeconds":134.5789001464844}
+{"type":"keydown","epochMs":1796411139428.7,"x":321,"y":476,"key":"s","target":"","shot":8,"sessionSeconds":134.66869995117187}
+{"type":"input","epochMs":1796411139435.6,"x":321,"y":476,"key":"s","target":"","shot":8,"sessionSeconds":134.67560009765626}
+{"type":"pointermove","epochMs":1796411140006.8,"x":321.5,"y":480.97222900390625,"key":null,"target":"","shot":8,"sessionSeconds":135.24680004882813}
+{"type":"pointermove","epochMs":1796411140019.1,"x":321.5,"y":485.1944580078125,"key":null,"target":"","shot":8,"sessionSeconds":135.25910009765624}
+{"type":"pointermove","epochMs":1796411140026.2,"x":321.5,"y":489.4166564941406,"key":null,"target":"","shot":8,"sessionSeconds":135.26619995117187}
+{"type":"pointermove","epochMs":1796411140040.1,"x":321.5,"y":493.6388854980469,"key":null,"target":"","shot":8,"sessionSeconds":135.28010009765626}
+{"type":"pointermove","epochMs":1796411140057,"x":321.5,"y":497.8611145019531,"key":null,"target":"","shot":8,"sessionSeconds":135.297}
+{"type":"pointermove","epochMs":1796411140073,"x":321.5,"y":502.0833435058594,"key":null,"target":"","shot":8,"sessionSeconds":135.313}
+{"type":"pointermove","epochMs":1796411140089.3,"x":321.5,"y":506.3055419921875,"key":null,"target":"","shot":8,"sessionSeconds":135.32930004882812}
+{"type":"pointermove","epochMs":1796411140108.9001,"x":321.5,"y":510.52777099609375,"key":null,"target":"","shot":8,"sessionSeconds":135.34890014648437}
+{"type":"pointermove","epochMs":1796411140123.4001,"x":321.5,"y":514.75,"key":null,"target":"","shot":8,"sessionSeconds":135.36340014648437}
+{"type":"pointermove","epochMs":1796411140139.3,"x":321.5,"y":518.9722290039062,"key":null,"target":"","shot":8,"sessionSeconds":135.37930004882813}
+{"type":"pointermove","epochMs":1796411140155.8,"x":321.5,"y":523.1944580078125,"key":null,"target":"","shot":8,"sessionSeconds":135.39580004882814}
+{"type":"pointermove","epochMs":1796411140173,"x":321.5,"y":527.4166870117188,"key":null,"target":"","shot":8,"sessionSeconds":135.413}
+{"type":"pointermove","epochMs":1796411140189.3,"x":321.5,"y":531.638916015625,"key":null,"target":"","shot":8,"sessionSeconds":135.4293000488281}
+{"type":"pointermove","epochMs":1796411140207.4001,"x":321.5,"y":535.861083984375,"key":null,"target":"","shot":8,"sessionSeconds":135.44740014648437}
+{"type":"pointermove","epochMs":1796411140222.6,"x":321.5,"y":540.0833129882812,"key":null,"target":"","shot":8,"sessionSeconds":135.46260009765626}
+{"type":"pointermove","epochMs":1796411140481.1,"x":321.5,"y":544.3055419921875,"key":null,"target":"","shot":8,"sessionSeconds":135.72110009765626}
+{"type":"pointermove","epochMs":1796411140489.4001,"x":321.5,"y":548.5277709960938,"key":null,"target":"","shot":8,"sessionSeconds":135.72940014648438}
+{"type":"pointermove","epochMs":1796411140505.9001,"x":321.5,"y":552.75,"key":null,"target":"","shot":8,"sessionSeconds":135.7459001464844}
+{"type":"pointermove","epochMs":1796411140718.4001,"x":321.5,"y":552.75,"key":null,"target":"","shot":8,"sessionSeconds":135.95840014648437}
+{"type":"click","epochMs":1796411140723.3,"x":321,"y":552,"key":null,"target":"","shot":8,"sessionSeconds":135.96330004882813}
+{"type":"keydown","epochMs":1796411140769.6,"x":321,"y":552,"key":"0","target":"","shot":8,"sessionSeconds":136.00960009765626}
+{"type":"input","epochMs":1796411140776.5,"x":321,"y":552,"key":"0","target":"","shot":8,"sessionSeconds":136.0165}
+{"type":"keydown","epochMs":1796411140820.9001,"x":321,"y":552,"key":"x","target":"","shot":8,"sessionSeconds":136.06090014648439}
+{"type":"input","epochMs":1796411140823.9001,"x":321,"y":552,"key":"x","target":"","shot":8,"sessionSeconds":136.06390014648437}
+{"type":"keydown","epochMs":1796411140865.7,"x":321,"y":552,"key":"6","target":"","shot":8,"sessionSeconds":136.10569995117189}
+{"type":"input","epochMs":1796411140873.5,"x":321,"y":552,"key":"6","target":"","shot":8,"sessionSeconds":136.1135}
+{"type":"keydown","epochMs":1796411140911.7,"x":321,"y":552,"key":"c","target":"","shot":8,"sessionSeconds":136.15169995117188}
+{"type":"input","epochMs":1796411140916.4001,"x":321,"y":552,"key":"c","target":"","shot":8,"sessionSeconds":136.15640014648437}
+{"type":"keydown","epochMs":1796411140960.9001,"x":321,"y":552,"key":"8","target":"","shot":8,"sessionSeconds":136.20090014648437}
+{"type":"input","epochMs":1796411140966.9001,"x":321,"y":552,"key":"8","target":"","shot":8,"sessionSeconds":136.20690014648437}
+{"type":"keydown","epochMs":1796411141013.5,"x":321,"y":552,"key":"c","target":"","shot":8,"sessionSeconds":136.2535}
+{"type":"input","epochMs":1796411141020,"x":321,"y":552,"key":"c","target":"","shot":8,"sessionSeconds":136.26}
+{"type":"keydown","epochMs":1796411141064.5,"x":321,"y":552,"key":"8","target":"","shot":8,"sessionSeconds":136.3045}
+{"type":"input","epochMs":1796411141070.9001,"x":321,"y":552,"key":"8","target":"","shot":8,"sessionSeconds":136.31090014648439}
+{"type":"keydown","epochMs":1796411141119.7,"x":321,"y":552,"key":"3","target":"","shot":8,"sessionSeconds":136.35969995117188}
+{"type":"input","epochMs":1796411141125.5,"x":321,"y":552,"key":"3","target":"","shot":8,"sessionSeconds":136.3655}
+{"type":"keydown","epochMs":1796411141169.6,"x":321,"y":552,"key":"2","target":"","shot":8,"sessionSeconds":136.40960009765624}
+{"type":"input","epochMs":1796411141175.1,"x":321,"y":552,"key":"2","target":"","shot":8,"sessionSeconds":136.41510009765625}
+{"type":"keydown","epochMs":1796411141214.5,"x":321,"y":552,"key":"1","target":"","shot":8,"sessionSeconds":136.4545}
+{"type":"input","epochMs":1796411141221.3,"x":321,"y":552,"key":"1","target":"","shot":8,"sessionSeconds":136.46130004882812}
+{"type":"keydown","epochMs":1796411141264.2,"x":321,"y":552,"key":"3","target":"","shot":8,"sessionSeconds":136.50419995117187}
+{"type":"input","epochMs":1796411141269.6,"x":321,"y":552,"key":"3","target":"","shot":8,"sessionSeconds":136.50960009765626}
+{"type":"keydown","epochMs":1796411141332.6,"x":321,"y":552,"key":"d","target":"","shot":8,"sessionSeconds":136.57260009765625}
+{"type":"input","epochMs":1796411141337.5,"x":321,"y":552,"key":"d","target":"","shot":8,"sessionSeconds":136.5775}
+{"type":"keydown","epochMs":1796411141382.6,"x":321,"y":552,"key":"6","target":"","shot":8,"sessionSeconds":136.62260009765626}
+{"type":"input","epochMs":1796411141395.7,"x":321,"y":552,"key":"6","target":"","shot":8,"sessionSeconds":136.6356999511719}
+{"type":"keydown","epochMs":1796411141430.1,"x":321,"y":552,"key":"d","target":"","shot":8,"sessionSeconds":136.67010009765625}
+{"type":"input","epochMs":1796411141436.4001,"x":321,"y":552,"key":"d","target":"","shot":8,"sessionSeconds":136.67640014648438}
+{"type":"keydown","epochMs":1796411141477.3,"x":321,"y":552,"key":"6","target":"","shot":8,"sessionSeconds":136.71730004882812}
+{"type":"input","epochMs":1796411141480.4001,"x":321,"y":552,"key":"6","target":"","shot":8,"sessionSeconds":136.72040014648437}
+{"type":"keydown","epochMs":1796411141529.8,"x":321,"y":552,"key":"4","target":"","shot":8,"sessionSeconds":136.76980004882813}
+{"type":"input","epochMs":1796411141532.5,"x":321,"y":552,"key":"4","target":"","shot":8,"sessionSeconds":136.7725}
+{"type":"keydown","epochMs":1796411141601.4001,"x":321,"y":552,"key":"F","target":"","shot":8,"sessionSeconds":136.84140014648438}
+{"type":"input","epochMs":1796411141606.9001,"x":321,"y":552,"key":"F","target":"","shot":8,"sessionSeconds":136.8469001464844}
+{"type":"keydown","epochMs":1796411141649,"x":321,"y":552,"key":"3","target":"","shot":8,"sessionSeconds":136.889}
+{"type":"input","epochMs":1796411141655.6,"x":321,"y":552,"key":"3","target":"","shot":8,"sessionSeconds":136.89560009765626}
+{"type":"keydown","epochMs":1796411141705.8,"x":321,"y":552,"key":"3","target":"","shot":8,"sessionSeconds":136.94580004882812}
+{"type":"input","epochMs":1796411141709,"x":321,"y":552,"key":"3","target":"","shot":8,"sessionSeconds":136.949}
+{"type":"keydown","epochMs":1796411141748.7,"x":321,"y":552,"key":"b","target":"","shot":8,"sessionSeconds":136.98869995117187}
+{"type":"input","epochMs":1796411141752,"x":321,"y":552,"key":"b","target":"","shot":8,"sessionSeconds":136.992}
+{"type":"keydown","epochMs":1796411141792.2,"x":321,"y":552,"key":"C","target":"","shot":8,"sessionSeconds":137.03219995117186}
+{"type":"input","epochMs":1796411141797.7,"x":321,"y":552,"key":"C","target":"","shot":8,"sessionSeconds":137.03769995117187}
+{"type":"scroll","epochMs":1796411141842.6,"x":321,"y":552,"key":null,"target":"","shot":8,"sessionSeconds":137.08260009765624}
+{"type":"keydown","epochMs":1796411141875.2,"x":321,"y":552,"key":"6","target":"","shot":8,"sessionSeconds":137.1151999511719}
+{"type":"input","epochMs":1796411141880.7,"x":321,"y":552,"key":"6","target":"","shot":8,"sessionSeconds":137.12069995117187}
+{"type":"keydown","epochMs":1796411141927.7,"x":321,"y":552,"key":"f","target":"","shot":8,"sessionSeconds":137.16769995117187}
+{"type":"input","epochMs":1796411141933.6,"x":321,"y":552,"key":"f","target":"","shot":8,"sessionSeconds":137.17360009765625}
+{"type":"keydown","epochMs":1796411141978,"x":321,"y":552,"key":"d","target":"","shot":8,"sessionSeconds":137.218}
+{"type":"input","epochMs":1796411141984,"x":321,"y":552,"key":"d","target":"","shot":8,"sessionSeconds":137.224}
+{"type":"keydown","epochMs":1796411142024.2,"x":321,"y":552,"key":"2","target":"","shot":8,"sessionSeconds":137.26419995117186}
+{"type":"input","epochMs":1796411142031.1,"x":321,"y":552,"key":"2","target":"","shot":8,"sessionSeconds":137.27110009765624}
+{"type":"keydown","epochMs":1796411142071.2,"x":321,"y":552,"key":"C","target":"","shot":8,"sessionSeconds":137.3111999511719}
+{"type":"input","epochMs":1796411142074.5,"x":321,"y":552,"key":"C","target":"","shot":8,"sessionSeconds":137.3145}
+{"type":"keydown","epochMs":1796411142114.7,"x":321,"y":552,"key":"F","target":"","shot":8,"sessionSeconds":137.35469995117188}
+{"type":"input","epochMs":1796411142116.6,"x":321,"y":552,"key":"F","target":"","shot":8,"sessionSeconds":137.35660009765624}
+{"type":"scroll","epochMs":1796411142139.9001,"x":321,"y":552,"key":null,"target":"","shot":8,"sessionSeconds":137.37990014648437}
+{"type":"keydown","epochMs":1796411142165.9001,"x":321,"y":552,"key":"E","target":"","shot":8,"sessionSeconds":137.40590014648438}
+{"type":"input","epochMs":1796411142174.5,"x":321,"y":552,"key":"E","target":"","shot":8,"sessionSeconds":137.4145}
+{"type":"keydown","epochMs":1796411142219.2,"x":321,"y":552,"key":"b","target":"","shot":8,"sessionSeconds":137.45919995117188}
+{"type":"input","epochMs":1796411142225.4001,"x":321,"y":552,"key":"b","target":"","shot":8,"sessionSeconds":137.46540014648437}
+{"type":"keydown","epochMs":1796411142258.8,"x":321,"y":552,"key":"4","target":"","shot":8,"sessionSeconds":137.49880004882812}
+{"type":"input","epochMs":1796411142260.5,"x":321,"y":552,"key":"4","target":"","shot":8,"sessionSeconds":137.5005}
+{"type":"keydown","epochMs":1796411142304.5,"x":321,"y":552,"key":"e","target":"","shot":8,"sessionSeconds":137.5445}
+{"type":"input","epochMs":1796411142306.4001,"x":321,"y":552,"key":"e","target":"","shot":8,"sessionSeconds":137.5464001464844}
+{"type":"keydown","epochMs":1796411142344.6,"x":321,"y":552,"key":"A","target":"","shot":8,"sessionSeconds":137.58460009765625}
+{"type":"input","epochMs":1796411142347,"x":321,"y":552,"key":"A","target":"","shot":8,"sessionSeconds":137.587}
+{"type":"keydown","epochMs":1796411142406.5,"x":321,"y":552,"key":"4","target":"","shot":8,"sessionSeconds":137.6465}
+{"type":"input","epochMs":1796411142412.1,"x":321,"y":552,"key":"4","target":"","shot":8,"sessionSeconds":137.65210009765624}
+{"type":"scroll","epochMs":1796411142448.1,"x":321,"y":552,"key":null,"target":"","shot":8,"sessionSeconds":137.68810009765625}
+{"type":"keydown","epochMs":1796411142488.8,"x":321,"y":552,"key":"7","target":"","shot":8,"sessionSeconds":137.72880004882813}
+{"type":"input","epochMs":1796411142496.6,"x":321,"y":552,"key":"7","target":"","shot":8,"sessionSeconds":137.73660009765624}
+{"type":"keydown","epochMs":1796411142538.1,"x":321,"y":552,"key":"3","target":"","shot":8,"sessionSeconds":137.77810009765625}
+{"type":"input","epochMs":1796411142545.4001,"x":321,"y":552,"key":"3","target":"","shot":8,"sessionSeconds":137.78540014648436}
+{"type":"keydown","epochMs":1796411142598.9001,"x":321,"y":552,"key":"B","target":"","shot":8,"sessionSeconds":137.83890014648438}
+{"type":"input","epochMs":1796411142609.7,"x":321,"y":552,"key":"B","target":"","shot":8,"sessionSeconds":137.84969995117189}
+{"type":"keydown","epochMs":1796411142646.6,"x":321,"y":552,"key":"b","target":"","shot":8,"sessionSeconds":137.88660009765624}
+{"type":"input","epochMs":1796411142651.3,"x":321,"y":552,"key":"b","target":"","shot":8,"sessionSeconds":137.89130004882813}
+{"type":"keydown","epochMs":1796411142702.4001,"x":321,"y":552,"key":"4","target":"","shot":8,"sessionSeconds":137.94240014648437}
+{"type":"input","epochMs":1796411142704.7,"x":321,"y":552,"key":"4","target":"","shot":8,"sessionSeconds":137.94469995117188}
+{"type":"keydown","epochMs":1796411142745.9001,"x":321,"y":552,"key":"3","target":"","shot":8,"sessionSeconds":137.98590014648437}
+{"type":"input","epochMs":1796411142750.6,"x":321,"y":552,"key":"3","target":"","shot":8,"sessionSeconds":137.99060009765626}
+{"type":"scroll","epochMs":1796411142760.3,"x":321,"y":552,"key":null,"target":"","shot":8,"sessionSeconds":138.00030004882814}
+{"type":"keydown","epochMs":1796411142824.3,"x":321,"y":552,"key":"5","target":"","shot":8,"sessionSeconds":138.06430004882813}
+{"type":"input","epochMs":1796411142831.3,"x":321,"y":552,"key":"5","target":"","shot":8,"sessionSeconds":138.07130004882814}
+{"type":"keydown","epochMs":1796411142906.5,"x":321,"y":552,"key":"D","target":"","shot":8,"sessionSeconds":138.1465}
+{"type":"input","epochMs":1796411142916.7,"x":321,"y":552,"key":"D","target":"","shot":8,"sessionSeconds":138.15669995117187}
+{"type":"keydown","epochMs":1796411142959.4001,"x":321,"y":552,"key":"a","target":"","shot":8,"sessionSeconds":138.19940014648438}
+{"type":"input","epochMs":1796411142968.2,"x":321,"y":552,"key":"a","target":"","shot":8,"sessionSeconds":138.20819995117188}
+{"type":"scroll","epochMs":1796411143094.4001,"x":321,"y":552,"key":null,"target":"","shot":8,"sessionSeconds":138.33440014648437}
+{"type":"pointermove","epochMs":1796411143431.5,"x":318.52777099609375,"y":559.2083129882812,"key":null,"target":"","shot":8,"sessionSeconds":138.6715}
+{"type":"pointermove","epochMs":1796411143441.1,"x":315.5555419921875,"y":565.6666870117188,"key":null,"target":"","shot":8,"sessionSeconds":138.68110009765624}
+{"type":"pointermove","epochMs":1796411143457,"x":312.5833435058594,"y":572.125,"key":null,"target":"","shot":8,"sessionSeconds":138.697}
+{"type":"pointermove","epochMs":1796411143473.3,"x":309.6111145019531,"y":578.5833129882812,"key":null,"target":"","shot":8,"sessionSeconds":138.71330004882813}
+{"type":"pointermove","epochMs":1796411143490.8,"x":306.6388854980469,"y":585.0416870117188,"key":null,"target":"","shot":8,"sessionSeconds":138.73080004882812}
+{"type":"pointermove","epochMs":1796411143506.2,"x":303.6666564941406,"y":591.5,"key":null,"target":"","shot":8,"sessionSeconds":138.7461999511719}
+{"type":"pointermove","epochMs":1796411143522.6,"x":300.6944580078125,"y":597.9583129882812,"key":null,"target":"","shot":8,"sessionSeconds":138.76260009765625}
+{"type":"pointermove","epochMs":1796411143539.3,"x":297.72222900390625,"y":604.4166870117188,"key":null,"target":"","shot":8,"sessionSeconds":138.77930004882813}
+{"type":"pointermove","epochMs":1796411143555.8,"x":294.75,"y":610.875,"key":null,"target":"","shot":8,"sessionSeconds":138.7958000488281}
+{"type":"pointermove","epochMs":1796411143572.5,"x":291.77777099609375,"y":617.3333129882812,"key":null,"target":"","shot":8,"sessionSeconds":138.8125}
+{"type":"pointermove","epochMs":1796411143589.4001,"x":288.8055419921875,"y":623.7916870117188,"key":null,"target":"","shot":8,"sessionSeconds":138.82940014648437}
+{"type":"pointermove","epochMs":1796411143605.6,"x":285.8333435058594,"y":630.25,"key":null,"target":"","shot":8,"sessionSeconds":138.84560009765624}
+{"type":"pointermove","epochMs":1796411143846.2,"x":282.8611145019531,"y":636.7083129882812,"key":null,"target":"","shot":8,"sessionSeconds":139.08619995117186}
+{"type":"pointermove","epochMs":1796411143858.4001,"x":279.8888854980469,"y":643.1666870117188,"key":null,"target":"","shot":8,"sessionSeconds":139.09840014648438}
+{"type":"pointermove","epochMs":1796411143872.4001,"x":276.9166564941406,"y":649.625,"key":null,"target":"","shot":8,"sessionSeconds":139.11240014648436}
+{"type":"pointermove","epochMs":1796411143894.2,"x":273.9444580078125,"y":656.0833129882812,"key":null,"target":"","shot":8,"sessionSeconds":139.13419995117187}
+{"type":"pointermove","epochMs":1796411143909.4001,"x":270.97222900390625,"y":662.5416870117188,"key":null,"target":"","shot":8,"sessionSeconds":139.14940014648437}
+{"type":"pointermove","epochMs":1796411143931.1,"x":268,"y":669,"key":null,"target":"","shot":8,"sessionSeconds":139.17110009765625}
+{"type":"pointermove","epochMs":1796411144556.2,"x":267.989990234375,"y":669,"key":null,"target":"","shot":8,"sessionSeconds":139.79619995117187}
+{"type":"click","epochMs":1796411144591.8,"x":267,"y":669,"key":null,"target":"","shot":8,"sessionSeconds":139.83180004882811}
+{"type":"pointermove","epochMs":1796411145121.2,"x":312.5461120605469,"y":662.474853515625,"key":null,"target":"","shot":8,"sessionSeconds":140.36119995117187}
+{"type":"pointermove","epochMs":1796411145131,"x":357.10223388671875,"y":655.9496459960938,"key":null,"target":"","shot":8,"sessionSeconds":140.371}
+{"type":"pointermove","epochMs":1796411145364.5,"x":401.6583251953125,"y":649.4244995117188,"key":null,"target":"","shot":8,"sessionSeconds":140.6045}
+{"type":"pointermove","epochMs":1796411145380.1,"x":446.2144470214844,"y":642.8992919921875,"key":null,"target":"Workspace","shot":8,"sessionSeconds":140.62010009765626}
+{"type":"pointermove","epochMs":1796411145392,"x":490.77056884765625,"y":636.3741455078125,"key":null,"target":"","shot":8,"sessionSeconds":140.632}
+{"type":"pointermove","epochMs":1796411145405.8,"x":535.32666015625,"y":629.8489379882812,"key":null,"target":"","shot":8,"sessionSeconds":140.64580004882814}
+{"type":"pointermove","epochMs":1796411145423,"x":579.8827514648438,"y":623.3237915039062,"key":null,"target":"","shot":8,"sessionSeconds":140.663}
+{"type":"pointermove","epochMs":1796411145439.1,"x":624.4389038085938,"y":616.798583984375,"key":null,"target":"","shot":8,"sessionSeconds":140.67910009765626}
+{"type":"pointermove","epochMs":1796411145457.8,"x":668.9949951171875,"y":610.2734375,"key":null,"target":"","shot":8,"sessionSeconds":140.69780004882813}
+{"type":"pointermove","epochMs":1796411145472.6,"x":713.5510864257812,"y":603.748291015625,"key":null,"target":"","shot":8,"sessionSeconds":140.71260009765626}
+{"type":"pointermove","epochMs":1796411145490.2,"x":758.1072387695312,"y":597.2230834960938,"key":null,"target":"","shot":8,"sessionSeconds":140.73019995117187}
+{"type":"pointermove","epochMs":1796411145507.1,"x":802.663330078125,"y":590.6979370117188,"key":null,"target":"sentence","shot":8,"sessionSeconds":140.74710009765624}
+{"type":"pointermove","epochMs":1796411145522.1,"x":847.2194213867188,"y":584.1727294921875,"key":null,"target":"sentence","shot":8,"sessionSeconds":140.76210009765626}
+{"type":"pointermove","epochMs":1796411145539,"x":891.7755737304688,"y":577.6475830078125,"key":null,"target":"sentence","shot":8,"sessionSeconds":140.779}
+{"type":"pointermove","epochMs":1796411145555.6,"x":936.3316650390625,"y":571.1223754882812,"key":null,"target":"sentence","shot":8,"sessionSeconds":140.79560009765626}
+{"type":"pointermove","epochMs":1796411145572.4001,"x":980.8877563476562,"y":564.5972290039062,"key":null,"target":"sentence","shot":8,"sessionSeconds":140.81240014648438}
+{"type":"pointermove","epochMs":1796411145589.1,"x":1025.44384765625,"y":558.072021484375,"key":null,"target":"sentence","shot":8,"sessionSeconds":140.82910009765624}
+{"type":"pointermove","epochMs":1796411145605.8,"x":1070,"y":551.546875,"key":null,"target":"sentence","shot":8,"sessionSeconds":140.84580004882812}
+{"type":"pointermove","epochMs":1796411145820.8,"x":1070,"y":551.5399780273438,"key":null,"target":"sentence","shot":8,"sessionSeconds":141.06080004882813}
+{"type":"click","epochMs":1796411145831.6,"x":1070,"y":551,"key":null,"target":"sentence","shot":8,"sessionSeconds":141.07160009765624}
+{"type":"keydown","epochMs":1796411145880.9001,"x":1070,"y":551,"key":"E","target":"sentence","shot":8,"sessionSeconds":141.1209001464844}
+{"type":"input","epochMs":1796411145885.9001,"x":1070,"y":551,"key":"E","target":"sentence","shot":8,"sessionSeconds":141.12590014648438}
+{"type":"keydown","epochMs":1796411145968.2,"x":1070,"y":551,"key":"v","target":"sentence","shot":8,"sessionSeconds":141.20819995117188}
+{"type":"input","epochMs":1796411145973,"x":1070,"y":551,"key":"v","target":"sentence","shot":8,"sessionSeconds":141.213}
+{"type":"keydown","epochMs":1796411146051.5,"x":1070,"y":551,"key":"e","target":"sentence","shot":8,"sessionSeconds":141.2915}
+{"type":"input","epochMs":1796411146053.5,"x":1070,"y":551,"key":"e","target":"sentence","shot":8,"sessionSeconds":141.2935}
+{"type":"keydown","epochMs":1796411146135.3,"x":1070,"y":551,"key":"r","target":"sentence","shot":8,"sessionSeconds":141.37530004882814}
+{"type":"input","epochMs":1796411146139.5,"x":1070,"y":551,"key":"r","target":"sentence","shot":8,"sessionSeconds":141.3795}
+{"type":"keydown","epochMs":1796411146222,"x":1070,"y":551,"key":"y","target":"sentence","shot":8,"sessionSeconds":141.462}
+{"type":"input","epochMs":1796411146227.3,"x":1070,"y":551,"key":"y","target":"sentence","shot":8,"sessionSeconds":141.46730004882812}
+{"type":"keydown","epochMs":1796411146326.4001,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":141.56640014648437}
+{"type":"input","epochMs":1796411146333.5,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":141.5735}
+{"type":"keydown","epochMs":1796411146426.4001,"x":1070,"y":551,"key":"d","target":"sentence","shot":8,"sessionSeconds":141.66640014648436}
+{"type":"input","epochMs":1796411146429.3,"x":1070,"y":551,"key":"d","target":"sentence","shot":8,"sessionSeconds":141.66930004882812}
+{"type":"keydown","epochMs":1796411146508.7,"x":1070,"y":551,"key":"a","target":"sentence","shot":8,"sessionSeconds":141.7486999511719}
+{"type":"input","epochMs":1796411146519.7,"x":1070,"y":551,"key":"a","target":"sentence","shot":8,"sessionSeconds":141.75969995117188}
+{"type":"keydown","epochMs":1796411146610.6,"x":1070,"y":551,"key":"y","target":"sentence","shot":8,"sessionSeconds":141.85060009765624}
+{"type":"input","epochMs":1796411146622.6,"x":1070,"y":551,"key":"y","target":"sentence","shot":8,"sessionSeconds":141.86260009765624}
+{"type":"keydown","epochMs":1796411146711.8,"x":1070,"y":551,"key":",","target":"sentence","shot":8,"sessionSeconds":141.95180004882812}
+{"type":"input","epochMs":1796411146714.2,"x":1070,"y":551,"key":",","target":"sentence","shot":8,"sessionSeconds":141.9541999511719}
+{"type":"keydown","epochMs":1796411146795.3,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":142.03530004882813}
+{"type":"input","epochMs":1796411146800.7,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":142.0406999511719}
+{"type":"keydown","epochMs":1796411146882,"x":1070,"y":551,"key":"s","target":"sentence","shot":8,"sessionSeconds":142.122}
+{"type":"input","epochMs":1796411146890.3,"x":1070,"y":551,"key":"s","target":"sentence","shot":8,"sessionSeconds":142.13030004882813}
+{"type":"keydown","epochMs":1796411146978.6,"x":1070,"y":551,"key":"e","target":"sentence","shot":8,"sessionSeconds":142.21860009765626}
+{"type":"input","epochMs":1796411146985.4001,"x":1070,"y":551,"key":"e","target":"sentence","shot":8,"sessionSeconds":142.22540014648436}
+{"type":"keydown","epochMs":1796411147077.2,"x":1070,"y":551,"key":"n","target":"sentence","shot":8,"sessionSeconds":142.3171999511719}
+{"type":"input","epochMs":1796411147082.1,"x":1070,"y":551,"key":"n","target":"sentence","shot":8,"sessionSeconds":142.32210009765626}
+{"type":"keydown","epochMs":1796411147160.1,"x":1070,"y":551,"key":"d","target":"sentence","shot":8,"sessionSeconds":142.40010009765626}
+{"type":"input","epochMs":1796411147164.4001,"x":1070,"y":551,"key":"d","target":"sentence","shot":8,"sessionSeconds":142.40440014648436}
+{"type":"keydown","epochMs":1796411147247.3,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":142.48730004882813}
+{"type":"input","epochMs":1796411147256,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":142.496}
+{"type":"keydown","epochMs":1796411147356.4001,"x":1070,"y":551,"key":"1","target":"sentence","shot":8,"sessionSeconds":142.59640014648437}
+{"type":"input","epochMs":1796411147358.6,"x":1070,"y":551,"key":"1","target":"sentence","shot":8,"sessionSeconds":142.59860009765626}
+{"type":"keydown","epochMs":1796411147438.7,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":142.67869995117186}
+{"type":"input","epochMs":1796411147442.4001,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":142.68240014648438}
+{"type":"keydown","epochMs":1796411147530.6,"x":1070,"y":551,"key":"U","target":"sentence","shot":8,"sessionSeconds":142.77060009765626}
+{"type":"input","epochMs":1796411147536.5,"x":1070,"y":551,"key":"U","target":"sentence","shot":8,"sessionSeconds":142.7765}
+{"type":"keydown","epochMs":1796411147646.9001,"x":1070,"y":551,"key":"S","target":"sentence","shot":8,"sessionSeconds":142.88690014648438}
+{"type":"input","epochMs":1796411147650.9001,"x":1070,"y":551,"key":"S","target":"sentence","shot":8,"sessionSeconds":142.89090014648437}
+{"type":"keydown","epochMs":1796411147748.9001,"x":1070,"y":551,"key":"D","target":"sentence","shot":8,"sessionSeconds":142.98890014648438}
+{"type":"input","epochMs":1796411147753.9001,"x":1070,"y":551,"key":"D","target":"sentence","shot":8,"sessionSeconds":142.99390014648438}
+{"type":"keydown","epochMs":1796411147833.8,"x":1070,"y":551,"key":"C","target":"sentence","shot":8,"sessionSeconds":143.07380004882813}
+{"type":"input","epochMs":1796411147835.8,"x":1070,"y":551,"key":"C","target":"sentence","shot":8,"sessionSeconds":143.0758000488281}
+{"type":"keydown","epochMs":1796411147915,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":143.155}
+{"type":"input","epochMs":1796411147920,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":143.16}
+{"type":"keydown","epochMs":1796411148014,"x":1070,"y":551,"key":"o","target":"sentence","shot":8,"sessionSeconds":143.254}
+{"type":"input","epochMs":1796411148021.7,"x":1070,"y":551,"key":"o","target":"sentence","shot":8,"sessionSeconds":143.26169995117186}
+{"type":"keydown","epochMs":1796411148116.9001,"x":1070,"y":551,"key":"n","target":"sentence","shot":8,"sessionSeconds":143.35690014648438}
+{"type":"input","epochMs":1796411148121.5,"x":1070,"y":551,"key":"n","target":"sentence","shot":8,"sessionSeconds":143.3615}
+{"type":"keydown","epochMs":1796411148214.2,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":143.4541999511719}
+{"type":"input","epochMs":1796411148216.5,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":143.4565}
+{"type":"keydown","epochMs":1796411148303.6,"x":1070,"y":551,"key":"B","target":"sentence","shot":8,"sessionSeconds":143.54360009765625}
+{"type":"input","epochMs":1796411148309.3,"x":1070,"y":551,"key":"B","target":"sentence","shot":8,"sessionSeconds":143.54930004882812}
+{"type":"keydown","epochMs":1796411148396.7,"x":1070,"y":551,"key":"a","target":"sentence","shot":8,"sessionSeconds":143.63669995117186}
+{"type":"input","epochMs":1796411148403.9001,"x":1070,"y":551,"key":"a","target":"sentence","shot":8,"sessionSeconds":143.64390014648438}
+{"type":"keydown","epochMs":1796411148505.1,"x":1070,"y":551,"key":"s","target":"sentence","shot":8,"sessionSeconds":143.74510009765626}
+{"type":"input","epochMs":1796411148507.5,"x":1070,"y":551,"key":"s","target":"sentence","shot":8,"sessionSeconds":143.7475}
+{"type":"keydown","epochMs":1796411148599.1,"x":1070,"y":551,"key":"e","target":"sentence","shot":8,"sessionSeconds":143.83910009765626}
+{"type":"input","epochMs":1796411148603.8,"x":1070,"y":551,"key":"e","target":"sentence","shot":8,"sessionSeconds":143.84380004882811}
+{"type":"keydown","epochMs":1796411148708,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":143.948}
+{"type":"input","epochMs":1796411148713.5,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":143.9535}
+{"type":"keydown","epochMs":1796411148796.6,"x":1070,"y":551,"key":"t","target":"sentence","shot":8,"sessionSeconds":144.03660009765625}
+{"type":"input","epochMs":1796411148802.4001,"x":1070,"y":551,"key":"t","target":"sentence","shot":8,"sessionSeconds":144.04240014648437}
+{"type":"keydown","epochMs":1796411148891.8,"x":1070,"y":551,"key":"o","target":"sentence","shot":8,"sessionSeconds":144.13180004882813}
+{"type":"input","epochMs":1796411148899.6,"x":1070,"y":551,"key":"o","target":"sentence","shot":8,"sessionSeconds":144.13960009765626}
+{"type":"keydown","epochMs":1796411148987.5,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":144.2275}
+{"type":"input","epochMs":1796411148997.6,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":144.23760009765624}
+{"type":"keydown","epochMs":1796411149080.6,"x":1070,"y":551,"key":"m","target":"sentence","shot":8,"sessionSeconds":144.32060009765624}
+{"type":"input","epochMs":1796411149088.8,"x":1070,"y":551,"key":"m","target":"sentence","shot":8,"sessionSeconds":144.32880004882813}
+{"type":"keydown","epochMs":1796411149172.6,"x":1070,"y":551,"key":"y","target":"sentence","shot":8,"sessionSeconds":144.41260009765625}
+{"type":"input","epochMs":1796411149178,"x":1070,"y":551,"key":"y","target":"sentence","shot":8,"sessionSeconds":144.418}
+{"type":"keydown","epochMs":1796411149267.2,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":144.50719995117188}
+{"type":"input","epochMs":1796411149274.1,"x":1070,"y":551,"key":" ","target":"sentence","shot":8,"sessionSeconds":144.51410009765624}
+{"type":"keydown","epochMs":1796411149360.4001,"x":1070,"y":551,"key":"s","target":"sentence","shot":8,"sessionSeconds":144.60040014648436}
+{"type":"input","epochMs":1796411149362.5,"x":1070,"y":551,"key":"s","target":"sentence","shot":8,"sessionSeconds":144.6025}
+{"type":"keydown","epochMs":1796411149479.9001,"x":1070,"y":551,"key":"a","target":"sentence","shot":8,"sessionSeconds":144.71990014648438}
+{"type":"input","epochMs":1796411149486,"x":1070,"y":551,"key":"a","target":"sentence","shot":8,"sessionSeconds":144.726}
+{"type":"keydown","epochMs":1796411149576.7,"x":1070,"y":551,"key":"v","target":"sentence","shot":8,"sessionSeconds":144.81669995117187}
+{"type":"input","epochMs":1796411149586,"x":1070,"y":551,"key":"v","target":"sentence","shot":8,"sessionSeconds":144.826}
+{"type":"keydown","epochMs":1796411149684,"x":1070,"y":551,"key":"i","target":"sentence","shot":8,"sessionSeconds":144.924}
+{"type":"input","epochMs":1796411149694.6,"x":1070,"y":551,"key":"i","target":"sentence","shot":8,"sessionSeconds":144.93460009765624}
+{"type":"keydown","epochMs":1796411149803.3,"x":1070,"y":551,"key":"n","target":"sentence","shot":8,"sessionSeconds":145.04330004882812}
+{"type":"input","epochMs":1796411149809.8,"x":1070,"y":551,"key":"n","target":"sentence","shot":8,"sessionSeconds":145.04980004882813}
+{"type":"keydown","epochMs":1796411149917.7,"x":1070,"y":551,"key":"g","target":"sentence","shot":8,"sessionSeconds":145.15769995117188}
+{"type":"input","epochMs":1796411149927.1,"x":1070,"y":551,"key":"g","target":"sentence","shot":8,"sessionSeconds":145.16710009765626}
+{"type":"keydown","epochMs":1796411150024,"x":1070,"y":551,"key":"s","target":"sentence","shot":8,"sessionSeconds":145.264}
+{"type":"input","epochMs":1796411150032.5,"x":1070,"y":551,"key":"s","target":"sentence","shot":8,"sessionSeconds":145.2725}
+{"type":"pointermove","epochMs":1796411150858.1,"x":1087.8333740234375,"y":553.095947265625,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.09810009765624}
+{"type":"pointermove","epochMs":1796411150873.5,"x":1105.6666259765625,"y":554.65185546875,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.1135}
+{"type":"pointermove","epochMs":1796411150891.8,"x":1123.5,"y":556.2078247070312,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.13180004882813}
+{"type":"pointermove","epochMs":1796411150906.8,"x":1141.3333740234375,"y":557.7637329101562,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.1468000488281}
+{"type":"pointermove","epochMs":1796411150922.1,"x":1159.1666259765625,"y":559.3197021484375,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.16210009765626}
+{"type":"pointermove","epochMs":1796411150939,"x":1177,"y":560.8756103515625,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.179}
+{"type":"pointermove","epochMs":1796411150955.5,"x":1194.8333740234375,"y":562.4315795898438,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.1955}
+{"type":"pointermove","epochMs":1796411150973.3,"x":1212.6666259765625,"y":563.9874877929688,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.21330004882813}
+{"type":"pointermove","epochMs":1796411150988.9001,"x":1230.5,"y":565.54345703125,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.22890014648436}
+{"type":"pointermove","epochMs":1796411151005.4001,"x":1248.3333740234375,"y":567.099365234375,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.24540014648437}
+{"type":"pointermove","epochMs":1796411151022.2,"x":1266.1666259765625,"y":568.6553344726562,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.26219995117188}
+{"type":"pointermove","epochMs":1796411151038.7,"x":1284,"y":570.2112426757812,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.2786999511719}
+{"type":"pointermove","epochMs":1796411151055.4001,"x":1301.8333740234375,"y":571.7672119140625,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.29540014648438}
+{"type":"pointermove","epochMs":1796411151072.1,"x":1319.6666259765625,"y":573.3231201171875,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.31210009765624}
+{"type":"pointermove","epochMs":1796411151088.9001,"x":1337.5,"y":574.8790893554688,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.3289001464844}
+{"type":"pointermove","epochMs":1796411151106.9001,"x":1355.3333740234375,"y":576.4349975585938,"key":null,"target":"sentence","shot":8,"sessionSeconds":146.3469001464844}
+{"type":"pointermove","epochMs":1796411151124.7,"x":1373.1666259765625,"y":577.990966796875,"key":null,"target":"Plan it","shot":8,"sessionSeconds":146.36469995117187}
+{"type":"pointermove","epochMs":1796411151362.5,"x":1391,"y":579.546875,"key":null,"target":"","shot":8,"sessionSeconds":146.6025}
+{"type":"pointermove","epochMs":1796411151624.9001,"x":1391,"y":579.5399780273438,"key":null,"target":"","shot":8,"sessionSeconds":146.8649001464844}
+{"type":"click","epochMs":1796411151636.4001,"x":1391,"y":579,"key":null,"target":"","shot":8,"sessionSeconds":146.87640014648437}

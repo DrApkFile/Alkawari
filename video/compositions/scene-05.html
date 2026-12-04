@@ -1,0 +1,25 @@
+<template>
+<style>
+#root{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#s05-camera{position:absolute;inset:0;width:1920px;height:1080px}
+#s05-footage{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+#s05-pointer{position:absolute;left:0;top:0;width:34px;height:34px;z-index:3;pointer-events:none;opacity:0}
+#s05-pointer svg{position:absolute;left:-7.083px;top:-4.25px;width:34px;height:34px;overflow:visible}
+#s05-camera .ripple{position:absolute;left:0;top:0;width:44px;height:44px;border:2px solid #b79851;border-radius:50%;background:rgba(183,152,81,.12);opacity:0;z-index:2;pointer-events:none}
+</style>
+<div id="root" data-composition-id="scene-05" data-duration="16" data-width="1920" data-height="1080">
+<div id="s05-camera" data-layout-allow-overflow>
+<video id="s05-footage" class="clip" src="assets/shots/shot-05.mp4" data-start="0" data-duration="16" data-track-index="0" muted playsinline></video>
+
+<div id="s05-pointer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 L5 19 L9 15 L12 22 L15 20.5 L11.5 14 L18 14 Z" fill="white" stroke="#141414" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+</div>
+</div>
+<script>
+(() => {
+const tl = gsap.timeline({paused:true});
+tl.set("#s05-camera",{x:0,y:0,scale:1,transformOrigin:"0 0"},0);
+tl.to("#s05-camera",{scale:1.6,x:-720.0,y:-648.0000000000001,duration:0.65,ease:"power2.inOut"},6.8);
+window.__timelines["scene-05"]=tl;
+})();
+</script>
+</template>

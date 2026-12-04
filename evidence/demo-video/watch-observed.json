@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "nft",
+    "href": "/rule/3/84532/4?from=67445840",
+    "text": "On Base Sepolia\nAlert: NFT #2 left your wallet to 0x34B3A8f0F307DcE5985378864Ad8c266B2cC44A8\norigin tx 0x2c98a20020e621bc4c5fb60b229f98a4a2fc33e0e3f9696de7c20495500c8e44; nothing moved\nraw\nblock 67445937\n0x6541b667…32d228\ntrigger 0x1372f69c…04c969\nRule created\nblock 67445840\n0x5488611d…66b3d7",
+    "links": [
+      {
+        "text": "0x6541b667…32d228",
+        "href": "https://sepolia.basescan.org/tx/0x6541b6673f8b0b10fc2fbe688c939e404eec4eadd7b6e2350e6034786f32d228"
+      },
+      {
+        "text": "0x5488611d…66b3d7",
+        "href": "https://sepolia.basescan.org/tx/0x5488611ddd14ff76804c12062028a600b3fd837c24d152adbd3303e2ee66b3d7"
+      }
+    ]
+  },
+  {
+    "kind": "approval",
+    "href": "/rule/3/84532/5?from=67446126",
+    "text": "On Base Sepolia\nAlert: you approved 0x34B3A8f0F307DcE5985378864Ad8c266B2cC44A8 to spend 3 USDC of your USDC\norigin tx 0x210043c2e5dd42495d483b1198461dc4f0c98d811b7fc0bed98add64a9ed0275; nothing moved\nraw\nblock 67446194\n0xa9a6ad86…44c5c2\ntrigger 0x0e2638ac…fc0b8d\nRule created\nblock 67446126\n0xc7a137a0…9bce29",
+    "links": [
+      {
+        "text": "0xa9a6ad86…44c5c2",
+        "href": "https://sepolia.basescan.org/tx/0xa9a6ad862e4829a7f587e6f99b8574beb0ce846d8aed41aba2519a978144c5c2"
+      },
+      {
+        "text": "0xc7a137a0…9bce29",
+        "href": "https://sepolia.basescan.org/tx/0xc7a137a0f1a508183c34a48639f7e9c6e9f33fbd487038dd336c97c7879bce29"
+      }
+    ]
+  }
+]

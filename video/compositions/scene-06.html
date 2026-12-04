@@ -1,0 +1,76 @@
+<template>
+<style>
+#root{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#s06-camera{position:absolute;inset:0;width:1920px;height:1080px}
+#s06-footage{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+#s06-pointer{position:absolute;left:0;top:0;width:34px;height:34px;z-index:3;pointer-events:none;opacity:1}
+#s06-pointer svg{position:absolute;left:-7.083px;top:-4.25px;width:34px;height:34px;overflow:visible}
+#s06-camera .ripple{position:absolute;left:0;top:0;width:44px;height:44px;border:2px solid #b79851;border-radius:50%;background:rgba(183,152,81,.12);opacity:0;z-index:2;pointer-events:none}
+</style>
+<div id="root" data-composition-id="scene-06" data-duration="11" data-width="1920" data-height="1080">
+<div id="s06-camera" data-layout-allow-overflow>
+<video id="s06-footage" class="clip" src="assets/shots/shot-06.mp4" data-start="0" data-duration="11" data-track-index="0" muted playsinline></video>
+<div class="ripple" id="s06-ripple-0"></div><div class="ripple" id="s06-ripple-1"></div><div class="ripple" id="s06-ripple-2"></div><div class="ripple" id="s06-ripple-3"></div>
+<div id="s06-pointer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3 L5 19 L9 15 L12 22 L15 20.5 L11.5 14 L18 14 Z" fill="white" stroke="#141414" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+</div>
+</div>
+<script>
+(() => {
+const tl = gsap.timeline({paused:true});
+tl.set("#s06-camera",{x:0,y:0,scale:1,transformOrigin:"0 0"},0);
+tl.set("#s06-pointer",{x:529.4166870117188,y:221.0963592529297},0);
+tl.to("#s06-pointer",{x:529.4166870117188,y:221.0963592529297,duration:0.03734,ease:"none"},0.00000);
+tl.to("#s06-pointer",{x:571,y:246.515625,duration:0.00631,ease:"none"},0.03734);
+tl.to("#s06-pointer",{x:612.5833129882812,y:271.9349060058594,duration:0.00788,ease:"none"},0.04365);
+tl.to("#s06-pointer",{x:695.75,y:322.7734375,duration:0.00616,ease:"none"},0.05400);
+tl.to("#s06-pointer",{x:737.3333129882812,y:348.1927185058594,duration:0.00581,ease:"none"},0.06016);
+tl.to("#s06-pointer",{x:778.9166870117188,y:373.6119689941406,duration:0.00631,ease:"none"},0.06597);
+tl.to("#s06-pointer",{x:820.5,y:399.03125,duration:0.00634,ease:"none"},0.07228);
+tl.to("#s06-pointer",{x:862.0833129882812,y:424.4505310058594,duration:0.00548,ease:"none"},0.07862);
+tl.to("#s06-pointer",{x:903.6666870117188,y:449.8697814941406,duration:0.00573,ease:"none"},0.08410);
+tl.to("#s06-pointer",{x:945.25,y:475.2890625,duration:0.00613,ease:"none"},0.08983);
+tl.to("#s06-pointer",{x:986.8333129882812,y:500.7083435058594,duration:0.00638,ease:"none"},0.09596);
+tl.to("#s06-pointer",{x:1028.4166259765625,y:526.1276245117188,duration:0.00538,ease:"none"},0.10234);
+tl.to("#s06-pointer",{x:1070,y:551.546875,duration:0.00606,ease:"none"},0.10772);
+tl.to("#s06-pointer",{x:1070,y:551.5399780273438,duration:0.07869,ease:"none"},0.11377);
+tl.to("#s06-pointer",{x:1070,y:551,duration:0.00408,ease:"none"},0.19246);
+tl.to("#s06-pointer",{x:1087.8333740234375,y:553.095947265625,duration:3.57076,ease:"none"},0.19655);
+tl.to("#s06-pointer",{x:1123.5,y:556.2078247070312,duration:0.00462,ease:"none"},3.77085);
+tl.to("#s06-pointer",{x:1141.3333740234375,y:557.7637329101562,duration:0.00555,ease:"none"},3.77547);
+tl.to("#s06-pointer",{x:1159.1666259765625,y:559.3197021484375,duration:0.00559,ease:"none"},3.78103);
+tl.to("#s06-pointer",{x:1177,y:560.8756103515625,duration:0.00591,ease:"none"},3.78662);
+tl.to("#s06-pointer",{x:1194.8333740234375,y:562.4315795898438,duration:0.00602,ease:"none"},3.79253);
+tl.to("#s06-pointer",{x:1212.6666259765625,y:563.9874877929688,duration:0.07564,ease:"none"},3.79855);
+tl.to("#s06-pointer",{x:1248.3333740234375,y:567.099365234375,duration:0.00552,ease:"none"},3.87663);
+tl.to("#s06-pointer",{x:1266.1666259765625,y:568.6553344726562,duration:0.00595,ease:"none"},3.88215);
+tl.to("#s06-pointer",{x:1284,y:570.2112426757812,duration:0.00641,ease:"none"},3.88810);
+tl.to("#s06-pointer",{x:1301.8333740234375,y:571.7672119140625,duration:0.00588,ease:"none"},3.89451);
+tl.to("#s06-pointer",{x:1319.6666259765625,y:573.3231201171875,duration:0.00573,ease:"none"},3.90039);
+tl.to("#s06-pointer",{x:1337.5,y:574.8790893554688,duration:0.00623,ease:"none"},3.90612);
+tl.to("#s06-pointer",{x:1355.3333740234375,y:576.4349975585938,duration:0.00548,ease:"none"},3.91235);
+tl.to("#s06-pointer",{x:1373.1666259765625,y:577.990966796875,duration:0.00684,ease:"none"},3.91784);
+tl.to("#s06-pointer",{x:1391,y:579.546875,duration:0.00745,ease:"none"},3.92468);
+tl.to("#s06-pointer",{x:1391,y:579.5399780273438,duration:0.16534,ease:"none"},3.93213);
+tl.to("#s06-pointer",{x:1358.77783203125,y:595.010009765625,duration:2.75164,ease:"none"},4.10112);
+tl.to("#s06-pointer",{x:811,y:858,duration:0.07264,ease:"none"},6.90692);
+tl.to("#s06-pointer",{x:811,y:858,duration:0.00522,ease:"none"},6.97956);
+tl.to("#s06-pointer",{x:816.25,y:844.111083984375,duration:1.05126,ease:"none"},6.98478);
+tl.to("#s06-pointer",{x:837.25,y:788.5555419921875,duration:0.00945,ease:"none"},8.03798);
+tl.to("#s06-pointer",{x:842.5,y:774.6666870117188,duration:0.01485,ease:"none"},8.04743);
+tl.to("#s06-pointer",{x:847.75,y:760.7777709960938,duration:0.01514,ease:"none"},8.06228);
+tl.to("#s06-pointer",{x:853,y:746.888916015625,duration:0.01580,ease:"none"},8.07742);
+tl.to("#s06-pointer",{x:858.25,y:733,duration:0.01584,ease:"none"},8.09321);
+tl.to("#s06-pointer",{x:863.5,y:719.111083984375,duration:0.01698,ease:"none"},8.10905);
+tl.to("#s06-pointer",{x:868.75,y:705.2222290039062,duration:0.01719,ease:"none"},8.12603);
+tl.to("#s06-pointer",{x:905.5,y:608,duration:0.01845,ease:"none"},8.14805);
+tl.fromTo("#s06-ripple-0",{x:1048,y:529,scale:0.35,opacity:0.5},{scale:1.4,opacity:0,duration:0.45,ease:"power2.out",immediateRender:false},0.19655);
+tl.fromTo("#s06-ripple-1",{x:1369,y:557,scale:0.35,opacity:0.5},{scale:1.4,opacity:0,duration:0.45,ease:"power2.out",immediateRender:false},4.10112);
+tl.fromTo("#s06-ripple-2",{x:789,y:836,scale:0.35,opacity:0.5},{scale:1.4,opacity:0,duration:0.45,ease:"power2.out",immediateRender:false},6.98478);
+tl.fromTo("#s06-ripple-3",{x:883,y:586,scale:0.35,opacity:0.5},{scale:1.4,opacity:0,duration:0.45,ease:"power2.out",immediateRender:false},8.16701);
+tl.to("#s06-camera",{scale:1.6,x:-894.0,y:-164.0,duration:0.65,ease:"power2.inOut"},4.2);
+tl.to("#s06-camera",{scale:1,x:0,y:0,duration:0.65,ease:"power2.inOut"},6.6);
+tl.to("#s06-camera",{scale:1.6,x:-700.0,y:-648.0000000000001,duration:0.65,ease:"power2.inOut"},8.8);
+window.__timelines["scene-06"]=tl;
+})();
+</script>
+</template>

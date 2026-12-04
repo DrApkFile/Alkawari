@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-04T19:08:41.614Z",
+  "diff": "What changes\nMost per UTC day\nnow: 2 USDC\nnew: 3 USDC\nStops on\nnow: 3 Jan 2027, 18:55 UTC\nnew: 3 Jan 2027, 19:08 UTC\n\nCompared field by field: the current rule as read from the chain, and the new rule’s createRule call. Fields not listed stay the same.",
+  "carryOver": "Today’s limit\n\n1 USDC already went out today under the old rule. The new rule's count starts at 0, so up to 3 more could go today (4 in total).\n\nStart tomorrow (UTC)\nChange now anyway\n\nStart tomorrow: you sign the cancel now, so nothing more goes out today. After 2026-12-05 00:00 UTC by chain time, this page asks you to sign the new rule. No server does this for you: keep the page open, or come back to this rule’s page later.",
+  "signed": false
+}

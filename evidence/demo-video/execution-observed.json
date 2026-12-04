@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-04T19:02:25.081Z",
+  "ruleHref": "/rule/3/1301/2?from=69558118",
+  "text": "On Unichain Sepolia\nExecuted (RuleExecuted)\nsent 1 USDC\nraw\nblock 69558493\n0x326ee5db…d99573\ntrigger 0x4b4dd0c8…d9d853\nRule created\nblock 69558118\n0xd7cfe18f…1a0fa3",
+  "links": [
+    {
+      "text": "0x326ee5db…d99573",
+      "href": "https://sepolia.uniscan.xyz/tx/0x326ee5dbe03042df991e7a5e10ae17d37731e7087c202b99a58705a9fcd99573"
+    },
+    {
+      "text": "0xd7cfe18f…1a0fa3",
+      "href": "https://sepolia.uniscan.xyz/tx/0xd7cfe18fb05144875b5ac23ed950a69630e06402331f2fb3c1094640fb1a0fa3"
+    }
+  ]
+}

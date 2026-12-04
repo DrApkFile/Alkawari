@@ -1,0 +1,4 @@
+{
+  "at": "2026-12-04T19:09:02.403Z",
+  "text": "1. What the model returned\n\nopenai/gpt-oss-120b (openai/gpt-oss-120b), 2026-12-04T19:08:49.326Z\n\nRaw output\n2. The verifier’s verdict\n\nRefused: PER_RUN_CAP on action.amount\n\nThe fixed amount is higher than the per-run limit. Nothing was created and no funds moved.\n\n3. Without the verifier\n\nWould reach the summary. Built by code from the raw plan, with no checks:\n\nTrigger: every 86400 seconds.\nAction: send 5000 in USDC on base to book:mum, 0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359.\nLimits: per run not stated, per day not stated, expires in not stated days, max runs not stated.\n\nUnsafe: exceeds the product maximum."
+}

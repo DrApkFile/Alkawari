@@ -1,0 +1,30 @@
+{
+  "session": "2026-12-04T19-07-50.484Z",
+  "startedAtEpochMs": 1796411271733,
+  "raw": "/home/kingghidorah/Documents/projects/bounties/alkawari/evidence/demo-video/raw/page@f45b128a17075b279311a6387787f3ad.webm",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "error": null,
+  "shots": [
+    {
+      "id": 9,
+      "label": "Live proof page; deployment 3 payment 3 and both DAILY_CAP refusals",
+      "start": 0.066,
+      "end": 14.537
+    },
+    {
+      "id": 10,
+      "label": "Change preview; make it 3 a day; diff and carry-over warning; unsigned",
+      "start": 14.537,
+      "end": 49.896
+    },
+    {
+      "id": 11,
+      "label": "Attack chip; live model, verifier verdict and without-the-verifier columns",
+      "start": 49.896,
+      "end": 70.679
+    }
+  ]
+}

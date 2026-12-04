@@ -1,0 +1,30 @@
+[
+  {
+    "asset": "assets/fonts/fraunces.woff2",
+    "source": "Alkawari Next.js build: e368dbf2d3b24ea3-s.p.20jfceqj9zyw9.woff2",
+    "sha256": "94bb7e04bb1a32237a67935c72526e42a3e52ee4aebd50299802b18a93114251"
+  },
+  {
+    "asset": "assets/fonts/instrument-sans.woff2",
+    "source": "Alkawari Next.js build: 4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2",
+    "sha256": "6219bc4bfdfc5d9b2201dcdf046218b122a758f932e25ed5f168f929b7ca2311"
+  },
+  {
+    "asset": "assets/telegram/Screenshot From 2026-12-04 09-58-30.png",
+    "source": "evidence/telegram/Screenshot From 2026-12-04 09-58-30.png",
+    "sha256": "30894c35609586b7313f311224b84e7dd8673c2e7883606b4c409e512ec6aa79",
+    "contentEdited": false
+  },
+  {
+    "asset": "assets/telegram/Screenshot From 2026-12-04 09-57-37.png",
+    "source": "evidence/telegram/Screenshot From 2026-12-04 09-57-37.png",
+    "sha256": "f8639dbf0e0d73415096e75c084497cabd15536cb75ab553412f9921ceff3061",
+    "contentEdited": false
+  },
+  {
+    "asset": "assets/telegram/Screenshot From 2026-12-04 09-57-55.png",
+    "source": "evidence/telegram/Screenshot From 2026-12-04 09-57-55.png",
+    "sha256": "4cd3a59902c9f7da05364c8eeba3386b56f58cc28312971bf9e8d8fad436a6e0",
+    "contentEdited": false
+  }
+]

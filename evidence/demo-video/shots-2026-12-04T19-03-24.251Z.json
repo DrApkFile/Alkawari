@@ -1,0 +1,30 @@
+{
+  "session": "2026-12-04T19-03-24.251Z",
+  "startedAtEpochMs": 1796411004760,
+  "raw": "/home/kingghidorah/Documents/projects/bounties/alkawari/evidence/demo-video/raw/page@ee13943095ad8482737a1f6fc673666e.webm",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "error": null,
+  "shots": [
+    {
+      "id": 6,
+      "label": "NFT watch summary, signature, DEMO token 2 transfer and alert",
+      "start": 0.081,
+      "end": 66.263
+    },
+    {
+      "id": 7,
+      "label": "Approval watch summary, signature, real 3 USDC approval and alert",
+      "start": 66.263,
+      "end": 123.898
+    },
+    {
+      "id": 8,
+      "label": "Daily schedule summary only; no signature",
+      "start": 123.898,
+      "end": 155.769
+    }
+  ]
+}
