@@ -1,24 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { logSource, publicClient } from "../../lib/clients.ts";
 import type { RuleRef } from "../../lib/status/events.ts";
-import { engineComplete, executorComplete, initialState, refresh, scanOlder, type ScannerIo, type ScannerState } from "../../lib/status/ruleScanner.ts";
+import { liveScannerIo as io } from "../../lib/status/liveScannerIo.ts";
+import { caughtUp, engineComplete, executorComplete, initialState, refresh, scanOlder, type ScannerState } from "../../lib/status/ruleScanner.ts";
 import { mapStatus, type RuleStatus } from "../../lib/status/mapStatus.ts";
 import { LASNA_CHAIN_ID } from "../../lib/chains.ts";
 import { amountTokens } from "../../lib/status/amountTokens.ts";
 import { TESTNET_REGISTRY } from "@alkawari/core";
 
 export const REFRESH_MS = 20_000;
-
-const io: ScannerIo = {
-  source: logSource,
-  latest: async (chainId) => {
-    const block = await publicClient(chainId).getBlock({ blockTag: "latest" });
-    return { number: block.number, timestamp: block.timestamp };
-  },
-  timeOf: async (chainId, block) => (await publicClient(chainId).getBlock({ blockNumber: block })).timestamp,
-};
+export const MAX_CATCH_UP_PASSES = 100;
 
 export interface RuleStatusView {
   readonly scanner: ScannerState | null;
@@ -53,8 +45,8 @@ export function useRuleStatus(ref: RuleRef | null, fromHint: bigint | null): Rul
   const current = useRef<ScannerState | null>(null);
   const inFlight = useRef(false);
 
-  const run = useCallback(async (step: (state: ScannerState) => Promise<ScannerState>) => {
-    if (ref === null || inFlight.current) return;
+  const run = useCallback(async (step: (state: ScannerState) => Promise<ScannerState>): Promise<ScannerState | null> => {
+    if (ref === null || inFlight.current) return null;
     const base = current.current ?? initialState(ref, fromHint);
     inFlight.current = true;
     setBusy(true);
@@ -65,9 +57,11 @@ export function useRuleStatus(ref: RuleRef | null, fromHint: bigint | null): Rul
       setStale(false);
       setError(null);
       setLastReadAt(new Date());
+      return next;
     } catch (caught) {
       setStale(current.current !== null);
       setError(caught instanceof Error ? caught.message.split("\n")[0] ?? "read failed" : "read failed");
+      return null;
     } finally {
       inFlight.current = false;
       setBusy(false);
@@ -76,9 +70,16 @@ export function useRuleStatus(ref: RuleRef | null, fromHint: bigint | null): Rul
 
   useEffect(() => {
     current.current = null;
-    void run((state) => refresh(io, state));
-    const timer = setInterval(() => { void run((state) => refresh(io, state)); }, REFRESH_MS);
-    return () => { clearInterval(timer); };
+    let alive = true;
+    const catchUp = async () => {
+      for (let pass = 0; pass < MAX_CATCH_UP_PASSES && alive; pass += 1) {
+        const next = await run((state) => refresh(io, state));
+        if (next === null || caughtUp(next)) return;
+      }
+    };
+    void catchUp();
+    const timer = setInterval(() => { void catchUp(); }, REFRESH_MS);
+    return () => { alive = false; clearInterval(timer); };
   }, [run]);
 
   return {
