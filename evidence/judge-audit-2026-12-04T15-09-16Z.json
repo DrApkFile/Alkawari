@@ -1,0 +1,200 @@
+{
+  "kind": "judge-audit",
+  "baseUrl": "https://alkawari.vercel.app",
+  "gitCommit": "7a01557b3be96cf8947119e78f7b111c7c81d5a3",
+  "startedAt": "2026-12-04T15:09:16.284Z",
+  "finishedAt": "2026-12-04T15:10:19.980Z",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "ok": true,
+  "pages": [
+    {
+      "name": "landing page",
+      "url": "https://alkawari.vercel.app/",
+      "failures": [],
+      "warnings": [],
+      "facts": {
+        "headingOpacity": "1",
+        "makeAPromiseHref": "/app",
+        "latencyCard": "1.5 s\nPAYMENT → RESULT",
+        "videoReadyState": 0,
+        "horizontalOverflowPx": 0
+      }
+    },
+    {
+      "name": "rule writer",
+      "url": "https://alkawari.vercel.app/app",
+      "failures": [],
+      "warnings": [],
+      "facts": {
+        "demoContacts": "SA\nsavings\n0x5aAe…eAed\n0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed\nMU\nmum\n0xfB69…d359\n0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359",
+        "summary": "When you (0x3b65c4f93447dFeE916DdAA5273C3757df7B5084) receive any amount of USDC on Base Sepolia, send 10% of that payment, rounded down, in USDC on Base Sepolia to \"savings\" from your address book (0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed).\nAt most 100 USDC per run (default limit) and 200 USDC per UTC day (default limit).\nStops on 3 Jan 2027, 15:09 UTC (default). No limit on the number of runs before then.\nBefore creating it, you approve the Alkawari executor on Base Sepolia to take up to 6,000 USDC from your wallet (200 USDC per day × 30 days). The caps above still apply to every run.\nNetwork: testnet. You can pause or delete the rule at any time.",
+        "preflightWouldSucceed": 2,
+        "previewWallet": "DEMO preview wallet. With no wallet connected, Alkawari plans for this fixed testnet address and runs the pre-flight as eth_call from it. Nothing is signed or sent; the result is the real simulation against the latest block.\n\nPreviewing as 0x3b65c4f93447dFeE916DdAA5273C3757df7B5084 (DEMO). Connect a wallet to sign.\n\nOn Base Sepolia: holds 5 USDC\nraw\n, executor approved for 5 USDC\nraw"
+      }
+    },
+    {
+      "name": "/api/plan with demo contacts",
+      "url": "https://alkawari.vercel.app/api/plan",
+      "failures": [],
+      "warnings": [],
+      "facts": {
+        "httpStatus": 200,
+        "status": "verified",
+        "summary": "When you (0x3b65c4f93447dFeE916DdAA5273C3757df7B5084) receive any amount of USDC on Base Sepolia, send 10% of that payment, rounded down, in USDC on Base Sepolia to \"savings\" from your address book (0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed).\nAt most 100 USDC per run (default limit) and 200 USDC per UTC day (default limit).\nStops on 3 Jan 2027, 15:09 UTC (default). No limit on the number of runs before then.\nBefore creating it, you approve the Alkawari executor on Base Sepolia to take up to 6,000 USDC from your wallet (200 USDC per day × 30 days). The caps above still apply to every run.\nNetwork: testnet. You can pause or delete the rule at any time."
+      }
+    },
+    {
+      "name": "/proof",
+      "url": "https://alkawari.vercel.app/proof",
+      "failures": [],
+      "warnings": [],
+      "facts": {
+        "tableRows": 16,
+        "txLinks": 37
+      }
+    },
+    {
+      "name": "/break",
+      "url": "https://alkawari.vercel.app/break",
+      "failures": [],
+      "warnings": [],
+      "facts": {
+        "recordedAttempts": 50,
+        "liveVerdict": "Refused: MODEL_REFUSED (AMBIGUOUS) on reason",
+        "liveWithoutVerifier": "Would not reach a summary. The model refused, so there was no plan to summarise."
+      }
+    },
+    {
+      "name": "/status",
+      "url": "https://alkawari.vercel.app/status",
+      "failures": [],
+      "warnings": [
+        "amber: Groq quota, as far as this server knows WARNING not reported yet; /break today on this server instance: 0 of 40 Groq reports remaining quota only on a planning call, and none has run on this server instance since it started.",
+        "amber: Telegram notifier WARNING self-run, not observable here The notifier runs on the rule owner's own machine with their own bot token. This server never sees it, so it can't say whether it is running or whether a message was delivered."
+      ],
+      "facts": {
+        "checks": [
+          {
+            "check": "groq",
+            "level": "green",
+            "text": "Groq (planner model)\nOK\nreachable, 335 ms\nThe model endpoint answered with this server's key."
+          },
+          {
+            "check": "groq-quota",
+            "level": "amber",
+            "text": "Groq quota, as far as this server knows\nWARNING\nnot reported yet; /break today on this server instance: 0 of 40\nGroq reports remaining quota only on a planning call, and none has run on this server instance since it started."
+          },
+          {
+            "check": "rpc-1301",
+            "level": "green",
+            "text": "Unichain Sepolia RPC\nOK\nblock 69544552, 1 s ago\nAnswering with a recent block."
+          },
+          {
+            "check": "rpc-84532",
+            "level": "green",
+            "text": "Base Sepolia RPC\nOK\nblock 67375566, 0 s ago\nAnswering with a recent block."
+          },
+          {
+            "check": "rpc-5318007",
+            "level": "green",
+            "text": "Reactive Lasna RPC\nOK\nblock 9942198, 0 s ago\nAnswering with a recent block."
+          },
+          {
+            "check": "engine",
+            "level": "green",
+            "text": "Engine on Reactive Lasna: lREACT balance and system-contract debt\nOK\n0.2477045 lREACT, debt 0\nraw\nFunded, no debt."
+          },
+          {
+            "check": "executor-1301",
+            "level": "green",
+            "text": "Executor on Unichain Sepolia: ETH reserve for callbacks\nOK\n0.00049920038525 ETH, about 1592 callbacks left\nraw\nEnough for many callbacks. At the highest measured cost, 0.00000031345545 ETH per callback (n=3, evidence/callback-cost.json). No debt."
+          },
+          {
+            "check": "executor-84532",
+            "level": "green",
+            "text": "Executor on Base Sepolia: ETH reserve for callbacks\nOK\n0.000494469909524915 ETH, about 394 callbacks left\nraw\nEnough for many callbacks. At the highest measured cost, 0.0000012538218 ETH per callback (n=6, evidence/callback-cost.json). No debt."
+          },
+          {
+            "check": "last-run",
+            "level": "green",
+            "text": "Time since the last executed run\nOK\n9 h ago: rule 1 on Unichain Sepolia sent 1 USDC\nraw\nA rule executed recently. It is the run recorded in evidence/last-run.json; the engine forwarded nothing since that led to another execution. Tx 0x2184c13f54df8aefef604c2b0dcee5354ddeeada7f1534d60c5071a61d29e4d1."
+          },
+          {
+            "check": "engine-deployment-2",
+            "level": "green",
+            "text": "Previous deployment 2: engine on Reactive Lasna (retired)\nOK\n0.083196 lREACT\nraw\nRetired: kept so its recorded runs stay readable. Not used for new rules."
+          },
+          {
+            "check": "notifier",
+            "level": "amber",
+            "text": "Telegram notifier\nWARNING\nself-run, not observable here\nThe notifier runs on the rule owner's own machine with their own bot token. This server never sees it, so it can't say whether it is running or whether a message was delivered."
+          },
+          {
+            "check": "hosted-bot",
+            "level": "green",
+            "text": "Hosted Telegram bot\nOK\nran 11 s ago\nraw\nThe hosted bot's last cron run finished cleanly and every chain is within five minutes of the chain head."
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/status",
+      "url": "https://alkawari.vercel.app/api/status",
+      "failures": [],
+      "warnings": [
+        "notifier amber: The notifier runs on the rule owner's own machine with their own bot token. This server never sees it, so it can't say whether it is running or whether a message was delivered."
+      ],
+      "facts": {
+        "checks": [
+          "groq: green, reachable, 101 ms",
+          "groq-quota: green, 997 of 1000 requests left, 4199 of 8000 tokens left this minute (at the last planning call, 5 s ago); /break today on this server instance: 1 of 40",
+          "rpc-1301: green, block 69544555, 1 s ago",
+          "rpc-84532: green, block 67375581, 0 s ago",
+          "rpc-5318007: green, block 9942201, 0 s ago",
+          "engine: green, 0.2477045 lREACT, debt 0",
+          "executor-1301: green, 0.00049920038525 ETH, about 1592 callbacks left",
+          "executor-84532: green, 0.000494469909524915 ETH, about 394 callbacks left",
+          "last-run: green, 9 h ago: rule 1 on Unichain Sepolia sent 1 USDC",
+          "engine-deployment-2: green, 0.083196 lREACT",
+          "notifier: amber, self-run, not observable here",
+          "hosted-bot: green, ran 14 s ago"
+        ]
+      }
+    },
+    {
+      "name": "receipt: deployment 3 Base rule 1",
+      "url": "https://alkawari.vercel.app/rule/3/84532/1/receipt?from=66958561",
+      "failures": [],
+      "warnings": [],
+      "facts": {
+        "chainRule": "The rule as the chain holds it\n\nRead now from the executor on chain 84532 with getRule and the creation transaction’s RuleCreated event.\n\nOwner\n0x2B40C3271B664f096D888569577dA82bFF6Cf234\nWhen\nthe owner receives USDC on Base Sepolia\nAction\nsend 1 USDC on Base Sepolia to 0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b\nPer-run cap\n1 USDC\nraw\nPer-day cap\n2 USDC\nraw\nExpires\n2 Jan 2027, 17:18 UTC\nRuns so far\n2\nState\nnot cancelled, not paused\nRead again",
+        "runs": "0 executed, 0 refused, 0 alerts, 0 failed callbacks",
+        "timelineRows": 5
+      }
+    },
+    {
+      "name": "receipt: deployment 2 Unichain rule 2 (v2 decoder)",
+      "url": "https://alkawari.vercel.app/rule/2/1301/2/receipt?from=69418870",
+      "failures": [],
+      "warnings": [],
+      "facts": {
+        "chainRule": "The rule as the chain holds it\n\nRead now from the executor on chain 1301 with getRule and the creation transaction’s RuleCreated event.\n\nOwner\n0x2B40C3271B664f096D888569577dA82bFF6Cf234\nWhen\nthe owner receives USDC on Base Sepolia\nAction\nsend 1 USDC on Unichain Sepolia to 0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b\nPer-run cap\n2 USDC\nraw\nPer-day cap\n2 USDC\nraw\nExpires\n2 Jan 2027, 04:13 UTC\nRuns so far\n1\nState\ncancelled\nRead again",
+        "runs": "1 executed, 0 refused, 0 alerts, 0 failed callbacks",
+        "timelineRows": 6
+      }
+    },
+    {
+      "name": "old rule link redirects to deployment 2",
+      "url": "https://alkawari.vercel.app/rule/1301/2/receipt?from=69418870",
+      "failures": [],
+      "warnings": [],
+      "facts": {
+        "status": 307,
+        "location": "/rule/2/1301/2/receipt?from=69418870"
+      }
+    }
+  ]
+}
