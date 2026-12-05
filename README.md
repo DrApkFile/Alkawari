@@ -4,7 +4,7 @@
 
 Plain-English payment promises, bills-first savings and wallet alerts, powered by Reactive Omni. Describe what you want, review a summary written by code, and authorize it with your wallet. On-chain executors enforce the limits when each trigger arrives.
 
-[**Open the app**](https://alkawari.vercel.app/app) · [**Goals and bills**](https://alkawari.vercel.app/goals) · [**Watch the demo**](https://youtu.be/15j42rSDZlw) · [**Live proof**](https://alkawari.vercel.app/proof) · [**Try to break it**](https://alkawari.vercel.app/break)
+[**Judging guide**](JUDGING.md) · [**Open the app**](https://alkawari.vercel.app/app) · [**Goals and bills**](https://alkawari.vercel.app/goals) · [**Watch the demo**](https://youtu.be/15j42rSDZlw) · [**Live proof**](https://alkawari.vercel.app/proof) · [**Try to break it**](https://alkawari.vercel.app/break)
 
 Built for the **Set It and Forget It** track of the Reactive Omni Buildathon. Deployed on Base Sepolia, Unichain Sepolia and Reactive Lasna.
 
@@ -13,6 +13,8 @@ Built for the **Set It and Forget It** track of the Reactive Omni Buildathon. De
 The video demonstrates payment promises and wallet watches. The latest goals-and-bills flow is available in the [live app](https://alkawari.vercel.app/goals), with its own [public execution proof](https://alkawari.vercel.app/proof#income-to-goals-controlled-live-proof).
 
 ## Start here
+
+For the complete evaluation route and evidence map, open the [judging guide](JUDGING.md).
 
 1. **Watch a real execution.** Open [Proof](https://alkawari.vercel.app/proof) and follow an origin payment through Reactive to its destination-chain result. No wallet connection is required to inspect it.
 2. **Write a promise.** Open [Make a promise](https://alkawari.vercel.app/app), connect a testnet wallet and add a contact. Review the code-written terms, simulate, authorize and inspect the chain read-back.
