@@ -77,6 +77,29 @@ The executor checks every cap again on every run and records each refusal as a `
 
 See [LIMITS.md](LIMITS.md): testnet only, a full engine, short schedules, refusals that only our verifier makes, a small benchmark, and no audit.
 
+## Why the scope is deliberately narrow
+
+Alkawari focuses on plain-English USDC payment promises and alert-only wallet watches. We want the user to understand the complete rule before signing, inspect what the chain stored, and see a named refusal when a limit stops it. Product completeness means making that whole lifecycle dependable. It does not require adding every possible automation.
+
+These six larger features are outside the current implementation. Each would need its own authorization model, failure handling and evidence before we could present it as working.
+
+| Feature we have not added | Why it stays outside the current scope |
+|---|---|
+| Automated trading, swaps and price strategies | A valid trigger does not guarantee an acceptable execution price. Volatility, thin liquidity, price impact, stale observations and transaction ordering can change a trade's outcome. Trading needs pinned routers, independent price checks, explicit slippage bounds and deadlines enforced at settlement, plus evidence for failed trades. |
+| A visual branching builder and multi-action workflows | The hard part is preserving the meaning of every branch and action through review and execution. Ordered actions introduce questions about partial failure, atomic rollback, replay and budgets shared by a path. The current rule format keeps a single action that can be explained and checked end to end. A canvas would not remove the need to verify it. |
+| Cross-chain token bridging | Our cross-chain rules react to an event elsewhere and pay with funds already available on the action chain; they do not transport the incoming tokens. Bridging would add bridge-specific custody, finality, delivery and recovery assumptions. A callback request alone is not proof that bridged funds arrived. |
+| Lending, borrowing and leveraged strategies | These add protocol dependencies, changing rates, collateral valuation and possible liquidation. A spending cap does not bound every possible loss in a leveraged position. We would need separate position accounting, oracle checks and emergency-exit behavior. |
+| Inactivity-based inheritance or automatic release of funds | Silence is not proof that an owner intended a payout. Lost access, missed activity and monitoring interruptions can look like inactivity. This needs explicit beneficiary authorization, check-in and cancellation paths, a grace period and evidence that delayed or duplicate observations cannot release funds incorrectly. |
+| NFT trading, custody and marketplace actions | NFT prices and liquidity are uneven, and valuation and settlement differ from a fixed USDC transfer. Our NFT watch records an alert after a transfer; it does not buy, sell, hold or recover the NFT. Trading or custody would require a separate contract and risk review. |
+
+### Volatility and asynchronous execution
+
+Reactive delivers an observed event through a reaction and a destination-chain callback. An origin observation and the eventual settlement are separate steps. For a trade, prices, liquidity and oracle freshness can change between them; a quoted price is not a guaranteed fill. This is why a future trading action would have to check acceptable execution conditions again on the settlement chain. [Reactive callback model](https://dev.reactive.network/callback-contracts), [Uniswap swap safety](https://developers.uniswap.org/docs/protocols/v3/guides/swapping/single-hop-swapping).
+
+Market volatility and application integration risks are different from the consensus guarantees of the underlying networks. The decision to omit trading is a boundary on what Alkawari currently supports and has tested. It is not a claim that Reactive is unstable, or that other projects cannot implement these features responsibly. Our existing payment rules still depend on the chains, callback funding, token allowances and contract correctness; the recorded evidence is testnet evidence. [Current limits](LIMITS.md), [threat model](THREAT_MODEL.md).
+
+Future additions belong in [ROADMAP.md](ROADMAP.md) until their implementation and evidence exist. The scope can grow while the verifier, readable approval and on-chain limits remain mandatory.
+
 ## How to run
 
 ```bash

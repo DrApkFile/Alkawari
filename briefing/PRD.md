@@ -1,6 +1,6 @@
 # PRD: Alkawari
 
-Version 1 · 2026-11-26 · single source of truth. When evidence contradicts this
+Initial version 2026-11-26; scope reconciled in D54. When evidence contradicts this
 file, record a DECISIONS.md entry, update this file, and withdraw dead claims.
 
 ## 1. Goals and non-goals
@@ -13,9 +13,12 @@ Goals
   runs of a rule created with the verifier bypassed.
 - G4. Publish an honest, preregistered evaluation (EVAL_DESIGN.md).
 
-Non-goals (refuse, don't approximate): swaps, bridging, lending, NFTs,
-inheritance, multi-step workflows, ENS, off-chain notifications (email/Telegram),
-account abstraction, more than one token per rule, Uniswap v4.
+Non-goals (refuse, don't approximate): swaps and trading, token bridging, lending,
+NFT trading or custody, inheritance payouts, multi-step workflows, ENS, email
+notifications, account abstraction, more than one token per rule, Uniswap v4.
+NFT-outflow and token-approval watches are supported alert-only rules (D47–D48,
+deployment D52). Hosted and self-run Telegram delivery are implemented (D50–D53).
+Those alerts do not prevent or reverse a wallet's transactions.
 
 ## 2. Hook, loop, boundary
 See IDEA_CHECK.md. Boundary: the model fills in a structured plan (§3.1). The
