@@ -15,13 +15,16 @@ const args = z.tuple([hash, hash, hash, hash, hash]).parse(process.argv.slice(2)
 const DEPLOYER = getAddress("0x2B40C3271B664f096D888569577dA82bFF6Cf234");
 const GUARDS = parseAbi(["function _SERVICE_PROVIDER() view returns (address)", "function _CALLBACK_SENDER() view returns (address)", "function owner() view returns (address)", "function isExecutor(uint256,address) view returns (bool)"]);
 const CONFIGURE_ABI = parseAbi(["function addExecutor(uint256 chainId_,address executor_)", "event ExecutorAdded(uint256 indexed chainId,address indexed executor)"]);
-const artifactSchema = z.object({ bytecode: z.object({ object: z.string().regex(/^0x[0-9a-fA-F]+$/) }) });
+const artifactSchema = z.strictObject({ bytecode: z.strictObject({ object: z.string().regex(/^0x[0-9a-fA-F]+$/) }) });
 
 async function deployment(chainId: number, transactionHash: Hex, contract: "AlkawariEngine" | "AlkawariGoals") {
   const client = publicClient(chainId);
   const receipt = await client.getTransactionReceipt({ hash: transactionHash });
   const transaction = await client.getTransaction({ hash: transactionHash });
-  const artifact = artifactSchema.parse(JSON.parse(readFileSync(resolve(ROOT, `contracts/out/${contract}.sol/${contract}.json`), "utf8")));
+  const rawArtifact: unknown = JSON.parse(readFileSync(resolve(ROOT, `contracts/out/${contract}.sol/${contract}.json`), "utf8"));
+  const rawBytecode: unknown = typeof rawArtifact === "object" && rawArtifact !== null ? Reflect.get(rawArtifact, "bytecode") : null;
+  const object: unknown = typeof rawBytecode === "object" && rawBytecode !== null ? Reflect.get(rawBytecode, "object") : null;
+  const artifact = artifactSchema.parse({ bytecode: { object } });
   const deployedAddress = receipt.contractAddress;
   if (receipt.status !== "success" || deployedAddress === null || deployedAddress === undefined || transaction.to !== null || !isAddressEqual(transaction.from, DEPLOYER) || !transaction.input.startsWith(artifact.bytecode.object)) throw new Error(`Deployment receipt or compiled creation bytecode mismatch on ${chainId}`);
   if (contract === "AlkawariEngine") {

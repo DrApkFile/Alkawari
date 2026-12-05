@@ -13,7 +13,7 @@ test("G12 goals navigation stays reachable without overflow across tablet and de
     await page.goto("/goals");
     if (width < 1024) await page.getByRole("button", { name: "Menu", exact: true }).click();
     await expect(page.getByRole("link", { name: "Goals and bills", exact: true }).filter({ visible: true })).toBeVisible();
-    const layout = await page.evaluate(() => ({ overflow: document.documentElement.scrollWidth - innerWidth, elements: [...document.querySelectorAll("body *")].map((node) => ({ tag: node.tagName, text: node.textContent?.slice(0, 60), right: node.getBoundingClientRect().right })).filter((item) => item.right > innerWidth + 1).slice(0, 12) }));
+    const layout = await page.evaluate(() => ({ overflow: document.documentElement.scrollWidth - innerWidth, elements: [...document.querySelectorAll("body *")].map((node) => ({ tag: node.tagName, text: node.textContent.slice(0, 60), right: node.getBoundingClientRect().right })).filter((item) => item.right > innerWidth + 1).slice(0, 12) }));
     expect(layout.overflow, JSON.stringify({ width, ...layout })).toBeLessThanOrEqual(0);
   }
 });
