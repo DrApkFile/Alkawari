@@ -7,7 +7,6 @@
 - Per-user prepaid fee budgets so the operator doesn't fund REACT/ETH.
 - ENS / address book sync; off-chain notifications.
 - More networks from the Reactive mainnet list (Arbitrum, BSC, Robinhood).
-- Benchmark run loop (`eval/run.ts` verifies a frozen set against the manifest and stops; the planner → verifier → fork → oracle loop over a set is not built).
 - Oracle fork test for hand-written plans (`eval/oracle-ceiling.ts` reports `FORK_TEST_NOT_BUILT`; no frozen item needed it, D29).
 - An in-scope set we did not write: B1 and B2 have 0 in-scope items after the oracle (D29), so C2 can't be measured on them. Candidates: B4 live judge prompts (opt-in), or sentences from an independent writer who never sees the verifier. Each would be a new, separately frozen set.
 - Human labels for B1/B2 from `eval/labels/blind-sheet.csv` (the `labels.human` field is null; filling it is a new labels version and a new manifest).
@@ -25,10 +24,7 @@
 - Run `eval/sets/dev-change.json` against the planner and record the results (D40); it has not been run.
 - `/break` quota in a shared store (Vercel KV, Upstash) so the daily cap is global across serverless instances; today it is per process (D41, docs/DEPLOY.md).
 - Hosted planner-call records: with `ALKAWARI_PLANNER_RECORDS=off` (D42) a hosted deployment keeps no record of planner calls. An object store, or handing the record to the browser for download, would keep evidence without a writable filesystem.
-- Hosting: the Vercel steps in docs/DEPLOY.md have not been tried.
 - Trigger to Lasna reaction latency: Lasna block timestamps are whole seconds and can't be compared with Base's clock below 1 s (D45). Measuring it needs a sub-second timestamp on Lasna, or a measurement on one clock (e.g. a local observer's receive times, labelled as such).
-- Hosted notifier as a scheduled GitHub Action (`briefing/DESIGN-watch.md` B.2). The hosted option built instead is the Cloudflare Worker in `packages/hosted-bot` (D50), which we have not deployed yet.
 - Hosted bot: smart-contract wallet linking (ERC-1271 / ERC-6492 signature checks); unlinking from the app as well as by /stop; a measured CPU time per cron run on Cloudflare.
-- Notifier evidence (DESIGN-watch C.5): a script that records Telegram `message_id`s and a hash of the chat ID for a live alert. Not built, and no live delivery is recorded.
 - Notifier for previous deployments: it watches only the current deployment's executors.
 - Landing page: self-host the hero video and the Helvetica font so `/` makes no third-party requests (today CloudFront and db.onlinewebfonts.com).
