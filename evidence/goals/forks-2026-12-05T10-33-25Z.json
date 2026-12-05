@@ -1,0 +1,42 @@
+{
+  "classification": "local fork; no transactions broadcast",
+  "sourceCommit": "65927b2828cb72b21b1556f3e76c6ae10ec362cf",
+  "trackedSourceDirty": false,
+  "runs": [
+    {
+      "alias": "base_sepolia",
+      "forkBlock": "67724694",
+      "command": [
+        "forge",
+        "test",
+        "--match-contract",
+        "GoalsRealUsdcTest",
+        "--rpc-url",
+        "base_sepolia",
+        "--fork-block-number",
+        "67724694",
+        "-vv"
+      ],
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "alias": "unichain_sepolia",
+      "forkBlock": "69614393",
+      "command": [
+        "forge",
+        "test",
+        "--match-contract",
+        "GoalsRealUsdcTest",
+        "--rpc-url",
+        "unichain_sepolia",
+        "--fork-block-number",
+        "69614393",
+        "-vv"
+      ],
+      "passed": true,
+      "exitCode": 0
+    }
+  ],
+  "passed": true
+}

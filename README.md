@@ -88,6 +88,10 @@ are pending; an empty deployment manifest disables signing. The progress page
 reads actual settled amounts, policy versions and named refusals when contracts
 are configured. See [the goals guide](docs/GOALS.md).
 
+The source passed the clean-checkout repository gate. Real planner requests and
+USDC local-fork checks are recorded in [the validation evidence](evidence/goals/verification.json);
+they do not establish a public goals deployment or live execution proof.
+
 The shared policy applies to goals payments on the selected executor and chain.
 It does not restrict legacy promises, other approvals or direct wallet spending.
 The server parses the initial request; execution uses the chain and Reactive.

@@ -1,0 +1,2 @@
+packages/core/src/goals/verify.ts(44,85): error TS2339: Property 'trigger' does not exist on type '{ kind: "goals"; trigger: { type: "token_received"; network: "base" | "unichain"; minAmount: string | null; } | { type: "schedule"; everySeconds: number; }; items: { label: string; recipient: string; target: string; repeatDays: number | null; }[]; } | { ...; }'.
+  Property 'trigger' does not exist on type '{ kind: "refusal"; reason: "AMBIGUOUS" | "UNSUPPORTED"; explanation: string; }'.

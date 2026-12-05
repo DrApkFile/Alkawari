@@ -1,0 +1,35 @@
+[WebServer] (node:1429133) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn allow-scripts .npmrc allow-scripts setting is being ignored because --allow-scripts was passed on the command line
+[WebServer] (node:1429145) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:1429163) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium-390] › e2e/goals.spec.ts:10:1 › G12 goals navigation stays reachable without overflow across tablet and desktop widths (1.8s)
+
+
+  1) [chromium-390] › e2e/goals.spec.ts:10:1 › G12 goals navigation stays reachable without overflow across tablet and desktop widths 
+
+    Error: {"width":1024,"overflow":114,"elements":[{"tag":"SPAN","text":"DEMO address book, the same fixed entries as /break. Nobody ","right":1138}]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    114
+
+      15 |     await expect(page.getByRole("link", { name: "Goals and bills", exact: true }).filter({ visible: true })).toBeVisible();
+      16 |     const layout = await page.evaluate(() => ({ overflow: document.documentElement.scrollWidth - innerWidth, elements: [...document.querySelectorAll("body *")].map((node) => ({ tag: node.tagName, text: node.textContent?.slice(0, 60), right: node.getBoundingClientRect().right })).filter((item) => item.right > innerWidth + 1).slice(0, 12) }));
+    > 17 |     expect(layout.overflow, JSON.stringify({ width, ...layout })).toBeLessThanOrEqual(0);
+         |                                                                   ^
+      18 |   }
+      19 | });
+      20 |
+        at /home/kingghidorah/Documents/projects/bounties/alkawari/app/e2e/goals.spec.ts:17:67
+
+    Error Context: test-results/goals-G12-goals-navigation-a99cb-s-tablet-and-desktop-widths-chromium-390/error-context.md
+
+  1 failed
+    [chromium-390] › e2e/goals.spec.ts:10:1 › G12 goals navigation stays reachable without overflow across tablet and desktop widths 

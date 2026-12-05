@@ -1,0 +1,45 @@
+[WebServer] (node:1429672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn allow-scripts .npmrc allow-scripts setting is being ignored because --allow-scripts was passed on the command line
+[WebServer] (node:1429685) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:1429709) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium-390] › e2e/goals.spec.ts:10:1 › G12 goals navigation stays reachable without overflow across tablet and desktop widths (2.2s)
+  ✓  2 [chromium-390] › e2e/goals.spec.ts:21:1 › G12 the real goals editor verifies an undeployed draft without offering a fake signing flow at mobile width (2.0s)
+  ✘  3 [chromium-390] › e2e/goals.spec.ts:42:1 › G12 actual goals wallet components approve exact reviewed terms and recover an UNKNOWN creation without resubmitting (30.1s)
+
+
+  1) [chromium-390] › e2e/goals.spec.ts:42:1 › G12 actual goals wallet components approve exact reviewed terms and recover an UNKNOWN creation without resubmitting 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Read this transaction again' })
+        - locator resolved to <button tabindex="0" type="button" class="inline-flex items-center rounded-full pl-1.5 pr-5 py-1.5 gap-2 text-[14px] font-normal transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 bg-white text-[rgba(30,50,90,0.9)] enabled:hover:bg-white/90 ">…</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+        - element is not stable
+      - retrying click action
+        - waiting for element to be visible, enabled and stable
+      - element was detached from the DOM, retrying
+
+
+      61 |   await expect(recheck).toBeEnabled({ timeout: 10_000 });
+      62 |   rpc.confirmCreate();
+    > 63 |   await recheck.click();
+         |                 ^
+      64 |   await expect(page.getByRole("link", { name: "Open its progress and chain receipt" })).toHaveAttribute("href", "/goals/84532/9");
+      65 |   expect(await page.evaluate(() => localStorage.getItem("e2e.submitted"))).toBe("2");
+      66 |   const calls = rpc.calls.filter((call) => call.method === "eth_call");
+        at /home/kingghidorah/Documents/projects/bounties/alkawari/app/e2e/goals.spec.ts:63:17
+
+    Error Context: test-results/goals-G12-actual-goals-wal-510b1-eation-without-resubmitting-chromium-390/error-context.md
+
+  1 failed
+    [chromium-390] › e2e/goals.spec.ts:42:1 › G12 actual goals wallet components approve exact reviewed terms and recover an UNKNOWN creation without resubmitting 
+  2 passed (40.5s)

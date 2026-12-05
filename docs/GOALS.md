@@ -1,7 +1,9 @@
 # Goals and bills
 
 Income-to-goals groups priority bills and target-limited savings under a shared
-goals spending policy. The source is being validated. Testnet deployment and live
+goals spending policy. The source passed the clean-checkout repository gate;
+[verification evidence](../evidence/goals/verification.json) records its scope.
+Testnet deployment and live
 proof remain pending; checked drafts cannot be signed while the goals deployment
 manifest is empty. Existing promises and alert-only watches keep their contracts.
 

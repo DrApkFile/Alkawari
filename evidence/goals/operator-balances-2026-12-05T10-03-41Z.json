@@ -1,0 +1,22 @@
+{
+  "classification": "real public RPC balance reads; no signing",
+  "wallet": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+  "readAt": "2026-12-05T10:03:41.816734+00:00",
+  "balances": [
+    {
+      "alias": "base_sepolia",
+      "balanceWei": "7872252399582402",
+      "readSucceeded": true
+    },
+    {
+      "alias": "unichain_sepolia",
+      "balanceWei": "6295224001240455",
+      "readSucceeded": true
+    },
+    {
+      "alias": "lasna",
+      "balanceWei": "874220499991942205",
+      "readSucceeded": true
+    }
+  ]
+}

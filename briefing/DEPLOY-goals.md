@@ -1,6 +1,7 @@
 # Goals deployment and proof runbook
 
-Status: source validation in progress. No goals contract address is recorded.
+Status: source validation passed; see [the evidence](../evidence/goals/verification.json).
+No public goals contract address is recorded.
 The manifest remains empty and signing stays unavailable until activation checks
 real deployment receipts, code, guards and engine registration.
 

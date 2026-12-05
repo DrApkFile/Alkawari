@@ -1,0 +1,43 @@
+
+ RUN  v5.1.2 /home/kingghidorah/Documents/projects/bounties/alkawari
+
+ ✓ packages/core/test/goals/readback.test.ts > G11 goals read-back compares immutable reviewed terms, not mutable progress > matches exact creation terms after spending, pausing and completion 62ms
+ ✓ packages/core/test/goals/readback.test.ts > G11 goals read-back compares immutable reviewed terms, not mutable progress > detects an altered summary commitment and daily limit independently 14ms
+ ✓ packages/core/test/goals/readback.test.ts > G11 goals read-back compares immutable reviewed terms, not mutable progress > detects reversed priorities and a missing entry 15ms
+ ✓ packages/core/test/goals/readback.test.ts > G11 goals read-back compares immutable reviewed terms, not mutable progress > does not give an undeployed draft a matching-chain result 7ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > resolves only user contacts and preserves bill priority, target amounts and exact-day periods 62ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses invalid target or amount 0.0000001 without rounding 3ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses invalid target or amount 1e3 without rounding 2ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses invalid target or amount -1 without rounding 2ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses invalid target or amount 01 without rounding 5ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses invalid target or amount 9999999999999999999999999999999999999999999999999999999999999999999999999999999 without rounding 2ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses a model-supplied recipient that does not appear in the sentence 6ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses paying the owner, token, legacy executor or new goals executor 8ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses a savings entry before a bill and a bill larger than the available per-trigger cap 3ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > does not invent labels, accept duplicate labels or approximate monthly bills 3ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > rejects unknown fields and preserves a model refusal rather than constructing a fallback plan 3ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > requires a read policy on a configured deployment and refuses silently overwritten policy settings 2ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses schedules that never fit before expiry or exceed the schedule lifetime 3ms
+ ✓ packages/core/test/goals/verify.test.ts > G11 the approved goals summary is code-written and bound to the exact create call > encodes the same order, caps, recipient and SHA-256 commitment shown in the review 20ms
+ ✓ packages/core/test/goals/verify.test.ts > G11 the approved goals summary is code-written and bound to the exact create call > labels an undeployed draft and makes it impossible to encode a signing call 2ms
+ ✓ packages/core/test/goals/verify.test.ts > G11 the approved goals summary is code-written and bound to the exact create call > keeps an existing paused shared policy visible instead of implying activation 2ms
+ ✓ app/test/goalsRoute.test.ts > G10 goals endpoint with controlled model output and real verifier > returns an honestly unsigned draft when no deployment exists, and the browser independently verifies it 55ms
+ ✓ app/test/goalsRoute.test.ts > G10 goals endpoint with controlled model output and real verifier > rejects unknown request properties and excessive precision before calling the model 9ms
+ ✓ app/test/goalsRoute.test.ts > G10 goals endpoint with controlled model output and real verifier > refuses unavailable chain time without a fabricated timestamp or model call 4ms
+ ✓ app/test/goalsRoute.test.ts > G10 goals endpoint with controlled model output and real verifier > passes a planner outage through without substituting a plan 5ms
+ ✓ app/test/goalsRoute.test.ts > G10 goals endpoint with controlled model output and real verifier > refuses an invented recipient and model output containing hidden extra fields 6ms
+ ✓ packages/core/test/goals/parity.test.ts > G10 goals wire layout and execution-limit parity > keeps entry limits equal to the executor's single fixed-array capacity 10ms
+ ✓ packages/core/test/goals/parity.test.ts > G10 goals wire layout and execution-limit parity > keeps every named refusal at its exact Solidity enum position 5ms
+ ✓ packages/core/test/goals/parity.test.ts > G10 goals wire layout and execution-limit parity > encodes and reads GoalPlanInput with the exact Solidity field order 4ms
+ ✓ packages/core/test/goals/parity.test.ts > G10 goals wire layout and execution-limit parity > encodes and reads GoalItemInput with the exact Solidity field order 1ms
+ ✓ packages/core/test/goals/parity.test.ts > G10 goals wire layout and execution-limit parity > encodes and reads GoalItem with the exact Solidity field order 1ms
+ ✓ packages/core/test/goals/parity.test.ts > G10 goals wire layout and execution-limit parity > encodes and reads GoalPolicy with the exact Solidity field order 1ms
+ ✓ packages/core/test/goals/parity.test.ts > G10 goals wire layout and execution-limit parity > encodes and reads GoalPlan with the exact Solidity field order 1ms
+ ✓ packages/planner/test/planner.goals.test.ts > G10 goals use their own schema and provenance without changing ordinary promise planning > sends contact labels without leaking their address values into the goals model message 10ms
+ ✓ packages/planner/test/planner.goals.test.ts > G10 goals use their own schema and provenance without changing ordinary promise planning > records the actual goals prompt and response-schema hash, including retries 102ms
+
+ Test Files  5 passed (5)
+      Tests  34 passed (34)
+   Start at  10:32:10
+   Duration  4.53s (import 73%, transform 21%, tests 5%, worker 1%)
+

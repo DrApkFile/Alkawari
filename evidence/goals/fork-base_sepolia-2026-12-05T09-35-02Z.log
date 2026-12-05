@@ -1,0 +1,16 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 2.54s
+Compiler run successful!
+
+Ran 2 tests for test/goals/GoalsRealUsdc.t.sol:GoalsRealUsdcTest
+[PASS] test_G13_fourColdRealUsdcPaymentsAndCompletionFitTheCallbackBudget() (gas: 1458120)
+Logs:
+  Real USDC goals callback gas 531439
+
+[PASS] test_G13_fourColdRecurringBillsWithNewPeriodCountersFitTheCallbackBudget() (gas: 1610668)
+Logs:
+  Real USDC goals callback gas 591004
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 7.40s (4.10s CPU time)
+
+Ran 1 test suite in 7.40s (7.40s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

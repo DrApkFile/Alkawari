@@ -26,8 +26,8 @@
 - Hosted bot: smart-contract wallet linking (ERC-1271 / ERC-6492 signature checks); unlinking from the app as well as by /stop; a measured CPU time per cron run on Cloudflare.
 - Notifier for previous deployments: it watches only the current deployment's executors.
 - Landing page: self-host the hero video and the Helvetica font so `/` makes no third-party requests (today CloudFront and db.onlinewebfonts.com).
-- Income-to-goals (D56): source implementation in progress for priority bills,
-  exact lifetime savings targets, a shared daily goals budget and a protected
-  balance. Separate verifier, contracts and management UI are being validated.
-  Testnet deployment, engine registration, live execution proof and publication
-  remain pending. Local tests are not live proof. See `briefing/DESIGN-goals.md`.
+- Income-to-goals rollout (D56): deploy and register the separate engine and
+  executors, record public execution proof, and publish the app. The goals,
+  priority bills, shared budget and protected-balance source is implemented and
+  passed the clean-checkout gate. See `evidence/goals/verification.json` and
+  `briefing/DEPLOY-goals.md`. Local verification is not public execution proof.

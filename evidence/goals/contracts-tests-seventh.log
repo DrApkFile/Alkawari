@@ -1,0 +1,66 @@
+Compiling 23 files with Solc 0.8.30
+Solc 0.8.30 finished in 14.41s
+Compiler run successful!
+
+Ran 1 test for test/goals/GoalsRealUsdc.t.sol:GoalsRealUsdcTest
+[SKIP: skipped] setUp() (gas: 0)
+Suite result: ok. 0 passed; 0 failed; 1 skipped; finished in 827.59µs (0.00ns CPU time)
+
+Ran 1 test for test/goals/GoalsRefusalEvents.t.sol:GoalsRefusalEventsTest
+[PASS] test_G08_expectedRefusalsEmitTheStandardAndDetailedEventsWithOneGoalScopedReason() (gas: 873556)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 8.69ms (974.31µs CPU time)
+
+Ran 8 tests for test/goals/GoalsAllocation.t.sol:GoalsAllocationTest
+[PASS] test_G01_fundsTheWholeDueBillBeforeSavingsAndStopsExactlyAtTheFirstSavingsTarget() (gas: 1421478)
+[PASS] test_G01_neverPartiallyPaysABillOrLetsSavingsJumpAheadOfIt() (gas: 885202)
+[PASS] test_G01_previewExplainsABlockedBillWithoutTransferringTokens() (gas: 796715)
+[PASS] test_G02_clampsAFinalPartialPaymentAndClosesACompletedGoalPlan() (gas: 1118952)
+[PASS] test_G03_separatePlansCompeteForOneSharedDailyBudget() (gas: 1637057)
+[PASS] test_G04_limitsEveryDebitToTheBalanceAboveTheProtectedFloor() (gas: 954194)
+[PASS] test_G04_readsTheRealBalanceAfterAnOwnerSpendsOutsideTheExecutor() (gas: 894609)
+[PASS] test_G06_restartsOnlyTheCurrentBillPeriodWithoutCatchingUpMissedPeriods() (gas: 1505591)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 13.87ms (9.23ms CPU time)
+
+Ran 7 tests for test/goals/GoalsSafety.t.sol:GoalsSafetyTest
+[PASS] test_G07_aLaterFailedTransferRollsBackEveryEarlierTransferAndCounter() (gas: 1770108)
+[PASS] test_G08_anExpiredPlanCanBeFreedByAnyoneButNeverPays() (gas: 692386)
+[PASS] test_G08_authenticatesTheProxyAndTheEngineIndependently() (gas: 786635)
+[PASS] test_G08_onlyTheOwnerCanPauseAndResumeWithoutResettingProgress() (gas: 1156156)
+[PASS] test_G08_reentrantCallbacksCannotAddAnAllocation() (gas: 1175206)
+[PASS] test_G08_replayingASuccessfulCallbackCannotPayAgain() (gas: 881714)
+[PASS] test_G08_tokenReadFailureIsARecordedRefusalWithoutFakeZeroBalances() (gas: 695939)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 13.53ms (7.11ms CPU time)
+
+Ran 3 tests for test/goals/GoalsEngine.t.sol:GoalsEngineTest
+[PASS] test_G09_cronDrivesTheSameBillPriorityAndSharedBudgetChecks() (gas: 1643381)
+[PASS] test_G09_theExistingOmniEngineRegistersDispatchesAndClosesACompletedGoalPlan() (gas: 1571856)
+[PASS] test_G13_fourFirstPaymentsFitInsideTheReducedCallbackStipend() (gas: 1334080)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 9.62ms (5.15ms CPU time)
+
+Ran 8 tests for test/goals/GoalsValidation.t.sol:GoalsValidationTest
+[PASS] test_G01_aBillMustFitBothThePerTriggerAndSharedDailyLimits() (gas: 158018)
+[PASS] test_G01_aSavingsEntryCannotPrecedeAPriorityBill() (gas: 82112)
+[PASS] test_G08_activePlanCapacityIsEnforcedBeforeAnyNewSubscription() (gas: 1858132)
+[PASS] test_G08_cancelledPlansCannotBeResumedOrFreeCapacityTwice() (gas: 622895)
+[PASS] test_G08_scheduleCapacityIsSharedAcrossOwnersAndExpiredCleanupFreesIt() (gas: 4819465)
+[PASS] test_G10_aTargetCannotPretendToSaveByPayingTheSameWallet() (gas: 70291)
+[PASS] test_G10_unknownTriggerAssetsAndNonDayBillIntervalsAreRefused() (gas: 160707)
+[PASS] test_G10_zeroTargetsAndDuplicateLabelsAreRefused() (gas: 118082)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 14.39ms (10.52ms CPU time)
+
+Ran 6 tests for test/goals/GoalsPolicy.t.sol:GoalsPolicyTest
+[PASS] test_G05_aLoweredBudgetBlocksUntilAnotherUtcDayAndBlockNumbersCannotResetIt() (gas: 1121710)
+[PASS] test_G05_cancellingAndCreatingAnotherPlanCannotResetTheWalletDay() (gas: 1586519)
+[PASS] test_G05_changingTheBudgetDoesNotEraseAlreadyChargedSpend() (gas: 1055427)
+[PASS] test_G05_staleVersionsAndSilentPolicyChangesOnCreateAreRefused() (gas: 714170)
+[PASS] test_G08_aNewPlanCannotUnpauseAnExistingWalletPolicy() (gas: 1077554)
+[PASS] test_G08_aStrangerCanOnlyConfigureTheirOwnPolicy() (gas: 626299)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 45.24ms (46.55ms CPU time)
+
+Ran 3 tests for test/goals/GoalsFuzz.t.sol:GoalsFuzzTest
+[PASS] testFuzz_G02_finalPaymentsNeverOvershootTheLifetimeTarget(uint96,uint96[]) (runs: 256, μ: 2472038, ~: 1889318)
+[PASS] testFuzz_G03_twoPlansNeverExceedTheirSharedDailyBudget(uint96[]) (runs: 256, μ: 3258569, ~: 2247410)
+[PASS] testFuzz_G04_externalSpendingCannotMakeGoalsPaymentsCrossTheBalanceFloor(uint96,uint96) (runs: 256, μ: 930046, ~: 957739)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.32s (3.09s CPU time)
+
+Ran 8 test suites in 1.32s (1.43s CPU time): 36 tests passed, 0 failed, 1 skipped (37 total tests)

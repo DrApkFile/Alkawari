@@ -1,0 +1,16 @@
+Compiling 21 files with Solc 0.8.30
+Solc 0.8.30 finished in 7.24s
+Compiler run successful!
+
+Ran 8 tests for test/goals/GoalsAllocation.t.sol:GoalsAllocationTest
+[PASS] test_G01_fundsTheWholeDueBillBeforeSavingsAndStopsExactlyAtTheFirstSavingsTarget() (gas: 1421477)
+[PASS] test_G01_neverPartiallyPaysABillOrLetsSavingsJumpAheadOfIt() (gas: 883337)
+[PASS] test_G01_previewExplainsABlockedBillWithoutTransferringTokens() (gas: 796714)
+[PASS] test_G02_clampsAFinalPartialPaymentAndClosesACompletedGoalPlan() (gas: 1117460)
+[PASS] test_G03_separatePlansCompeteForOneSharedDailyBudget() (gas: 1635564)
+[PASS] test_G04_limitsEveryDebitToTheBalanceAboveTheProtectedFloor() (gas: 952329)
+[PASS] test_G04_readsTheRealBalanceAfterAnOwnerSpendsOutsideTheExecutor() (gas: 894608)
+[PASS] test_G06_restartsOnlyTheCurrentBillPeriodWithoutCatchingUpMissedPeriods() (gas: 1505590)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 288.58ms (131.69ms CPU time)
+
+Ran 1 test suite in 2.00s (288.58ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)
