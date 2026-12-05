@@ -1,0 +1,244 @@
+{
+  "output": "video/out/alkawari-demo-final.mp4",
+  "sha256": "a7b796d5ccfce5e8c66772d3d0b783343b112063c100ace2bf2a236d65e8ce72",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "nb_frames": "3900"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "nb_frames": "6095"
+      }
+    ],
+    "format": {
+      "duration": "130.000000",
+      "size": "18427311"
+    }
+  },
+  "voiceKind": "real recording only",
+  "recordingSha256": "46ef8886cb4fc9442e76f21c6c09811134ba32c606e63f4c7be43fa57dd30741",
+  "pictureFrames": 3900,
+  "duplicatedFrames": 0,
+  "droppedFrames": 0,
+  "maximumTimestampDelta": 0.0,
+  "facecamUsed": true,
+  "subtitleTiming": "Actual spoken words with placed Whisper word timestamps; corrected clusters retain their original source interval",
+  "frameChecks": [
+    {
+      "section": 1,
+      "kind": "slot",
+      "seconds": 0,
+      "frame": "evidence/narration/frames/section-01-slot.png",
+      "subtitle": [],
+      "spokenWords": []
+    },
+    {
+      "section": 1,
+      "kind": "speech",
+      "seconds": 0.5,
+      "frame": "evidence/narration/frames/section-01-speech.png",
+      "subtitle": [
+        "Hi, I'm Kene. This is Alkawari."
+      ],
+      "spokenWords": []
+    },
+    {
+      "section": 2,
+      "kind": "slot",
+      "seconds": 8,
+      "frame": "evidence/narration/frames/section-02-slot.png",
+      "subtitle": [],
+      "spokenWords": []
+    },
+    {
+      "section": 2,
+      "kind": "speech",
+      "seconds": 8.5,
+      "frame": "evidence/narration/frames/section-02-speech.png",
+      "subtitle": [
+        "Almost every automation at this buildathon is one fixed rule,"
+      ],
+      "spokenWords": [
+        "every"
+      ]
+    },
+    {
+      "section": 3,
+      "kind": "slot",
+      "seconds": 18,
+      "frame": "evidence/narration/frames/section-03-slot.png",
+      "subtitle": [],
+      "spokenWords": []
+    },
+    {
+      "section": 3,
+      "kind": "speech",
+      "seconds": 18.5,
+      "frame": "evidence/narration/frames/section-03-speech.png",
+      "subtitle": [
+        "and say what I want. When I get USDC on Base,"
+      ],
+      "spokenWords": [
+        "say"
+      ]
+    },
+    {
+      "section": 4,
+      "kind": "slot",
+      "seconds": 36,
+      "frame": "evidence/narration/frames/section-04-slot.png",
+      "subtitle": [],
+      "spokenWords": []
+    },
+    {
+      "section": 4,
+      "kind": "speech",
+      "seconds": 36.5,
+      "frame": "evidence/narration/frames/section-04-speech.png",
+      "subtitle": [
+        "It simulates first, I approve,"
+      ],
+      "spokenWords": [
+        "simulates"
+      ]
+    },
+    {
+      "section": 5,
+      "kind": "slot",
+      "seconds": 48,
+      "frame": "evidence/narration/frames/section-05-slot.png",
+      "subtitle": [],
+      "spokenWords": []
+    },
+    {
+      "section": 5,
+      "kind": "speech",
+      "seconds": 48.5,
+      "frame": "evidence/narration/frames/section-05-speech.png",
+      "subtitle": [
+        "Someone pays me on Base."
+      ],
+      "spokenWords": [
+        "Someone"
+      ]
+    },
+    {
+      "section": 6,
+      "kind": "slot",
+      "seconds": 64,
+      "frame": "evidence/narration/frames/section-06-slot.png",
+      "subtitle": [],
+      "spokenWords": []
+    },
+    {
+      "section": 6,
+      "kind": "speech",
+      "seconds": 64.5,
+      "frame": "evidence/narration/frames/section-06-speech.png",
+      "subtitle": [
+        "But promises aren't only about money."
+      ],
+      "spokenWords": [
+        "promises"
+      ]
+    },
+    {
+      "section": 7,
+      "kind": "slot",
+      "seconds": 90,
+      "frame": "evidence/narration/frames/section-07-slot.png",
+      "subtitle": [],
+      "spokenWords": []
+    },
+    {
+      "section": 7,
+      "kind": "speech",
+      "seconds": 90.5,
+      "frame": "evidence/narration/frames/section-07-speech.png",
+      "subtitle": [
+        "Every promise has limits."
+      ],
+      "spokenWords": [
+        "Every"
+      ]
+    },
+    {
+      "section": 8,
+      "kind": "slot",
+      "seconds": 100,
+      "frame": "evidence/narration/frames/section-08-slot.png",
+      "subtitle": [],
+      "spokenWords": []
+    },
+    {
+      "section": 8,
+      "kind": "speech",
+      "seconds": 100.5,
+      "frame": "evidence/narration/frames/section-08-speech.png",
+      "subtitle": [
+        "Changing a rule is a sentence too."
+      ],
+      "spokenWords": [
+        "a"
+      ]
+    },
+    {
+      "section": 9,
+      "kind": "slot",
+      "seconds": 110,
+      "frame": "evidence/narration/frames/section-09-slot.png",
+      "subtitle": [],
+      "spokenWords": []
+    },
+    {
+      "section": 9,
+      "kind": "speech",
+      "seconds": 110.5,
+      "frame": "evidence/narration/frames/section-09-speech.png",
+      "subtitle": [
+        "Don't trust us? Try to break it,"
+      ],
+      "spokenWords": [
+        "trust"
+      ]
+    },
+    {
+      "section": 10,
+      "kind": "slot",
+      "seconds": 122,
+      "frame": "evidence/narration/frames/section-10-slot.png",
+      "subtitle": [
+        "A hundred and eighty test runs,"
+      ],
+      "spokenWords": [
+        "hundred"
+      ]
+    },
+    {
+      "section": 10,
+      "kind": "speech",
+      "seconds": 122.1,
+      "frame": "evidence/narration/frames/section-10-speech.png",
+      "subtitle": [
+        "A hundred and eighty test runs,"
+      ],
+      "spokenWords": [
+        "hundred"
+      ]
+    }
+  ],
+  "encodedLUFS": -16.2,
+  "encodedTruePeakDBTP": -1.72
+}

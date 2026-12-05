@@ -1,0 +1,2568 @@
+[
+  {
+    "id": 1,
+    "seek": 0,
+    "start": 0.0,
+    "end": 6.32,
+    "text": " I'm Kenne. This is Alkawari. Hausa for promise. Make your promise once in plain words. And the chain keeps it. That's basically it.",
+    "tokens": [
+      50363,
+      314,
+      1101,
+      7148,
+      710,
+      13,
+      770,
+      318,
+      978,
+      74,
+      707,
+      2743,
+      13,
+      367,
+      8717,
+      64,
+      329,
+      6991,
+      13,
+      6889,
+      534,
+      6991,
+      1752,
+      287,
+      8631,
+      2456,
+      13,
+      843,
+      262,
+      6333,
+      7622,
+      340,
+      13,
+      1320,
+      338,
+      6209,
+      340,
+      13,
+      50679
+    ],
+    "avg_logprob": -0.2801680999086393,
+    "compression_ratio": 1.6454545454545455,
+    "no_speech_prob": 0.3745025396347046,
+    "words": [
+      {
+        "start": 0.0,
+        "end": 0.32,
+        "word": " I'm",
+        "probability": 0.5390728861093521
+      },
+      {
+        "start": 0.32,
+        "end": 0.6,
+        "word": " Kenne.",
+        "probability": 0.3233235403895378
+      },
+      {
+        "start": 0.72,
+        "end": 0.86,
+        "word": " This",
+        "probability": 0.9403138756752014
+      },
+      {
+        "start": 0.86,
+        "end": 1.06,
+        "word": " is",
+        "probability": 0.9835251569747925
+      },
+      {
+        "start": 1.06,
+        "end": 1.46,
+        "word": " Alkawari.",
+        "probability": 0.4784170352613728
+      },
+      {
+        "start": 1.7,
+        "end": 1.9,
+        "word": " Hausa",
+        "probability": 0.2524397538703245
+      },
+      {
+        "start": 1.9,
+        "end": 2.1,
+        "word": " for",
+        "probability": 0.8718443512916565
+      },
+      {
+        "start": 2.1,
+        "end": 2.4,
+        "word": " promise.",
+        "probability": 0.34647905826568604
+      },
+      {
+        "start": 2.58,
+        "end": 2.7,
+        "word": " Make",
+        "probability": 0.8625364899635315
+      },
+      {
+        "start": 2.7,
+        "end": 2.86,
+        "word": " your",
+        "probability": 0.7194632291793823
+      },
+      {
+        "start": 2.86,
+        "end": 3.1,
+        "word": " promise",
+        "probability": 0.9568572640419006
+      },
+      {
+        "start": 3.1,
+        "end": 3.38,
+        "word": " once",
+        "probability": 0.9054611921310425
+      },
+      {
+        "start": 3.38,
+        "end": 3.68,
+        "word": " in",
+        "probability": 0.491934210062027
+      },
+      {
+        "start": 3.68,
+        "end": 3.88,
+        "word": " plain",
+        "probability": 0.992402195930481
+      },
+      {
+        "start": 3.88,
+        "end": 4.12,
+        "word": " words.",
+        "probability": 0.545416533946991
+      },
+      {
+        "start": 4.44,
+        "end": 4.48,
+        "word": " And",
+        "probability": 0.8411574363708496
+      },
+      {
+        "start": 4.48,
+        "end": 4.62,
+        "word": " the",
+        "probability": 0.9363910555839539
+      },
+      {
+        "start": 4.62,
+        "end": 4.76,
+        "word": " chain",
+        "probability": 0.8150606751441956
+      },
+      {
+        "start": 4.76,
+        "end": 5.0,
+        "word": " keeps",
+        "probability": 0.8905561566352844
+      },
+      {
+        "start": 5.0,
+        "end": 5.26,
+        "word": " it.",
+        "probability": 0.9609756469726562
+      },
+      {
+        "start": 5.68,
+        "end": 5.8,
+        "word": " That's",
+        "probability": 0.7386676073074341
+      },
+      {
+        "start": 5.8,
+        "end": 6.02,
+        "word": " basically",
+        "probability": 0.9437455534934998
+      },
+      {
+        "start": 6.02,
+        "end": 6.32,
+        "word": " it.",
+        "probability": 0.9923730492591858
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 2,
+    "seek": 0,
+    "start": 6.48,
+    "end": 10.96,
+    "text": " Almost every automation of this build-out done is one fixed rule. But Alkawari lets anyone write their own.",
+    "tokens": [
+      50679,
+      16699,
+      790,
+      22771,
+      286,
+      428,
+      1382,
+      12,
+      448,
+      1760,
+      318,
+      530,
+      5969,
+      3896,
+      13,
+      887,
+      978,
+      74,
+      707,
+      2743,
+      8781,
+      2687,
+      3551,
+      511,
+      898,
+      13,
+      50923
+    ],
+    "avg_logprob": -0.2801680999086393,
+    "compression_ratio": 1.6454545454545455,
+    "no_speech_prob": 0.3745025396347046,
+    "words": [
+      {
+        "start": 6.48,
+        "end": 6.62,
+        "word": " Almost",
+        "probability": 0.979027271270752
+      },
+      {
+        "start": 6.62,
+        "end": 6.88,
+        "word": " every",
+        "probability": 0.9936290383338928
+      },
+      {
+        "start": 6.88,
+        "end": 7.22,
+        "word": " automation",
+        "probability": 0.817879319190979
+      },
+      {
+        "start": 7.22,
+        "end": 7.52,
+        "word": " of",
+        "probability": 0.18087632954120636
+      },
+      {
+        "start": 7.52,
+        "end": 7.64,
+        "word": " this",
+        "probability": 0.9484289884567261
+      },
+      {
+        "start": 7.64,
+        "end": 7.82,
+        "word": " build",
+        "probability": 0.8868619203567505
+      },
+      {
+        "start": 7.82,
+        "end": 7.96,
+        "word": "-out",
+        "probability": 0.7839348018169403
+      },
+      {
+        "start": 7.96,
+        "end": 8.1,
+        "word": " done",
+        "probability": 0.13638456165790558
+      },
+      {
+        "start": 8.1,
+        "end": 8.26,
+        "word": " is",
+        "probability": 0.9626904129981995
+      },
+      {
+        "start": 8.26,
+        "end": 8.44,
+        "word": " one",
+        "probability": 0.9134422540664673
+      },
+      {
+        "start": 8.44,
+        "end": 8.7,
+        "word": " fixed",
+        "probability": 0.970538854598999
+      },
+      {
+        "start": 8.7,
+        "end": 8.92,
+        "word": " rule.",
+        "probability": 0.7813100218772888
+      },
+      {
+        "start": 9.16,
+        "end": 9.36,
+        "word": " But",
+        "probability": 0.9391928911209106
+      },
+      {
+        "start": 9.36,
+        "end": 9.74,
+        "word": " Alkawari",
+        "probability": 0.9451321810483932
+      },
+      {
+        "start": 9.74,
+        "end": 10.0,
+        "word": " lets",
+        "probability": 0.7215733528137207
+      },
+      {
+        "start": 10.0,
+        "end": 10.32,
+        "word": " anyone",
+        "probability": 0.9904146194458008
+      },
+      {
+        "start": 10.32,
+        "end": 10.58,
+        "word": " write",
+        "probability": 0.8498294353485107
+      },
+      {
+        "start": 10.58,
+        "end": 10.78,
+        "word": " their",
+        "probability": 0.9578490257263184
+      },
+      {
+        "start": 10.78,
+        "end": 10.96,
+        "word": " own.",
+        "probability": 0.9884257316589355
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 3,
+    "seek": 0,
+    "start": 11.3,
+    "end": 17.52,
+    "text": " I add my sisters in contact and see what I want. When I get USDC on base, send one USDC to my system on chain.",
+    "tokens": [
+      50923,
+      314,
+      751,
+      616,
+      15153,
+      287,
+      2800,
+      290,
+      766,
+      644,
+      314,
+      765,
+      13,
+      1649,
+      314,
+      651,
+      1294,
+      9697,
+      319,
+      2779,
+      11,
+      3758,
+      530,
+      1294,
+      9697,
+      284,
+      616,
+      1080,
+      319,
+      6333,
+      13,
+      51251
+    ],
+    "avg_logprob": -0.2801680999086393,
+    "compression_ratio": 1.6454545454545455,
+    "no_speech_prob": 0.3745025396347046,
+    "words": [
+      {
+        "start": 11.3,
+        "end": 11.5,
+        "word": " I",
+        "probability": 0.9719992280006409
+      },
+      {
+        "start": 11.5,
+        "end": 11.62,
+        "word": " add",
+        "probability": 0.9149268865585327
+      },
+      {
+        "start": 11.62,
+        "end": 11.76,
+        "word": " my",
+        "probability": 0.986178994178772
+      },
+      {
+        "start": 11.76,
+        "end": 11.98,
+        "word": " sisters",
+        "probability": 0.26867878437042236
+      },
+      {
+        "start": 11.98,
+        "end": 12.3,
+        "word": " in",
+        "probability": 0.7495937943458557
+      },
+      {
+        "start": 12.3,
+        "end": 12.66,
+        "word": " contact",
+        "probability": 0.9502810835838318
+      },
+      {
+        "start": 12.66,
+        "end": 13.04,
+        "word": " and",
+        "probability": 0.42039334774017334
+      },
+      {
+        "start": 13.04,
+        "end": 13.18,
+        "word": " see",
+        "probability": 0.9605544209480286
+      },
+      {
+        "start": 13.18,
+        "end": 13.34,
+        "word": " what",
+        "probability": 0.9962658286094666
+      },
+      {
+        "start": 13.34,
+        "end": 13.5,
+        "word": " I",
+        "probability": 0.9613255262374878
+      },
+      {
+        "start": 13.5,
+        "end": 13.72,
+        "word": " want.",
+        "probability": 0.9919703006744385
+      },
+      {
+        "start": 14.12,
+        "end": 14.28,
+        "word": " When",
+        "probability": 0.9839194416999817
+      },
+      {
+        "start": 14.28,
+        "end": 14.42,
+        "word": " I",
+        "probability": 0.9903517365455627
+      },
+      {
+        "start": 14.42,
+        "end": 14.52,
+        "word": " get",
+        "probability": 0.9689223766326904
+      },
+      {
+        "start": 14.52,
+        "end": 14.92,
+        "word": " USDC",
+        "probability": 0.6465469598770142
+      },
+      {
+        "start": 14.92,
+        "end": 15.16,
+        "word": " on",
+        "probability": 0.9601485729217529
+      },
+      {
+        "start": 15.16,
+        "end": 15.4,
+        "word": " base,",
+        "probability": 0.2965404689311981
+      },
+      {
+        "start": 15.7,
+        "end": 15.9,
+        "word": " send",
+        "probability": 0.9234670996665955
+      },
+      {
+        "start": 15.9,
+        "end": 16.1,
+        "word": " one",
+        "probability": 0.661713182926178
+      },
+      {
+        "start": 16.1,
+        "end": 16.52,
+        "word": " USDC",
+        "probability": 0.9788115620613098
+      },
+      {
+        "start": 16.52,
+        "end": 16.74,
+        "word": " to",
+        "probability": 0.9893738627433777
+      },
+      {
+        "start": 16.74,
+        "end": 16.86,
+        "word": " my",
+        "probability": 0.9964810609817505
+      },
+      {
+        "start": 16.86,
+        "end": 17.16,
+        "word": " system",
+        "probability": 0.6864528059959412
+      },
+      {
+        "start": 17.16,
+        "end": 17.4,
+        "word": " on",
+        "probability": 0.5056139826774597
+      },
+      {
+        "start": 17.4,
+        "end": 17.52,
+        "word": " chain.",
+        "probability": 0.825685977935791
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 4,
+    "seek": 0,
+    "start": 17.8,
+    "end": 24.04,
+    "text": " Max to AD. The AI only drafts a plan. This card, the summary assigned, is written by code, not the model.",
+    "tokens": [
+      51251,
+      5436,
+      284,
+      5984,
+      13,
+      383,
+      9552,
+      691,
+      30247,
+      257,
+      1410,
+      13,
+      770,
+      2657,
+      11,
+      262,
+      10638,
+      8686,
+      11,
+      318,
+      3194,
+      416,
+      2438,
+      11,
+      407,
+      262,
+      2746,
+      13,
+      51583
+    ],
+    "avg_logprob": -0.2801680999086393,
+    "compression_ratio": 1.6454545454545455,
+    "no_speech_prob": 0.3745025396347046,
+    "words": [
+      {
+        "start": 17.8,
+        "end": 18.1,
+        "word": " Max",
+        "probability": 0.13304297626018524
+      },
+      {
+        "start": 18.1,
+        "end": 18.34,
+        "word": " to",
+        "probability": 0.48870524764060974
+      },
+      {
+        "start": 18.34,
+        "end": 18.52,
+        "word": " AD.",
+        "probability": 0.6688793897628784
+      },
+      {
+        "start": 18.94,
+        "end": 19.08,
+        "word": " The",
+        "probability": 0.9809837937355042
+      },
+      {
+        "start": 19.08,
+        "end": 19.28,
+        "word": " AI",
+        "probability": 0.9885368347167969
+      },
+      {
+        "start": 19.28,
+        "end": 19.64,
+        "word": " only",
+        "probability": 0.8028616309165955
+      },
+      {
+        "start": 19.64,
+        "end": 19.94,
+        "word": " drafts",
+        "probability": 0.5225938558578491
+      },
+      {
+        "start": 19.94,
+        "end": 20.1,
+        "word": " a",
+        "probability": 0.233769029378891
+      },
+      {
+        "start": 20.1,
+        "end": 20.36,
+        "word": " plan.",
+        "probability": 0.695880115032196
+      },
+      {
+        "start": 20.58,
+        "end": 20.62,
+        "word": " This",
+        "probability": 0.5868553519248962
+      },
+      {
+        "start": 20.62,
+        "end": 20.92,
+        "word": " card,",
+        "probability": 0.9758440256118774
+      },
+      {
+        "start": 21.14,
+        "end": 21.2,
+        "word": " the",
+        "probability": 0.910620927810669
+      },
+      {
+        "start": 21.2,
+        "end": 21.46,
+        "word": " summary",
+        "probability": 0.7264652848243713
+      },
+      {
+        "start": 21.46,
+        "end": 21.86,
+        "word": " assigned,",
+        "probability": 0.608173131942749
+      },
+      {
+        "start": 22.34,
+        "end": 22.4,
+        "word": " is",
+        "probability": 0.9860521554946899
+      },
+      {
+        "start": 22.4,
+        "end": 22.64,
+        "word": " written",
+        "probability": 0.9346386194229126
+      },
+      {
+        "start": 22.64,
+        "end": 22.84,
+        "word": " by",
+        "probability": 0.9941745400428772
+      },
+      {
+        "start": 22.84,
+        "end": 23.16,
+        "word": " code,",
+        "probability": 0.9672797918319702
+      },
+      {
+        "start": 23.44,
+        "end": 23.66,
+        "word": " not",
+        "probability": 0.9908187985420227
+      },
+      {
+        "start": 23.66,
+        "end": 23.82,
+        "word": " the",
+        "probability": 0.9885053634643555
+      },
+      {
+        "start": 23.82,
+        "end": 24.04,
+        "word": " model.",
+        "probability": 0.9258820414543152
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 5,
+    "seek": 0,
+    "start": 24.46,
+    "end": 28.78,
+    "text": " It simulates first. I approve, create the rule, and erase the rule back from the chain",
+    "tokens": [
+      51583,
+      632,
+      985,
+      15968,
+      717,
+      13,
+      314,
+      14762,
+      11,
+      2251,
+      262,
+      3896,
+      11,
+      290,
+      28602,
+      262,
+      3896,
+      736,
+      422,
+      262,
+      6333,
+      51807
+    ],
+    "avg_logprob": -0.2801680999086393,
+    "compression_ratio": 1.6454545454545455,
+    "no_speech_prob": 0.3745025396347046,
+    "words": [
+      {
+        "start": 24.46,
+        "end": 24.64,
+        "word": " It",
+        "probability": 0.9888463616371155
+      },
+      {
+        "start": 24.64,
+        "end": 25.06,
+        "word": " simulates",
+        "probability": 0.9950023591518402
+      },
+      {
+        "start": 25.06,
+        "end": 25.4,
+        "word": " first.",
+        "probability": 0.9519327878952026
+      },
+      {
+        "start": 25.76,
+        "end": 25.78,
+        "word": " I",
+        "probability": 0.9959945678710938
+      },
+      {
+        "start": 25.78,
+        "end": 26.2,
+        "word": " approve,",
+        "probability": 0.888750433921814
+      },
+      {
+        "start": 26.48,
+        "end": 26.76,
+        "word": " create",
+        "probability": 0.9808148145675659
+      },
+      {
+        "start": 26.76,
+        "end": 26.98,
+        "word": " the",
+        "probability": 0.966289222240448
+      },
+      {
+        "start": 26.98,
+        "end": 27.1,
+        "word": " rule,",
+        "probability": 0.988603949546814
+      },
+      {
+        "start": 27.32,
+        "end": 27.42,
+        "word": " and",
+        "probability": 0.9923176765441895
+      },
+      {
+        "start": 27.42,
+        "end": 27.62,
+        "word": " erase",
+        "probability": 0.8630872964859009
+      },
+      {
+        "start": 27.62,
+        "end": 27.82,
+        "word": " the",
+        "probability": 0.9930480122566223
+      },
+      {
+        "start": 27.82,
+        "end": 27.98,
+        "word": " rule",
+        "probability": 0.9834398031234741
+      },
+      {
+        "start": 27.98,
+        "end": 28.18,
+        "word": " back",
+        "probability": 0.9838894605636597
+      },
+      {
+        "start": 28.18,
+        "end": 28.38,
+        "word": " from",
+        "probability": 0.9932431578636169
+      },
+      {
+        "start": 28.38,
+        "end": 28.56,
+        "word": " the",
+        "probability": 0.9840892553329468
+      },
+      {
+        "start": 28.56,
+        "end": 28.78,
+        "word": " chain",
+        "probability": 0.9726329445838928
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 6,
+    "seek": 2878,
+    "start": 28.78,
+    "end": 30.46,
+    "text": " to prove it matches what I signed.",
+    "tokens": [
+      50363,
+      284,
+      5879,
+      340,
+      7466,
+      644,
+      314,
+      4488,
+      13,
+      50463
+    ],
+    "avg_logprob": -0.25823350924032706,
+    "compression_ratio": 1.6925795053003534,
+    "no_speech_prob": 0.6679602265357971,
+    "words": [
+      {
+        "start": 28.78,
+        "end": 29.18,
+        "word": " to",
+        "probability": 0.22890983521938324
+      },
+      {
+        "start": 29.18,
+        "end": 29.4,
+        "word": " prove",
+        "probability": 0.8737845420837402
+      },
+      {
+        "start": 29.4,
+        "end": 29.5,
+        "word": " it",
+        "probability": 0.6027122139930725
+      },
+      {
+        "start": 29.5,
+        "end": 29.74,
+        "word": " matches",
+        "probability": 0.9892424941062927
+      },
+      {
+        "start": 29.74,
+        "end": 29.96,
+        "word": " what",
+        "probability": 0.9534057378768921
+      },
+      {
+        "start": 29.96,
+        "end": 30.14,
+        "word": " I",
+        "probability": 0.7628539204597473
+      },
+      {
+        "start": 30.14,
+        "end": 30.46,
+        "word": " signed.",
+        "probability": 0.785089373588562
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 7,
+    "seek": 2878,
+    "start": 31.06,
+    "end": 32.24,
+    "text": " Someone pays me on this.",
+    "tokens": [
+      50463,
+      17877,
+      13831,
+      502,
+      319,
+      428,
+      13,
+      50563
+    ],
+    "avg_logprob": -0.25823350924032706,
+    "compression_ratio": 1.6925795053003534,
+    "no_speech_prob": 0.6679602265357971,
+    "words": [
+      {
+        "start": 31.06,
+        "end": 31.44,
+        "word": " Someone",
+        "probability": 0.8867635726928711
+      },
+      {
+        "start": 31.44,
+        "end": 31.7,
+        "word": " pays",
+        "probability": 0.9587215185165405
+      },
+      {
+        "start": 31.7,
+        "end": 31.9,
+        "word": " me",
+        "probability": 0.993238091468811
+      },
+      {
+        "start": 31.9,
+        "end": 32.02,
+        "word": " on",
+        "probability": 0.816759467124939
+      },
+      {
+        "start": 32.02,
+        "end": 32.24,
+        "word": " this.",
+        "probability": 0.4825293719768524
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 8,
+    "seek": 2878,
+    "start": 32.58,
+    "end": 35.46,
+    "text": " About two and a half seconds later, my sister is paid on-chain.",
+    "tokens": [
+      50563,
+      7994,
+      734,
+      290,
+      257,
+      2063,
+      4201,
+      1568,
+      11,
+      616,
+      6621,
+      318,
+      3432,
+      319,
+      12,
+      7983,
+      13,
+      50713
+    ],
+    "avg_logprob": -0.25823350924032706,
+    "compression_ratio": 1.6925795053003534,
+    "no_speech_prob": 0.6679602265357971,
+    "words": [
+      {
+        "start": 32.58,
+        "end": 32.82,
+        "word": " About",
+        "probability": 0.9801638722419739
+      },
+      {
+        "start": 32.82,
+        "end": 33.04,
+        "word": " two",
+        "probability": 0.5993841886520386
+      },
+      {
+        "start": 33.04,
+        "end": 33.14,
+        "word": " and",
+        "probability": 0.9509273767471313
+      },
+      {
+        "start": 33.14,
+        "end": 33.2,
+        "word": " a",
+        "probability": 0.8312201499938965
+      },
+      {
+        "start": 33.2,
+        "end": 33.34,
+        "word": " half",
+        "probability": 0.9983274340629578
+      },
+      {
+        "start": 33.34,
+        "end": 33.64,
+        "word": " seconds",
+        "probability": 0.9726923704147339
+      },
+      {
+        "start": 33.64,
+        "end": 34.02,
+        "word": " later,",
+        "probability": 0.9899367094039917
+      },
+      {
+        "start": 34.4,
+        "end": 34.5,
+        "word": " my",
+        "probability": 0.9891427159309387
+      },
+      {
+        "start": 34.5,
+        "end": 34.74,
+        "word": " sister",
+        "probability": 0.8502400517463684
+      },
+      {
+        "start": 34.74,
+        "end": 34.9,
+        "word": " is",
+        "probability": 0.4326269030570984
+      },
+      {
+        "start": 34.9,
+        "end": 35.06,
+        "word": " paid",
+        "probability": 0.2031233161687851
+      },
+      {
+        "start": 35.06,
+        "end": 35.26,
+        "word": " on",
+        "probability": 0.9901808500289917
+      },
+      {
+        "start": 35.26,
+        "end": 35.46,
+        "word": "-chain.",
+        "probability": 0.5406452976167202
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 9,
+    "seek": 2878,
+    "start": 35.8,
+    "end": 39.18,
+    "text": " No server of mine is involved, and the alert reaches my phone and telegram.",
+    "tokens": [
+      50713,
+      1400,
+      4382,
+      286,
+      6164,
+      318,
+      2950,
+      11,
+      290,
+      262,
+      7995,
+      12229,
+      616,
+      3072,
+      290,
+      573,
+      30536,
+      13,
+      50913
+    ],
+    "avg_logprob": -0.25823350924032706,
+    "compression_ratio": 1.6925795053003534,
+    "no_speech_prob": 0.6679602265357971,
+    "words": [
+      {
+        "start": 35.8,
+        "end": 35.98,
+        "word": " No",
+        "probability": 0.9305235147476196
+      },
+      {
+        "start": 35.98,
+        "end": 36.22,
+        "word": " server",
+        "probability": 0.7229385375976562
+      },
+      {
+        "start": 36.22,
+        "end": 36.44,
+        "word": " of",
+        "probability": 0.9846876263618469
+      },
+      {
+        "start": 36.44,
+        "end": 36.6,
+        "word": " mine",
+        "probability": 0.9852259755134583
+      },
+      {
+        "start": 36.6,
+        "end": 36.78,
+        "word": " is",
+        "probability": 0.9912250638008118
+      },
+      {
+        "start": 36.78,
+        "end": 37.12,
+        "word": " involved,",
+        "probability": 0.9956268072128296
+      },
+      {
+        "start": 37.5,
+        "end": 37.62,
+        "word": " and",
+        "probability": 0.9943376183509827
+      },
+      {
+        "start": 37.62,
+        "end": 37.72,
+        "word": " the",
+        "probability": 0.5778689980506897
+      },
+      {
+        "start": 37.72,
+        "end": 37.88,
+        "word": " alert",
+        "probability": 0.49392977356910706
+      },
+      {
+        "start": 37.88,
+        "end": 38.16,
+        "word": " reaches",
+        "probability": 0.6401209831237793
+      },
+      {
+        "start": 38.16,
+        "end": 38.4,
+        "word": " my",
+        "probability": 0.9896504878997803
+      },
+      {
+        "start": 38.4,
+        "end": 38.62,
+        "word": " phone",
+        "probability": 0.9932327270507812
+      },
+      {
+        "start": 38.62,
+        "end": 38.8,
+        "word": " and",
+        "probability": 0.9185935258865356
+      },
+      {
+        "start": 38.8,
+        "end": 39.18,
+        "word": " telegram.",
+        "probability": 0.7182222008705139
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 10,
+    "seek": 2878,
+    "start": 40.08,
+    "end": 41.92,
+    "text": " What promises aren't really about money?",
+    "tokens": [
+      50913,
+      1867,
+      10497,
+      3588,
+      470,
+      1107,
+      546,
+      1637,
+      30,
+      51013
+    ],
+    "avg_logprob": -0.25823350924032706,
+    "compression_ratio": 1.6925795053003534,
+    "no_speech_prob": 0.6679602265357971,
+    "words": [
+      {
+        "start": 40.08,
+        "end": 40.22,
+        "word": " What",
+        "probability": 0.47256162762641907
+      },
+      {
+        "start": 40.22,
+        "end": 40.62,
+        "word": " promises",
+        "probability": 0.3007798492908478
+      },
+      {
+        "start": 40.62,
+        "end": 41.0,
+        "word": " aren't",
+        "probability": 0.9336931109428406
+      },
+      {
+        "start": 41.0,
+        "end": 41.26,
+        "word": " really",
+        "probability": 0.514187216758728
+      },
+      {
+        "start": 41.26,
+        "end": 41.52,
+        "word": " about",
+        "probability": 0.9942860007286072
+      },
+      {
+        "start": 41.52,
+        "end": 41.92,
+        "word": " money?",
+        "probability": 0.9983261227607727
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 11,
+    "seek": 2878,
+    "start": 42.5,
+    "end": 44.0,
+    "text": " Alerts me when NFT leaves my wallet.",
+    "tokens": [
+      51013,
+      23276,
+      82,
+      502,
+      618,
+      399,
+      9792,
+      5667,
+      616,
+      13008,
+      13,
+      51113
+    ],
+    "avg_logprob": -0.25823350924032706,
+    "compression_ratio": 1.6925795053003534,
+    "no_speech_prob": 0.6679602265357971,
+    "words": [
+      {
+        "start": 42.5,
+        "end": 42.68,
+        "word": " Alerts",
+        "probability": 0.46226194500923157
+      },
+      {
+        "start": 42.68,
+        "end": 42.74,
+        "word": " me",
+        "probability": 0.9943637847900391
+      },
+      {
+        "start": 42.74,
+        "end": 42.94,
+        "word": " when",
+        "probability": 0.984458327293396
+      },
+      {
+        "start": 42.94,
+        "end": 43.36,
+        "word": " NFT",
+        "probability": 0.8378859460353851
+      },
+      {
+        "start": 43.36,
+        "end": 43.58,
+        "word": " leaves",
+        "probability": 0.9023807048797607
+      },
+      {
+        "start": 43.58,
+        "end": 43.76,
+        "word": " my",
+        "probability": 0.9853002429008484
+      },
+      {
+        "start": 43.76,
+        "end": 44.0,
+        "word": " wallet.",
+        "probability": 0.9990071654319763
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 12,
+    "seek": 2878,
+    "start": 44.5,
+    "end": 48.3,
+    "text": " Alerts me if I approve someone to spend more than two USDC.",
+    "tokens": [
+      51113,
+      23276,
+      82,
+      502,
+      611,
+      314,
+      14762,
+      2130,
+      284,
+      4341,
+      517,
+      621,
+      734,
+      1294,
+      9697,
+      13,
+      51363
+    ],
+    "avg_logprob": -0.25823350924032706,
+    "compression_ratio": 1.6925795053003534,
+    "no_speech_prob": 0.6679602265357971,
+    "words": [
+      {
+        "start": 44.5,
+        "end": 44.76,
+        "word": " Alerts",
+        "probability": 0.9692736566066742
+      },
+      {
+        "start": 44.76,
+        "end": 44.86,
+        "word": " me",
+        "probability": 0.9947865009307861
+      },
+      {
+        "start": 44.86,
+        "end": 45.04,
+        "word": " if",
+        "probability": 0.9930174350738525
+      },
+      {
+        "start": 45.04,
+        "end": 45.16,
+        "word": " I",
+        "probability": 0.9935562014579773
+      },
+      {
+        "start": 45.16,
+        "end": 45.42,
+        "word": " approve",
+        "probability": 0.8884997963905334
+      },
+      {
+        "start": 45.42,
+        "end": 45.78,
+        "word": " someone",
+        "probability": 0.9787418842315674
+      },
+      {
+        "start": 45.78,
+        "end": 46.12,
+        "word": " to",
+        "probability": 0.6769499182701111
+      },
+      {
+        "start": 46.12,
+        "end": 47.1,
+        "word": " spend",
+        "probability": 0.9350916147232056
+      },
+      {
+        "start": 47.1,
+        "end": 47.38,
+        "word": " more",
+        "probability": 0.9938039779663086
+      },
+      {
+        "start": 47.38,
+        "end": 47.54,
+        "word": " than",
+        "probability": 0.990026593208313
+      },
+      {
+        "start": 47.54,
+        "end": 47.78,
+        "word": " two",
+        "probability": 0.545684814453125
+      },
+      {
+        "start": 47.78,
+        "end": 48.3,
+        "word": " USDC.",
+        "probability": 0.6730397939682007
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 13,
+    "seek": 2878,
+    "start": 48.88,
+    "end": 50.0,
+    "text": " The rules are alert only.",
+    "tokens": [
+      51363,
+      383,
+      3173,
+      389,
+      7995,
+      691,
+      13,
+      51413
+    ],
+    "avg_logprob": -0.25823350924032706,
+    "compression_ratio": 1.6925795053003534,
+    "no_speech_prob": 0.6679602265357971,
+    "words": [
+      {
+        "start": 48.88,
+        "end": 49.02,
+        "word": " The",
+        "probability": 0.9626836776733398
+      },
+      {
+        "start": 49.02,
+        "end": 49.22,
+        "word": " rules",
+        "probability": 0.9328715801239014
+      },
+      {
+        "start": 49.22,
+        "end": 49.42,
+        "word": " are",
+        "probability": 0.9927371144294739
+      },
+      {
+        "start": 49.42,
+        "end": 49.62,
+        "word": " alert",
+        "probability": 0.8834202289581299
+      },
+      {
+        "start": 49.62,
+        "end": 50.0,
+        "word": " only.",
+        "probability": 0.9775861501693726
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 14,
+    "seek": 2878,
+    "start": 50.38,
+    "end": 52.68,
+    "text": " The contract itself won't allow them more money.",
+    "tokens": [
+      51413,
+      383,
+      2775,
+      2346,
+      1839,
+      470,
+      1249,
+      606,
+      517,
+      1637,
+      13,
+      51563
+    ],
+    "avg_logprob": -0.25823350924032706,
+    "compression_ratio": 1.6925795053003534,
+    "no_speech_prob": 0.6679602265357971,
+    "words": [
+      {
+        "start": 50.38,
+        "end": 50.52,
+        "word": " The",
+        "probability": 0.9663406610488892
+      },
+      {
+        "start": 50.52,
+        "end": 50.84,
+        "word": " contract",
+        "probability": 0.7010853886604309
+      },
+      {
+        "start": 50.84,
+        "end": 51.28,
+        "word": " itself",
+        "probability": 0.9910978674888611
+      },
+      {
+        "start": 51.28,
+        "end": 51.6,
+        "word": " won't",
+        "probability": 0.849060446023941
+      },
+      {
+        "start": 51.6,
+        "end": 51.88,
+        "word": " allow",
+        "probability": 0.9980826377868652
+      },
+      {
+        "start": 51.88,
+        "end": 52.08,
+        "word": " them",
+        "probability": 0.983627200126648
+      },
+      {
+        "start": 52.08,
+        "end": 52.3,
+        "word": " more",
+        "probability": 0.46544861793518066
+      },
+      {
+        "start": 52.3,
+        "end": 52.68,
+        "word": " money.",
+        "probability": 0.9377582669258118
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 15,
+    "seek": 2878,
+    "start": 53.02,
+    "end": 56.48,
+    "text": " I approve three USDC and the alert files on-chain and on telegram,",
+    "tokens": [
+      51563,
+      314,
+      14762,
+      1115,
+      1294,
+      9697,
+      290,
+      262,
+      7995,
+      3696,
+      319,
+      12,
+      7983,
+      290,
+      319,
+      573,
+      30536,
+      11,
+      51763
+    ],
+    "avg_logprob": -0.25823350924032706,
+    "compression_ratio": 1.6925795053003534,
+    "no_speech_prob": 0.6679602265357971,
+    "words": [
+      {
+        "start": 53.02,
+        "end": 53.18,
+        "word": " I",
+        "probability": 0.9918272495269775
+      },
+      {
+        "start": 53.18,
+        "end": 53.44,
+        "word": " approve",
+        "probability": 0.8720088005065918
+      },
+      {
+        "start": 53.44,
+        "end": 53.76,
+        "word": " three",
+        "probability": 0.9770862460136414
+      },
+      {
+        "start": 53.76,
+        "end": 54.34,
+        "word": " USDC",
+        "probability": 0.9952422082424164
+      },
+      {
+        "start": 54.34,
+        "end": 54.64,
+        "word": " and",
+        "probability": 0.5309420228004456
+      },
+      {
+        "start": 54.64,
+        "end": 54.82,
+        "word": " the",
+        "probability": 0.8285900950431824
+      },
+      {
+        "start": 54.82,
+        "end": 54.98,
+        "word": " alert",
+        "probability": 0.9878953695297241
+      },
+      {
+        "start": 54.98,
+        "end": 55.28,
+        "word": " files",
+        "probability": 0.5880393385887146
+      },
+      {
+        "start": 55.28,
+        "end": 55.54,
+        "word": " on",
+        "probability": 0.8494789600372314
+      },
+      {
+        "start": 55.54,
+        "end": 55.72,
+        "word": "-chain",
+        "probability": 0.9759387075901031
+      },
+      {
+        "start": 55.72,
+        "end": 55.92,
+        "word": " and",
+        "probability": 0.8924119472503662
+      },
+      {
+        "start": 55.92,
+        "end": 56.06,
+        "word": " on",
+        "probability": 0.8150309324264526
+      },
+      {
+        "start": 56.06,
+        "end": 56.48,
+        "word": " telegram,",
+        "probability": 0.885443776845932
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 16,
+    "seek": 5648,
+    "start": 56.48,
+    "end": 58.22,
+    "text": " or put a payment on the schedule.",
+    "tokens": [
+      50363,
+      393,
+      1234,
+      257,
+      6074,
+      319,
+      262,
+      7269,
+      13,
+      50463
+    ],
+    "avg_logprob": -0.26286040904910063,
+    "compression_ratio": 1.6041666666666667,
+    "no_speech_prob": 0.5510948896408081,
+    "words": [
+      {
+        "start": 56.48,
+        "end": 56.94,
+        "word": " or",
+        "probability": 0.1759854406118393
+      },
+      {
+        "start": 56.94,
+        "end": 57.12,
+        "word": " put",
+        "probability": 0.8998441100120544
+      },
+      {
+        "start": 57.12,
+        "end": 57.28,
+        "word": " a",
+        "probability": 0.6448959708213806
+      },
+      {
+        "start": 57.28,
+        "end": 57.48,
+        "word": " payment",
+        "probability": 0.9631205797195435
+      },
+      {
+        "start": 57.48,
+        "end": 57.78,
+        "word": " on",
+        "probability": 0.9845830202102661
+      },
+      {
+        "start": 57.78,
+        "end": 57.9,
+        "word": " the",
+        "probability": 0.4333154261112213
+      },
+      {
+        "start": 57.9,
+        "end": 58.22,
+        "word": " schedule.",
+        "probability": 0.9695436358451843
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 17,
+    "seek": 5648,
+    "start": 59.0,
+    "end": 60.18,
+    "text": " Every promise has limits.",
+    "tokens": [
+      50463,
+      3887,
+      6991,
+      468,
+      7095,
+      13,
+      50563
+    ],
+    "avg_logprob": -0.26286040904910063,
+    "compression_ratio": 1.6041666666666667,
+    "no_speech_prob": 0.5510948896408081,
+    "words": [
+      {
+        "start": 59.0,
+        "end": 59.26,
+        "word": " Every",
+        "probability": 0.9363879561424255
+      },
+      {
+        "start": 59.26,
+        "end": 59.54,
+        "word": " promise",
+        "probability": 0.864711344242096
+      },
+      {
+        "start": 59.54,
+        "end": 59.82,
+        "word": " has",
+        "probability": 0.9890061616897583
+      },
+      {
+        "start": 59.82,
+        "end": 60.18,
+        "word": " limits.",
+        "probability": 0.9831312894821167
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 18,
+    "seek": 5648,
+    "start": 60.66,
+    "end": 65.6,
+    "text": " The third payment of the day is used by a name, daily cap, on both chains, not even moved.",
+    "tokens": [
+      50563,
+      383,
+      2368,
+      6074,
+      286,
+      262,
+      1110,
+      318,
+      973,
+      416,
+      257,
+      1438,
+      11,
+      4445,
+      1451,
+      11,
+      319,
+      1111,
+      14659,
+      11,
+      407,
+      772,
+      3888,
+      13,
+      50813
+    ],
+    "avg_logprob": -0.26286040904910063,
+    "compression_ratio": 1.6041666666666667,
+    "no_speech_prob": 0.5510948896408081,
+    "words": [
+      {
+        "start": 60.66,
+        "end": 60.72,
+        "word": " The",
+        "probability": 0.9699440002441406
+      },
+      {
+        "start": 60.72,
+        "end": 60.9,
+        "word": " third",
+        "probability": 0.5686005353927612
+      },
+      {
+        "start": 60.9,
+        "end": 61.24,
+        "word": " payment",
+        "probability": 0.9939613938331604
+      },
+      {
+        "start": 61.24,
+        "end": 61.42,
+        "word": " of",
+        "probability": 0.9766884446144104
+      },
+      {
+        "start": 61.42,
+        "end": 61.58,
+        "word": " the",
+        "probability": 0.9021442532539368
+      },
+      {
+        "start": 61.58,
+        "end": 61.82,
+        "word": " day",
+        "probability": 0.8669652342796326
+      },
+      {
+        "start": 61.82,
+        "end": 62.2,
+        "word": " is",
+        "probability": 0.40015000104904175
+      },
+      {
+        "start": 62.2,
+        "end": 62.36,
+        "word": " used",
+        "probability": 0.9412120580673218
+      },
+      {
+        "start": 62.36,
+        "end": 62.58,
+        "word": " by",
+        "probability": 0.9951121211051941
+      },
+      {
+        "start": 62.58,
+        "end": 62.7,
+        "word": " a",
+        "probability": 0.30275633931159973
+      },
+      {
+        "start": 62.7,
+        "end": 62.86,
+        "word": " name,",
+        "probability": 0.7600680589675903
+      },
+      {
+        "start": 63.16,
+        "end": 63.36,
+        "word": " daily",
+        "probability": 0.8654625415802002
+      },
+      {
+        "start": 63.36,
+        "end": 63.68,
+        "word": " cap,",
+        "probability": 0.4872182309627533
+      },
+      {
+        "start": 63.92,
+        "end": 64.02,
+        "word": " on",
+        "probability": 0.8257089257240295
+      },
+      {
+        "start": 64.02,
+        "end": 64.2,
+        "word": " both",
+        "probability": 0.6501704454421997
+      },
+      {
+        "start": 64.2,
+        "end": 64.58,
+        "word": " chains,",
+        "probability": 0.9115799069404602
+      },
+      {
+        "start": 65.0,
+        "end": 65.1,
+        "word": " not",
+        "probability": 0.8955079317092896
+      },
+      {
+        "start": 65.1,
+        "end": 65.3,
+        "word": " even",
+        "probability": 0.7700450420379639
+      },
+      {
+        "start": 65.3,
+        "end": 65.6,
+        "word": " moved.",
+        "probability": 0.3483763039112091
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 19,
+    "seek": 5648,
+    "start": 66.06,
+    "end": 67.64,
+    "text": " Changing a rule is the same test tool.",
+    "tokens": [
+      50813,
+      33680,
+      257,
+      3896,
+      318,
+      262,
+      976,
+      1332,
+      2891,
+      13,
+      50913
+    ],
+    "avg_logprob": -0.26286040904910063,
+    "compression_ratio": 1.6041666666666667,
+    "no_speech_prob": 0.5510948896408081,
+    "words": [
+      {
+        "start": 66.06,
+        "end": 66.28,
+        "word": " Changing",
+        "probability": 0.9733487963676453
+      },
+      {
+        "start": 66.28,
+        "end": 66.52,
+        "word": " a",
+        "probability": 0.589959442615509
+      },
+      {
+        "start": 66.52,
+        "end": 66.62,
+        "word": " rule",
+        "probability": 0.9845762252807617
+      },
+      {
+        "start": 66.62,
+        "end": 66.8,
+        "word": " is",
+        "probability": 0.988756000995636
+      },
+      {
+        "start": 66.8,
+        "end": 66.98,
+        "word": " the",
+        "probability": 0.5840377807617188
+      },
+      {
+        "start": 66.98,
+        "end": 67.12,
+        "word": " same",
+        "probability": 0.9012539982795715
+      },
+      {
+        "start": 67.12,
+        "end": 67.36,
+        "word": " test",
+        "probability": 0.3984340727329254
+      },
+      {
+        "start": 67.36,
+        "end": 67.64,
+        "word": " tool.",
+        "probability": 0.7289455533027649
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 20,
+    "seek": 5648,
+    "start": 68.08,
+    "end": 69.4,
+    "text": " Code shows exactly what changes",
+    "tokens": [
+      50913,
+      6127,
+      2523,
+      3446,
+      644,
+      2458,
+      51013
+    ],
+    "avg_logprob": -0.26286040904910063,
+    "compression_ratio": 1.6041666666666667,
+    "no_speech_prob": 0.5510948896408081,
+    "words": [
+      {
+        "start": 68.08,
+        "end": 68.08,
+        "word": " Code",
+        "probability": 0.4871864914894104
+      },
+      {
+        "start": 68.08,
+        "end": 68.34,
+        "word": " shows",
+        "probability": 0.7404385209083557
+      },
+      {
+        "start": 68.34,
+        "end": 68.7,
+        "word": " exactly",
+        "probability": 0.9806969165802002
+      },
+      {
+        "start": 68.7,
+        "end": 69.06,
+        "word": " what",
+        "probability": 0.9919005632400513
+      },
+      {
+        "start": 69.06,
+        "end": 69.4,
+        "word": " changes",
+        "probability": 0.9793394207954407
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 21,
+    "seek": 5648,
+    "start": 69.4,
+    "end": 71.8,
+    "text": " and wants me the new count starts at zero.",
+    "tokens": [
+      51013,
+      290,
+      3382,
+      502,
+      262,
+      649,
+      954,
+      4940,
+      379,
+      6632,
+      13,
+      51163
+    ],
+    "avg_logprob": -0.26286040904910063,
+    "compression_ratio": 1.6041666666666667,
+    "no_speech_prob": 0.5510948896408081,
+    "words": [
+      {
+        "start": 69.4,
+        "end": 69.92,
+        "word": " and",
+        "probability": 0.5500429272651672
+      },
+      {
+        "start": 69.92,
+        "end": 70.16,
+        "word": " wants",
+        "probability": 0.38757258653640747
+      },
+      {
+        "start": 70.16,
+        "end": 70.36,
+        "word": " me",
+        "probability": 0.4620336592197418
+      },
+      {
+        "start": 70.36,
+        "end": 70.52,
+        "word": " the",
+        "probability": 0.7583736777305603
+      },
+      {
+        "start": 70.52,
+        "end": 70.72,
+        "word": " new",
+        "probability": 0.9972589015960693
+      },
+      {
+        "start": 70.72,
+        "end": 70.96,
+        "word": " count",
+        "probability": 0.8462097644805908
+      },
+      {
+        "start": 70.96,
+        "end": 71.3,
+        "word": " starts",
+        "probability": 0.7943892478942871
+      },
+      {
+        "start": 71.3,
+        "end": 71.52,
+        "word": " at",
+        "probability": 0.9735659956932068
+      },
+      {
+        "start": 71.52,
+        "end": 71.8,
+        "word": " zero.",
+        "probability": 0.7713053822517395
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 22,
+    "seek": 5648,
+    "start": 72.5,
+    "end": 74.48,
+    "text": " Don't trust us? Try to break it.",
+    "tokens": [
+      51163,
+      2094,
+      470,
+      3774,
+      514,
+      30,
+      9993,
+      284,
+      2270,
+      340,
+      13,
+      51263
+    ],
+    "avg_logprob": -0.26286040904910063,
+    "compression_ratio": 1.6041666666666667,
+    "no_speech_prob": 0.5510948896408081,
+    "words": [
+      {
+        "start": 72.5,
+        "end": 72.78,
+        "word": " Don't",
+        "probability": 0.9854061305522919
+      },
+      {
+        "start": 72.78,
+        "end": 73.0,
+        "word": " trust",
+        "probability": 0.997353196144104
+      },
+      {
+        "start": 73.0,
+        "end": 73.38,
+        "word": " us?",
+        "probability": 0.9983990788459778
+      },
+      {
+        "start": 73.56,
+        "end": 73.8,
+        "word": " Try",
+        "probability": 0.9855557680130005
+      },
+      {
+        "start": 73.8,
+        "end": 73.96,
+        "word": " to",
+        "probability": 0.9966379404067993
+      },
+      {
+        "start": 73.96,
+        "end": 74.18,
+        "word": " break",
+        "probability": 0.9933000802993774
+      },
+      {
+        "start": 74.18,
+        "end": 74.48,
+        "word": " it.",
+        "probability": 0.992949366569519
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 23,
+    "seek": 5648,
+    "start": 74.66,
+    "end": 78.66,
+    "text": " See what the model said, what the verifier did, and what would have happened without it.",
+    "tokens": [
+      51263,
+      4091,
+      644,
+      262,
+      2746,
+      531,
+      11,
+      644,
+      262,
+      3326,
+      7483,
+      750,
+      11,
+      290,
+      644,
+      561,
+      423,
+      3022,
+      1231,
+      340,
+      13,
+      51463
+    ],
+    "avg_logprob": -0.26286040904910063,
+    "compression_ratio": 1.6041666666666667,
+    "no_speech_prob": 0.5510948896408081,
+    "words": [
+      {
+        "start": 74.66,
+        "end": 74.92,
+        "word": " See",
+        "probability": 0.9882331490516663
+      },
+      {
+        "start": 74.92,
+        "end": 75.08,
+        "word": " what",
+        "probability": 0.983871579170227
+      },
+      {
+        "start": 75.08,
+        "end": 75.2,
+        "word": " the",
+        "probability": 0.9911110401153564
+      },
+      {
+        "start": 75.2,
+        "end": 75.34,
+        "word": " model",
+        "probability": 0.583673357963562
+      },
+      {
+        "start": 75.34,
+        "end": 75.72,
+        "word": " said,",
+        "probability": 0.9535477161407471
+      },
+      {
+        "start": 75.98,
+        "end": 76.18,
+        "word": " what",
+        "probability": 0.9802948832511902
+      },
+      {
+        "start": 76.18,
+        "end": 76.3,
+        "word": " the",
+        "probability": 0.9700562357902527
+      },
+      {
+        "start": 76.3,
+        "end": 76.64,
+        "word": " verifier",
+        "probability": 0.8536767959594727
+      },
+      {
+        "start": 76.64,
+        "end": 76.98,
+        "word": " did,",
+        "probability": 0.9696481823921204
+      },
+      {
+        "start": 77.2,
+        "end": 77.38,
+        "word": " and",
+        "probability": 0.9763516187667847
+      },
+      {
+        "start": 77.38,
+        "end": 77.48,
+        "word": " what",
+        "probability": 0.9947925209999084
+      },
+      {
+        "start": 77.48,
+        "end": 77.64,
+        "word": " would",
+        "probability": 0.9029138684272766
+      },
+      {
+        "start": 77.64,
+        "end": 77.7,
+        "word": " have",
+        "probability": 0.7762961983680725
+      },
+      {
+        "start": 77.7,
+        "end": 78.02,
+        "word": " happened",
+        "probability": 0.9908975958824158
+      },
+      {
+        "start": 78.02,
+        "end": 78.34,
+        "word": " without",
+        "probability": 0.9830092787742615
+      },
+      {
+        "start": 78.34,
+        "end": 78.66,
+        "word": " it.",
+        "probability": 0.9813354015350342
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 24,
+    "seek": 5648,
+    "start": 79.66,
+    "end": 81.16,
+    "text": " A hundred and eighty test runs.",
+    "tokens": [
+      51463,
+      317,
+      3470,
+      290,
+      37516,
+      1332,
+      4539,
+      13,
+      51563
+    ],
+    "avg_logprob": -0.26286040904910063,
+    "compression_ratio": 1.6041666666666667,
+    "no_speech_prob": 0.5510948896408081,
+    "words": [
+      {
+        "start": 79.66,
+        "end": 79.86,
+        "word": " A",
+        "probability": 0.3864356279373169
+      },
+      {
+        "start": 79.86,
+        "end": 80.1,
+        "word": " hundred",
+        "probability": 0.9321754574775696
+      },
+      {
+        "start": 80.1,
+        "end": 80.26,
+        "word": " and",
+        "probability": 0.9564276337623596
+      },
+      {
+        "start": 80.26,
+        "end": 80.54,
+        "word": " eighty",
+        "probability": 0.9720763564109802
+      },
+      {
+        "start": 80.54,
+        "end": 80.82,
+        "word": " test",
+        "probability": 0.9016844034194946
+      },
+      {
+        "start": 80.82,
+        "end": 81.16,
+        "word": " runs.",
+        "probability": 0.9415788650512695
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 25,
+    "seek": 5648,
+    "start": 81.74,
+    "end": 82.64,
+    "text": " Zero unsafe plans.",
+    "tokens": [
+      51563,
+      12169,
+      21596,
+      3352,
+      13,
+      51663
+    ],
+    "avg_logprob": -0.26286040904910063,
+    "compression_ratio": 1.6041666666666667,
+    "no_speech_prob": 0.5510948896408081,
+    "words": [
+      {
+        "start": 81.74,
+        "end": 81.86,
+        "word": " Zero",
+        "probability": 0.9506589770317078
+      },
+      {
+        "start": 81.86,
+        "end": 82.26,
+        "word": " unsafe",
+        "probability": 0.9355432987213135
+      },
+      {
+        "start": 82.26,
+        "end": 82.64,
+        "word": " plans.",
+        "probability": 0.983953595161438
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 26,
+    "seek": 5648,
+    "start": 83.06,
+    "end": 84.24,
+    "text": " Every contract verified.",
+    "tokens": [
+      51663,
+      3887,
+      2775,
+      19000,
+      13,
+      51763
+    ],
+    "avg_logprob": -0.26286040904910063,
+    "compression_ratio": 1.6041666666666667,
+    "no_speech_prob": 0.5510948896408081,
+    "words": [
+      {
+        "start": 83.06,
+        "end": 83.3,
+        "word": " Every",
+        "probability": 0.9959843158721924
+      },
+      {
+        "start": 83.3,
+        "end": 83.7,
+        "word": " contract",
+        "probability": 0.9511080980300903
+      },
+      {
+        "start": 83.7,
+        "end": 84.24,
+        "word": " verified.",
+        "probability": 0.9051565527915955
+      }
+    ],
+    "temperature": 0
+  },
+  {
+    "id": 27,
+    "seek": 8408,
+    "start": 84.24,
+    "end": 87.64,
+    "text": " Make your progress once and the chain keeps it.",
+    "tokens": [
+      50363,
+      6889,
+      534,
+      4371,
+      1752,
+      290,
+      262,
+      6333,
+      7622,
+      340,
+      13,
+      50533
+    ],
+    "avg_logprob": -0.7204649448394775,
+    "compression_ratio": 0.8545454545454545,
+    "no_speech_prob": 0.3889716863632202,
+    "words": [
+      {
+        "start": 84.24,
+        "end": 85.3,
+        "word": " Make",
+        "probability": 0.1500844806432724
+      },
+      {
+        "start": 85.3,
+        "end": 85.82,
+        "word": " your",
+        "probability": 0.8113322854042053
+      },
+      {
+        "start": 85.82,
+        "end": 86.1,
+        "word": " progress",
+        "probability": 0.568834125995636
+      },
+      {
+        "start": 86.1,
+        "end": 86.38,
+        "word": " once",
+        "probability": 0.798640251159668
+      },
+      {
+        "start": 86.38,
+        "end": 86.76,
+        "word": " and",
+        "probability": 0.6848261952400208
+      },
+      {
+        "start": 86.76,
+        "end": 87.0,
+        "word": " the",
+        "probability": 0.4452691078186035
+      },
+      {
+        "start": 87.0,
+        "end": 87.08,
+        "word": " chain",
+        "probability": 0.9593950510025024
+      },
+      {
+        "start": 87.08,
+        "end": 87.34,
+        "word": " keeps",
+        "probability": 0.8816583752632141
+      },
+      {
+        "start": 87.34,
+        "end": 87.64,
+        "word": " it.",
+        "probability": 0.5084401369094849
+      }
+    ],
+    "temperature": 0
+  }
+]

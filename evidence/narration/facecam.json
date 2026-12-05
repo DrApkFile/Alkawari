@@ -1,0 +1,142 @@
+{
+  "used": true,
+  "source": "assets/mine.mp4",
+  "sourceSha256": "46ef8886cb4fc9442e76f21c6c09811134ba32c606e63f4c7be43fa57dd30741",
+  "position": {
+    "x": 28,
+    "y": 780,
+    "width": 264,
+    "height": 264
+  },
+  "sourceCrop": {
+    "x": 0,
+    "y": 500,
+    "width": 720,
+    "height": 720
+  },
+  "cornerRadius": 22,
+  "fadeSeconds": 0.15,
+  "picture": {
+    "x": 320,
+    "y": 0,
+    "width": 1600,
+    "height": 900
+  },
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 264,
+        "height": 264,
+        "r_frame_rate": "30/1",
+        "nb_frames": "3900"
+      }
+    ],
+    "format": {
+      "duration": "130.000000"
+    }
+  },
+  "sections": [
+    {
+      "section": 1,
+      "sourceStart": 0,
+      "sourceEnd": 6.4,
+      "tempo": 1,
+      "firstFrame": 9,
+      "endFrame": 201,
+      "path": "video/narration/pip/section-01.mp4",
+      "sha256": "db37da519c5936592a7379b89ec0495ef6f01963dd0527a80bce56125decaf3e"
+    },
+    {
+      "section": 2,
+      "sourceStart": 6.4,
+      "sourceEnd": 12.83,
+      "tempo": 1,
+      "firstFrame": 248,
+      "endFrame": 441,
+      "path": "video/narration/pip/section-02.mp4",
+      "sha256": "20f06159de765217cc0a8ec14db3322667262d974a13ec8b73b4dcbbd445b90f"
+    },
+    {
+      "section": 3,
+      "sourceStart": 12.868991,
+      "sourceEnd": 24.27,
+      "tempo": 1,
+      "firstFrame": 547,
+      "endFrame": 889,
+      "path": "video/narration/pip/section-03.mp4",
+      "sha256": "583b01750ce990e0b95eff6d70a2e1607d4234802c3704b5488ee5585c757869"
+    },
+    {
+      "section": 4,
+      "sourceStart": 24.39,
+      "sourceEnd": 30.61,
+      "tempo": 1,
+      "firstFrame": 1084,
+      "endFrame": 1271,
+      "path": "video/narration/pip/section-04.mp4",
+      "sha256": "37cdf071249ba78c18b324735b7366d6a54dfc8227c3c95b04f604aed544bf05"
+    },
+    {
+      "section": 5,
+      "sourceStart": 30.91,
+      "sourceEnd": 39.35,
+      "tempo": 1,
+      "firstFrame": 1444,
+      "endFrame": 1698,
+      "path": "video/narration/pip/section-05.mp4",
+      "sha256": "63d35bf1426779a0509dc7bdda3660a7ff2603801ba4d733174cc160271cbef4"
+    },
+    {
+      "section": 6,
+      "sourceStart": 40.066712,
+      "sourceEnd": 58.422857,
+      "tempo": 1,
+      "firstFrame": 1927,
+      "endFrame": 2477,
+      "path": "video/narration/pip/section-06.mp4",
+      "sha256": "e12870ce85336cec7064c55e546bb70da6c2bf4f242a62d7e179833f8f418532"
+    },
+    {
+      "section": 7,
+      "sourceStart": 58.63,
+      "sourceEnd": 65.79,
+      "tempo": 1,
+      "firstFrame": 2704,
+      "endFrame": 2919,
+      "path": "video/narration/pip/section-07.mp4",
+      "sha256": "8b33c987947b4e1369080c6af0431ee213c23dc2399fe2b62fbf3d1867eebef5"
+    },
+    {
+      "section": 8,
+      "sourceStart": 65.97,
+      "sourceEnd": 71.99000000000001,
+      "tempo": 1,
+      "firstFrame": 3004,
+      "endFrame": 3185,
+      "path": "video/narration/pip/section-08.mp4",
+      "sha256": "f72edaa98f16da51b5f7bf61da6bdcc588dc73d58b8e4ee24c20ab88824dc5a7"
+    },
+    {
+      "section": 9,
+      "sourceStart": 72.47,
+      "sourceEnd": 78.93,
+      "tempo": 1,
+      "firstFrame": 3304,
+      "endFrame": 3498,
+      "path": "video/narration/pip/section-09.mp4",
+      "sha256": "fb3696a91ded9fb00790c17751330aa4929ee180cc7da6d2d7da7999e8661454"
+    },
+    {
+      "section": 10,
+      "sourceStart": 79.664762,
+      "sourceEnd": 87.89,
+      "tempo": 1,
+      "firstFrame": 3653,
+      "endFrame": 3900,
+      "path": "video/narration/pip/section-10.mp4",
+      "sha256": "1520beb0d6cdb34fb681783d23955c55d7b06f6af5db11d124c3aad9be3acabf"
+    }
+  ]
+}

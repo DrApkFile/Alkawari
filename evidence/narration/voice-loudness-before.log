@@ -1,0 +1,28 @@
+[aist#0:0/pcm_s24le @ 0x561948eecf80] Guessed Channel Layout: stereo
+Input #0, wav, from '/home/kingghidorah/Documents/projects/bounties/alkawari/video/narration/voice-raw.wav':
+  Duration: 00:02:10.00, bitrate: 2304 kb/s
+  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s24le (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf63.1.102
+  Stream #0:0: Audio: pcm_s16le, 192000 Hz, stereo, s16, 6144 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s16le
+[Parsed_loudnorm_0 @ 0x7fab58001f80] 
+{
+	"input_i" : "-32.49",
+	"input_tp" : "-11.60",
+	"input_lra" : "7.50",
+	"input_thresh" : "-42.74",
+	"output_i" : "-16.26",
+	"output_tp" : "-2.00",
+	"output_lra" : "7.20",
+	"output_thresh" : "-26.50",
+	"normalization_type" : "dynamic",
+	"target_offset" : "0.26"
+}
+[out#0/null @ 0x561949009780] video:0KiB audio:97500KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:02:10.00 bitrate=N/A speed=4.57x elapsed=0:00:28.43    

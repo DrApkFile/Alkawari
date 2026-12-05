@@ -1,0 +1,28 @@
+[aist#0:0/pcm_s24le @ 0x5594a4f11fc0] Guessed Channel Layout: stereo
+Input #0, wav, from '/home/kingghidorah/Documents/projects/bounties/alkawari/video/narration/voice-raw.wav':
+  Duration: 00:02:10.00, bitrate: 2304 kb/s
+  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s24le (native) -> pcm_s24le (native))
+Press [q] to stop, [?] for help
+Output #0, wav, to '/home/kingghidorah/Documents/projects/bounties/alkawari/video/narration/voice.wav':
+  Metadata:
+    ISFT            : Lavf63.1.102
+  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s
+    Metadata:
+      encoder         : Lavc63.1.102 pcm_s24le
+[Parsed_loudnorm_0 @ 0x7f165c002300] 
+{
+	"input_i" : "-32.49",
+	"input_tp" : "-11.60",
+	"input_lra" : "7.50",
+	"input_thresh" : "-42.74",
+	"output_i" : "-16.06",
+	"output_tp" : "-2.00",
+	"output_lra" : "7.30",
+	"output_thresh" : "-26.29",
+	"normalization_type" : "dynamic",
+	"target_offset" : "0.06"
+}
+[out#0/wav @ 0x5594a502e840] video:0KiB audio:36562KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.000272%
+size=   36563KiB time=00:02:10.00 bitrate=2304.0kbits/s speed=4.39x elapsed=0:00:29.60    

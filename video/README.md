@@ -4,6 +4,12 @@
 
 The deliverables are `out/alkawari-screen-2m10.mp4` and `out/alkawari-screen-2m10-timestamps.mp4`. Rendered MP4s are local artifacts; editable source and evidence are committed.
 
+The finished narrated version is `out/alkawari-demo-final.mp4`: Kene's real voice
+and face-cam from `assets/mine.mp4`, with word-timed subtitles and ducked music.
+It keeps the same 130-second screen timing. See [narration rebuild instructions](narration/README.md)
+and the [measured narration report](../evidence/narration/REPORT.md). Retired
+synthetic narration is archived under `discarded/kokoro/` and is not used.
+
 ## Source footage and receipts
 
 All captured sessions, including failed attempts, remain in [../evidence/demo-video](../evidence/demo-video). `clips/shot-01.mp4` through `shot-11.mp4` are the full per-shot source clips. `shots.json` contains the real click and keystroke timestamps and positions, source ranges, retiming, and final-timeline positions. Events outside the kept source ranges retain their source timestamp and have no final-timeline position.

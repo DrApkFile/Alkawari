@@ -1,0 +1,14 @@
+{"status": "transcribing", "compute": "int8", "samples": 1421804, "sampleRate": 16000}
+{"start": 0.0, "end": 29.98, "text": " Hi, I'm Kenny. This is Alkawari. Hausa for Promise. Make a promise once, in plain words, and the chain keeps it. That's basically it. Almost every automation at this build-out done is one fixed rule, but Alkawari lets anyone ride their own. I add my sister as a contact, and say what I want. When I get USDC on base, send one USDC to my sister on chain. Marks to AD. The AI only drafts the plan. This card, the summary assigned, is written by code, not the model. It simulates first, I approve, create the rule, and erase the rule back from the chain, to prove it matches what I want."}
+{"start": 30.94, "end": 35.5, "text": " Someone pays me on bills. About two and a half seconds later, my sister is paid on chain."}
+{"start": 35.88, "end": 39.2, "text": " No server of mine is involved, and the alert switches my phone and telegram."}
+{"start": 40.14, "end": 44.1, "text": " Both promises aren't only about money. Alerts me when NFT leaves my wallet."}
+{"start": 44.48, "end": 48.44, "text": " Alerts me if I approve someone to spend more than 2 USDC."}
+{"start": 48.94, "end": 52.66, "text": " The rules are alert only. The contract itself won't allow them to move money."}
+{"start": 53.06, "end": 58.28, "text": " I approve 3 USDC, and the alert fires on chain and on telegram, or put a payment on the schedule."}
+{"start": 58.78, "end": 65.64, "text": " Every promise has limits. The third payment of the day refused by name, daily cap, on both chains, not even moved."}
+{"start": 66.12, "end": 71.84, "text": " Changing a rule is a sentence too. Code shows exactly what changes, and ones meet the new count starts at zero."}
+{"start": 72.62, "end": 78.78, "text": " Don't trust us? Try to break it, see what the model said, what the verifier did, and what would have happened without it."}
+{"start": 79.78, "end": 84.34, "text": " A hundred and eighty test runs, zero unsafe plans, every contract verified."}
+{"start": 84.34, "end": 87.74, "text": " Aquari, make a promise once and the chain keeps it."}
+{"words": 291, "elapsedSeconds": 604.6578489070525}
