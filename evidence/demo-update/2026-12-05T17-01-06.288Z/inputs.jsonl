@@ -1,0 +1,187 @@
+{"type":"pointermove","epochMs":1796490077413,"x":100.03125,"y":4.25,"key":null,"seconds":8.427}
+{"type":"pointermove","epochMs":1796490077665.7,"x":200.0625,"y":8.5,"key":null,"seconds":8.679699951171875}
+{"type":"pointermove","epochMs":1796490077907.6,"x":300.09375,"y":12.75,"key":null,"seconds":8.92160009765625}
+{"type":"pointermove","epochMs":1796490078106.4,"x":400.125,"y":17,"key":null,"seconds":9.12039990234375}
+{"type":"pointermove","epochMs":1796490078314.2,"x":500.15625,"y":21.25,"key":null,"seconds":9.328199951171875}
+{"type":"pointermove","epochMs":1796490078479.2,"x":600.1875,"y":25.5,"key":null,"seconds":9.493199951171874}
+{"type":"pointermove","epochMs":1796490078487.1,"x":700.21875,"y":29.75,"key":null,"seconds":9.50110009765625}
+{"type":"pointermove","epochMs":1796490078501.4,"x":800.25,"y":34,"key":null,"seconds":9.51539990234375}
+{"type":"pointermove","epochMs":1796490078515.7,"x":900.28125,"y":38.25,"key":null,"seconds":9.529699951171875}
+{"type":"pointermove","epochMs":1796490078531.2,"x":1000.3125,"y":42.5,"key":null,"seconds":9.545199951171876}
+{"type":"pointermove","epochMs":1796490078548,"x":1100.34375,"y":46.75,"key":null,"seconds":9.562}
+{"type":"pointermove","epochMs":1796490078564.7,"x":1200.375,"y":51,"key":null,"seconds":9.578699951171876}
+{"type":"pointermove","epochMs":1796490078582,"x":1300.40625,"y":55.25,"key":null,"seconds":9.596}
+{"type":"pointermove","epochMs":1796490078601.6,"x":1400.4375,"y":59.5,"key":null,"seconds":9.61560009765625}
+{"type":"pointermove","epochMs":1796490078617.1,"x":1500.46875,"y":63.75,"key":null,"seconds":9.63110009765625}
+{"type":"pointermove","epochMs":1796490078805.5,"x":1600.5,"y":68,"key":null,"seconds":9.8195}
+{"type":"pointermove","epochMs":1796490079220.5,"x":1600.5,"y":67.98999786376953,"key":null,"seconds":10.2345}
+{"type":"click","epochMs":1796490079244.3,"x":1600,"y":67,"key":null,"seconds":10.258300048828126}
+{"type":"pointermove","epochMs":1796490081130.3,"x":1560.46875,"y":100.1078109741211,"key":null,"seconds":12.144300048828125}
+{"type":"pointermove","epochMs":1796490081139.6,"x":1520.4375,"y":132.2256317138672,"key":null,"seconds":12.15360009765625}
+{"type":"pointermove","epochMs":1796490081147.8,"x":1480.40625,"y":164.34344482421875,"key":null,"seconds":12.161800048828125}
+{"type":"pointermove","epochMs":1796490081164.5,"x":1440.375,"y":196.46124267578125,"key":null,"seconds":12.1785}
+{"type":"pointermove","epochMs":1796490081181.2,"x":1400.34375,"y":228.5790557861328,"key":null,"seconds":12.195199951171874}
+{"type":"pointermove","epochMs":1796490081197.8,"x":1360.3125,"y":260.6968688964844,"key":null,"seconds":12.211800048828126}
+{"type":"pointermove","epochMs":1796490081216,"x":1320.28125,"y":292.814697265625,"key":null,"seconds":12.23}
+{"type":"pointermove","epochMs":1796490081231.1,"x":1280.25,"y":324.9324951171875,"key":null,"seconds":12.24510009765625}
+{"type":"pointermove","epochMs":1796490081247.8,"x":1240.21875,"y":357.0503234863281,"key":null,"seconds":12.261800048828125}
+{"type":"pointermove","epochMs":1796490081264.4,"x":1200.1875,"y":389.1681213378906,"key":null,"seconds":12.27839990234375}
+{"type":"pointermove","epochMs":1796490081281.1,"x":1160.15625,"y":421.28594970703125,"key":null,"seconds":12.29510009765625}
+{"type":"pointermove","epochMs":1796490081298.4,"x":1120.125,"y":453.40374755859375,"key":null,"seconds":12.31239990234375}
+{"type":"pointermove","epochMs":1796490081314.9,"x":1080.09375,"y":485.5215759277344,"key":null,"seconds":12.32889990234375}
+{"type":"pointermove","epochMs":1796490081331.7,"x":1040.0625,"y":517.639404296875,"key":null,"seconds":12.345699951171875}
+{"type":"pointermove","epochMs":1796490081348.4,"x":1000.03125,"y":549.7572021484375,"key":null,"seconds":12.36239990234375}
+{"type":"pointermove","epochMs":1796490081367.7,"x":960,"y":581.875,"key":null,"seconds":12.381699951171875}
+{"type":"pointermove","epochMs":1796490081954.2,"x":960,"y":581.8699951171875,"key":null,"seconds":12.968199951171876}
+{"type":"click","epochMs":1796490081961.5,"x":960,"y":581,"key":null,"seconds":12.9755}
+{"type":"pointermove","epochMs":1796490082662.6,"x":951.25,"y":575.2531127929688,"key":null,"seconds":13.67660009765625}
+{"type":"pointermove","epochMs":1796490082881.5,"x":942.5,"y":568.63623046875,"key":null,"seconds":13.8955}
+{"type":"pointermove","epochMs":1796490083072.8,"x":933.75,"y":562.0193481445312,"key":null,"seconds":14.086800048828126}
+{"type":"pointermove","epochMs":1796490083085.6,"x":925,"y":555.4025268554688,"key":null,"seconds":14.09960009765625}
+{"type":"pointermove","epochMs":1796490083098.4,"x":916.25,"y":548.78564453125,"key":null,"seconds":14.11239990234375}
+{"type":"pointermove","epochMs":1796490083114.6,"x":907.5,"y":542.1687622070312,"key":null,"seconds":14.12860009765625}
+{"type":"pointermove","epochMs":1796490083133,"x":898.75,"y":535.5518798828125,"key":null,"seconds":14.147}
+{"type":"pointermove","epochMs":1796490083147.9,"x":890,"y":528.9349975585938,"key":null,"seconds":14.16189990234375}
+{"type":"pointermove","epochMs":1796490083165.4,"x":881.25,"y":522.318115234375,"key":null,"seconds":14.17939990234375}
+{"type":"pointermove","epochMs":1796490083181.2,"x":872.5,"y":515.7012329101562,"key":null,"seconds":14.195199951171874}
+{"type":"pointermove","epochMs":1796490083197.8,"x":863.75,"y":509.0843811035156,"key":null,"seconds":14.211800048828126}
+{"type":"pointermove","epochMs":1796490083214.4,"x":855,"y":502.4674987792969,"key":null,"seconds":14.22839990234375}
+{"type":"pointermove","epochMs":1796490083231.1,"x":846.25,"y":495.8506164550781,"key":null,"seconds":14.24510009765625}
+{"type":"pointermove","epochMs":1796490083248.6,"x":837.5,"y":489.2337646484375,"key":null,"seconds":14.26260009765625}
+{"type":"pointermove","epochMs":1796490083264.6,"x":828.75,"y":482.61688232421875,"key":null,"seconds":14.27860009765625}
+{"type":"pointermove","epochMs":1796490083281.4,"x":820,"y":476,"key":null,"seconds":14.29539990234375}
+{"type":"pointermove","epochMs":1796490083325.8,"x":820,"y":476,"key":null,"seconds":14.339800048828126}
+{"type":"click","epochMs":1796490083333.6,"x":820,"y":476,"key":null,"seconds":14.34760009765625}
+{"type":"keydown","epochMs":1796490083391.6,"x":820,"y":476,"key":"W","seconds":14.40560009765625}
+{"type":"keydown","epochMs":1796490083467.6,"x":820,"y":476,"key":"h","seconds":14.48160009765625}
+{"type":"keydown","epochMs":1796490083537.9,"x":820,"y":476,"key":"e","seconds":14.55189990234375}
+{"type":"keydown","epochMs":1796490083627.6,"x":820,"y":476,"key":"n","seconds":14.64160009765625}
+{"type":"keydown","epochMs":1796490083700.3,"x":820,"y":476,"key":" ","seconds":14.714300048828125}
+{"type":"keydown","epochMs":1796490083771,"x":820,"y":476,"key":"I","seconds":14.785}
+{"type":"keydown","epochMs":1796490083856.2,"x":820,"y":476,"key":" ","seconds":14.870199951171875}
+{"type":"keydown","epochMs":1796490083923.7,"x":820,"y":476,"key":"g","seconds":14.937699951171876}
+{"type":"keydown","epochMs":1796490083996.2,"x":820,"y":476,"key":"e","seconds":15.010199951171876}
+{"type":"keydown","epochMs":1796490084070.7,"x":820,"y":476,"key":"t","seconds":15.084699951171874}
+{"type":"keydown","epochMs":1796490084154.1,"x":820,"y":476,"key":" ","seconds":15.16810009765625}
+{"type":"keydown","epochMs":1796490084232.5,"x":820,"y":476,"key":"U","seconds":15.2465}
+{"type":"keydown","epochMs":1796490084306.9,"x":820,"y":476,"key":"S","seconds":15.32089990234375}
+{"type":"keydown","epochMs":1796490084383.9,"x":820,"y":476,"key":"D","seconds":15.39789990234375}
+{"type":"keydown","epochMs":1796490084454.8,"x":820,"y":476,"key":"C","seconds":15.468800048828125}
+{"type":"keydown","epochMs":1796490084524,"x":820,"y":476,"key":" ","seconds":15.538}
+{"type":"keydown","epochMs":1796490084600.9,"x":820,"y":476,"key":"o","seconds":15.61489990234375}
+{"type":"keydown","epochMs":1796490084668.6,"x":820,"y":476,"key":"n","seconds":15.68260009765625}
+{"type":"keydown","epochMs":1796490084752.2,"x":820,"y":476,"key":" ","seconds":15.766199951171876}
+{"type":"keydown","epochMs":1796490084825.8,"x":820,"y":476,"key":"B","seconds":15.839800048828126}
+{"type":"keydown","epochMs":1796490084902.8,"x":820,"y":476,"key":"a","seconds":15.916800048828126}
+{"type":"keydown","epochMs":1796490084985.6,"x":820,"y":476,"key":"s","seconds":15.99960009765625}
+{"type":"keydown","epochMs":1796490085058.7,"x":820,"y":476,"key":"e","seconds":16.072699951171874}
+{"type":"keydown","epochMs":1796490085128,"x":820,"y":476,"key":",","seconds":16.142}
+{"type":"keydown","epochMs":1796490085200.9,"x":820,"y":476,"key":" ","seconds":16.21489990234375}
+{"type":"keydown","epochMs":1796490085266.3,"x":820,"y":476,"key":"p","seconds":16.280300048828124}
+{"type":"keydown","epochMs":1796490085342,"x":820,"y":476,"key":"a","seconds":16.356}
+{"type":"keydown","epochMs":1796490085408.2,"x":820,"y":476,"key":"y","seconds":16.422199951171876}
+{"type":"keydown","epochMs":1796490085481.8,"x":820,"y":476,"key":" ","seconds":16.495800048828126}
+{"type":"keydown","epochMs":1796490085558.9,"x":820,"y":476,"key":"0","seconds":16.57289990234375}
+{"type":"keydown","epochMs":1796490085640.6,"x":820,"y":476,"key":".","seconds":16.65460009765625}
+{"type":"keydown","epochMs":1796490085713,"x":820,"y":476,"key":"0","seconds":16.727}
+{"type":"keydown","epochMs":1796490085786,"x":820,"y":476,"key":"1","seconds":16.8}
+{"type":"keydown","epochMs":1796490085858.7,"x":820,"y":476,"key":" ","seconds":16.872699951171874}
+{"type":"keydown","epochMs":1796490085929,"x":820,"y":476,"key":"U","seconds":16.943}
+{"type":"keydown","epochMs":1796490086007.8,"x":820,"y":476,"key":"S","seconds":17.021800048828126}
+{"type":"keydown","epochMs":1796490086077.3,"x":820,"y":476,"key":"D","seconds":17.091300048828124}
+{"type":"keydown","epochMs":1796490086146.6,"x":820,"y":476,"key":"C","seconds":17.16060009765625}
+{"type":"keydown","epochMs":1796490086220.1,"x":820,"y":476,"key":" ","seconds":17.23410009765625}
+{"type":"keydown","epochMs":1796490086292.8,"x":820,"y":476,"key":"r","seconds":17.306800048828126}
+{"type":"keydown","epochMs":1796490086363.3,"x":820,"y":476,"key":"e","seconds":17.377300048828126}
+{"type":"keydown","epochMs":1796490086431.4,"x":820,"y":476,"key":"n","seconds":17.44539990234375}
+{"type":"keydown","epochMs":1796490086502.5,"x":820,"y":476,"key":"t","seconds":17.5165}
+{"type":"keydown","epochMs":1796490086574.8,"x":820,"y":476,"key":" ","seconds":17.588800048828126}
+{"type":"keydown","epochMs":1796490086663,"x":820,"y":476,"key":"t","seconds":17.677}
+{"type":"keydown","epochMs":1796490086736.7,"x":820,"y":476,"key":"o","seconds":17.750699951171875}
+{"type":"keydown","epochMs":1796490086810.8,"x":820,"y":476,"key":" ","seconds":17.824800048828124}
+{"type":"keydown","epochMs":1796490086878.8,"x":820,"y":476,"key":"l","seconds":17.892800048828125}
+{"type":"keydown","epochMs":1796490086954.9,"x":820,"y":476,"key":"a","seconds":17.96889990234375}
+{"type":"keydown","epochMs":1796490087032.3,"x":820,"y":476,"key":"n","seconds":18.046300048828126}
+{"type":"keydown","epochMs":1796490087108.6,"x":820,"y":476,"key":"d","seconds":18.12260009765625}
+{"type":"keydown","epochMs":1796490087181,"x":820,"y":476,"key":"l","seconds":18.195}
+{"type":"keydown","epochMs":1796490087251.1,"x":820,"y":476,"key":"o","seconds":18.26510009765625}
+{"type":"keydown","epochMs":1796490087323.3,"x":820,"y":476,"key":"r","seconds":18.337300048828126}
+{"type":"keydown","epochMs":1796490087390.4,"x":820,"y":476,"key":"d","seconds":18.40439990234375}
+{"type":"keydown","epochMs":1796490087464.5,"x":820,"y":476,"key":" ","seconds":18.4785}
+{"type":"keydown","epochMs":1796490087539.5,"x":820,"y":476,"key":"e","seconds":18.5535}
+{"type":"keydown","epochMs":1796490087604.3,"x":820,"y":476,"key":"v","seconds":18.618300048828125}
+{"type":"keydown","epochMs":1796490087669.5,"x":820,"y":476,"key":"e","seconds":18.6835}
+{"type":"keydown","epochMs":1796490087739.9,"x":820,"y":476,"key":"r","seconds":18.75389990234375}
+{"type":"keydown","epochMs":1796490087807.6,"x":820,"y":476,"key":"y","seconds":18.82160009765625}
+{"type":"keydown","epochMs":1796490087880,"x":820,"y":476,"key":" ","seconds":18.894}
+{"type":"keydown","epochMs":1796490087950.5,"x":820,"y":476,"key":"d","seconds":18.9645}
+{"type":"keydown","epochMs":1796490088020.6,"x":820,"y":476,"key":"a","seconds":19.03460009765625}
+{"type":"keydown","epochMs":1796490088098.1,"x":820,"y":476,"key":"y","seconds":19.11210009765625}
+{"type":"keydown","epochMs":1796490088159.5,"x":820,"y":476,"key":" ","seconds":19.1735}
+{"type":"keydown","epochMs":1796490088235.6,"x":820,"y":476,"key":"f","seconds":19.24960009765625}
+{"type":"keydown","epochMs":1796490088298.3,"x":820,"y":476,"key":"i","seconds":19.312300048828124}
+{"type":"keydown","epochMs":1796490088360.3,"x":820,"y":476,"key":"r","seconds":19.374300048828125}
+{"type":"keydown","epochMs":1796490088431.6,"x":820,"y":476,"key":"s","seconds":19.44560009765625}
+{"type":"keydown","epochMs":1796490088498.4,"x":820,"y":476,"key":"t","seconds":19.51239990234375}
+{"type":"keydown","epochMs":1796490088585.2,"x":820,"y":476,"key":",","seconds":19.599199951171876}
+{"type":"keydown","epochMs":1796490088656.2,"x":820,"y":476,"key":" ","seconds":19.670199951171874}
+{"type":"keydown","epochMs":1796490088721.4,"x":820,"y":476,"key":"t","seconds":19.73539990234375}
+{"type":"keydown","epochMs":1796490088788.7,"x":820,"y":476,"key":"h","seconds":19.802699951171874}
+{"type":"keydown","epochMs":1796490088860.9,"x":820,"y":476,"key":"e","seconds":19.87489990234375}
+{"type":"keydown","epochMs":1796490088920,"x":820,"y":476,"key":"n","seconds":19.934}
+{"type":"keydown","epochMs":1796490088991.8,"x":820,"y":476,"key":" ","seconds":20.005800048828124}
+{"type":"keydown","epochMs":1796490089062.9,"x":820,"y":476,"key":"s","seconds":20.07689990234375}
+{"type":"keydown","epochMs":1796490089130.4,"x":820,"y":476,"key":"a","seconds":20.14439990234375}
+{"type":"keydown","epochMs":1796490089194.5,"x":820,"y":476,"key":"v","seconds":20.2085}
+{"type":"keydown","epochMs":1796490089251.6,"x":820,"y":476,"key":"e","seconds":20.26560009765625}
+{"type":"keydown","epochMs":1796490089315.1,"x":820,"y":476,"key":" ","seconds":20.32910009765625}
+{"type":"keydown","epochMs":1796490089376.4,"x":820,"y":476,"key":"0","seconds":20.39039990234375}
+{"type":"keydown","epochMs":1796490089438,"x":820,"y":476,"key":".","seconds":20.452}
+{"type":"keydown","epochMs":1796490089506.4,"x":820,"y":476,"key":"0","seconds":20.52039990234375}
+{"type":"keydown","epochMs":1796490089568.4,"x":820,"y":476,"key":"1","seconds":20.58239990234375}
+{"type":"keydown","epochMs":1796490089632.9,"x":820,"y":476,"key":"5","seconds":20.64689990234375}
+{"type":"keydown","epochMs":1796490089697.9,"x":820,"y":476,"key":" ","seconds":20.71189990234375}
+{"type":"keydown","epochMs":1796490089763.5,"x":820,"y":476,"key":"U","seconds":20.7775}
+{"type":"keydown","epochMs":1796490089838.1,"x":820,"y":476,"key":"S","seconds":20.85210009765625}
+{"type":"keydown","epochMs":1796490089904.1,"x":820,"y":476,"key":"D","seconds":20.91810009765625}
+{"type":"keydown","epochMs":1796490089999,"x":820,"y":476,"key":"C","seconds":21.013}
+{"type":"keydown","epochMs":1796490090126.3,"x":820,"y":476,"key":" ","seconds":21.140300048828124}
+{"type":"keydown","epochMs":1796490090227.9,"x":820,"y":476,"key":"f","seconds":21.24189990234375}
+{"type":"keydown","epochMs":1796490090313.3,"x":820,"y":476,"key":"o","seconds":21.327300048828125}
+{"type":"keydown","epochMs":1796490090422.2,"x":820,"y":476,"key":"r","seconds":21.436199951171876}
+{"type":"keydown","epochMs":1796490090494.4,"x":820,"y":476,"key":" ","seconds":21.50839990234375}
+{"type":"keydown","epochMs":1796490090569.6,"x":820,"y":476,"key":"t","seconds":21.58360009765625}
+{"type":"keydown","epochMs":1796490090653.3,"x":820,"y":476,"key":"r","seconds":21.667300048828125}
+{"type":"keydown","epochMs":1796490090718.9,"x":820,"y":476,"key":"i","seconds":21.73289990234375}
+{"type":"keydown","epochMs":1796490090789,"x":820,"y":476,"key":"p","seconds":21.803}
+{"type":"keydown","epochMs":1796490090856.2,"x":820,"y":476,"key":" ","seconds":21.870199951171877}
+{"type":"keydown","epochMs":1796490090933.5,"x":820,"y":476,"key":"t","seconds":21.9475}
+{"type":"keydown","epochMs":1796490091009.5,"x":820,"y":476,"key":"o","seconds":22.0235}
+{"type":"keydown","epochMs":1796490091098.4,"x":820,"y":476,"key":" ","seconds":22.11239990234375}
+{"type":"keydown","epochMs":1796490091172.3,"x":820,"y":476,"key":"s","seconds":22.186300048828127}
+{"type":"keydown","epochMs":1796490091249,"x":820,"y":476,"key":"a","seconds":22.263}
+{"type":"keydown","epochMs":1796490091317.7,"x":820,"y":476,"key":"v","seconds":22.331699951171874}
+{"type":"keydown","epochMs":1796490091387.3,"x":820,"y":476,"key":"i","seconds":22.401300048828126}
+{"type":"keydown","epochMs":1796490091450.9,"x":820,"y":476,"key":"n","seconds":22.46489990234375}
+{"type":"keydown","epochMs":1796490091512,"x":820,"y":476,"key":"g","seconds":22.526}
+{"type":"keydown","epochMs":1796490091579.9,"x":820,"y":476,"key":"s","seconds":22.59389990234375}
+{"type":"pointermove","epochMs":1796490092423.6,"x":806.75,"y":505.3046875,"key":null,"seconds":23.43760009765625}
+{"type":"pointermove","epochMs":1796490092435.6,"x":793.5,"y":534.609375,"key":null,"seconds":23.44960009765625}
+{"type":"pointermove","epochMs":1796490092448.5,"x":780.25,"y":563.9140625,"key":null,"seconds":23.4625}
+{"type":"pointermove","epochMs":1796490092464.8,"x":767,"y":593.21875,"key":null,"seconds":23.478800048828123}
+{"type":"pointermove","epochMs":1796490092481.4,"x":753.75,"y":622.5234375,"key":null,"seconds":23.49539990234375}
+{"type":"pointermove","epochMs":1796490092666.8,"x":740.5,"y":651.828125,"key":null,"seconds":23.680800048828125}
+{"type":"pointermove","epochMs":1796490092838.8,"x":727.25,"y":681.1328125,"key":null,"seconds":23.852800048828126}
+{"type":"pointermove","epochMs":1796490093046.6,"x":714,"y":710.4375,"key":null,"seconds":24.06060009765625}
+{"type":"pointermove","epochMs":1796490093220.6,"x":700.75,"y":739.7421875,"key":null,"seconds":24.23460009765625}
+{"type":"pointermove","epochMs":1796490093231.4,"x":687.5,"y":769.046875,"key":null,"seconds":24.24539990234375}
+{"type":"pointermove","epochMs":1796490093247.9,"x":674.25,"y":798.3515625,"key":null,"seconds":24.26189990234375}
+{"type":"pointermove","epochMs":1796490093264.7,"x":661,"y":827.65625,"key":null,"seconds":24.278699951171873}
+{"type":"pointermove","epochMs":1796490093281.6,"x":647.75,"y":856.9609375,"key":null,"seconds":24.29560009765625}
+{"type":"pointermove","epochMs":1796490093297.5,"x":634.5,"y":886.265625,"key":null,"seconds":24.3115}
+{"type":"pointermove","epochMs":1796490093315.3,"x":621.25,"y":915.5703125,"key":null,"seconds":24.329300048828124}
+{"type":"pointermove","epochMs":1796490093334.4,"x":608,"y":944.875,"key":null,"seconds":24.34839990234375}
+{"type":"pointermove","epochMs":1796490093739.3,"x":608,"y":944.8699951171875,"key":null,"seconds":24.753300048828127}
+{"type":"click","epochMs":1796490093766.6,"x":608,"y":944,"key":null,"seconds":24.78060009765625}
+{"type":"scroll","epochMs":1796490096908.9,"x":608,"y":944,"key":null,"seconds":27.92289990234375}
+{"type":"scroll","epochMs":1796490119578.7998,"x":960,"y":540,"key":null,"seconds":50.5927998046875}

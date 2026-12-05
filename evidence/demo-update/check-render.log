@@ -1,0 +1,166 @@
+[hyperframes] check: the report is saved to /home/kingghidorah/Documents/projects/bounties/alkawari/video/update/render/.hyperframes/artifacts/checks/b88e6fdb-71bb-4e83-87f3-d7da30e17538.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 2/5
+[hyperframes] check: samples 4/5
+[hyperframes] check: samples 5/5
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 60/240
+[hyperframes] check: craft 120/240
+[hyperframes] check: craft 180/240
+[hyperframes] check: craft 240/240
+[hyperframes] check: overlap 6/23
+[hyperframes] check: overlap 12/23
+[hyperframes] check: overlap 18/23
+[hyperframes] check: overlap 23/23
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+Downloading haarcascade_frontalface_alt2.xml (0.5 MB, once)...
+[hyperframes] check: text over a face was not looked for in 5 of 5 video(s): could not download haarcascade_frontalface_alt2.xml (fetch failed)
+[hyperframes] check: analyze 2/3
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 30,
+    "samples": [
+      2,
+      9,
+      18,
+      23,
+      28
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": false,
+      "reason": "could not download haarcascade_frontalface_alt2.xml (fetch failed)"
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2,
+      9,
+      18,
+      23,
+      28
+    ],
+    "checked": 10,
+    "passed": 10
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 30 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 240
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "b88e6fdb-71bb-4e83-87f3-d7da30e17538",
+    "revision": "ddb9efb1-8ac5-4dbf-ba27-90e2045ae8aa",
+    "report": "/home/kingghidorah/Documents/projects/bounties/alkawari/video/update/render/.hyperframes/artifacts/checks/b88e6fdb-71bb-4e83-87f3-d7da30e17538.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.15",
+    "latestVersion": "0.10.15",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-05T16:59:19.610Z"
+  }
+}
+[hyperframes] check: report saved to /home/kingghidorah/Documents/projects/bounties/alkawari/video/update/render/.hyperframes/artifacts/checks/b88e6fdb-71bb-4e83-87f3-d7da30e17538.json

@@ -1,0 +1,2997 @@
+{
+  "source": "assets/mine.mp4",
+  "sourceSha256": "46ef8886cb4fc9442e76f21c6c09811134ba32c606e63f4c7be43fa57dd30741",
+  "duration": 140,
+  "reuse": [
+    {
+      "id": 1,
+      "slotStart": 0,
+      "slotEnd": 8,
+      "reference": "This is Alkawari. Hausa for \"promise.\" Make a promise once, in plain words, and the chain keeps it.",
+      "matched": true,
+      "coverage": 1.0,
+      "firstWordIndex": 3,
+      "words": [
+        {
+          "start": 0.3,
+          "end": 0.48,
+          "word": "Hi,",
+          "probability": 0.08521651476621628,
+          "id": 0,
+          "sourceWordIds": [
+            0
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 0.0,
+          "sourceEnd": 0.18
+        },
+        {
+          "start": 0.54,
+          "end": 0.6799999999999999,
+          "word": "I'm",
+          "probability": 0.8314391076564789,
+          "id": 1,
+          "sourceWordIds": [
+            1
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 0.24,
+          "sourceEnd": 0.38
+        },
+        {
+          "start": 0.6799999999999999,
+          "end": 0.8600000000000001,
+          "word": "Kene.",
+          "probability": 0.20385439693927765,
+          "id": 2,
+          "sourceWordIds": [
+            2
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 0.38,
+          "sourceEnd": 0.56
+        },
+        {
+          "start": 1.08,
+          "end": 1.2,
+          "word": "This",
+          "probability": 0.9362471699714661,
+          "id": 3,
+          "sourceWordIds": [
+            3
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 0.78,
+          "sourceEnd": 0.9
+        },
+        {
+          "start": 1.2,
+          "end": 1.36,
+          "word": "is",
+          "probability": 0.9826213717460632,
+          "id": 4,
+          "sourceWordIds": [
+            4
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 0.9,
+          "sourceEnd": 1.06
+        },
+        {
+          "start": 1.36,
+          "end": 1.78,
+          "word": "Alkawari.",
+          "probability": 0.4812876400173991,
+          "id": 5,
+          "sourceWordIds": [
+            5
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 1.06,
+          "sourceEnd": 1.48
+        },
+        {
+          "start": 1.96,
+          "end": 2.2199999999999998,
+          "word": "Hausa",
+          "probability": 0.3020854105585992,
+          "id": 6,
+          "sourceWordIds": [
+            6
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 1.66,
+          "sourceEnd": 1.92
+        },
+        {
+          "start": 2.2199999999999998,
+          "end": 2.42,
+          "word": "for",
+          "probability": 0.8544817566871643,
+          "id": 7,
+          "sourceWordIds": [
+            7
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 1.92,
+          "sourceEnd": 2.12
+        },
+        {
+          "start": 2.42,
+          "end": 2.7399999999999998,
+          "word": "Promise.",
+          "probability": 0.44807982444763184,
+          "id": 8,
+          "sourceWordIds": [
+            8
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 2.12,
+          "sourceEnd": 2.44
+        },
+        {
+          "start": 2.94,
+          "end": 3.02,
+          "word": "Make",
+          "probability": 0.8545824885368347,
+          "id": 9,
+          "sourceWordIds": [
+            9
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 2.64,
+          "sourceEnd": 2.72
+        },
+        {
+          "start": 3.02,
+          "end": 3.2199999999999998,
+          "word": "a",
+          "probability": 0.7791223526000977,
+          "id": 10,
+          "sourceWordIds": [
+            10
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 2.72,
+          "sourceEnd": 2.92
+        },
+        {
+          "start": 3.2199999999999998,
+          "end": 3.42,
+          "word": "promise",
+          "probability": 0.7960171699523926,
+          "id": 11,
+          "sourceWordIds": [
+            11
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 2.92,
+          "sourceEnd": 3.12
+        },
+        {
+          "start": 3.42,
+          "end": 3.7199999999999998,
+          "word": "once,",
+          "probability": 0.9791151285171509,
+          "id": 12,
+          "sourceWordIds": [
+            12
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 3.12,
+          "sourceEnd": 3.42
+        },
+        {
+          "start": 3.86,
+          "end": 4.04,
+          "word": "in",
+          "probability": 0.9560931324958801,
+          "id": 13,
+          "sourceWordIds": [
+            13
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 3.56,
+          "sourceEnd": 3.74
+        },
+        {
+          "start": 4.04,
+          "end": 4.22,
+          "word": "plain",
+          "probability": 0.9471225738525391,
+          "id": 14,
+          "sourceWordIds": [
+            14
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 3.74,
+          "sourceEnd": 3.92
+        },
+        {
+          "start": 4.22,
+          "end": 4.5,
+          "word": "words,",
+          "probability": 0.8880261778831482,
+          "id": 15,
+          "sourceWordIds": [
+            15
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 3.92,
+          "sourceEnd": 4.2
+        },
+        {
+          "start": 4.66,
+          "end": 4.8,
+          "word": "and",
+          "probability": 0.9487645626068115,
+          "id": 16,
+          "sourceWordIds": [
+            16
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 4.36,
+          "sourceEnd": 4.5
+        },
+        {
+          "start": 4.8,
+          "end": 4.96,
+          "word": "the",
+          "probability": 0.9773983359336853,
+          "id": 17,
+          "sourceWordIds": [
+            17
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 4.5,
+          "sourceEnd": 4.66
+        },
+        {
+          "start": 4.96,
+          "end": 5.08,
+          "word": "chain",
+          "probability": 0.8396793007850647,
+          "id": 18,
+          "sourceWordIds": [
+            18
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 4.66,
+          "sourceEnd": 4.78
+        },
+        {
+          "start": 5.08,
+          "end": 5.38,
+          "word": "keeps",
+          "probability": 0.9965155124664307,
+          "id": 19,
+          "sourceWordIds": [
+            19
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 4.78,
+          "sourceEnd": 5.08
+        },
+        {
+          "start": 5.38,
+          "end": 5.6,
+          "word": "it.",
+          "probability": 0.9969528913497925,
+          "id": 20,
+          "sourceWordIds": [
+            20
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 5.08,
+          "sourceEnd": 5.3
+        },
+        {
+          "start": 5.88,
+          "end": 6.12,
+          "word": "That's",
+          "probability": 0.9093360602855682,
+          "id": 21,
+          "sourceWordIds": [
+            21
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 5.58,
+          "sourceEnd": 5.82
+        },
+        {
+          "start": 6.12,
+          "end": 6.38,
+          "word": "basically",
+          "probability": 0.9932988882064819,
+          "id": 22,
+          "sourceWordIds": [
+            22
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 5.82,
+          "sourceEnd": 6.08
+        },
+        {
+          "start": 6.38,
+          "end": 6.66,
+          "word": "it.",
+          "probability": 0.998117208480835,
+          "id": 23,
+          "sourceWordIds": [
+            23
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 6.08,
+          "sourceEnd": 6.36
+        }
+      ],
+      "actualText": "Hi, I'm Kene. This is Alkawari. Hausa for Promise. Make a promise once, in plain words, and the chain keeps it. That's basically it.",
+      "sourceSpeechStart": 0.0,
+      "sourceSpeechEnd": 6.36,
+      "sourceCutStart": 0,
+      "sourceCutEnd": 6.4,
+      "roomToneBefore": 0.0,
+      "roomToneAfter": 0.040000000000000036,
+      "nominalSpeechStart": 0.3,
+      "speechStart": 0.3,
+      "clipStart": 0.3,
+      "clipEnd": 6.7,
+      "duration": 6.4,
+      "tempo": 1,
+      "earlierSeconds": 0,
+      "audio": "video/narration/sections/section-01.flac",
+      "faceStartFrame": 9,
+      "faceEndFrame": 201
+    },
+    {
+      "id": 2,
+      "slotStart": 8,
+      "slotEnd": 18,
+      "reference": "Alkawari lets anyone write their own. I add my sister as a contact,",
+      "matched": true,
+      "coverage": 1.0,
+      "firstWordIndex": 24,
+      "words": [
+        {
+          "start": 8.3,
+          "end": 8.72,
+          "word": "Alkawari",
+          "probability": 0.96208655834198,
+          "id": 37,
+          "sourceWordIds": [
+            37
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 9.38,
+          "sourceEnd": 9.8
+        },
+        {
+          "start": 8.72,
+          "end": 8.94,
+          "word": "lets",
+          "probability": 0.5520661473274231,
+          "id": 38,
+          "sourceWordIds": [
+            38
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 9.8,
+          "sourceEnd": 10.02
+        },
+        {
+          "start": 8.94,
+          "end": 9.3,
+          "word": "anyone",
+          "probability": 0.9822585582733154,
+          "id": 39,
+          "sourceWordIds": [
+            39
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 10.02,
+          "sourceEnd": 10.38
+        },
+        {
+          "start": 9.3,
+          "end": 9.56,
+          "word": "write",
+          "probability": 0.8781772255897522,
+          "id": 40,
+          "sourceWordIds": [
+            40
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 10.38,
+          "sourceEnd": 10.64
+        },
+        {
+          "start": 9.56,
+          "end": 9.76,
+          "word": "their",
+          "probability": 0.8814025521278381,
+          "id": 41,
+          "sourceWordIds": [
+            41
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 10.64,
+          "sourceEnd": 10.84
+        },
+        {
+          "start": 9.76,
+          "end": 9.88,
+          "word": "own.",
+          "probability": 0.8636812567710876,
+          "id": 42,
+          "sourceWordIds": [
+            42
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 10.84,
+          "sourceEnd": 10.96
+        },
+        {
+          "start": 10.3,
+          "end": 10.42,
+          "word": "I",
+          "probability": 0.9883085489273071,
+          "id": 43,
+          "sourceWordIds": [
+            43
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 11.38,
+          "sourceEnd": 11.5
+        },
+        {
+          "start": 10.42,
+          "end": 10.54,
+          "word": "add",
+          "probability": 0.7821143865585327,
+          "id": 44,
+          "sourceWordIds": [
+            44
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 11.5,
+          "sourceEnd": 11.62
+        },
+        {
+          "start": 10.54,
+          "end": 10.72,
+          "word": "my",
+          "probability": 0.9936291575431824,
+          "id": 45,
+          "sourceWordIds": [
+            45
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 11.62,
+          "sourceEnd": 11.8
+        },
+        {
+          "start": 10.72,
+          "end": 10.959999999999999,
+          "word": "sister",
+          "probability": 0.8825671076774597,
+          "id": 46,
+          "sourceWordIds": [
+            46
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 11.8,
+          "sourceEnd": 12.04
+        },
+        {
+          "start": 10.959999999999999,
+          "end": 11.14,
+          "word": "as",
+          "probability": 0.9904266595840454,
+          "id": 47,
+          "sourceWordIds": [
+            47
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 12.04,
+          "sourceEnd": 12.22
+        },
+        {
+          "start": 11.14,
+          "end": 11.28,
+          "word": "a",
+          "probability": 0.8867501616477966,
+          "id": 48,
+          "sourceWordIds": [
+            48
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 12.22,
+          "sourceEnd": 12.36
+        },
+        {
+          "start": 11.28,
+          "end": 11.6,
+          "word": "contact,",
+          "probability": 0.9831852316856384,
+          "id": 49,
+          "sourceWordIds": [
+            49
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 12.36,
+          "sourceEnd": 12.68
+        }
+      ],
+      "actualText": "Alkawari lets anyone write their own. I add my sister as a contact,",
+      "sourceSpeechStart": 9.38,
+      "sourceSpeechEnd": 12.68,
+      "sourceCutStart": 9.38,
+      "sourceCutEnd": 12.83,
+      "roomToneBefore": 0,
+      "roomToneAfter": 0.15000000000000036,
+      "nominalSpeechStart": 8.3,
+      "speechStart": 8.3,
+      "clipStart": 8.3,
+      "clipEnd": 11.75,
+      "duration": 3.4499999999999993,
+      "tempo": 1,
+      "earlierSeconds": 0,
+      "audio": "video/narration/sections/section-02.flac",
+      "faceStartFrame": 249,
+      "faceEndFrame": 353,
+      "note": "Cut unsupported comparison and conjunction at a word boundary; audition the join before final delivery"
+    },
+    {
+      "id": 3,
+      "slotStart": 18,
+      "slotEnd": 36,
+      "reference": "...and say what I want. When I get USDC on Base, send one USDC to my sister on Unichain, max two a day. The AI only drafts a plan. This card, the summary I actually sign, is written by code, not the model.",
+      "matched": true,
+      "coverage": 0.9534883720930233,
+      "firstWordIndex": 48,
+      "words": [
+        {
+          "start": 18.3,
+          "end": 18.44,
+          "word": "and",
+          "probability": 0.98135906457901,
+          "id": 50,
+          "sourceWordIds": [
+            50
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 12.94,
+          "sourceEnd": 13.08
+        },
+        {
+          "start": 18.44,
+          "end": 18.560000000000002,
+          "word": "say",
+          "probability": 0.4728257954120636,
+          "id": 51,
+          "sourceWordIds": [
+            51
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 13.08,
+          "sourceEnd": 13.2
+        },
+        {
+          "start": 18.560000000000002,
+          "end": 18.740000000000002,
+          "word": "what",
+          "probability": 0.9948792457580566,
+          "id": 52,
+          "sourceWordIds": [
+            52
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 13.2,
+          "sourceEnd": 13.38
+        },
+        {
+          "start": 18.740000000000002,
+          "end": 18.880000000000003,
+          "word": "I",
+          "probability": 0.9729750156402588,
+          "id": 53,
+          "sourceWordIds": [
+            53
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 13.38,
+          "sourceEnd": 13.52
+        },
+        {
+          "start": 18.880000000000003,
+          "end": 19.160000000000004,
+          "word": "want.",
+          "probability": 0.9985628724098206,
+          "id": 54,
+          "sourceWordIds": [
+            54
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 13.52,
+          "sourceEnd": 13.8
+        },
+        {
+          "start": 19.54,
+          "end": 19.660000000000004,
+          "word": "When",
+          "probability": 0.9830454587936401,
+          "id": 55,
+          "sourceWordIds": [
+            55
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 14.18,
+          "sourceEnd": 14.3
+        },
+        {
+          "start": 19.660000000000004,
+          "end": 19.76,
+          "word": "I",
+          "probability": 0.9840062260627747,
+          "id": 56,
+          "sourceWordIds": [
+            56
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 14.3,
+          "sourceEnd": 14.4
+        },
+        {
+          "start": 19.76,
+          "end": 19.92,
+          "word": "get",
+          "probability": 0.9963129162788391,
+          "id": 57,
+          "sourceWordIds": [
+            57
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 14.4,
+          "sourceEnd": 14.56
+        },
+        {
+          "start": 19.92,
+          "end": 20.36,
+          "word": "USDC",
+          "probability": 0.8290500342845917,
+          "id": 58,
+          "sourceWordIds": [
+            58
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 14.56,
+          "sourceEnd": 15.0
+        },
+        {
+          "start": 20.36,
+          "end": 20.580000000000002,
+          "word": "on",
+          "probability": 0.957641065120697,
+          "id": 59,
+          "sourceWordIds": [
+            59
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 15.0,
+          "sourceEnd": 15.22
+        },
+        {
+          "start": 20.580000000000002,
+          "end": 20.8,
+          "word": "Base,",
+          "probability": 0.6513246893882751,
+          "id": 60,
+          "sourceWordIds": [
+            60
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 15.22,
+          "sourceEnd": 15.44
+        },
+        {
+          "start": 21.14,
+          "end": 21.3,
+          "word": "send",
+          "probability": 0.9253941178321838,
+          "id": 61,
+          "sourceWordIds": [
+            61
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 15.78,
+          "sourceEnd": 15.94
+        },
+        {
+          "start": 21.3,
+          "end": 21.5,
+          "word": "one",
+          "probability": 0.6228979825973511,
+          "id": 62,
+          "sourceWordIds": [
+            62
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 15.94,
+          "sourceEnd": 16.14
+        },
+        {
+          "start": 21.5,
+          "end": 21.939999999999998,
+          "word": "USDC",
+          "probability": 0.9918781518936157,
+          "id": 63,
+          "sourceWordIds": [
+            63
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 16.14,
+          "sourceEnd": 16.58
+        },
+        {
+          "start": 21.939999999999998,
+          "end": 22.1,
+          "word": "to",
+          "probability": 0.99319988489151,
+          "id": 64,
+          "sourceWordIds": [
+            64
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 16.58,
+          "sourceEnd": 16.74
+        },
+        {
+          "start": 22.1,
+          "end": 22.240000000000002,
+          "word": "my",
+          "probability": 0.9959689378738403,
+          "id": 65,
+          "sourceWordIds": [
+            65
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 16.74,
+          "sourceEnd": 16.88
+        },
+        {
+          "start": 22.240000000000002,
+          "end": 22.520000000000003,
+          "word": "sister",
+          "probability": 0.9936028122901917,
+          "id": 66,
+          "sourceWordIds": [
+            66
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 16.88,
+          "sourceEnd": 17.16
+        },
+        {
+          "start": 22.520000000000003,
+          "end": 22.72,
+          "word": "on",
+          "probability": 0.9407762289047241,
+          "id": 67,
+          "sourceWordIds": [
+            67
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 17.16,
+          "sourceEnd": 17.36
+        },
+        {
+          "start": 22.72,
+          "end": 22.9,
+          "word": "Unichain.",
+          "probability": 0.8822125196456909,
+          "id": 68,
+          "sourceWordIds": [
+            68
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 17.36,
+          "sourceEnd": 17.54
+        },
+        {
+          "start": 23.340000000000003,
+          "end": 23.980000000000004,
+          "word": "Max two a day.",
+          "probability": 0.332194983959198,
+          "id": 69,
+          "sourceWordIds": [
+            69,
+            70,
+            71
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 17.98,
+          "sourceEnd": 18.62
+        },
+        {
+          "start": 24.340000000000003,
+          "end": 24.54,
+          "word": "The",
+          "probability": 0.9606220722198486,
+          "id": 72,
+          "sourceWordIds": [
+            72
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 18.98,
+          "sourceEnd": 19.18
+        },
+        {
+          "start": 24.54,
+          "end": 24.72,
+          "word": "AI",
+          "probability": 0.9889140725135803,
+          "id": 73,
+          "sourceWordIds": [
+            73
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 19.18,
+          "sourceEnd": 19.36
+        },
+        {
+          "start": 24.72,
+          "end": 25.0,
+          "word": "only",
+          "probability": 0.9830014705657959,
+          "id": 74,
+          "sourceWordIds": [
+            74
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 19.36,
+          "sourceEnd": 19.64
+        },
+        {
+          "start": 25.0,
+          "end": 25.300000000000004,
+          "word": "drafts",
+          "probability": 0.8569101691246033,
+          "id": 75,
+          "sourceWordIds": [
+            75
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 19.64,
+          "sourceEnd": 19.94
+        },
+        {
+          "start": 25.300000000000004,
+          "end": 25.5,
+          "word": "the",
+          "probability": 0.8720579743385315,
+          "id": 76,
+          "sourceWordIds": [
+            76
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 19.94,
+          "sourceEnd": 20.14
+        },
+        {
+          "start": 25.5,
+          "end": 25.72,
+          "word": "plan.",
+          "probability": 0.9533761739730835,
+          "id": 77,
+          "sourceWordIds": [
+            77
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 20.14,
+          "sourceEnd": 20.36
+        },
+        {
+          "start": 25.880000000000003,
+          "end": 26.04,
+          "word": "This",
+          "probability": 0.94611656665802,
+          "id": 78,
+          "sourceWordIds": [
+            78
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 20.52,
+          "sourceEnd": 20.68
+        },
+        {
+          "start": 26.04,
+          "end": 26.300000000000004,
+          "word": "card,",
+          "probability": 0.9900209903717041,
+          "id": 79,
+          "sourceWordIds": [
+            79
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 20.68,
+          "sourceEnd": 20.94
+        },
+        {
+          "start": 26.5,
+          "end": 26.620000000000005,
+          "word": "the",
+          "probability": 0.9298272132873535,
+          "id": 80,
+          "sourceWordIds": [
+            80
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 21.14,
+          "sourceEnd": 21.26
+        },
+        {
+          "start": 26.620000000000005,
+          "end": 26.840000000000003,
+          "word": "summary",
+          "probability": 0.9885343909263611,
+          "id": 81,
+          "sourceWordIds": [
+            81
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 21.26,
+          "sourceEnd": 21.48
+        },
+        {
+          "start": 26.840000000000003,
+          "end": 27.259999999999998,
+          "word": "I sign,",
+          "probability": 0.2517591118812561,
+          "id": 82,
+          "sourceWordIds": [
+            82
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 21.48,
+          "sourceEnd": 21.9
+        },
+        {
+          "start": 27.64,
+          "end": 27.800000000000004,
+          "word": "is",
+          "probability": 0.9790908694267273,
+          "id": 83,
+          "sourceWordIds": [
+            83
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 22.28,
+          "sourceEnd": 22.44
+        },
+        {
+          "start": 27.800000000000004,
+          "end": 28.020000000000003,
+          "word": "written",
+          "probability": 0.9968361854553223,
+          "id": 84,
+          "sourceWordIds": [
+            84
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 22.44,
+          "sourceEnd": 22.66
+        },
+        {
+          "start": 28.020000000000003,
+          "end": 28.240000000000002,
+          "word": "by",
+          "probability": 0.99644535779953,
+          "id": 85,
+          "sourceWordIds": [
+            85
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 22.66,
+          "sourceEnd": 22.88
+        },
+        {
+          "start": 28.240000000000002,
+          "end": 28.58,
+          "word": "code,",
+          "probability": 0.8658844232559204,
+          "id": 86,
+          "sourceWordIds": [
+            86
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 22.88,
+          "sourceEnd": 23.22
+        },
+        {
+          "start": 28.840000000000003,
+          "end": 29.020000000000003,
+          "word": "not",
+          "probability": 0.9945968389511108,
+          "id": 87,
+          "sourceWordIds": [
+            87
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 23.48,
+          "sourceEnd": 23.66
+        },
+        {
+          "start": 29.020000000000003,
+          "end": 29.240000000000002,
+          "word": "the",
+          "probability": 0.9893971681594849,
+          "id": 88,
+          "sourceWordIds": [
+            88
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 23.66,
+          "sourceEnd": 23.88
+        },
+        {
+          "start": 29.240000000000002,
+          "end": 29.480000000000004,
+          "word": "model.",
+          "probability": 0.9786051511764526,
+          "id": 89,
+          "sourceWordIds": [
+            89
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 23.88,
+          "sourceEnd": 24.12
+        }
+      ],
+      "actualText": "and say what I want. When I get USDC on Base, send one USDC to my sister on Unichain. Max two a day. The AI only drafts the plan. This card, the summary I sign, is written by code, not the model.",
+      "sourceSpeechStart": 12.94,
+      "sourceSpeechEnd": 24.12,
+      "sourceCutStart": 12.868991,
+      "sourceCutEnd": 24.27,
+      "roomToneBefore": 0.0710090000000001,
+      "roomToneAfter": 0.14999999999999858,
+      "nominalSpeechStart": 18.3,
+      "speechStart": 18.3,
+      "clipStart": 18.228991,
+      "clipEnd": 29.630000000000003,
+      "duration": 11.401009000000002,
+      "tempo": 1,
+      "earlierSeconds": 0,
+      "audio": "video/narration/sections/section-03.flac",
+      "faceStartFrame": 547,
+      "faceEndFrame": 889
+    },
+    {
+      "id": 4,
+      "slotStart": 36,
+      "slotEnd": 48,
+      "reference": "It simulates first. I approve, create the rule, and it reads the rule back from the chain to prove it matches what I signed.",
+      "matched": true,
+      "coverage": 1.0,
+      "firstWordIndex": 86,
+      "words": [
+        {
+          "start": 36.3,
+          "end": 36.459999999999994,
+          "word": "It",
+          "probability": 0.9918184280395508,
+          "id": 90,
+          "sourceWordIds": [
+            90
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 24.54,
+          "sourceEnd": 24.7
+        },
+        {
+          "start": 36.459999999999994,
+          "end": 36.86,
+          "word": "simulates",
+          "probability": 0.9948249757289886,
+          "id": 91,
+          "sourceWordIds": [
+            91
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 24.7,
+          "sourceEnd": 25.1
+        },
+        {
+          "start": 36.86,
+          "end": 37.239999999999995,
+          "word": "first,",
+          "probability": 0.9650524854660034,
+          "id": 92,
+          "sourceWordIds": [
+            92
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 25.1,
+          "sourceEnd": 25.48
+        },
+        {
+          "start": 37.48,
+          "end": 37.599999999999994,
+          "word": "I",
+          "probability": 0.9830942749977112,
+          "id": 93,
+          "sourceWordIds": [
+            93
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 25.72,
+          "sourceEnd": 25.84
+        },
+        {
+          "start": 37.599999999999994,
+          "end": 37.98,
+          "word": "approve,",
+          "probability": 0.9836122393608093,
+          "id": 94,
+          "sourceWordIds": [
+            94
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 25.84,
+          "sourceEnd": 26.22
+        },
+        {
+          "start": 38.31999999999999,
+          "end": 38.56,
+          "word": "create",
+          "probability": 0.9811394810676575,
+          "id": 95,
+          "sourceWordIds": [
+            95
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 26.56,
+          "sourceEnd": 26.8
+        },
+        {
+          "start": 38.56,
+          "end": 38.78,
+          "word": "the",
+          "probability": 0.9728869795799255,
+          "id": 96,
+          "sourceWordIds": [
+            96
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 26.8,
+          "sourceEnd": 27.02
+        },
+        {
+          "start": 38.78,
+          "end": 38.9,
+          "word": "rule,",
+          "probability": 0.7658170461654663,
+          "id": 97,
+          "sourceWordIds": [
+            97
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 27.02,
+          "sourceEnd": 27.14
+        },
+        {
+          "start": 39.12,
+          "end": 39.2,
+          "word": "and",
+          "probability": 0.9880351424217224,
+          "id": 98,
+          "sourceWordIds": [
+            98
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 27.36,
+          "sourceEnd": 27.44
+        },
+        {
+          "start": 39.2,
+          "end": 39.4,
+          "word": "it reads",
+          "probability": 0.9289640784263611,
+          "id": 99,
+          "sourceWordIds": [
+            99
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 27.44,
+          "sourceEnd": 27.64
+        },
+        {
+          "start": 39.4,
+          "end": 39.66,
+          "word": "the",
+          "probability": 0.996220052242279,
+          "id": 100,
+          "sourceWordIds": [
+            100
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 27.64,
+          "sourceEnd": 27.9
+        },
+        {
+          "start": 39.66,
+          "end": 39.72,
+          "word": "rule",
+          "probability": 0.9924913048744202,
+          "id": 101,
+          "sourceWordIds": [
+            101
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 27.9,
+          "sourceEnd": 27.96
+        },
+        {
+          "start": 39.72,
+          "end": 39.959999999999994,
+          "word": "back",
+          "probability": 0.9912575483322144,
+          "id": 102,
+          "sourceWordIds": [
+            102
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 27.96,
+          "sourceEnd": 28.2
+        },
+        {
+          "start": 39.959999999999994,
+          "end": 40.2,
+          "word": "from",
+          "probability": 0.996522068977356,
+          "id": 103,
+          "sourceWordIds": [
+            103
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 28.2,
+          "sourceEnd": 28.44
+        },
+        {
+          "start": 40.2,
+          "end": 40.379999999999995,
+          "word": "the",
+          "probability": 0.9899360537528992,
+          "id": 104,
+          "sourceWordIds": [
+            104
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 28.44,
+          "sourceEnd": 28.62
+        },
+        {
+          "start": 40.379999999999995,
+          "end": 40.58,
+          "word": "chain,",
+          "probability": 0.9948379397392273,
+          "id": 105,
+          "sourceWordIds": [
+            105
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 28.62,
+          "sourceEnd": 28.82
+        },
+        {
+          "start": 40.81999999999999,
+          "end": 40.98,
+          "word": "to",
+          "probability": 0.9960826635360718,
+          "id": 106,
+          "sourceWordIds": [
+            106
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 29.06,
+          "sourceEnd": 29.22
+        },
+        {
+          "start": 40.98,
+          "end": 41.18,
+          "word": "prove",
+          "probability": 0.9984216690063477,
+          "id": 107,
+          "sourceWordIds": [
+            107
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 29.22,
+          "sourceEnd": 29.42
+        },
+        {
+          "start": 41.18,
+          "end": 41.31999999999999,
+          "word": "it",
+          "probability": 0.9371521472930908,
+          "id": 108,
+          "sourceWordIds": [
+            108
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 29.42,
+          "sourceEnd": 29.56
+        },
+        {
+          "start": 41.31999999999999,
+          "end": 41.519999999999996,
+          "word": "matches",
+          "probability": 0.9940385818481445,
+          "id": 109,
+          "sourceWordIds": [
+            109
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 29.56,
+          "sourceEnd": 29.76
+        },
+        {
+          "start": 41.519999999999996,
+          "end": 41.739999999999995,
+          "word": "what",
+          "probability": 0.980837881565094,
+          "id": 110,
+          "sourceWordIds": [
+            110
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 29.76,
+          "sourceEnd": 29.98
+        },
+        {
+          "start": 41.72,
+          "end": 41.9,
+          "word": "I",
+          "probability": 0.6489822864532471,
+          "id": 111,
+          "sourceWordIds": [
+            111
+          ],
+          "timingSource": {
+            "model": "small.en",
+            "wordId": 109,
+            "reason": "Medium gives this token zero duration at its 30-second chunk boundary"
+          },
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 29.96,
+          "sourceEnd": 30.14
+        },
+        {
+          "start": 41.9,
+          "end": 42.22,
+          "word": "signed.",
+          "probability": 0.13223159313201904,
+          "id": 112,
+          "sourceWordIds": [
+            112
+          ],
+          "timingSource": {
+            "model": "small.en",
+            "wordId": 110,
+            "reason": "Preserve the complete signed word using the independent nonzero Whisper interval"
+          },
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 30.14,
+          "sourceEnd": 30.46
+        }
+      ],
+      "actualText": "It simulates first, I approve, create the rule, and it reads the rule back from the chain, to prove it matches what I signed.",
+      "sourceSpeechStart": 24.54,
+      "sourceSpeechEnd": 30.46,
+      "sourceCutStart": 24.39,
+      "sourceCutEnd": 30.61,
+      "roomToneBefore": 0.14999999999999858,
+      "roomToneAfter": 0.14999999999999858,
+      "nominalSpeechStart": 36.3,
+      "speechStart": 36.3,
+      "clipStart": 36.15,
+      "clipEnd": 42.37,
+      "duration": 6.219999999999999,
+      "tempo": 1,
+      "earlierSeconds": 0,
+      "audio": "video/narration/sections/section-04.flac",
+      "faceStartFrame": 1084,
+      "faceEndFrame": 1271
+    },
+    {
+      "id": 5,
+      "slotStart": 48,
+      "slotEnd": 64,
+      "reference": "Someone pays me on Base. About two and a half seconds later, my sister is paid on Unichain. No server of mine involved. And the alert reaches my phone on Telegram.",
+      "matched": true,
+      "coverage": 0.967741935483871,
+      "firstWordIndex": 109,
+      "words": [
+        {
+          "start": 48.3,
+          "end": 48.68,
+          "word": "Someone",
+          "probability": 0.02110425755381584,
+          "id": 113,
+          "sourceWordIds": [
+            113
+          ],
+          "timingSource": {
+            "model": "small.en",
+            "wordId": 111,
+            "reason": "Use the confident small.en onset after the same medium chunk boundary"
+          },
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 31.06,
+          "sourceEnd": 31.44
+        },
+        {
+          "start": 48.66,
+          "end": 48.959999999999994,
+          "word": "pays",
+          "probability": 0.994337260723114,
+          "id": 114,
+          "sourceWordIds": [
+            114
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 31.42,
+          "sourceEnd": 31.72
+        },
+        {
+          "start": 48.959999999999994,
+          "end": 49.16,
+          "word": "me",
+          "probability": 0.9524228572845459,
+          "id": 115,
+          "sourceWordIds": [
+            115
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 31.72,
+          "sourceEnd": 31.92
+        },
+        {
+          "start": 49.16,
+          "end": 49.31999999999999,
+          "word": "on",
+          "probability": 0.5774638056755066,
+          "id": 116,
+          "sourceWordIds": [
+            116
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 31.92,
+          "sourceEnd": 32.08
+        },
+        {
+          "start": 49.31999999999999,
+          "end": 49.56,
+          "word": "Base.",
+          "probability": 0.315767765045166,
+          "id": 117,
+          "sourceWordIds": [
+            117
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 32.08,
+          "sourceEnd": 32.32
+        },
+        {
+          "start": 49.94,
+          "end": 50.06,
+          "word": "About",
+          "probability": 0.9529351592063904,
+          "id": 118,
+          "sourceWordIds": [
+            118
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 32.7,
+          "sourceEnd": 32.82
+        },
+        {
+          "start": 50.06,
+          "end": 50.28,
+          "word": "two",
+          "probability": 0.37093794345855713,
+          "id": 119,
+          "sourceWordIds": [
+            119
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 32.82,
+          "sourceEnd": 33.04
+        },
+        {
+          "start": 50.28,
+          "end": 50.379999999999995,
+          "word": "and",
+          "probability": 0.9432390928268433,
+          "id": 120,
+          "sourceWordIds": [
+            120
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 33.04,
+          "sourceEnd": 33.14
+        },
+        {
+          "start": 50.379999999999995,
+          "end": 50.56,
+          "word": "a",
+          "probability": 0.8404765129089355,
+          "id": 121,
+          "sourceWordIds": [
+            121
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 33.14,
+          "sourceEnd": 33.32
+        },
+        {
+          "start": 50.56,
+          "end": 50.58,
+          "word": "half",
+          "probability": 0.9980375170707703,
+          "id": 122,
+          "sourceWordIds": [
+            122
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 33.32,
+          "sourceEnd": 33.34
+        },
+        {
+          "start": 50.58,
+          "end": 50.89999999999999,
+          "word": "seconds",
+          "probability": 0.9633740186691284,
+          "id": 123,
+          "sourceWordIds": [
+            123
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 33.34,
+          "sourceEnd": 33.66
+        },
+        {
+          "start": 50.89999999999999,
+          "end": 51.28,
+          "word": "later,",
+          "probability": 0.988075852394104,
+          "id": 124,
+          "sourceWordIds": [
+            124
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 33.66,
+          "sourceEnd": 34.04
+        },
+        {
+          "start": 51.64,
+          "end": 51.78,
+          "word": "my",
+          "probability": 0.9758637547492981,
+          "id": 125,
+          "sourceWordIds": [
+            125
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 34.4,
+          "sourceEnd": 34.54
+        },
+        {
+          "start": 51.78,
+          "end": 52.0,
+          "word": "sister",
+          "probability": 0.9844135046005249,
+          "id": 126,
+          "sourceWordIds": [
+            126
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 34.54,
+          "sourceEnd": 34.76
+        },
+        {
+          "start": 52.0,
+          "end": 52.17999999999999,
+          "word": "is",
+          "probability": 0.9845379590988159,
+          "id": 127,
+          "sourceWordIds": [
+            127
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 34.76,
+          "sourceEnd": 34.94
+        },
+        {
+          "start": 52.17999999999999,
+          "end": 52.34,
+          "word": "paid",
+          "probability": 0.9754765629768372,
+          "id": 128,
+          "sourceWordIds": [
+            128
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 34.94,
+          "sourceEnd": 35.1
+        },
+        {
+          "start": 52.34,
+          "end": 52.519999999999996,
+          "word": "on",
+          "probability": 0.9759942293167114,
+          "id": 129,
+          "sourceWordIds": [
+            129
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 35.1,
+          "sourceEnd": 35.28
+        },
+        {
+          "start": 52.519999999999996,
+          "end": 52.739999999999995,
+          "word": "Unichain.",
+          "probability": 0.46979784965515137,
+          "id": 130,
+          "sourceWordIds": [
+            130
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 35.28,
+          "sourceEnd": 35.5
+        },
+        {
+          "start": 53.120000000000005,
+          "end": 53.3,
+          "word": "No",
+          "probability": 0.9816840291023254,
+          "id": 131,
+          "sourceWordIds": [
+            131
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 35.88,
+          "sourceEnd": 36.06
+        },
+        {
+          "start": 53.3,
+          "end": 53.5,
+          "word": "server",
+          "probability": 0.9374378323554993,
+          "id": 132,
+          "sourceWordIds": [
+            132
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 36.06,
+          "sourceEnd": 36.26
+        },
+        {
+          "start": 53.5,
+          "end": 53.739999999999995,
+          "word": "of",
+          "probability": 0.9745258092880249,
+          "id": 133,
+          "sourceWordIds": [
+            133
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 36.26,
+          "sourceEnd": 36.5
+        },
+        {
+          "start": 53.739999999999995,
+          "end": 53.86,
+          "word": "mine",
+          "probability": 0.9875079989433289,
+          "id": 134,
+          "sourceWordIds": [
+            134
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 36.5,
+          "sourceEnd": 36.62
+        },
+        {
+          "start": 53.86,
+          "end": 54.06,
+          "word": "is",
+          "probability": 0.9918906688690186,
+          "id": 135,
+          "sourceWordIds": [
+            135
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 36.62,
+          "sourceEnd": 36.82
+        },
+        {
+          "start": 54.06,
+          "end": 54.42,
+          "word": "involved,",
+          "probability": 0.9693659543991089,
+          "id": 136,
+          "sourceWordIds": [
+            136
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 36.82,
+          "sourceEnd": 37.18
+        },
+        {
+          "start": 54.8,
+          "end": 54.86,
+          "word": "and",
+          "probability": 0.9740365147590637,
+          "id": 137,
+          "sourceWordIds": [
+            137
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 37.56,
+          "sourceEnd": 37.62
+        },
+        {
+          "start": 54.86,
+          "end": 54.980000000000004,
+          "word": "the",
+          "probability": 0.7676048278808594,
+          "id": 138,
+          "sourceWordIds": [
+            138
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 37.62,
+          "sourceEnd": 37.74
+        },
+        {
+          "start": 54.980000000000004,
+          "end": 55.120000000000005,
+          "word": "alert",
+          "probability": 0.7376359105110168,
+          "id": 139,
+          "sourceWordIds": [
+            139
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 37.74,
+          "sourceEnd": 37.88
+        },
+        {
+          "start": 55.120000000000005,
+          "end": 55.42,
+          "word": "reaches",
+          "probability": 0.5094605684280396,
+          "id": 140,
+          "sourceWordIds": [
+            140
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 37.88,
+          "sourceEnd": 38.18
+        },
+        {
+          "start": 55.42,
+          "end": 55.64,
+          "word": "my",
+          "probability": 0.9247007966041565,
+          "id": 141,
+          "sourceWordIds": [
+            141
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 38.18,
+          "sourceEnd": 38.4
+        },
+        {
+          "start": 55.64,
+          "end": 55.879999999999995,
+          "word": "phone",
+          "probability": 0.9843060970306396,
+          "id": 142,
+          "sourceWordIds": [
+            142
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 38.4,
+          "sourceEnd": 38.64
+        },
+        {
+          "start": 55.879999999999995,
+          "end": 56.099999999999994,
+          "word": "and",
+          "probability": 0.651487410068512,
+          "id": 143,
+          "sourceWordIds": [
+            143
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 38.64,
+          "sourceEnd": 38.86
+        },
+        {
+          "start": 56.099999999999994,
+          "end": 56.44,
+          "word": "Telegram.",
+          "probability": 0.7807103097438812,
+          "id": 144,
+          "sourceWordIds": [
+            144
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 38.86,
+          "sourceEnd": 39.2
+        }
+      ],
+      "actualText": "Someone pays me on Base. About two and a half seconds later, my sister is paid on Unichain. No server of mine is involved, and the alert reaches my phone and Telegram.",
+      "sourceSpeechStart": 31.06,
+      "sourceSpeechEnd": 39.2,
+      "sourceCutStart": 30.91,
+      "sourceCutEnd": 39.35,
+      "roomToneBefore": 0.14999999999999858,
+      "roomToneAfter": 0.14999999999999858,
+      "nominalSpeechStart": 48.3,
+      "speechStart": 48.3,
+      "clipStart": 48.15,
+      "clipEnd": 56.59,
+      "duration": 8.440000000000005,
+      "tempo": 1,
+      "earlierSeconds": 0,
+      "audio": "video/narration/sections/section-05.flac",
+      "faceStartFrame": 1444,
+      "faceEndFrame": 1698
+    },
+    {
+      "id": 6,
+      "slotStart": 64,
+      "slotEnd": 90,
+      "reference": "But promises aren't only about money. Alert me when my NFT leaves my wallet. Alert me if I approve anyone to spend more than two USDC. These rules are alert-only. The contract itself won't let them move money. I approve three USDC, and the alert fires, on chain and on Telegram. Or put a payment on a schedule.",
+      "matched": true,
+      "coverage": 0.8813559322033898,
+      "firstWordIndex": 141,
+      "words": [
+        {
+          "start": 64.29999999999998,
+          "end": 64.41999999999999,
+          "word": "But",
+          "probability": 0.34275010228157043,
+          "id": 145,
+          "sourceWordIds": [
+            145
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 40.14,
+          "sourceEnd": 40.26
+        },
+        {
+          "start": 64.41999999999999,
+          "end": 64.82,
+          "word": "promises",
+          "probability": 0.9603365659713745,
+          "id": 146,
+          "sourceWordIds": [
+            146
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 40.26,
+          "sourceEnd": 40.66
+        },
+        {
+          "start": 64.82,
+          "end": 65.19999999999999,
+          "word": "aren't",
+          "probability": 0.9742343723773956,
+          "id": 147,
+          "sourceWordIds": [
+            147
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 40.66,
+          "sourceEnd": 41.04
+        },
+        {
+          "start": 65.19999999999999,
+          "end": 65.44,
+          "word": "only",
+          "probability": 0.9490113258361816,
+          "id": 148,
+          "sourceWordIds": [
+            148
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 41.04,
+          "sourceEnd": 41.28
+        },
+        {
+          "start": 65.44,
+          "end": 65.73999999999998,
+          "word": "about",
+          "probability": 0.9931924939155579,
+          "id": 149,
+          "sourceWordIds": [
+            149
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 41.28,
+          "sourceEnd": 41.58
+        },
+        {
+          "start": 65.73999999999998,
+          "end": 66.1,
+          "word": "money.",
+          "probability": 0.986547589302063,
+          "id": 150,
+          "sourceWordIds": [
+            150
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 41.58,
+          "sourceEnd": 41.94
+        },
+        {
+          "start": 66.51999999999998,
+          "end": 66.85999999999999,
+          "word": "Alerts",
+          "probability": 0.757632702589035,
+          "id": 151,
+          "sourceWordIds": [
+            151
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 42.36,
+          "sourceEnd": 42.7
+        },
+        {
+          "start": 66.85999999999999,
+          "end": 66.91999999999999,
+          "word": "me",
+          "probability": 0.9882710576057434,
+          "id": 152,
+          "sourceWordIds": [
+            152
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 42.7,
+          "sourceEnd": 42.76
+        },
+        {
+          "start": 66.91999999999999,
+          "end": 67.16,
+          "word": "when",
+          "probability": 0.9840272665023804,
+          "id": 153,
+          "sourceWordIds": [
+            153
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 42.76,
+          "sourceEnd": 43.0
+        },
+        {
+          "start": 67.16,
+          "end": 67.53999999999999,
+          "word": "NFT",
+          "probability": 0.9281606376171112,
+          "id": 154,
+          "sourceWordIds": [
+            154
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 43.0,
+          "sourceEnd": 43.38
+        },
+        {
+          "start": 67.53999999999999,
+          "end": 67.75999999999999,
+          "word": "leaves",
+          "probability": 0.9884805679321289,
+          "id": 155,
+          "sourceWordIds": [
+            155
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 43.38,
+          "sourceEnd": 43.6
+        },
+        {
+          "start": 67.75999999999999,
+          "end": 67.94,
+          "word": "my",
+          "probability": 0.9840874075889587,
+          "id": 156,
+          "sourceWordIds": [
+            156
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 43.6,
+          "sourceEnd": 43.78
+        },
+        {
+          "start": 67.94,
+          "end": 68.25999999999999,
+          "word": "wallet.",
+          "probability": 0.9980072379112244,
+          "id": 157,
+          "sourceWordIds": [
+            157
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 43.78,
+          "sourceEnd": 44.1
+        },
+        {
+          "start": 68.63999999999999,
+          "end": 69.0,
+          "word": "Alerts",
+          "probability": 0.9580492079257965,
+          "id": 158,
+          "sourceWordIds": [
+            158
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 44.48,
+          "sourceEnd": 44.84
+        },
+        {
+          "start": 69.0,
+          "end": 69.03999999999999,
+          "word": "me",
+          "probability": 0.9971093535423279,
+          "id": 159,
+          "sourceWordIds": [
+            159
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 44.84,
+          "sourceEnd": 44.88
+        },
+        {
+          "start": 69.03999999999999,
+          "end": 69.22,
+          "word": "if",
+          "probability": 0.9681145548820496,
+          "id": 160,
+          "sourceWordIds": [
+            160
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 44.88,
+          "sourceEnd": 45.06
+        },
+        {
+          "start": 69.22,
+          "end": 69.38,
+          "word": "I",
+          "probability": 0.9718424677848816,
+          "id": 161,
+          "sourceWordIds": [
+            161
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 45.06,
+          "sourceEnd": 45.22
+        },
+        {
+          "start": 69.38,
+          "end": 69.61999999999999,
+          "word": "approve",
+          "probability": 0.9331746101379395,
+          "id": 162,
+          "sourceWordIds": [
+            162
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 45.22,
+          "sourceEnd": 45.46
+        },
+        {
+          "start": 69.61999999999999,
+          "end": 69.95999999999998,
+          "word": "someone",
+          "probability": 0.9643766283988953,
+          "id": 163,
+          "sourceWordIds": [
+            163
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 45.46,
+          "sourceEnd": 45.8
+        },
+        {
+          "start": 69.95999999999998,
+          "end": 70.33999999999999,
+          "word": "to",
+          "probability": 0.9564240574836731,
+          "id": 164,
+          "sourceWordIds": [
+            164
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 45.8,
+          "sourceEnd": 46.18
+        },
+        {
+          "start": 70.33999999999999,
+          "end": 71.33999999999999,
+          "word": "spend",
+          "probability": 0.9660363793373108,
+          "id": 165,
+          "sourceWordIds": [
+            165
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 46.18,
+          "sourceEnd": 47.18
+        },
+        {
+          "start": 71.33999999999999,
+          "end": 71.57999999999998,
+          "word": "more",
+          "probability": 0.9869483709335327,
+          "id": 166,
+          "sourceWordIds": [
+            166
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 47.18,
+          "sourceEnd": 47.42
+        },
+        {
+          "start": 71.57999999999998,
+          "end": 71.75999999999999,
+          "word": "than",
+          "probability": 0.9895141124725342,
+          "id": 167,
+          "sourceWordIds": [
+            167
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 47.42,
+          "sourceEnd": 47.6
+        },
+        {
+          "start": 71.75999999999999,
+          "end": 71.95999999999998,
+          "word": "2",
+          "probability": 0.20661410689353943,
+          "id": 168,
+          "sourceWordIds": [
+            168
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 47.6,
+          "sourceEnd": 47.8
+        },
+        {
+          "start": 71.95999999999998,
+          "end": 72.6,
+          "word": "USDC.",
+          "probability": 0.8609260618686676,
+          "id": 169,
+          "sourceWordIds": [
+            169
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 47.8,
+          "sourceEnd": 48.44
+        },
+        {
+          "start": 73.1,
+          "end": 73.25999999999999,
+          "word": "The",
+          "probability": 0.9772161245346069,
+          "id": 170,
+          "sourceWordIds": [
+            170
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 48.94,
+          "sourceEnd": 49.1
+        },
+        {
+          "start": 73.25999999999999,
+          "end": 73.41999999999999,
+          "word": "rules",
+          "probability": 0.9956509470939636,
+          "id": 171,
+          "sourceWordIds": [
+            171
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 49.1,
+          "sourceEnd": 49.26
+        },
+        {
+          "start": 73.41999999999999,
+          "end": 73.57999999999998,
+          "word": "are",
+          "probability": 0.994964599609375,
+          "id": 172,
+          "sourceWordIds": [
+            172
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 49.26,
+          "sourceEnd": 49.42
+        },
+        {
+          "start": 73.57999999999998,
+          "end": 73.82,
+          "word": "alert",
+          "probability": 0.8203722238540649,
+          "id": 173,
+          "sourceWordIds": [
+            173
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 49.42,
+          "sourceEnd": 49.66
+        },
+        {
+          "start": 73.82,
+          "end": 74.19999999999999,
+          "word": "only.",
+          "probability": 0.9905933737754822,
+          "id": 174,
+          "sourceWordIds": [
+            174
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 49.66,
+          "sourceEnd": 50.04
+        },
+        {
+          "start": 74.51999999999998,
+          "end": 74.73999999999998,
+          "word": "The",
+          "probability": 0.9916421175003052,
+          "id": 175,
+          "sourceWordIds": [
+            175
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 50.36,
+          "sourceEnd": 50.58
+        },
+        {
+          "start": 74.73999999999998,
+          "end": 75.03999999999999,
+          "word": "contract",
+          "probability": 0.9717932939529419,
+          "id": 176,
+          "sourceWordIds": [
+            176
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 50.58,
+          "sourceEnd": 50.88
+        },
+        {
+          "start": 75.03999999999999,
+          "end": 75.5,
+          "word": "itself",
+          "probability": 0.983528733253479,
+          "id": 177,
+          "sourceWordIds": [
+            177
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 50.88,
+          "sourceEnd": 51.34
+        },
+        {
+          "start": 75.5,
+          "end": 75.79999999999998,
+          "word": "won't",
+          "probability": 0.9610842764377594,
+          "id": 178,
+          "sourceWordIds": [
+            178
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 51.34,
+          "sourceEnd": 51.64
+        },
+        {
+          "start": 75.79999999999998,
+          "end": 76.05999999999999,
+          "word": "allow",
+          "probability": 0.9948310256004333,
+          "id": 179,
+          "sourceWordIds": [
+            179
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 51.64,
+          "sourceEnd": 51.9
+        },
+        {
+          "start": 76.05999999999999,
+          "end": 76.29999999999998,
+          "word": "them",
+          "probability": 0.9915997982025146,
+          "id": 180,
+          "sourceWordIds": [
+            180
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 51.9,
+          "sourceEnd": 52.14
+        },
+        {
+          "start": 76.29999999999998,
+          "end": 76.5,
+          "word": "to",
+          "probability": 0.5255106687545776,
+          "id": 181,
+          "sourceWordIds": [
+            181
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 52.14,
+          "sourceEnd": 52.34
+        },
+        {
+          "start": 76.5,
+          "end": 76.53999999999999,
+          "word": "move",
+          "probability": 0.9628139734268188,
+          "id": 182,
+          "sourceWordIds": [
+            182
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 52.34,
+          "sourceEnd": 52.38
+        },
+        {
+          "start": 76.53999999999999,
+          "end": 76.82,
+          "word": "money.",
+          "probability": 0.9726646542549133,
+          "id": 183,
+          "sourceWordIds": [
+            183
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 52.38,
+          "sourceEnd": 52.66
+        },
+        {
+          "start": 77.22,
+          "end": 77.38,
+          "word": "I",
+          "probability": 0.9931530952453613,
+          "id": 184,
+          "sourceWordIds": [
+            184
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 53.06,
+          "sourceEnd": 53.22
+        },
+        {
+          "start": 77.38,
+          "end": 77.63999999999999,
+          "word": "approve",
+          "probability": 0.9117685556411743,
+          "id": 185,
+          "sourceWordIds": [
+            185
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 53.22,
+          "sourceEnd": 53.48
+        },
+        {
+          "start": 77.63999999999999,
+          "end": 77.97999999999999,
+          "word": "3",
+          "probability": 0.9546130895614624,
+          "id": 186,
+          "sourceWordIds": [
+            186
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 53.48,
+          "sourceEnd": 53.82
+        },
+        {
+          "start": 77.97999999999999,
+          "end": 78.51999999999998,
+          "word": "USDC,",
+          "probability": 0.9823180437088013,
+          "id": 187,
+          "sourceWordIds": [
+            187
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 53.82,
+          "sourceEnd": 54.36
+        },
+        {
+          "start": 78.72,
+          "end": 78.83999999999999,
+          "word": "and",
+          "probability": 0.9855556488037109,
+          "id": 188,
+          "sourceWordIds": [
+            188
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 54.56,
+          "sourceEnd": 54.68
+        },
+        {
+          "start": 78.83999999999999,
+          "end": 78.94,
+          "word": "the",
+          "probability": 0.9727684855461121,
+          "id": 189,
+          "sourceWordIds": [
+            189
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 54.68,
+          "sourceEnd": 54.78
+        },
+        {
+          "start": 78.94,
+          "end": 79.16,
+          "word": "alert",
+          "probability": 0.9899129867553711,
+          "id": 190,
+          "sourceWordIds": [
+            190
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 54.78,
+          "sourceEnd": 55.0
+        },
+        {
+          "start": 79.16,
+          "end": 79.44,
+          "word": "fires",
+          "probability": 0.9579467177391052,
+          "id": 191,
+          "sourceWordIds": [
+            191
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 55.0,
+          "sourceEnd": 55.28
+        },
+        {
+          "start": 79.44,
+          "end": 79.72,
+          "word": "on",
+          "probability": 0.9892212152481079,
+          "id": 192,
+          "sourceWordIds": [
+            192
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 55.28,
+          "sourceEnd": 55.56
+        },
+        {
+          "start": 79.72,
+          "end": 79.94,
+          "word": "chain",
+          "probability": 0.7261161208152771,
+          "id": 193,
+          "sourceWordIds": [
+            193
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 55.56,
+          "sourceEnd": 55.78
+        },
+        {
+          "start": 79.94,
+          "end": 80.11999999999999,
+          "word": "and",
+          "probability": 0.9677761197090149,
+          "id": 194,
+          "sourceWordIds": [
+            194
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 55.78,
+          "sourceEnd": 55.96
+        },
+        {
+          "start": 80.11999999999999,
+          "end": 80.38,
+          "word": "on",
+          "probability": 0.6539542078971863,
+          "id": 195,
+          "sourceWordIds": [
+            195
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 55.96,
+          "sourceEnd": 56.22
+        },
+        {
+          "start": 80.38,
+          "end": 80.67999999999999,
+          "word": "Telegram,",
+          "probability": 0.9880674779415131,
+          "id": 196,
+          "sourceWordIds": [
+            196
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 56.22,
+          "sourceEnd": 56.52
+        },
+        {
+          "start": 81.03999999999999,
+          "end": 81.16,
+          "word": "or",
+          "probability": 0.973558247089386,
+          "id": 197,
+          "sourceWordIds": [
+            197
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 56.88,
+          "sourceEnd": 57.0
+        },
+        {
+          "start": 81.16,
+          "end": 81.32,
+          "word": "put",
+          "probability": 0.7065218687057495,
+          "id": 198,
+          "sourceWordIds": [
+            198
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 57.0,
+          "sourceEnd": 57.16
+        },
+        {
+          "start": 81.32,
+          "end": 81.44,
+          "word": "a",
+          "probability": 0.7787363529205322,
+          "id": 199,
+          "sourceWordIds": [
+            199
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 57.16,
+          "sourceEnd": 57.28
+        },
+        {
+          "start": 81.44,
+          "end": 81.72,
+          "word": "payment",
+          "probability": 0.998924195766449,
+          "id": 200,
+          "sourceWordIds": [
+            200
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 57.28,
+          "sourceEnd": 57.56
+        },
+        {
+          "start": 81.72,
+          "end": 81.95999999999998,
+          "word": "on",
+          "probability": 0.987714409828186,
+          "id": 201,
+          "sourceWordIds": [
+            201
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 57.56,
+          "sourceEnd": 57.8
+        },
+        {
+          "start": 81.95999999999998,
+          "end": 82.07999999999998,
+          "word": "the",
+          "probability": 0.5329828262329102,
+          "id": 202,
+          "sourceWordIds": [
+            202
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 57.8,
+          "sourceEnd": 57.92
+        },
+        {
+          "start": 82.07999999999998,
+          "end": 82.44,
+          "word": "schedule.",
+          "probability": 0.9329260587692261,
+          "id": 203,
+          "sourceWordIds": [
+            203
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 57.92,
+          "sourceEnd": 58.28
+        }
+      ],
+      "actualText": "But promises aren't only about money. Alerts me when NFT leaves my wallet. Alerts me if I approve someone to spend more than 2 USDC. The rules are alert only. The contract itself won't allow them to move money. I approve 3 USDC, and the alert fires on chain and on Telegram, or put a payment on the schedule.",
+      "sourceSpeechStart": 40.14,
+      "sourceSpeechEnd": 58.28,
+      "sourceCutStart": 40.066712,
+      "sourceCutEnd": 58.422857,
+      "roomToneBefore": 0.07328799999999802,
+      "roomToneAfter": 0.14285699999999935,
+      "nominalSpeechStart": 64.3,
+      "speechStart": 64.3,
+      "clipStart": 64.22671199999999,
+      "clipEnd": 82.58285699999999,
+      "duration": 18.356144999999998,
+      "tempo": 1,
+      "earlierSeconds": 0,
+      "audio": "video/narration/sections/section-06.flac",
+      "faceStartFrame": 1927,
+      "faceEndFrame": 2477
+    },
+    {
+      "id": 9,
+      "slotStart": 120,
+      "slotEnd": 132,
+      "reference": "Don't trust us? Try to break it. See what the model said, what the verifier did, and what would have happened without it.",
+      "matched": true,
+      "coverage": 1.0,
+      "firstWordIndex": 242,
+      "words": [
+        {
+          "start": 120.3,
+          "end": 120.49999999999999,
+          "word": "Don't",
+          "probability": 0.96861532330513,
+          "id": 246,
+          "sourceWordIds": [
+            246
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 72.62,
+          "sourceEnd": 72.82
+        },
+        {
+          "start": 120.49999999999999,
+          "end": 120.72,
+          "word": "trust",
+          "probability": 0.9898322820663452,
+          "id": 247,
+          "sourceWordIds": [
+            247
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 72.82,
+          "sourceEnd": 73.04
+        },
+        {
+          "start": 120.72,
+          "end": 121.02,
+          "word": "us?",
+          "probability": 0.9943874478340149,
+          "id": 248,
+          "sourceWordIds": [
+            248
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 73.04,
+          "sourceEnd": 73.34
+        },
+        {
+          "start": 121.36,
+          "end": 121.47999999999999,
+          "word": "Try",
+          "probability": 0.9580073356628418,
+          "id": 249,
+          "sourceWordIds": [
+            249
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 73.68,
+          "sourceEnd": 73.8
+        },
+        {
+          "start": 121.47999999999999,
+          "end": 121.66,
+          "word": "to",
+          "probability": 0.9945461750030518,
+          "id": 250,
+          "sourceWordIds": [
+            250
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 73.8,
+          "sourceEnd": 73.98
+        },
+        {
+          "start": 121.66,
+          "end": 121.88,
+          "word": "break",
+          "probability": 0.9938125610351562,
+          "id": 251,
+          "sourceWordIds": [
+            251
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 73.98,
+          "sourceEnd": 74.2
+        },
+        {
+          "start": 121.88,
+          "end": 122.16,
+          "word": "it,",
+          "probability": 0.9973468780517578,
+          "id": 252,
+          "sourceWordIds": [
+            252
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 74.2,
+          "sourceEnd": 74.48
+        },
+        {
+          "start": 122.39999999999999,
+          "end": 122.6,
+          "word": "see",
+          "probability": 0.9822956323623657,
+          "id": 253,
+          "sourceWordIds": [
+            253
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 74.72,
+          "sourceEnd": 74.92
+        },
+        {
+          "start": 122.6,
+          "end": 122.77999999999999,
+          "word": "what",
+          "probability": 0.9933409094810486,
+          "id": 254,
+          "sourceWordIds": [
+            254
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 74.92,
+          "sourceEnd": 75.1
+        },
+        {
+          "start": 122.77999999999999,
+          "end": 122.89999999999999,
+          "word": "the",
+          "probability": 0.9886704683303833,
+          "id": 255,
+          "sourceWordIds": [
+            255
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 75.1,
+          "sourceEnd": 75.22
+        },
+        {
+          "start": 122.89999999999999,
+          "end": 123.05999999999999,
+          "word": "model",
+          "probability": 0.5059893727302551,
+          "id": 256,
+          "sourceWordIds": [
+            256
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 75.22,
+          "sourceEnd": 75.38
+        },
+        {
+          "start": 123.05999999999999,
+          "end": 123.44,
+          "word": "said,",
+          "probability": 0.8466658592224121,
+          "id": 257,
+          "sourceWordIds": [
+            257
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 75.38,
+          "sourceEnd": 75.76
+        },
+        {
+          "start": 123.74,
+          "end": 123.88,
+          "word": "what",
+          "probability": 0.989522397518158,
+          "id": 258,
+          "sourceWordIds": [
+            258
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 76.06,
+          "sourceEnd": 76.2
+        },
+        {
+          "start": 123.88,
+          "end": 124.03999999999999,
+          "word": "the",
+          "probability": 0.9812698364257812,
+          "id": 259,
+          "sourceWordIds": [
+            259
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 76.2,
+          "sourceEnd": 76.36
+        },
+        {
+          "start": 124.03999999999999,
+          "end": 124.33999999999999,
+          "word": "verifier",
+          "probability": 0.9458016455173492,
+          "id": 260,
+          "sourceWordIds": [
+            260
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 76.36,
+          "sourceEnd": 76.66
+        },
+        {
+          "start": 124.33999999999999,
+          "end": 124.72,
+          "word": "did,",
+          "probability": 0.997471809387207,
+          "id": 261,
+          "sourceWordIds": [
+            261
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 76.66,
+          "sourceEnd": 77.04
+        },
+        {
+          "start": 124.88,
+          "end": 125.1,
+          "word": "and",
+          "probability": 0.979339063167572,
+          "id": 262,
+          "sourceWordIds": [
+            262
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 77.2,
+          "sourceEnd": 77.42
+        },
+        {
+          "start": 125.1,
+          "end": 125.19999999999999,
+          "word": "what",
+          "probability": 0.9948263764381409,
+          "id": 263,
+          "sourceWordIds": [
+            263
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 77.42,
+          "sourceEnd": 77.52
+        },
+        {
+          "start": 125.19999999999999,
+          "end": 125.32,
+          "word": "would",
+          "probability": 0.9902158975601196,
+          "id": 264,
+          "sourceWordIds": [
+            264
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 77.52,
+          "sourceEnd": 77.64
+        },
+        {
+          "start": 125.32,
+          "end": 125.44,
+          "word": "have",
+          "probability": 0.9123172760009766,
+          "id": 265,
+          "sourceWordIds": [
+            265
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 77.64,
+          "sourceEnd": 77.76
+        },
+        {
+          "start": 125.44,
+          "end": 125.72,
+          "word": "happened",
+          "probability": 0.9911711812019348,
+          "id": 266,
+          "sourceWordIds": [
+            266
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 77.76,
+          "sourceEnd": 78.04
+        },
+        {
+          "start": 125.72,
+          "end": 126.03999999999999,
+          "word": "without",
+          "probability": 0.9978552460670471,
+          "id": 267,
+          "sourceWordIds": [
+            267
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 78.04,
+          "sourceEnd": 78.36
+        },
+        {
+          "start": 126.03999999999999,
+          "end": 126.46,
+          "word": "it.",
+          "probability": 0.9966294169425964,
+          "id": 268,
+          "sourceWordIds": [
+            268
+          ],
+          "probabilitySource": "Original ASR token, before display-word corrections",
+          "sourceStart": 78.36,
+          "sourceEnd": 78.78
+        }
+      ],
+      "actualText": "Don't trust us? Try to break it, see what the model said, what the verifier did, and what would have happened without it.",
+      "sourceSpeechStart": 72.62,
+      "sourceSpeechEnd": 78.78,
+      "sourceCutStart": 72.47,
+      "sourceCutEnd": 78.93,
+      "roomToneBefore": 0.15000000000000568,
+      "roomToneAfter": 0.15000000000000568,
+      "nominalSpeechStart": 120.3,
+      "speechStart": 120.3,
+      "clipStart": 120.14999999999999,
+      "clipEnd": 126.61,
+      "duration": 6.460000000000008,
+      "tempo": 1,
+      "earlierSeconds": 0,
+      "audio": "video/narration/sections/section-09.flac",
+      "faceStartFrame": 3604,
+      "faceEndFrame": 3798
+    }
+  ],
+  "pending": [
+    {
+      "id": "goals",
+      "slotStart": 90,
+      "slotEnd": 120,
+      "nominalSpeechStart": 90.3,
+      "source": "assets/mine-update.mp4",
+      "take": 1
+    },
+    {
+      "id": "closing",
+      "slotStart": 132,
+      "slotEnd": 140,
+      "nominalSpeechStart": 132.3,
+      "source": "assets/mine-update.mp4",
+      "take": 2
+    }
+  ],
+  "syntheticVoiceAllowed": false,
+  "finalCaptions": "Generate from actual final placed word timings; never subtitle the pending script as if spoken"
+}

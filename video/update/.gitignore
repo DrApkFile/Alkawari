@@ -1,0 +1,6 @@
+/assets/music-bed.wav
+/render/assets/
+/render/compositions/
+.transcode-cache/
+.thumbnails/
+.waveform-cache/

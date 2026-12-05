@@ -1,0 +1,49 @@
+{
+  "classification": "existing owned media and fresh live browser capture; no generated product screens or voice",
+  "sourceCommit": "2790680d017bf46592eee3c4f694ffd3e143c470",
+  "capture": "evidence/demo-update/2026-12-05T17-01-06.288Z/capture.json",
+  "claim": "C30",
+  "files": [
+    {
+      "path": "video/out/alkawari-screen-2m10.mp4",
+      "sha256": "e2e56ee50dfb83570e46bd61e063f9847bc964bdd9dc80e7509c950ea20fd219"
+    },
+    {
+      "path": "assets/music.mp3",
+      "sha256": "f286f61680effea21e15cd831da048c0f8aeda9f96dc9890ba38af482c8c2b55"
+    },
+    {
+      "path": "assets/mine.mp4",
+      "sha256": "46ef8886cb4fc9442e76f21c6c09811134ba32c606e63f4c7be43fa57dd30741"
+    },
+    {
+      "path": "video/update/assets/cap.mp4",
+      "sha256": "867045bf58ff80b2bf6b62db9193e7fdb2ee3d85d746fa06a5f5ceca03b97bb9"
+    },
+    {
+      "path": "video/update/assets/floor.mp4",
+      "sha256": "b42889f39cb6f3149d90631c7871b18e3b3798ade0de9603d8c8a5af2e70ec56"
+    },
+    {
+      "path": "video/update/assets/original.mp4",
+      "sha256": "e2e56ee50dfb83570e46bd61e063f9847bc964bdd9dc80e7509c950ea20fd219"
+    },
+    {
+      "path": "video/update/assets/progress.mp4",
+      "sha256": "d12629689bb05a3804c6e79fdaa8acaea6f5e6a742e9e5d1dc9595eb914210b8"
+    },
+    {
+      "path": "video/update/assets/proof.mp4",
+      "sha256": "e0f7a798f1f66f277aa573602edae70821dc928ca51c01d20dd5e0c1cacc4691"
+    },
+    {
+      "path": "video/update/assets/summary.mp4",
+      "sha256": "70c0374b30ae512e5ab1c8877e727084376095ff21f92ef72a9d1830fc2359f6"
+    },
+    {
+      "path": "evidence/demo-update/2026-12-05T17-01-06.288Z/raw/page@db09fed99d8d1c52c3512a600ba9783b.webm",
+      "sha256": "c152dcab5f16650eab3f3a00f152e6a69548de9e315dd9b96cbfef14569e4524"
+    }
+  ],
+  "pendingRealRecording": "assets/mine-update.mp4"
+}

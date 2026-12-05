@@ -1,0 +1,12 @@
+<template><style>
+#root{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;background:#eff0f2}
+#goal-summary-camera{position:absolute;inset:0;transform-origin:0 0}
+video{width:100%;height:100%;object-fit:cover}
+.note{position:absolute;right:100px;top:65px;padding:13px 22px;border-radius:14px;background:#1e325a;color:white;font:500 28px "Instrument Sans",sans-serif}
+.title{position:absolute;left:100px;top:900px;max-width:1700px;background:#eff0f2;color:#1e325a;border-radius:16px;padding:18px 25px;font:400 44px Fraunces,serif}
+</style><div id="root" data-composition-id="goal-summary" data-duration="6" data-width="1920" data-height="1080">
+<div id="goal-summary-camera" data-layout-allow-overflow><video id="goal-summary-video" class="clip" data-start="0" data-duration="6" src="assets/summary.mp4" muted playsinline></video></div>
+<div id="goal-summary-note" class="note">Unsigned review · no new transaction</div><div id="goal-summary-title" class="title">Bills first. Then savings.</div>
+</div><script>const tl=gsap.timeline({paused:true});
+tl.fromTo("#goal-summary-camera",{scale:1,x:0,y:0},{scale:1.5,x:-270.0,y:0,duration:1.2,ease:"power2.inOut"},.4);
+window.__timelines["goal-summary"]=tl;</script></template>

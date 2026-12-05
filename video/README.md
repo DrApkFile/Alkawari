@@ -1,5 +1,9 @@
 # Alkawari screen demo
 
+The new 140-second update is in [update/](update/README.md). It adds fresh live
+goals footage and preserves these original 130-second deliverables. Its new real
+narration is pending the two takes in [update/RECORDING.txt](update/RECORDING.txt).
+
 130 seconds · 1920 × 1080 · 30 fps · 3,900 frames. Real footage from https://alkawari.vercel.app, with real testnet transactions. No voiceover; supplied music and synthesized interaction sounds.
 
 The deliverables are `out/alkawari-screen-2m10.mp4` and `out/alkawari-screen-2m10-timestamps.mp4`. Rendered MP4s are local artifacts; editable source and evidence are committed.
