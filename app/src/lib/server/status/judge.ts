@@ -38,30 +38,38 @@ export function rpcCheck(name: string, chainId: number, read: Read<{ readonly nu
 export interface ExecutorRead {
   readonly balance: bigint;
   readonly debt: bigint;
+  readonly reserves: bigint;
 }
 
 export function executorCheck(name: string, chainId: number, read: Read<ExecutorRead>, measured: { readonly maxCostWei: bigint; readonly n: number } | null): Check {
   const base = { id: `executor-${chainId}`, title: `Executor on ${name}: ETH reserve for callbacks` };
-  if (!read.ok) return { ...base, level: "red", value: "not read", reason: `Could not read the executor's balance or debt: ${read.error}`, raw: null };
+  if (!read.ok) return { ...base, level: "red", value: "not read", reason: `Could not read the executor's balance, prepaid credit or debt: ${read.error}`, raw: null };
   const balance = money(read.value.balance, ETH);
-  if (read.value.debt > 0n) return { ...base, level: "red", value: balance.text, reason: `The callback proxy records a debt of ${money(read.value.debt, ETH).text}; callbacks stop until it is paid.`, raw: balance.raw };
+  const prepaid = money(read.value.reserves, ETH);
+  const available = read.value.balance + read.value.reserves;
+  const value = `${balance.text} balance, ${prepaid.text} prepaid`;
+  const raw = `balance ${read.value.balance.toString()} wei; reserves ${read.value.reserves.toString()} wei`;
+  if (read.value.debt > 0n) return { ...base, level: "red", value, reason: `The callback proxy records a debt of ${money(read.value.debt, ETH).text}; callbacks stop until it is paid, even if contract balance or prepaid credit is shown.`, raw };
   if (measured === null || measured.maxCostWei === 0n) {
-    return { ...base, level: "amber", value: balance.text, reason: "No measured callback cost on this chain, so callbacks left can't be estimated.", raw: balance.raw };
+    return { ...base, level: "amber", value, reason: "No measured callback cost on this chain, so callbacks left can't be estimated.", raw };
   }
-  const left = read.value.balance / measured.maxCostWei;
+  const left = available / measured.maxCostWei;
   const level = left < CALLBACKS_RED_BELOW ? "red" : left < CALLBACKS_AMBER_BELOW ? "amber" : "green";
   const cost = money(measured.maxCostWei, ETH).text;
   const why = level === "green" ? "Enough for many callbacks." : `Fewer than ${(level === "red" ? CALLBACKS_RED_BELOW : CALLBACKS_AMBER_BELOW).toString()} callbacks left: top up the executor with ETH.`;
-  return { ...base, level, value: `${balance.text}, about ${left.toString()} callbacks left`, reason: `${why} At the highest measured cost, ${cost} per callback (n=${measured.n}, evidence/callback-cost.json). No debt.`, raw: balance.raw };
+  return { ...base, level, value: `${value}, about ${left.toString()} callbacks at the recorded cost`, reason: `${why} Uses contract balance plus prepaid credit. At the highest measured cost, ${cost} per callback (n=${measured.n}, evidence/callback-cost.json). Future fees can change. No debt.`, raw };
 }
 
 export function engineCheck(read: Read<ExecutorRead>): Check {
   const base = { id: "engine", title: "Engine on Reactive Lasna: lREACT balance and system-contract debt" };
-  if (!read.ok) return { ...base, level: "red", value: "not read", reason: `Could not read the engine's balance or debt: ${read.error}`, raw: null };
+  if (!read.ok) return { ...base, level: "red", value: "not read", reason: `Could not read the engine's balance, prepaid credit or debt: ${read.error}`, raw: null };
   const balance = money(read.value.balance, LREACT);
-  if (read.value.debt > 0n) return { ...base, level: "red", value: `${balance.text}, debt ${money(read.value.debt, LREACT).text}`, reason: "Any debt stops every reaction until it is covered.", raw: balance.raw };
-  const level = read.value.balance < ENGINE_RED_BELOW_WEI ? "red" : read.value.balance < ENGINE_AMBER_BELOW_WEI ? "amber" : "green";
-  return { ...base, level, value: `${balance.text}, debt 0`, reason: level === "green" ? "Funded, no debt." : "Low lREACT: reactions will stop when it runs out. Top up the engine.", raw: balance.raw };
+  const prepaid = money(read.value.reserves, LREACT);
+  const available = read.value.balance + read.value.reserves;
+  const value = `${balance.text} balance, ${prepaid.text} prepaid`;
+  if (read.value.debt > 0n) return { ...base, level: "red", value: `${value}, debt ${money(read.value.debt, LREACT).text}`, reason: "Any debt stops every reaction until it is covered.", raw: balance.raw };
+  const level = available < ENGINE_RED_BELOW_WEI ? "red" : available < ENGINE_AMBER_BELOW_WEI ? "amber" : "green";
+  return { ...base, level, value: `${value}, debt 0`, reason: level === "green" ? "Contract balance and prepaid credit checked, no debt." : "Low combined lREACT balance and prepaid credit. Add fee credit before it runs out.", raw: `balance ${read.value.balance.toString()} wei; reserves ${read.value.reserves.toString()} wei` };
 }
 
 export type GroqProbe = { readonly kind: "no_key" } | { readonly kind: "answered"; readonly httpStatus: number; readonly latencyMs: number } | { readonly kind: "failed"; readonly error: string };

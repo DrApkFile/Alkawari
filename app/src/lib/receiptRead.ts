@@ -43,7 +43,7 @@ export type ChainRuleRead =
   | { readonly kind: "not_yet"; readonly message: string }
   | { readonly kind: "unreadable"; readonly message: string };
 
-export async function readChainRuleOnce(io: ReadBackIo, deploymentId: number, chainId: number, ruleId: bigint, createTx: Hex, registry: Registry): Promise<ChainRuleRead> {
+export async function readChainRuleOnce(io: ReadBackIo, deploymentId: number, chainId: number, ruleId: bigint, createTx: Hex | null, registry: Registry): Promise<ChainRuleRead> {
   const deployment = deploymentFor(deploymentId, chainId);
   if (deployment === null) return { kind: "unreadable", message: `Alkawari deployment ${deploymentId} has no executor on chain ${chainId}.` };
   const read = await readRuleBack(io, deployment, ruleId, createTx);

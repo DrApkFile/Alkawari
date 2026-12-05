@@ -11,7 +11,9 @@ export type TxState =
 
 export async function readReceipt(chainId: number, hash: Hex, timeoutMs: number): Promise<TxState> {
   try {
-    const receipt = await publicClient(chainId).waitForTransactionReceipt({ hash, timeout: timeoutMs });
+    const client = publicClient(chainId);
+    const mined = await client.getTransactionReceipt({ hash }).catch(() => null);
+    const receipt = mined ?? await client.waitForTransactionReceipt({ hash, timeout: timeoutMs });
     return receipt.status === "success"
       ? { state: "Confirmed", hash, blockNumber: receipt.blockNumber, receipt }
       : { state: "Failed", hash, blockNumber: receipt.blockNumber };

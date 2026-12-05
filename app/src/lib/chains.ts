@@ -3,6 +3,7 @@ import { baseSepolia, unichainSepolia } from "viem/chains";
 import { TESTNET_REGISTRY, deploymentById, deploymentChain, type RuleAbi } from "@alkawari/core";
 
 export const LASNA_CHAIN_ID = 5318007;
+export const REACTIVE_SYSTEM_ADDRESS: Address = "0x8888888888888888888888888888888888888888";
 export const BASE_SEPOLIA_LOG_RANGE = 200n;
 export const UNICHAIN_SEPOLIA_LOG_RANGE = 1_000n;
 export const LASNA_LOG_RANGE = 10_000n;

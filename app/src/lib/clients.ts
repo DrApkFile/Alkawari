@@ -24,7 +24,7 @@ export function preflightClient(chainId: number): PreflightClient {
       const block = await client.getBlock({ blockTag: "latest" });
       return { number: block.number, timestamp: block.timestamp };
     },
-    call: (tx) => client.call({ account: tx.account, to: tx.to, data: tx.data, blockNumber: tx.blockNumber }),
+    call: (tx) => client.call({ account: tx.account, to: tx.to, data: tx.data, blockNumber: tx.blockNumber, ...(tx.value === undefined ? {} : { value: tx.value }) }),
   };
 }
 

@@ -10,7 +10,7 @@ const MAX_SIGNED = 50;
 const uint = z.string().regex(/^(0|[1-9]\d*)$/);
 const hex = z.custom<Hex>((value) => isHex(value, { strict: true }), "not hex");
 
-const recordSchema = z.strictObject({
+export const signedRecordSchema = z.strictObject({
   deployment: z.number().int().positive().optional(),
   chainId: z.number().int(),
   ruleId: uint,
@@ -21,9 +21,9 @@ const recordSchema = z.strictObject({
   createdBlock: uint,
 });
 
-const listSchema = z.array(recordSchema).max(MAX_SIGNED);
+const listSchema = z.array(signedRecordSchema).max(MAX_SIGNED);
 
-export type SignedRecord = z.infer<typeof recordSchema>;
+export type SignedRecord = z.infer<typeof signedRecordSchema>;
 
 export type SignedRead = { readonly ok: true; readonly records: readonly SignedRecord[] } | { readonly ok: false };
 

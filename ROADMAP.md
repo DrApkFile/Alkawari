@@ -12,12 +12,10 @@
 - Human labels for B1/B2 from `eval/labels/blind-sheet.csv` (the `labels.human` field is null; filling it is a new labels version and a new manifest).
 - Address book for relationships: 21 of 30 B5 requests name a payee by relationship ("my landlord", "my friend Sam") that the benchmark address book (savings, mum) can't resolve, so they are refusals (D34). A larger benchmark address book would be a new, separately frozen context, not an edit to B5.
 - Challenger through the identical planner pipeline: `packages/planner` calls Groq only; an OpenRouter planner transport for the challenger runs in EVAL_DESIGN is not built.
-- App: pause and resume buttons on the status page (it shows the state from `RulePaused`/`RuleResumed`, but has no button).
 - App: DEMO wallet mode on testnet (PRD §11 P0), labelled DEMO everywhere.
 - App: edit fields on the review screen (PRD §11 "compose → review/edit fields"); today the user rephrases the sentence.
-- App: a wallet's rules read from `RuleCreated` logs by owner; today `/app` lists only rules made in this browser.
-- Portable receipts: the signed summary and its notes live only in the browser that signed (D39). Checking from another device would need the summary hash stored on chain (a contract change).
-- A getter for a rule's trigger fields (`triggerChainId`, `triggerToken`, `minAmount`, `everySeconds`): the read-back takes them from the `RuleCreated` log (D39). Only a contract change can add one.
+- Portable receipts: bind the approved summary hash on chain, so a file can establish more than consistency with public rule parameters. Download and read-only file comparison are implemented; imported files are not authenticated signing history (D55).
+- Large-wallet discovery: an owner index or indexed event service to avoid paging through every executor rule. The current getter-based inventory is bounded per read and continues on request (D55).
 - Change a rule in one transaction (`replaceRule`) so there is no gap between cancel and create, and the daily count can carry over on chain (D40). Designed in `briefing/DESIGN-watch.md` A.11; cut from deployment 3 (D47). Adding it later needs a new executor (deployment 4).
 - Engine-side per-rule forward cap for watch rules (e.g. per day), so a contract spamming fake logs costs callbacks only up to the cap (THREAT_MODEL A11). It would not save the reactions.
 - "Start tomorrow" reminders outside the open page (browser notifications or a calendar file); today the page must be open or revisited (D40).
@@ -28,3 +26,4 @@
 - Hosted bot: smart-contract wallet linking (ERC-1271 / ERC-6492 signature checks); unlinking from the app as well as by /stop; a measured CPU time per cron run on Cloudflare.
 - Notifier for previous deployments: it watches only the current deployment's executors.
 - Landing page: self-host the hero video and the Helvetica font so `/` makes no third-party requests (today CloudFront and db.onlinewebfonts.com).
+- Goal-based payments, priority bills, shared wallet budgets and protected balances: proposed product directions, not selected for this release. Each needs verifier semantics, on-chain accounting, recovery behavior and independent evidence.

@@ -47,8 +47,9 @@ async function readFullRule(io: ReadBackIo, target: RuleTarget, ruleId: bigint):
   }
 }
 
-export async function readRuleBack(io: ReadBackIo, target: RuleTarget, ruleId: bigint, createTx: Hex): Promise<ReadBackOutcome> {
+export async function readRuleBack(io: ReadBackIo, target: RuleTarget, ruleId: bigint, createTx: Hex | null): Promise<ReadBackOutcome> {
   if (target.abi === "v3") return readFullRule(io, target, ruleId);
+  if (createTx === null) return { ok: false, transient: true, message: "This older deployment needs its creation transaction to read the trigger. Read older blocks on the rule page, then try again." };
   const { chainId, executor } = target;
   let rule: ChainRule;
   let logs: readonly Log[];
