@@ -1,0 +1,101 @@
+[WebServer] (node:1428528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn allow-scripts .npmrc allow-scripts setting is being ignored because --allow-scripts was passed on the command line
+[WebServer] (node:1428543) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:1428567) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium-390] › e2e/goals.spec.ts:10:1 › G12 goals navigation stays reachable without overflow across tablet and desktop widths (4.7s)
+(node:1428685) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [chromium-390] › e2e/goals.spec.ts:20:1 › G12 the real goals editor verifies an undeployed draft without offering a fake signing flow at mobile width (1.1s)
+(node:1428770) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [chromium-390] › e2e/goals.spec.ts:41:1 › G12 actual goals wallet components approve exact reviewed terms and recover an UNKNOWN creation without resubmitting (6.6s)
+
+
+  1) [chromium-390] › e2e/goals.spec.ts:10:1 › G12 goals navigation stays reachable without overflow across tablet and desktop widths 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0
+    Received:    114
+
+      14 |     if (width < 1024) await page.getByRole("button", { name: "Menu", exact: true }).click();
+      15 |     await expect(page.getByRole("link", { name: "Goals and bills", exact: true }).filter({ visible: true })).toBeVisible();
+    > 16 |     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+         |                                                                                          ^
+      17 |   }
+      18 | });
+      19 |
+        at /home/kingghidorah/Documents/projects/bounties/alkawari/app/e2e/goals.spec.ts:16:90
+
+    Error Context: test-results/goals-G12-goals-navigation-a99cb-s-tablet-and-desktop-widths-chromium-390/error-context.md
+
+  2) [chromium-390] › e2e/goals.spec.ts:20:1 › G12 the real goals editor verifies an undeployed draft without offering a fake signing flow at mobile width 
+
+    Error: locator.fill: Error: strict mode violation: getByLabel('Your goals plan') resolved to 2 elements:
+        1) <textarea maxlength="1000" class="flex flex-col gap-1 text-[13px] text-[#5E6470] mt-2 min-h-32" placeholder="When I get USDC on Base, pay 3 USDC rent to landlord every day first, then save 5 USDC for trip to savings"></textarea> aka getByRole('textbox', { name: 'Your goals plan' })
+        2) <section aria-labelledby="goals-list-title" class="panel my-4 p-4 md:p-6 rounded-[1.5rem] md:rounded-[2.2rem] backdrop-blur-xl min-w-0 bg-white/30 ">…</section> aka getByRole('region', { name: 'Your goals plans' })
+
+    Call log:
+      - waiting for getByLabel('Your goals plan')
+
+
+      25 |   });
+      26 |   await page.goto("/goals");
+    > 27 |   await page.getByLabel("Your goals plan").fill(GOAL_TEST_TEXT);
+         |                                            ^
+      28 |   for (const [label, value] of [["Maximum USDC per trigger", GOAL_TEST_SETTINGS.perRun], ["This plan's daily cap (USDC)", GOAL_TEST_SETTINGS.perDay], ["Shared goals daily cap (USDC)", GOAL_TEST_SETTINGS.walletPerDay], ["Keep this balance (USDC)", GOAL_TEST_SETTINGS.protectedBalance]] as const) await page.getByLabel(label, { exact: true }).fill(value);
+      29 |   await page.getByRole("button", { name: "Check my goals plan" }).click();
+      30 |   const review = page.getByTestId("goals-review");
+        at /home/kingghidorah/Documents/projects/bounties/alkawari/app/e2e/goals.spec.ts:27:44
+
+    Error Context: test-results/goals-G12-the-real-goals-e-a83ea-igning-flow-at-mobile-width-chromium-390/error-context.md
+
+  3) [chromium-390] › e2e/goals.spec.ts:41:1 › G12 actual goals wallet components approve exact reviewed terms and recover an UNKNOWN creation without resubmitting 
+
+    Error: page.evaluate: Execution context was destroyed, most likely because of a navigation
+
+       at goalsMock.ts:32
+
+      30 |       } else if (request.method === "eth_getTransactionByHash" || request.method === "eth_getTransactionReceipt") {
+      31 |         const hash = params[0];
+    > 32 |         const raw = await page.evaluate((key) => localStorage.getItem(key), `e2e.transaction:${String(hash)}`);
+         |                                ^
+      33 |         if (raw !== null) {
+      34 |           const sent = transaction.parse(JSON.parse(raw));
+      35 |           const confirmed = hash === APPROVAL_TX || createdConfirmed;
+        at map (/home/kingghidorah/Documents/projects/bounties/alkawari/app/e2e/goalsMock.ts:32:32)
+        at /home/kingghidorah/Documents/projects/bounties/alkawari/app/e2e/goalsMock.ts:19:48
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator: getByRole('button', { name: 'Create this goals plan', exact: true })
+    Expected: disabled
+    Error: Test ended.
+
+    Call log:
+      - Expect "toBeDisabled" getByRole('button', { name: 'Create this goals plan', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Create this goals plan', exact: true })
+      - Test ended.
+
+
+      56 |   await expect.poll(() => page.evaluate(() => localStorage.getItem("e2e.submitted"))).toBe("2");
+      57 |   await page.reload();
+    > 58 |   await expect(page.getByRole("button", { name: "Create this goals plan", exact: true })).toBeDisabled();
+         |                                                                                           ^
+      59 |   const recheck = page.getByRole("button", { name: "Read this transaction again" });
+      60 |   await expect(recheck).toBeEnabled({ timeout: 10_000 });
+      61 |   rpc.confirmCreate();
+        at /home/kingghidorah/Documents/projects/bounties/alkawari/app/e2e/goals.spec.ts:58:91
+
+    Error Context: test-results/goals-G12-actual-goals-wal-510b1-eation-without-resubmitting-chromium-390/error-context.md
+
+  3 failed
+    [chromium-390] › e2e/goals.spec.ts:10:1 › G12 goals navigation stays reachable without overflow across tablet and desktop widths 
+    [chromium-390] › e2e/goals.spec.ts:20:1 › G12 the real goals editor verifies an undeployed draft without offering a fake signing flow at mobile width 
+    [chromium-390] › e2e/goals.spec.ts:41:1 › G12 actual goals wallet components approve exact reviewed terms and recover an UNKNOWN creation without resubmitting 

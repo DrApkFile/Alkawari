@@ -1,0 +1,11 @@
+{
+  "classification": "clean clone local verification",
+  "startedAt": "2026-12-05T10:38:03.788071+00:00",
+  "sourceCommit": "f70c53f36b938c02b720301c2388622b98517166",
+  "clone": "/home/kingghidorah/Documents/projects/bounties/alkawari/video/.hyperframes/gate-clone",
+  "passed": true,
+  "dependencies": "Reused dependencies with an identical committed lock",
+  "statusBeforeGate": "",
+  "statusAfterGate": "",
+  "finishedAt": "2026-12-05T10:51:56.881091+00:00"
+}

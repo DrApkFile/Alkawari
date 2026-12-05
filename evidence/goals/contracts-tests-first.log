@@ -1,0 +1,6 @@
+Error: Compiler run failed:
+Error (5462): Invalid array length, expected integer literal or constant expression.
+  --> src/goals/GoalTypes.sol:88:13:
+   |
+88 |     uint256[GoalLimits.MAX_ITEMS] amounts;
+   |             ^^^^^^^^^^^^^^^^^^^^

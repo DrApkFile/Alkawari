@@ -1,0 +1,17 @@
+
+ RUN  v5.1.2 /home/kingghidorah/Documents/projects/bounties/alkawari
+
+ ✓ app/test/goalsRoute.test.ts > G10 goals endpoint with controlled model output and real verifier > returns an honestly unsigned draft when no deployment exists, and the browser independently verifies it 48ms
+ ✓ app/test/goalsRoute.test.ts > G10 goals endpoint with controlled model output and real verifier > rejects unknown request properties and excessive precision before calling the model 5ms
+ ✓ app/test/goalsRoute.test.ts > G10 goals endpoint with controlled model output and real verifier > refuses unavailable chain time without a fabricated timestamp or model call 2ms
+ ✓ app/test/goalsRoute.test.ts > G10 goals endpoint with controlled model output and real verifier > passes a planner outage through without substituting a plan 3ms
+ ✓ app/test/goalsRoute.test.ts > G10 goals endpoint with controlled model output and real verifier > refuses an invented recipient and model output containing hidden extra fields 3ms
+ ✓ app/test/goalsActivity.test.ts > G11 goals activity reads bounded actual events without inventing registration > decodes the goals shared-budget refusal by its own enum and respects provider page limits 27ms
+ ✓ app/test/goalsActivity.test.ts > G11 goals activity reads bounded actual events without inventing registration > does not read exhausted cursors again or turn missing events into a watching status 3ms
+ ✓ app/test/goalsActivity.test.ts > G11 goals activity reads bounded actual events without inventing registration > rejects another emitter or executor even when event signatures and plan IDs match 5ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  10:46:22
+   Duration  35.00s (import 92%, transform 8%)
+

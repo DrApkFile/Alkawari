@@ -1,0 +1,19 @@
+{
+  "classification": "unsigned RPC-fork simulation; no broadcast or keystore access",
+  "sourceCommit": "f70c53f36b938c02b720301c2388622b98517166",
+  "command": [
+    "forge",
+    "script",
+    "script/DeployGoals.s.sol:DeployGoals",
+    "--sig",
+    "deployEngine(uint256)",
+    "100000000000000000",
+    "--rpc-url",
+    "lasna",
+    "--sender",
+    "0x2B40C3271B664f096D888569577dA82bFF6Cf234"
+  ],
+  "passed": true,
+  "exitCode": 0,
+  "log": "evidence/goals/engine-simulation-2026-12-05T10-38-43Z.log"
+}

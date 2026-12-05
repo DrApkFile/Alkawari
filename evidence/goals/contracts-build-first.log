@@ -1,0 +1,814 @@
+Compiling 49 files with Solc 0.8.30
+Solc 0.8.30 finished in 25.72s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to view
+  --> test/EngineTwoExecutors.t.sol:69:5:
+   |
+69 |     function _countExecuted() private returns (uint256 count_) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/AlkawariEngine.sol:57:83
+   │
+57 │             _onWatchLog(log_, WatchHit(TriggerKind.APPROVAL_GIVEN, value, address(uint160(log_.topic2)), 0, 0));
+   │                                                                                   ━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint160' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/AlkawariEngine.sol:59:83
+   │
+59 │             _onWatchLog(log_, WatchHit(TriggerKind.NFT_SENT, log_.topic3, address(uint160(log_.topic2)), 0, 0));
+   │                                                                                   ━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint160' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[uninitialized-local]: local variable is read before being initialized
+   ╭▸ src/AlkawariEngine.sol:89:21
+   │
+89 │                 if (drops == AlkawariLimits.MAX_EXPIRED_DROPS_PER_REACT) continue;
+   │                     ━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ src/AlkawariEngine.sol:126:9
+    │
+126 │ ┏         SYSTEM.requestCallbackV_1_0(
+127 │ ┃             ISystemContract.CallbackConfiguration_V_1_0({
+128 │ ┃                 chainId: chainId_,
+129 │ ┃                 recipient: executor_,
+    ‡ ┃
+132 │ ┃             })
+133 │ ┃         );
+    │ ┗━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/EngineRuleSet.sol:47:9
+   │
+47 │         emit RuleUnregistered(ref.chainId, ref.executor, ref.ruleId);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AlkawariEngine.sol:125:9
+    │
+125 │         emit TriggerForwarded(chainId_, executor_, ruleId_, triggerKey_, observed_);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/EngineRuleSet.sol:60:9
+   │
+60 │         emit SubscriptionChanged(closed_.subscriptionKey, false);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[uninitialized-local]: local variable is read before being initialized
+    ╭▸ src/AlkawariEngine.sol:107:21
+    │
+107 │                 if (drops == AlkawariLimits.MAX_EXPIRED_DROPS_PER_REACT) continue;
+    │                     ━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/EngineRuleSet.sol:54:9
+   │
+54 │         emit RuleUnregistered(ref.chainId, ref.executor, ref.ruleId);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/AlkawariExecutor.sol:41:43
+   │
+41 │         if (reason != RefusalReason.NONE) emit RuleRefused(ruleId_, triggerKey_, reason);
+   │                                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/AlkawariExecutor.sol:102:9
+    │
+102 │         emit RuleExecuted(ruleId_, triggerKey_, amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/AlkawariExecutor.sol:87:24
+   │
+87 │         uint64 today = uint64(block.timestamp / 1 days);
+   │                        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[divide-before-multiply]: division before multiplication may lose precision
+    ╭▸ src/AlkawariExecutor.sol:108:16
+    │
+108 │         return (observed_ / denominator) * bps_ + ((observed_ % denominator) * bps_) / denominator;
+    │                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/divide-before-multiply
+
+warning[reentrancy-no-eth]: external call can be reentered before `_executing` is updated
+   ╭▸ src/AlkawariGoals.sol:38:17
+   │
+38 │             try this.settleAllocation(planId_, triggerKey_, allocation) {
+   │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/AlkawariGoals.sol:39:59
+   │
+39 │ … != GoalReason.NONE) emit GoalAllocationStopped(planId_, triggerKey_, allocation.stoppedAt, allocation.reason);
+   │                       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/AlkawariGoals.sol:41:17
+   │
+41 │                 emit GoalRunRefused(planId_, triggerKey_, GoalReason.TRANSFER_FAILED);
+   │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[calls-loop]: external call inside a loop
+   ╭▸ src/AlkawariGoals.sol:85:44
+   │
+85 │         (bool ok, bytes memory returned) = actionToken.call(abi.encodeCall(IERC20Minimal.transferFrom, (owner_, recipient_, amount_)));
+   │                                            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/AlkawariGoals.sol:80:9
+   │
+80 │         emit RuleExecuted(planId_, triggerKey_, allocation_.total);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/goals/GoalState.sol:91:25
+   │
+91 │         if (completed_) emit GoalPlanCompleted(planId_);
+   │                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/goals/GoalState.sol:92:9
+   │
+92 │         emit RuleCancelled(planId_);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/AlkawariGoals.sol:69:54
+   │
+69 │                 if (item.paidInPeriod > item.target) revert GoalInvalid();
+   │                                                      ━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/AlkawariGoals.sol:72:76
+   │
+72 │             if (item.intervalSeconds == 0 && item.totalPaid > item.target) revert GoalInvalid();
+   │                                                                            ━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/AlkawariGoals.sol:77:80
+   │
+77 │             if (amount != 0 && !_pull(plan.owner, items[i].recipient, amount)) revert GoalTokenTransferFailed();
+   │                                                                                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/AlkawariGoals.sol:66:33
+   │
+66 │                 uint64 period = uint64((block.timestamp - plan.createdAt) / item.intervalSeconds);
+   │                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[missing-events-access-control]: `ownerOf` is changed without an event but is used for access control
+   ╭▸ src/demo/DemoNFT.sol:51:9
+   │
+51 │         ownerOf[tokenId_] = to_;
+   │         ━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-events-access-control]: `balanceOf` is changed without an event but is used for access control
+   ╭▸ src/demo/DemoNFT.sol:52:9
+   │
+52 │         balanceOf[to_] += 1;
+   │         ━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-events-access-control]: `getApproved` is changed without an event but is used for access control
+    ╭▸ src/demo/DemoNFT.sol:102:16
+    │
+102 │         delete getApproved[tokenId_];
+    │                ━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-events-access-control]: `balanceOf` is changed without an event but is used for access control
+    ╭▸ src/demo/DemoNFT.sol:103:9
+    │
+103 │         balanceOf[from_] -= 1;
+    │         ━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-events-access-control]: `ownerOf` is changed without an event but is used for access control
+    ╭▸ src/demo/DemoNFT.sol:105:9
+    │
+105 │         ownerOf[tokenId_] = to_;
+    │         ━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[calls-loop]: external call inside a loop
+   ╭▸ src/ExecutorConfig.sol:57:30
+   │
+57 │             uint8 decimals = IERC20Minimal(actionTokens_[i]).decimals();
+   │                              ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/ExecutorConfig.sol:67:17
+   │
+67 │                 revert TokenNotAllowed();
+   │                 ━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/ExecutorConfig.sol:70:59
+   │
+70 │             if (config.triggerDecimals != actionDecimals) revert DecimalsMismatch(config.triggerDecimals, actionDecimals);
+   │                                                           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/EngineRefs.sol:70:19
+   │
+70 │             kind: uint8(data_.triggerKind),
+   │                   ━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint8' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/EngineRefs.sol:71:27
+   │
+71 │             indexPlusOne: uint32(size + 1),
+   │                           ━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint32' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/EngineRefs.sol:99:83
+   │
+99 │ …     _locations[refId_] = Location({ kind: TriggerKind.SCHEDULE, indexPlusOne: uint32(size + 1), subscriptionKey: CRON_SUBSCRIPTION }…
+   │                                                                                 ━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint32' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/EngineRefs.sol:109:92
+    │
+109 │             _locations[_refId(moved.chainId, moved.executor, moved.ruleId)].indexPlusOne = uint32(index_ + 1);
+    │                                                                                            ━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint32' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/EngineRefs.sol:122:92
+    │
+122 │             _locations[_refId(moved.chainId, moved.executor, moved.ruleId)].indexPlusOne = uint32(index_ + 1);
+    │                                                                                            ━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint32' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/EngineRefs.sol:139:33
+    │
+139 │         address token = address(uint160(data_.triggerContract));
+    │                                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint160' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[return-bomb]: external call with a gas limit may copy unbounded return data
+   ╭▸ src/ExecutorChecks.sol:60:13
+   │
+60 │             target_.staticcall{ gas: ERC165_GAS }(abi.encodeWithSelector(ERC165_ID, interfaceId_));
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/return-bomb
+
+warning[uninitialized-local]: local variable is read before being initialized
+   ╭▸ src/EngineWatch.sol:32:21
+   │
+32 │                 if (drops == AlkawariLimits.MAX_EXPIRED_DROPS_PER_REACT) continue;
+   │                     ━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[calls-loop]: external call inside a loop
+   ╭▸ src/EngineWatch.sol:45:9
+   │
+45 │ ┏         SYSTEM.requestCallbackV_1_0(
+46 │ ┃             ISystemContract.CallbackConfiguration_V_1_0({
+47 │ ┃                 chainId: ref_.chainId,
+48 │ ┃                 recipient: ref_.executor,
+   ‡ ┃
+54 │ ┃             })
+55 │ ┃         );
+   │ ┗━━━━━━━━━┛
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+   ╭▸ src/EngineWatch.sol:44:9
+   │
+44 │         emit TriggerForwarded(ref_.chainId, ref_.executor, ref_.ruleId, hit_.triggerKey, hit_.value);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/ExecutorRuleBook.sol:134:29
+    │
+134 │             triggerChainId: uint64(input_.triggerChainId),
+    │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/ExecutorRuleBook.sol:136:24
+    │
+136 │             createdAt: uint64(block.timestamp),
+    │                        ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+    ╭▸ src/ExecutorRuleBook.sol:154:26
+    │
+154 │             isSchedule ? uint64(block.timestamp) + input_.everySeconds : 0,
+    │                          ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ├ note: consider disabling this lint if you're certain the cast is safe
+    │       
+    │       // casting to 'uint64' is safe because [explain why]
+    │       // forge-lint: disable-next-line(unsafe-typecast)
+    │       
+    │       
+    ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[uninitialized-local]: local variable is read before being initialized
+   ╭▸ src/goals/GoalPlanning.sol:18:25
+   │
+18 │         for (uint256 i; i < items.length && available > 0; ++i) {
+   │                         ━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/goals/GoalPlanning.sol:25:41
+   │
+25 │                 allocation_.stoppedAt = uint8(i);
+   │                                         ━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint8' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/goals/GoalPlanning.sol:67:25
+   │
+67 │         uint64 period = uint64((block.timestamp - plan_.createdAt) / item_.intervalSeconds);
+   │                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/goals/GoalBook.sol:20:26
+   │
+20 │         plan.createdAt = uint64(block.timestamp);
+   │                          ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[uninitialized-local]: local variable is read before being initialized
+   ╭▸ src/goals/GoalBook.sol:86:17
+   │
+86 │             if (sawSavings) revert GoalPriorityInvalid();
+   │                 ━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/uninitialized-local
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/goals/GoalBook.sol:80:69
+   │
+80 │             if (length == 0 || length > GoalLimits.MAX_LABEL_BYTES) revert GoalLabelInvalid();
+   │                                                                     ━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/goals/GoalBook.sol:81:112
+   │
+81 │ …s(items_[j].label)) == keccak256(bytes(item.label))) revert GoalLabelInvalid();
+   │                                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/goals/GoalBook.sol:82:115
+   │
+82 │ …t == address(this) || item.recipient == actionToken) revert RecipientInvalid();
+   │                                                       ━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/goals/GoalBook.sol:83:141
+   │
+83 │ …hainId == block.chainid && item.recipient == msg.sender) revert LoopRisk();
+   │                                                           ━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/goals/GoalBook.sol:84:92
+   │
+84 │             if (item.target == 0 || item.target > maximum_ * GoalLimits.MAX_INTERVAL_DAYS) revert AmountInvalid();
+   │                                                                                            ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/goals/GoalBook.sol:86:29
+   │
+86 │             if (sawSavings) revert GoalPriorityInvalid();
+   │                             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/goals/GoalBook.sol:87:117
+   │
+87 │ …ntervalSeconds > GoalLimits.MAX_INTERVAL_DAYS * 1 days) revert GoalInvalid();
+   │                                                          ━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+   ╭▸ src/goals/GoalBook.sol:88:83
+   │
+88 │             if (item.target > input_.perRun || item.target > input_.walletPerDay) revert LimitAboveMax();
+   │                                                                                   ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/goals/GoalBook.sol:94:244
+   │
+94 │ …r)), input_.minAmount, input_.everySeconds, schedule ? uint64(block.timestamp) + input_.everySeconds : 0, input_.expiresAt);
+   │                                                         ━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check
+   ╭▸ src/goals/GoalState.sol:54:51
+   │
+54 │     constructor(IPayable proxy_, address engine_, address token_, address[] memory tokens_, TriggerTokenConfig[] memory triggers_)
+   │                                                   ━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/missing-zero-check
+
+warning[unsafe-typecast]: typecast can truncate values
+   ╭▸ src/goals/GoalState.sol:77:16
+   │
+77 │         return uint64(block.timestamp / 1 days);
+   │                ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ├ note: consider disabling this lint if you're certain the cast is safe
+   │       
+   │       // casting to 'uint64' is safe because [explain why]
+   │       // forge-lint: disable-next-line(unsafe-typecast)
+   │       
+   │       
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-typecast
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+   ╭▸ test/EngineExpiry.t.sol:71:25
+   │
+71 │         uint256 start = block.timestamp;
+   │                         ━━━━━━━━━━━━━━━
+72 │         _createAndRegister(_scheduleRule(EVERY, ONE_USDC));
+73 │         vm.warp(start + 3 days);
+   │         ─────────────────────── `vm.warp` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockTimestamp()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+   ╭▸ test/RuleInputs.sol:79:35
+   │
+79 │         input_.expiresAt = uint64(block.timestamp) + THIRTY_DAYS;
+   │                                   ━━━━━━━━━━━━━━━
+   │
+   ⸬  test/EngineExpiry.t.sol:73:9
+   │
+73 │         vm.warp(start + 3 days);
+   │         ─────────────────────── `vm.warp` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockTimestamp()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+   ╭▸ test/RuleInputs.sol:43:35
+   │
+43 │         input_.expiresAt = uint64(block.timestamp) + SEVEN_DAYS;
+   │                                   ━━━━━━━━━━━━━━━
+   │
+   ⸬  test/EngineExpiry.t.sol:73:9
+   │
+73 │         vm.warp(start + 3 days);
+   │         ─────────────────────── `vm.warp` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockTimestamp()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.number` may be reused across `vm.roll`
+   ╭▸ test/ReactiveLogs.sol:33:31
+   │
+33 │         record_.blockNumber = block.number;
+   │                               ━━━━━━━━━━━━
+   │
+   ⸬  test/EngineSchedule.t.sol:25:9
+   │
+25 │         vm.roll(block.number + 10_000_000);
+   │         ────────────────────────────────── `vm.roll` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockNumber()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.number` may be reused across `vm.roll`
+   ╭▸ test/EngineSchedule.t.sol:25:17
+   │
+25 │         vm.roll(block.number + 10_000_000);
+   │         ────────━━━━━━━━━━━━────────────── `vm.roll` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockNumber()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+   ╭▸ test/EngineSchedule.t.sol:22:27
+   │
+22 │         uint256 created = block.timestamp;
+   │                           ━━━━━━━━━━━━━━━
+   ‡
+26 │         vm.warp(created + EVERY - 1);
+   │         ──────────────────────────── `vm.warp` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockTimestamp()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+   ╭▸ test/EngineSchedule.t.sol:41:27
+   │
+41 │         uint256 created = block.timestamp;
+   │                           ━━━━━━━━━━━━━━━
+42 │         _createAndRegister(_scheduleRule(EVERY, ONE_USDC));
+43 │         vm.warp(created + 10 * EVERY + 7);
+   │         ───────────────────────────────── `vm.warp` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockTimestamp()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+   ╭▸ test/ExecutorFunds.t.sol:16:29
+   │
+16 │         uint256 dayStart = (block.timestamp / 1 days) * 1 days;
+   │                             ━━━━━━━━━━━━━━━
+17 │         vm.warp(dayStart + 1 hours);
+   │         ─────────────────────────── `vm.warp` changes this environment here
+   │
+   ├ help: capture it with `vm.getBlockTimestamp()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/RuleInputs.sol:58:35
+    │
+ 58 │         input_.expiresAt = uint64(block.timestamp) + THIRTY_DAYS;
+    │                                   ━━━━━━━━━━━━━━━
+    │
+    ⸬  test/ExecutorWatchCreate.t.sol:108:9
+    │
+108 │         vm.warp(block.timestamp + 77);
+    │         ───────────────────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/ExecutorWatchCreate.t.sol:139:33
+    │
+108 │         vm.warp(block.timestamp + 77);
+    │         ───────────────────────────── `vm.warp` changes this environment here
+    ‡
+139 │         assertEq(got.createdAt, block.timestamp);
+    │                                 ━━━━━━━━━━━━━━━
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/RuleInputs.sol:79:35
+    │
+ 79 │         input_.expiresAt = uint64(block.timestamp) + THIRTY_DAYS;
+    │                                   ━━━━━━━━━━━━━━━
+    │
+    ⸬  test/ExecutorWatchCreate.t.sol:108:9
+    │
+108 │         vm.warp(block.timestamp + 77);
+    │         ───────────────────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/RuleInputs.sol:49:35
+    │
+ 49 │         input_.expiresAt = uint64(block.timestamp) + THIRTY_DAYS;
+    │                                   ━━━━━━━━━━━━━━━
+    │
+    ⸬  test/ExecutorWatchCreate.t.sol:108:9
+    │
+108 │         vm.warp(block.timestamp + 77);
+    │         ───────────────────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/ExecutorWatchCreate.t.sol:108:17
+    │
+108 │         vm.warp(block.timestamp + 77);
+    │         ────────━━━━━━━━━━━━━━━────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.chainid` may be reused across `vm.rollFork`
+   ╭▸ test/fork/RealUsdcApproval.t.sol:36:13
+   │
+36 │         if (block.chainid != BASE_SEPOLIA) {
+   │             ━━━━━━━━━━━━━
+   ‡
+40 │         vm.rollFork(PINNED_FORK_BLOCK);
+   │         ────────────────────────────── `vm.rollFork` changes this environment here
+   │
+   ├ help: capture it with `vm.getChainId()` instead
+   ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/invariant/ExecutorHandler.sol:136:37
+    │
+136 │             uint256 nextMidnight = (block.timestamp / 1 days + 1) * 1 days;
+    │                                     ━━━━━━━━━━━━━━━
+    ‡
+238 │         vm.warp(timestamp_);
+    │         ─────────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+
+warning[environment-read-across-mutation]: `block.timestamp` may be reused across `vm.warp`
+    ╭▸ test/invariant/ExecutorHandler.sol:139:21
+    │
+139 │             _warpTo(block.timestamp + bound(secondsSeed_ >> 1, 1, MAX_WARP));
+    │                     ━━━━━━━━━━━━━━━
+    ‡
+238 │         vm.warp(timestamp_);
+    │         ─────────────────── `vm.warp` changes this environment here
+    │
+    ├ help: capture it with `vm.getBlockTimestamp()` instead
+    ╰ help: https://getfoundry.sh/forge/linting/environment-read-across-mutation
+

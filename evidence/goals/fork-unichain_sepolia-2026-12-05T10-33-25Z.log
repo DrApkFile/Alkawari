@@ -1,0 +1,14 @@
+No files changed, compilation skipped
+
+Ran 2 tests for test/goals/GoalsRealUsdc.t.sol:GoalsRealUsdcTest
+[PASS] test_G13_fourColdRealUsdcPaymentsAndCompletionFitTheCallbackBudget() (gas: 1458109)
+Logs:
+  Real USDC goals callback gas 531439
+
+[PASS] test_G13_fourColdRecurringBillsWithNewPeriodCountersFitTheCallbackBudget() (gas: 1610657)
+Logs:
+  Real USDC goals callback gas 591004
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 6.34s (3.37s CPU time)
+
+Ran 1 test suite in 6.34s (6.34s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

@@ -1,0 +1,35 @@
+
+ RUN  v5.1.2 /home/kingghidorah/Documents/projects/bounties/alkawari
+
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > resolves only user contacts and preserves bill priority, target amounts and exact-day periods 32ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses invalid target or amount 0.0000001 without rounding 2ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses invalid target or amount 1e3 without rounding 1ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses invalid target or amount -1 without rounding 1ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses invalid target or amount 01 without rounding 1ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses invalid target or amount 9999999999999999999999999999999999999999999999999999999999999999999999999999999 without rounding 1ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses a model-supplied recipient that does not appear in the sentence 3ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses paying the owner, token, legacy executor or new goals executor 3ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses a savings entry before a bill and a bill larger than the available per-trigger cap 3ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > does not invent labels, accept duplicate labels or approximate monthly bills 3ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > rejects unknown fields and preserves a model refusal rather than constructing a fallback plan 2ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > requires a read policy on a configured deployment and refuses silently overwritten policy settings 1ms
+ ✓ packages/core/test/goals/verify.test.ts > G10 deterministic goals verification > refuses schedules that never fit before expiry or exceed the schedule lifetime 3ms
+ ✓ packages/core/test/goals/verify.test.ts > G11 the approved goals summary is code-written and bound to the exact create call > encodes the same order, caps, recipient and SHA-256 commitment shown in the review 10ms
+ ✓ packages/core/test/goals/verify.test.ts > G11 the approved goals summary is code-written and bound to the exact create call > labels an undeployed draft and makes it impossible to encode a signing call 1ms
+ ✓ packages/core/test/goals/verify.test.ts > G11 the approved goals summary is code-written and bound to the exact create call > keeps an existing paused shared policy visible instead of implying activation 1ms
+ ✓ packages/planner/test/planner.request.test.ts > planner request > asks Groq's gpt-oss-120b at temperature 0 with a strict JSON schema 7ms
+ ✓ packages/planner/test/planner.request.test.ts > planner request > gives the model only the sentence and the address book 1ms
+ ✓ packages/planner/test/planner.request.test.ts > planner request > tells the model no limit values, chain IDs or contract addresses 1ms
+ ✓ packages/planner/test/planner.request.test.ts > planner request > hashes the same input to the same prompt hash, and a different sentence to another 2ms
+ ✓ packages/planner/test/planner.request.test.ts > planner request > offers the model the same fields as the verifier's strict schema, branch by branch 18ms
+ ✓ packages/planner/test/planner.request.test.ts > planner config > refuses to run without GROQ_API_KEY 1ms
+ ✓ packages/planner/test/planner.request.test.ts > planner config > reads the key from the server environment it is given 0ms
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  10:00:18
+   Duration  8.38s (import 84%, transform 14%, tests 1%, worker 1%)
+
+    Isolate  2 workers spawned · ~492ms startup each (spawn + environment, per file)
+             at least ~492ms faster with isolate: false — reuses workers across files instead of one per file
+

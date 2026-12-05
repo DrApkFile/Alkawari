@@ -1,0 +1,19 @@
+
+> typecheck
+> tsc -p tsconfig.json --noEmit && tsc -p packages/core --noEmit && tsc -p packages/planner --noEmit && tsc -p packages/notifier --noEmit && tsc -p packages/hosted-bot --noEmit && tsc -p eval --noEmit && tsc -p app --noEmit
+
+app/test/goalsRoute.test.ts(8,34): error TS2322: Type 'Mock<() => Promise<{ ok: boolean; output: unknown; record: { status: string; }; }>>' is not assignable to type '(input: { readonly sentence: string; readonly addressBook: { label: string; address: string; }[]; }) => Promise<PlannerOutcome>'.
+  Type 'Promise<{ ok: boolean; output: unknown; record: { status: string; }; }>' is not assignable to type 'Promise<PlannerOutcome>'.
+    Type '{ ok: boolean; output: unknown; record: { status: string; }; }' is not assignable to type 'PlannerOutcome'.
+      Type '{ ok: boolean; output: unknown; record: { status: string; }; }' is not assignable to type '{ readonly ok: true; readonly output: unknown; readonly record: { status: "recorded"; } | { status: "not_recorded"; reason: string; } | { status: "record_failed"; reason: string; } | { status: "unknown"; reason: string; }; }'.
+        Types of property 'ok' are incompatible.
+          Type 'boolean' is not assignable to type 'true'.
+app/test/goalsRoute.test.ts(18,30): error TS2345: Argument of type '{ sentence: string; connectedAddress: string; addressBook: readonly AddressBookEntry[]; settings: { network: "base" | "unichain"; perRun: string; perDay: string; walletPerDay: string; protectedBalance: string; expiresInDays: number; }; }' is not assignable to parameter of type '{ connectedAddress: `0x${string}`; addressBook: { label: string; address: string; }[]; sentence: string; settings: { network: "base" | "unichain"; perRun: string; perDay: string; walletPerDay: string; protectedBalance: string; expiresInDays: number; }; }'.
+  Types of property 'connectedAddress' are incompatible.
+    Type 'string' is not assignable to type '`0x${string}`'.
+app/test/goalsRoute.test.ts(19,30): error TS2345: Argument of type '{ sentence: string; connectedAddress: string; addressBook: readonly AddressBookEntry[]; settings: { network: "base" | "unichain"; perRun: string; perDay: string; walletPerDay: string; protectedBalance: string; expiresInDays: number; }; }' is not assignable to parameter of type '{ connectedAddress: `0x${string}`; addressBook: { label: string; address: string; }[]; sentence: string; settings: { network: "base" | "unichain"; perRun: string; perDay: string; walletPerDay: string; protectedBalance: string; expiresInDays: number; }; }'.
+  Types of property 'connectedAddress' are incompatible.
+    Type 'string' is not assignable to type '`0x${string}`'.
+app/test/goalsRoute.test.ts(34,78): error TS2322: Type 'Promise<{ ok: false; code: "PLANNER_NOT_CONFIGURED"; }>' is not assignable to type 'Promise<PlannerOutcome>'.
+  Type '{ ok: false; code: "PLANNER_NOT_CONFIGURED"; }' is not assignable to type 'PlannerOutcome'.
+    Property 'record' is missing in type '{ ok: false; code: "PLANNER_NOT_CONFIGURED"; }' but required in type '{ readonly ok: false; readonly code: "PLANNER_NOT_CONFIGURED" | "PLANNER_BUSY" | "PLANNER_TIMEOUT" | "PLANNER_UNAVAILABLE" | "PLANNER_REQUEST_REJECTED" | "RECORDING_MISCONFIGURED"; readonly record: { ...; } | ... 2 more ... | { ...; }; }'.

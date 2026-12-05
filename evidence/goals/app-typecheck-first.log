@@ -1,0 +1,1 @@
+app/src/lib/goals/deployments.ts(4,20): error TS2307: Cannot find module '../../../../../contracts/goals-addresses.json' or its corresponding type declarations.

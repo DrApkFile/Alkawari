@@ -1,0 +1,122 @@
+{
+  "classification": "real planner and chain RPC reads; controlled review requests; no signing or transactions",
+  "checkedAt": "2026-12-05T10:14:44.043Z",
+  "sourceCommit": "302ef7e77be4cb63181ae1419fb26804d86b9b6c",
+  "trackedSourceDirty": false,
+  "passed": true,
+  "results": [
+    {
+      "request": {
+        "sentence": "When I get USDC on Base, pay 1 USDC for bills to sister every day first, then save 2 USDC for trip to sister",
+        "connectedAddress": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+        "addressBook": [
+          {
+            "label": "sister",
+            "address": "0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b"
+          }
+        ],
+        "settings": {
+          "network": "unichain",
+          "perRun": "2",
+          "perDay": "3",
+          "walletPerDay": "4",
+          "protectedBalance": "1",
+          "expiresInDays": 7
+        }
+      },
+      "httpStatus": 200,
+      "independentlyVerified": true,
+      "response": {
+        "status": "checked",
+        "model": {
+          "kind": "goals",
+          "trigger": {
+            "type": "token_received",
+            "network": "base",
+            "minAmount": null
+          },
+          "items": [
+            {
+              "label": "pay 1 USDC for bills to sister",
+              "recipient": "book:sister",
+              "target": "1",
+              "repeatDays": 1
+            },
+            {
+              "label": "save 2 USDC for trip to sister",
+              "recipient": "book:sister",
+              "target": "2",
+              "repeatDays": null
+            }
+          ]
+        },
+        "context": {
+          "now": "1796465674",
+          "deployment": null,
+          "policy": null
+        },
+        "summary": "When 0x2B40C3271B664f096D888569577dA82bFF6Cf234 receives any positive amount of USDC on Base Sepolia, fund these entries in order on Unichain Sepolia:\n\n1. \"pay 1 USDC for bills to sister\": pay 1 USDC in full every day, measured from creation; eligible in the first period to \"sister\" (0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b).\n\n2. \"save 2 USDC for trip to sister\": save up to 2 USDC in total, stopping exactly at that target to \"sister\" (0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b).\n\nAllocate at most 2 USDC per trigger and 3 USDC per UTC day for this plan. Each allocation is also limited to the observed payment amount.\n\nAll your goals plans on this executor share a 4 USDC UTC-day budget. Keep at least 1 USDC in your paying wallet after its payments. This protection applies to this executor only, on this chain; direct spending, other approvals and legacy promises are outside it.\n\nA due bill that cannot be paid in full blocks lower-priority entries. Savings goals can receive partial payments. Missed bill periods are not caught up. Failed token transfers roll back the entire selected allocation; refused triggers are not automatically retried.\n\nPriority applies within this plan. Other goals plans can use the shared daily budget first; there is no global ordering across separate plans.\n\nStops on 12 Dec 2026, 10:14 UTC. A plan containing only savings goals closes when every target is funded. Funds remain in your wallet until payment. A cross-chain trigger spends existing funds on the action chain; it does not bridge money.\n\nApprove a total token allowance of up to 28 USDC to this goals executor, shared by your plans. Per-plan caps, the shared cap and protected balance still apply. Token allowance does not expire by itself; you can revoke it separately.\n\nNo goals deployment is configured. This is a checked draft; signing is unavailable.\n\nNetwork: testnet. Watching and callback fees are separate from USDC payment funds.",
+        "summaryHash": "0xe60b7f208c7e957e39b889a44c41f2aa5176f3ba121bd18fdf63b11307d2bda9",
+        "plannerRecord": {
+          "status": "recorded"
+        }
+      }
+    },
+    {
+      "request": {
+        "sentence": "Every day, pay my 1 USDC daily bills to sister first, then save 2 USDC for trip to sister",
+        "connectedAddress": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+        "addressBook": [
+          {
+            "label": "sister",
+            "address": "0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b"
+          }
+        ],
+        "settings": {
+          "network": "unichain",
+          "perRun": "2",
+          "perDay": "3",
+          "walletPerDay": "4",
+          "protectedBalance": "1",
+          "expiresInDays": 7
+        }
+      },
+      "httpStatus": 200,
+      "independentlyVerified": true,
+      "response": {
+        "status": "checked",
+        "model": {
+          "kind": "goals",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 86400
+          },
+          "items": [
+            {
+              "label": "pay my 1 USDC daily bills",
+              "recipient": "book:sister",
+              "target": "1",
+              "repeatDays": 1
+            },
+            {
+              "label": "save 2 USDC for trip to sister",
+              "recipient": "book:sister",
+              "target": "2",
+              "repeatDays": null
+            }
+          ]
+        },
+        "context": {
+          "now": "1796465681",
+          "deployment": null,
+          "policy": null
+        },
+        "summary": "Starting after the first day, then every day, fund these entries in order on Unichain Sepolia:\n\n1. \"pay my 1 USDC daily bills\": pay 1 USDC in full every day, measured from creation; eligible in the first period to \"sister\" (0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b).\n\n2. \"save 2 USDC for trip to sister\": save up to 2 USDC in total, stopping exactly at that target to \"sister\" (0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b).\n\nAllocate at most 2 USDC per trigger and 3 USDC per UTC day for this plan. Cron delivery can occur after the scheduled eligibility time.\n\nAll your goals plans on this executor share a 4 USDC UTC-day budget. Keep at least 1 USDC in your paying wallet after its payments. This protection applies to this executor only, on this chain; direct spending, other approvals and legacy promises are outside it.\n\nA due bill that cannot be paid in full blocks lower-priority entries. Savings goals can receive partial payments. Missed bill periods are not caught up. Failed token transfers roll back the entire selected allocation; refused triggers are not automatically retried.\n\nPriority applies within this plan. Other goals plans can use the shared daily budget first; there is no global ordering across separate plans.\n\nStops on 12 Dec 2026, 10:14 UTC. A plan containing only savings goals closes when every target is funded. Funds remain in your wallet until payment. A cross-chain trigger spends existing funds on the action chain; it does not bridge money.\n\nApprove a total token allowance of up to 28 USDC to this goals executor, shared by your plans. Per-plan caps, the shared cap and protected balance still apply. Token allowance does not expire by itself; you can revoke it separately.\n\nNo goals deployment is configured. This is a checked draft; signing is unavailable.\n\nNetwork: testnet. Watching and callback fees are separate from USDC payment funds.",
+        "summaryHash": "0x4ed9af201bbcc87e023a06b48cab5d58d697f5b99559cf956f3c836bee2643a0",
+        "plannerRecord": {
+          "status": "recorded"
+        }
+      }
+    }
+  ]
+}

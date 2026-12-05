@@ -1,0 +1,65 @@
+Compiling 19 files with Solc 0.8.30
+Solc 0.8.30 finished in 8.64s
+Compiler run successful!
+
+Ran 3 tests for test/goals/GoalsEngine.t.sol:GoalsEngineTest
+[PASS] test_G09_cronDrivesTheSameBillPriorityAndSharedBudgetChecks() (gas: 1643185)
+[PASS] test_G09_theExistingOmniEngineRegistersDispatchesAndClosesACompletedGoalPlan() (gas: 1571855)
+[PASS] test_G13_fourFirstPaymentsFitInsideTheReducedCallbackStipend() (gas: 1334079)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 41.10ms (22.93ms CPU time)
+
+Ran 8 tests for test/goals/GoalsAllocation.t.sol:GoalsAllocationTest
+[PASS] test_G01_fundsTheWholeDueBillBeforeSavingsAndStopsExactlyAtTheFirstSavingsTarget() (gas: 1421477)
+[PASS] test_G01_neverPartiallyPaysABillOrLetsSavingsJumpAheadOfIt() (gas: 883337)
+[PASS] test_G01_previewExplainsABlockedBillWithoutTransferringTokens() (gas: 796714)
+[PASS] test_G02_clampsAFinalPartialPaymentAndClosesACompletedGoalPlan() (gas: 1117460)
+[PASS] test_G03_separatePlansCompeteForOneSharedDailyBudget() (gas: 1635564)
+[PASS] test_G04_limitsEveryDebitToTheBalanceAboveTheProtectedFloor() (gas: 952329)
+[PASS] test_G04_readsTheRealBalanceAfterAnOwnerSpendsOutsideTheExecutor() (gas: 894608)
+[PASS] test_G06_restartsOnlyTheCurrentBillPeriodWithoutCatchingUpMissedPeriods() (gas: 1505590)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 46.74ms (23.03ms CPU time)
+
+Ran 7 tests for test/goals/GoalsSafety.t.sol:GoalsSafetyTest
+[PASS] test_G07_aLaterFailedTransferRollsBackEveryEarlierTransferAndCounter() (gas: 1766752)
+[PASS] test_G08_anExpiredPlanCanBeFreedByAnyoneButNeverPays() (gas: 690894)
+[PASS] test_G08_authenticatesTheProxyAndTheEngineIndependently() (gas: 786634)
+[PASS] test_G08_onlyTheOwnerCanPauseAndResumeWithoutResettingProgress() (gas: 1154664)
+[PASS] test_G08_reentrantCallbacksCannotAddAnAllocation() (gas: 1175205)
+[PASS] test_G08_replayingASuccessfulCallbackCannotPayAgain() (gas: 880222)
+[PASS] test_G08_tokenReadFailureIsARecordedRefusalWithoutFakeZeroBalances() (gas: 694074)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 43.81ms (25.22ms CPU time)
+
+Ran 7 tests for test/goals/GoalsValidation.t.sol:GoalsValidationTest
+[FAIL: next call did not revert as expected] test_G01_aBillMustFitBothThePerTriggerAndSharedDailyLimits() (gas: 28176)
+[FAIL: next call did not revert as expected] test_G01_aSavingsEntryCannotPrecedeAPriorityBill() (gas: 28199)
+[FAIL: next call did not revert as expected] test_G08_activePlanCapacityIsEnforcedBeforeAnyNewSubscription() (gas: 1787474)
+[PASS] test_G08_cancelledPlansCannotBeResumedOrFreeCapacityTwice() (gas: 622819)
+[FAIL: next call did not revert as expected] test_G10_aTargetCannotPretendToSaveByPayingTheSameWallet() (gas: 22783)
+[FAIL: next call did not revert as expected] test_G10_unknownTriggerAssetsAndNonDayBillIntervalsAreRefused() (gas: 104316)
+[FAIL: next call did not revert as expected] test_G10_zeroTargetsAndDuplicateLabelsAreRefused() (gas: 19919)
+Suite result: FAILED. 1 passed; 6 failed; 0 skipped; finished in 33.90ms (78.51ms CPU time)
+
+Ran 6 tests for test/goals/GoalsPolicy.t.sol:GoalsPolicyTest
+[PASS] test_G05_aLoweredBudgetBlocksUntilAnotherUtcDayAndBlockNumbersCannotResetIt() (gas: 1120218)
+[PASS] test_G05_cancellingAndCreatingAnotherPlanCannotResetTheWalletDay() (gas: 1586517)
+[PASS] test_G05_changingTheBudgetDoesNotEraseAlreadyChargedSpend() (gas: 1055426)
+[PASS] test_G05_staleVersionsAndSilentPolicyChangesOnCreateAreRefused() (gas: 714169)
+[PASS] test_G08_aNewPlanCannotUnpauseAnExistingWalletPolicy() (gas: 1076061)
+[PASS] test_G08_aStrangerCanOnlyConfigureTheirOwnPolicy() (gas: 626298)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 103.71ms (101.49ms CPU time)
+
+Ran 5 test suites in 107.21ms (269.26ms CPU time): 25 tests passed, 6 failed, 0 skipped (31 total tests)
+
+Failing tests:
+Encountered 6 failing tests in test/goals/GoalsValidation.t.sol:GoalsValidationTest
+[FAIL: next call did not revert as expected] test_G01_aBillMustFitBothThePerTriggerAndSharedDailyLimits() (gas: 28176)
+[FAIL: next call did not revert as expected] test_G01_aSavingsEntryCannotPrecedeAPriorityBill() (gas: 28199)
+[FAIL: next call did not revert as expected] test_G08_activePlanCapacityIsEnforcedBeforeAnyNewSubscription() (gas: 1787474)
+[FAIL: next call did not revert as expected] test_G10_aTargetCannotPretendToSaveByPayingTheSameWallet() (gas: 22783)
+[FAIL: next call did not revert as expected] test_G10_unknownTriggerAssetsAndNonDayBillIntervalsAreRefused() (gas: 104316)
+[FAIL: next call did not revert as expected] test_G10_zeroTargetsAndDuplicateLabelsAreRefused() (gas: 19919)
+
+Encountered a total of 6 failing tests, 25 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 6 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

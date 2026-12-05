@@ -1,0 +1,293 @@
+{"stage": "fast-forward clone", "command": ["git", "fetch", "origin"]}
+From /home/kingghidorah/Documents/projects/bounties/alkawari
+   14dadbd..a2856dc  master     -> origin/master
+{"stage": "fast-forward clone", "command": ["git", "merge", "--ff-only", "a2856dcf503b31a7a88cf9b66bb4ff079f7e0e15"]}
+Updating 14dadbd..a2856dc
+Fast-forward
+ DECISIONS.md                                       |    5 +
+ README.md                                          |   15 +-
+ ROADMAP.md                                         |    6 +-
+ app/e2e/completenessWallet.ts                      |    4 +-
+ app/e2e/goals.spec.ts                              |   69 +
+ app/e2e/goalsMock.ts                               |   62 +
+ app/e2e/tools/goalsHarness.tsx                     |   19 +
+ app/src/app/(site)/goals/[chain]/[id]/page.tsx     |    8 +
+ app/src/app/(site)/goals/page.tsx                  |    5 +
+ app/src/app/api/goals/plan/route.ts                |    8 +
+ app/src/components/goals/GoalDetail.tsx            |   46 +
+ app/src/components/goals/GoalFunding.tsx           |   45 +
+ app/src/components/goals/GoalPending.tsx           |   32 +
+ app/src/components/goals/GoalPlanControls.tsx      |   26 +
+ app/src/components/goals/GoalPolicyControls.tsx    |   38 +
+ app/src/components/goals/GoalProgress.tsx          |   23 +
+ app/src/components/goals/GoalReadback.tsx          |   40 +
+ app/src/components/goals/GoalReview.tsx            |   71 +
+ app/src/components/goals/GoalSettingsFields.tsx    |   15 +
+ app/src/components/goals/GoalsList.tsx             |   73 +
+ app/src/components/goals/GoalsWorkspace.tsx        |   61 +
+ app/src/components/goals/useGoalDetail.ts          |   60 +
+ app/src/components/goals/useGoalJournal.ts         |   16 +
+ app/src/components/goals/useGoalsPlanner.ts        |   52 +
+ app/src/components/landing/MobileMenu.tsx          |    2 +-
+ app/src/components/landing/NavMenu.tsx             |    2 +-
+ app/src/components/landing/Navbar.tsx              |    4 +-
+ app/src/components/landing/links.ts                |    1 +
+ app/src/components/rule/FeeFunding.tsx             |    2 +-
+ app/src/components/wallet/WalletCallButton.tsx     |    4 +-
+ app/src/components/workspace/Sidebar.tsx           |    3 +-
+ app/src/lib/abi.ts                                 |    3 +-
+ app/src/lib/goals/actions.ts                       |   33 +
+ app/src/lib/goals/activity.ts                      |   49 +
+ app/src/lib/goals/api.ts                           |   31 +
+ app/src/lib/goals/data.ts                          |   32 +
+ app/src/lib/goals/deployments.ts                   |   35 +
+ app/src/lib/goals/reviews.ts                       |   47 +
+ app/src/lib/preflight.ts                           |    9 +
+ app/src/lib/ruleHealthLive.ts                      |    6 +-
+ app/src/lib/server/goalsLive.ts                    |   37 +
+ app/src/lib/server/goalsRoute.ts                   |   38 +
+ app/src/lib/server/liveDeps.ts                     |    8 +-
+ app/src/lib/walletCallStore.ts                     |    7 +-
+ app/test/goalsActivity.test.ts                     |   45 +
+ app/test/goalsRoute.test.ts                        |   45 +
+ briefing/BUILD_CONTRACT.md                         |    8 +-
+ briefing/DEPLOY-goals.md                           |   83 +
+ briefing/DESIGN-goals.md                           |   33 +
+ briefing/PRD.md                                    |   11 +-
+ briefing/knowledge/frameworks.md                   |    1 +
+ contracts/goals-addresses.json                     |    5 +
+ contracts/script/DeployGoals.s.sol                 |   67 +
+ contracts/src/AlkawariGoals.sol                    |  116 ++
+ contracts/src/goals/GoalBook.sol                   |  142 ++
+ contracts/src/goals/GoalPlanning.sol               |   88 +
+ contracts/src/goals/GoalState.sol                  |  105 +
+ contracts/src/goals/GoalTypes.sol                  |   94 +
+ contracts/src/goals/GoalWallet.sol                 |   49 +
+ contracts/test/goals/GoalTokenMock.sol             |   60 +
+ contracts/test/goals/GoalsAllocation.t.sol         |  101 +
+ contracts/test/goals/GoalsEngine.t.sol             |   71 +
+ contracts/test/goals/GoalsFixture.sol              |  109 +
+ contracts/test/goals/GoalsFuzz.t.sol               |   58 +
+ contracts/test/goals/GoalsPolicy.t.sol             |   79 +
+ contracts/test/goals/GoalsRealUsdc.t.sol           |   95 +
+ contracts/test/goals/GoalsSafety.t.sol             |  100 +
+ contracts/test/goals/GoalsValidation.t.sol         |  107 +
+ docs/GOALS.md                                      |   72 +
+ evidence/completeness/app-build-first.log          |   45 +
+ evidence/completeness/app-build-fourth.log         |   44 +
+ evidence/completeness/app-build-second.log         |   44 +
+ evidence/completeness/app-build-third.log          |   44 +
+ .../completeness/app-typecheck-browser-first.log   |    3 +
+ evidence/completeness/app-typecheck-first.log      |    0
+ .../completeness/app-typecheck-funding-first.log   |    0
+ evidence/completeness/app-typecheck-health.log     |    0
+ evidence/completeness/app-typecheck-third.log      |    0
+ evidence/completeness/browser-first.log            |   41 +
+ evidence/completeness/browser-fourth.log           |   14 +
+ .../completeness/browser-preflight-discovery.log   |   16 +
+ evidence/completeness/browser-second.log           |  100 +
+ evidence/completeness/browser-third.log            |   14 +
+ evidence/completeness/claims-second.log            |    5 +
+ evidence/completeness/controlled-browser.json      |   31 +
+ evidence/completeness/controlled-controls-390.png  |  Bin 0 -> 29525 bytes
+ evidence/completeness/controlled-funding-390.png   |  Bin 0 -> 138585 bytes
+ .../completeness/controlled-funding-desktop.png    |  Bin 0 -> 143212 bytes
+ .../completeness/discovery-actions-tests-first.log |   27 +
+ evidence/completeness/focused-tests-second.log     |   66 +
+ evidence/completeness/funding-tests-first.log      |   49 +
+ .../completeness/gate-2026-12-05T07-48-02Z.json    |   12 +
+ .../completeness/gate-2026-12-05T07-48-02Z.log     | 2122 ++++++++++++++++++++
+ .../completeness/gate-2026-12-05T08-03-55Z.json    |   10 +
+ .../completeness/gate-2026-12-05T08-03-55Z.log     | 1999 ++++++++++++++++++
+ .../completeness/health-portable-tests-first.log   |   43 +
+ .../completeness/health-portable-tests-second.log  |   41 +
+ evidence/completeness/lint-first.log               |    4 +
+ evidence/completeness/lint-second.log              |   21 +
+ .../live-read-2026-12-05T07-34-23-101Z.json        |  349 ++++
+ evidence/completeness/live-read-first.log          |    1 +
+ evidence/completeness/readme-scope-claims.log      |    5 +
+ evidence/completeness/secrets-after-gate.log       |    5 +
+ evidence/completeness/secrets-first.log            |    5 +
+ .../completeness/status-reserves-tests-first.log   |   17 +
+ evidence/completeness/typecheck-second.log         |    5 +
+ package-lock.json                                  |    1 +
+ package.json                                       |    1 +
+ packages/core/package.json                         |    3 +-
+ packages/core/src/goals/abi.ts                     |   27 +
+ packages/core/src/goals/amounts.ts                 |   14 +
+ packages/core/src/goals/encode.ts                  |   11 +
+ packages/core/src/goals/errors.ts                  |   30 +
+ packages/core/src/goals/index.ts                   |   14 +
+ packages/core/src/goals/items.ts                   |   34 +
+ packages/core/src/goals/limits.ts                  |   10 +
+ packages/core/src/goals/readback.ts                |   28 +
+ packages/core/src/goals/reasons.ts                 |    4 +
+ packages/core/src/goals/schema.ts                  |   19 +
+ packages/core/src/goals/summary.ts                 |   41 +
+ packages/core/src/goals/types.ts                   |   62 +
+ packages/core/src/goals/verify.ts                  |   56 +
+ packages/core/test/goals/fixture.ts                |   14 +
+ packages/core/test/goals/parity.test.ts            |   19 +
+ packages/core/test/goals/readback.test.ts          |   35 +
+ packages/core/test/goals/verify.test.ts            |   96 +
+ packages/planner/src/goals.ts                      |   23 +
+ packages/planner/src/index.ts                      |    2 +
+ packages/planner/src/planner.ts                    |    7 +-
+ packages/planner/src/request.ts                    |   15 +-
+ packages/planner/test/planner.goals.test.ts        |   29 +
+ scripts/goals/activate.ts                          |   73 +
+ scripts/goals/check-planner.ts                     |   33 +
+ scripts/goals/forks.py                             |   36 +
+ scripts/goals/gate.py                              |   59 +
+ 135 files changed, 8843 insertions(+), 31 deletions(-)
+ create mode 100644 app/e2e/goals.spec.ts
+ create mode 100644 app/e2e/goalsMock.ts
+ create mode 100644 app/e2e/tools/goalsHarness.tsx
+ create mode 100644 app/src/app/(site)/goals/[chain]/[id]/page.tsx
+ create mode 100644 app/src/app/(site)/goals/page.tsx
+ create mode 100644 app/src/app/api/goals/plan/route.ts
+ create mode 100644 app/src/components/goals/GoalDetail.tsx
+ create mode 100644 app/src/components/goals/GoalFunding.tsx
+ create mode 100644 app/src/components/goals/GoalPending.tsx
+ create mode 100644 app/src/components/goals/GoalPlanControls.tsx
+ create mode 100644 app/src/components/goals/GoalPolicyControls.tsx
+ create mode 100644 app/src/components/goals/GoalProgress.tsx
+ create mode 100644 app/src/components/goals/GoalReadback.tsx
+ create mode 100644 app/src/components/goals/GoalReview.tsx
+ create mode 100644 app/src/components/goals/GoalSettingsFields.tsx
+ create mode 100644 app/src/components/goals/GoalsList.tsx
+ create mode 100644 app/src/components/goals/GoalsWorkspace.tsx
+ create mode 100644 app/src/components/goals/useGoalDetail.ts
+ create mode 100644 app/src/components/goals/useGoalJournal.ts
+ create mode 100644 app/src/components/goals/useGoalsPlanner.ts
+ create mode 100644 app/src/lib/goals/actions.ts
+ create mode 100644 app/src/lib/goals/activity.ts
+ create mode 100644 app/src/lib/goals/api.ts
+ create mode 100644 app/src/lib/goals/data.ts
+ create mode 100644 app/src/lib/goals/deployments.ts
+ create mode 100644 app/src/lib/goals/reviews.ts
+ create mode 100644 app/src/lib/server/goalsLive.ts
+ create mode 100644 app/src/lib/server/goalsRoute.ts
+ create mode 100644 app/test/goalsActivity.test.ts
+ create mode 100644 app/test/goalsRoute.test.ts
+ create mode 100644 briefing/DEPLOY-goals.md
+ create mode 100644 briefing/DESIGN-goals.md
+ create mode 100644 contracts/goals-addresses.json
+ create mode 100644 contracts/script/DeployGoals.s.sol
+ create mode 100644 contracts/src/AlkawariGoals.sol
+ create mode 100644 contracts/src/goals/GoalBook.sol
+ create mode 100644 contracts/src/goals/GoalPlanning.sol
+ create mode 100644 contracts/src/goals/GoalState.sol
+ create mode 100644 contracts/src/goals/GoalTypes.sol
+ create mode 100644 contracts/src/goals/GoalWallet.sol
+ create mode 100644 contracts/test/goals/GoalTokenMock.sol
+ create mode 100644 contracts/test/goals/GoalsAllocation.t.sol
+ create mode 100644 contracts/test/goals/GoalsEngine.t.sol
+ create mode 100644 contracts/test/goals/GoalsFixture.sol
+ create mode 100644 contracts/test/goals/GoalsFuzz.t.sol
+ create mode 100644 contracts/test/goals/GoalsPolicy.t.sol
+ create mode 100644 contracts/test/goals/GoalsRealUsdc.t.sol
+ create mode 100644 contracts/test/goals/GoalsSafety.t.sol
+ create mode 100644 contracts/test/goals/GoalsValidation.t.sol
+ create mode 100644 docs/GOALS.md
+ create mode 100644 evidence/completeness/app-build-first.log
+ create mode 100644 evidence/completeness/app-build-fourth.log
+ create mode 100644 evidence/completeness/app-build-second.log
+ create mode 100644 evidence/completeness/app-build-third.log
+ create mode 100644 evidence/completeness/app-typecheck-browser-first.log
+ create mode 100644 evidence/completeness/app-typecheck-first.log
+ create mode 100644 evidence/completeness/app-typecheck-funding-first.log
+ create mode 100644 evidence/completeness/app-typecheck-health.log
+ create mode 100644 evidence/completeness/app-typecheck-third.log
+ create mode 100644 evidence/completeness/browser-first.log
+ create mode 100644 evidence/completeness/browser-fourth.log
+ create mode 100644 evidence/completeness/browser-preflight-discovery.log
+ create mode 100644 evidence/completeness/browser-second.log
+ create mode 100644 evidence/completeness/browser-third.log
+ create mode 100644 evidence/completeness/claims-second.log
+ create mode 100644 evidence/completeness/controlled-browser.json
+ create mode 100644 evidence/completeness/controlled-controls-390.png
+ create mode 100644 evidence/completeness/controlled-funding-390.png
+ create mode 100644 evidence/completeness/controlled-funding-desktop.png
+ create mode 100644 evidence/completeness/discovery-actions-tests-first.log
+ create mode 100644 evidence/completeness/focused-tests-second.log
+ create mode 100644 evidence/completeness/funding-tests-first.log
+ create mode 100644 evidence/completeness/gate-2026-12-05T07-48-02Z.json
+ create mode 100644 evidence/completeness/gate-2026-12-05T07-48-02Z.log
+ create mode 100644 evidence/completeness/gate-2026-12-05T08-03-55Z.json
+ create mode 100644 evidence/completeness/gate-2026-12-05T08-03-55Z.log
+ create mode 100644 evidence/completeness/health-portable-tests-first.log
+ create mode 100644 evidence/completeness/health-portable-tests-second.log
+ create mode 100644 evidence/completeness/lint-first.log
+ create mode 100644 evidence/completeness/lint-second.log
+ create mode 100644 evidence/completeness/live-read-2026-12-05T07-34-23-101Z.json
+ create mode 100644 evidence/completeness/live-read-first.log
+ create mode 100644 evidence/completeness/readme-scope-claims.log
+ create mode 100644 evidence/completeness/secrets-after-gate.log
+ create mode 100644 evidence/completeness/secrets-first.log
+ create mode 100644 evidence/completeness/status-reserves-tests-first.log
+ create mode 100644 evidence/completeness/typecheck-second.log
+ create mode 100644 packages/core/src/goals/abi.ts
+ create mode 100644 packages/core/src/goals/amounts.ts
+ create mode 100644 packages/core/src/goals/encode.ts
+ create mode 100644 packages/core/src/goals/errors.ts
+ create mode 100644 packages/core/src/goals/index.ts
+ create mode 100644 packages/core/src/goals/items.ts
+ create mode 100644 packages/core/src/goals/limits.ts
+ create mode 100644 packages/core/src/goals/readback.ts
+ create mode 100644 packages/core/src/goals/reasons.ts
+ create mode 100644 packages/core/src/goals/schema.ts
+ create mode 100644 packages/core/src/goals/summary.ts
+ create mode 100644 packages/core/src/goals/types.ts
+ create mode 100644 packages/core/src/goals/verify.ts
+ create mode 100644 packages/core/test/goals/fixture.ts
+ create mode 100644 packages/core/test/goals/parity.test.ts
+ create mode 100644 packages/core/test/goals/readback.test.ts
+ create mode 100644 packages/core/test/goals/verify.test.ts
+ create mode 100644 packages/planner/src/goals.ts
+ create mode 100644 packages/planner/test/planner.goals.test.ts
+ create mode 100644 scripts/goals/activate.ts
+ create mode 100644 scripts/goals/check-planner.ts
+ create mode 100644 scripts/goals/forks.py
+ create mode 100644 scripts/goals/gate.py
+{"stage": "install committed dependency lock", "command": ["npm", "ci"]}
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 260 packages, and audited 272 packages in 1m
+
+73 packages are looking for funding
+  run `npm fund` for details
+
+6 vulnerabilities (1 low, 4 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues, run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn allow-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn allow-scripts   workerd@1.20261129.1 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+{"stage": "npm run gate", "command": ["npm", "run", "gate"]}
+
+> gate
+> npm run typecheck && npm run lint && npm run test && npm run check:claims && npm run forge:build && npm run forge:test && npm run app:build && npm run bot:build && npm run test:bundle && npm run test:e2e && npm run scan:secrets
+
+
+> typecheck
+> tsc -p tsconfig.json --noEmit && tsc -p packages/core --noEmit && tsc -p packages/planner --noEmit && tsc -p packages/notifier --noEmit && tsc -p packages/hosted-bot --noEmit && tsc -p eval --noEmit && tsc -p app --noEmit
+
+
+> lint
+> NODE_OPTIONS=--max-old-space-size=3584 eslint --max-warnings 0 .
+
+
+/home/kingghidorah/Documents/projects/bounties/alkawari/video/.hyperframes/gate-clone/app/e2e/goals.spec.ts
+  16:219  error  Unnecessary optional chain on a non-nullish value  @typescript-eslint/no-unnecessary-condition
+
+✖ 1 problem (1 error, 0 warnings)
+
