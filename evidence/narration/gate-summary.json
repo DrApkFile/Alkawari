@@ -1,0 +1,21 @@
+{
+  "sourceCommit": "9e060bf785c29893d02eb83b8b45bf0bf503c674",
+  "passed": true,
+  "unit": {
+    "passed": 912,
+    "skipped": 1
+  },
+  "contracts": {
+    "passed": 162,
+    "failed": 0,
+    "skipped": 2
+  },
+  "bundle": {
+    "passed": 5
+  },
+  "browser": {
+    "passed": 20,
+    "seconds": 45.1
+  },
+  "sourceCleanBeforeAndAfter": true
+}
