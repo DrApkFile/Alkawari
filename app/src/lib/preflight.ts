@@ -27,6 +27,15 @@ export interface PreflightClient {
 }
 
 const REVERT_MESSAGES: Readonly<Record<string, string>> = {
+  GoalInvalid: "The executor refused these goals terms. Review the amounts, trigger and expiry.",
+  GoalPriorityInvalid: "Due bills must precede savings and fit the reviewed limits in full.",
+  GoalLabelInvalid: "The executor refused an entry label.",
+  GoalPolicyChanged: "Your shared goals policy changed after review. Read it again and review a fresh plan.",
+  GoalPolicyMismatch: "This plan does not match the current shared goals policy. Change the policy separately first.",
+  GoalNotOwner: "Only the creating wallet can manage this goals plan.",
+  GoalNotFound: "The executor has no goals plan with this number.",
+  GoalAlreadyStopped: "This goals plan is permanently stopped.",
+  GoalStateUnchanged: "This goals plan already has that state.",
   CapacityReached: "The executor is full for this kind of rule, or you already have the most schedule rules allowed. Cancel an old rule or try later.",
   LimitAboveMax: "A limit or the expiry is above what the executor allows.",
   LimitInvalid: "A limit is zero, or a notify rule was given money limits.",

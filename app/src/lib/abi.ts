@@ -1,5 +1,6 @@
 import { parseAbi } from "viem";
 import { CREATE_RULE_ABI } from "@alkawari/core";
+import { GOALS_ERRORS_ABI } from "@alkawari/core/goals";
 
 export const EXECUTOR_ERRORS_ABI = parseAbi([
   "error ActionInvalid()",
@@ -61,4 +62,4 @@ export const WATCH_READ_ABI = parseAbi([
 
 export const CANCEL_RULE_ABI = parseAbi(["function cancelRule(uint256 ruleId_)"]);
 
-export const PREFLIGHT_ABI = [...CREATE_RULE_ABI, ...EXECUTOR_ERRORS_ABI] as const;
+export const PREFLIGHT_ABI = [...CREATE_RULE_ABI, ...EXECUTOR_ERRORS_ABI, ...GOALS_ERRORS_ABI] as const;

@@ -34,7 +34,7 @@ function Item({ item }: { readonly item: NavItem }) {
 
 export function NavMenu() {
   return (
-    <ul className="hidden md:flex items-center gap-8 text-[rgb(45,45,45)] font-normal text-sm">
+    <ul className="hidden lg:flex items-center gap-8 text-[rgb(45,45,45)] font-normal text-sm">
       {NAV_ITEMS.map((item) => <Item key={item.label} item={item} />)}
     </ul>
   );

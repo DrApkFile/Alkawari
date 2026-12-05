@@ -79,6 +79,19 @@ The executor checks every cap again on every run and records each refusal as a `
 
 See [LIMITS.md](LIMITS.md): testnet only, a full engine, short schedules, refusals that only our verifier makes, a small benchmark, and no audit.
 
+## Income to goals
+
+The goals-and-bills source adds priority recurring bills, exact savings targets,
+a shared daily budget across goals plans and a protected balance after their
+payments. Open `/goals` to review a code-written draft. Deployment and live proof
+are pending; an empty deployment manifest disables signing. The progress page
+reads actual settled amounts, policy versions and named refusals when contracts
+are configured. See [the goals guide](docs/GOALS.md).
+
+The shared policy applies to goals payments on the selected executor and chain.
+It does not restrict legacy promises, other approvals or direct wallet spending.
+The server parses the initial request; execution uses the chain and Reactive.
+
 ## Why the scope is deliberately narrow
 
 Alkawari focuses on plain-English USDC payment promises and alert-only wallet watches. We want the user to understand the complete rule before signing, inspect what the chain stored, and see a named refusal when a limit stops it. Product completeness means making that whole lifecycle dependable. It does not require adding every possible automation.
@@ -88,7 +101,7 @@ These six larger features are outside the current implementation. Each would nee
 | Feature we have not added | Why it stays outside the current scope |
 |---|---|
 | Automated trading, swaps and price strategies | A valid trigger does not guarantee an acceptable execution price. Volatility, thin liquidity, price impact, stale observations and transaction ordering can change a trade's outcome. Trading needs pinned routers, independent price checks, explicit slippage bounds and deadlines enforced at settlement, plus evidence for failed trades. |
-| A visual branching builder and multi-action workflows | The hard part is preserving the meaning of every branch and action through review and execution. Ordered actions introduce questions about partial failure, atomic rollback, replay and budgets shared by a path. The current rule format keeps a single action that can be explained and checked end to end. A canvas would not remove the need to verify it. |
+| A visual branching builder and arbitrary workflows | The hard part is preserving every branch's meaning through review and execution. Ordinary promises keep a single action. The goals source adds a fixed-priority payment bundle with explicit rollback and shared-budget semantics; it does not permit arbitrary branches, routers or contract calls. A canvas would still need deterministic verification and independent execution evidence. |
 | Cross-chain token bridging | Our cross-chain rules react to an event elsewhere and pay with funds already available on the action chain; they do not transport the incoming tokens. Bridging would add bridge-specific custody, finality, delivery and recovery assumptions. A callback request alone is not proof that bridged funds arrived. |
 | Lending, borrowing and leveraged strategies | These add protocol dependencies, changing rates, collateral valuation and possible liquidation. A spending cap does not bound every possible loss in a leveraged position. We would need separate position accounting, oracle checks and emergency-exit behavior. |
 | Inactivity-based inheritance or automatic release of funds | Silence is not proof that an owner intended a payout. Lost access, missed activity and monitoring interruptions can look like inactivity. This needs explicit beneficiary authorization, check-in and cancellation paths, a grace period and evidence that delayed or duplicate observations cannot release funds incorrectly. |

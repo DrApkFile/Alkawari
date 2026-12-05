@@ -12,13 +12,22 @@ Goals
   accepts or refuses it, and the executor enforces the caps on every run, including
   runs of a rule created with the verifier bypassed.
 - G4. Publish an honest, preregistered evaluation (EVAL_DESIGN.md).
+- G5. Income-to-goals: prioritize recurring bills, stop savings at explicit targets,
+  share a daily budget across goals plans and preserve a protected balance after
+  their payments. D56 and `DESIGN-goals.md` define the separate testnet executor,
+  strict verifier and read-back. Source implementation is distinct from deployment
+  and live execution evidence; the empty goals manifest disables signing.
 
 Non-goals (refuse, don't approximate): swaps and trading, token bridging, lending,
-NFT trading or custody, inheritance payouts, multi-step workflows, ENS, email
+NFT trading or custody, inheritance payouts, arbitrary branching workflows, ENS, email
 notifications, account abstraction, more than one token per rule, Uniswap v4.
 NFT-outflow and token-approval watches are supported alert-only rules (D47–D48,
 deployment D52). Hosted and self-run Telegram delivery are implemented (D50–D53).
 Those alerts do not prevent or reverse a wallet's transactions.
+The fixed-priority goals allocator is a deliberately bounded payment bundle,
+not an arbitrary workflow builder. Its shared policy excludes legacy promises,
+other approvals, direct wallet spending and other chains. Exact-day bill periods
+do not imply calendar-month scheduling or collection of arrears.
 
 ## 2. Hook, loop, boundary
 See IDEA_CHECK.md. Boundary: the model fills in a structured plan (§3.1). The

@@ -2,8 +2,12 @@
 
 ## Frozen decisions (changes require a DECISIONS.md entry)
 - Track: Set It and Forget It.
-- Six blocks only (PRD §5); P0 = T1, T2, A1, A2, A3.
-- One shared engine on Reactive; one executor per action chain; rules created on the action chain.
+- Ordinary promises retain the six-block language (PRD §5). D56 adds a separate
+  fixed-priority goals schema and executor; arbitrary branching remains excluded.
+- Each system has its own shared Reactive engine and executor per action chain.
+  Goals use a new instance of the existing engine without changing deployment 3.
+  An empty goals manifest means no deployment and no signing, irrespective of
+  passing local tests.
 - Model: Groq `openai/gpt-oss-120b`, temperature 0; challenger: one OpenRouter `:free` model named on run day.
 - Testnet: Lasna + Base Sepolia + Unichain Sepolia. Mainnet (P1): Reactive + Base + Unichain.
 - Daily window = UTC day bucket by `block.timestamp`.

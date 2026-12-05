@@ -38,6 +38,7 @@ Recorded the first time each was hit. Installed versions are the source of truth
 - fast-check 4: `fc.sample(arb, { seed, numRuns })` is deterministic for a fixed seed; `fc.option(arb, { nil: null, freq })`.
 
 ## Foundry JSON fixtures (forge 1.10.0)
+- Checked 2026-12-05 with solc 0.8.30: a fixed array in a struct cannot use a library-member constant expression as its length. A file-level literal constant supplies the shared capacity for the array and its limits library.
 - `vm.parseJson*` re-parses the whole string on every call. Parsing one entry at a time from a 270 KB fixture
   ran out of the 1.07B test gas. Decode the array once: `abi.decode(vm.parseJson(json, ".accepted"), (Entry[]))`,
   with the struct fields in **alphabetical order of the JSON keys** (a JSON key named `calldata` can map to a

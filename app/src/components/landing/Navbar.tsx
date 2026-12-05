@@ -18,9 +18,9 @@ export function Navbar({ right = null }: { readonly right?: ReactNode }) {
   const site = right !== null;
   return (
     <nav aria-label="Main" className={`flex items-center justify-between py-6 w-full relative z-10 ${site ? "px-4 sm:px-6 md:px-10 gap-2" : "px-6 md:px-10"}`}>
-      <div className="flex-1 hidden md:block">{site && <a href={HOME_HREF} className="shrink-0">{LOGO}</a>}</div>
+      <div className="flex-1 hidden lg:block">{site && <a href={HOME_HREF} className="shrink-0">{LOGO}</a>}</div>
       <NavMenu />
-      <div className="md:hidden flex items-center gap-2">
+      <div className="lg:hidden flex items-center gap-2">
         {site ? <a href={HOME_HREF} className="shrink-0">{LOGO}</a> : <span className="shrink-0">{LOGO}</span>}
         <MobileMenu appLink={site} />
       </div>

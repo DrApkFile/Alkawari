@@ -11,3 +11,5 @@ export { PLANNER_RESPONSE_SCHEMA } from "./responseSchema.ts";
 export { buildRequest, sha256, SYSTEM_PROMPT_HASH } from "./request.ts";
 export * from "./constants.ts";
 export { modelOutput } from "./completion.ts";
+export { GOALS_PROFILE, GOALS_PROMPT, GOALS_RESPONSE_SCHEMA } from "./goals.ts";
+export type { PlannerProfile } from "./request.ts";

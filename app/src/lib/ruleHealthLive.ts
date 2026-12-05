@@ -28,7 +28,7 @@ function value<T>(result: PromiseSettledResult<T>): T | null {
   return result.status === "fulfilled" ? result.value : null;
 }
 
-async function fees(chainId: number, beneficiary: Address): Promise<FeeCredit> {
+export async function readFeeCredit(chainId: number, beneficiary: Address): Promise<FeeCredit> {
   const client = publicClient(chainId);
   const initial = await Promise.allSettled([
     client.readContract({ address: beneficiary, abi: PROVIDER, functionName: "_SERVICE_PROVIDER" }),
@@ -58,7 +58,7 @@ export async function readRuleHealth(target: Deployment, ruleId: bigint): Promis
     money = { balance: value(funds[0]), allowance: value(funds[1]) };
   }
   const credit = [];
-  credit.push(await fees(target.chainId, target.executor));
-  credit.push(await fees(LASNA_CHAIN_ID, target.engine));
+  credit.push(await readFeeCredit(target.chainId, target.executor));
+  credit.push(await readFeeCredit(LASNA_CHAIN_ID, target.engine));
   return { snapshot, token, money, fees: credit };
 }

@@ -31,7 +31,9 @@ export async function installCompletenessWallet(page: Page) {
           const sent = Number(localStorage.getItem("e2e.submitted") ?? "0");
           localStorage.setItem("e2e.submitted", String(sent + 1));
           localStorage.setItem("e2e.lastTransaction", JSON.stringify(target));
-          return Promise.resolve(typeof data !== "string" ? resume : data.startsWith(pauseSelector) ? pause : data.startsWith(approvalSelector) ? approval : data.startsWith(feeSelector) ? fee : resume);
+          const hash = typeof data !== "string" ? resume : data.startsWith(pauseSelector) ? pause : data.startsWith(approvalSelector) ? approval : data.startsWith(feeSelector) ? fee : resume;
+          localStorage.setItem(`e2e.transaction:${hash}`, JSON.stringify(target));
+          return Promise.resolve(hash);
         }
         return Promise.reject(Object.assign(new Error("Unsupported mock method"), { code: 4200 }));
       },
