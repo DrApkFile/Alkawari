@@ -1,23 +1,30 @@
-# Honest limits
+# Operating limits
 
-What Alkawari does not do yet, or has not shown. Claim IDs point to [CLAIMS.md](CLAIMS.md), where each one lists its evidence and what it does not establish.
+Alkawari is deployed on public testnets. These are the current operating boundaries; detailed validation methods and coverage live in [CLAIMS.md](CLAIMS.md).
 
-- **Testnet only.** Everything runs on Base Sepolia, Unichain Sepolia and Reactive Lasna. No rule has run on mainnet or with real money, and every wallet in the evidence is ours.
-- **The engine is full.** The live engine serves 2 executors, the testnet maximum, so a third chain needs a second engine, which we have not deployed ([C17](CLAIMS.md)).
-- **Schedules expire within 7 days on testnet.** The executor refuses a schedule rule that would run longer, so every recurring payment stops within a week and has to be created again ([C18](CLAIMS.md)).
-- **Some refusals exist only in our verifier.** A recipient you did not give us (`RECIPIENT_NOT_FROM_USER`), another chain's contracts as a recipient, and a schedule that would never run (`SCHEDULE_NEVER_RUNS`) are refused by `verifyPlan` only. Someone who calls `createRule` directly gets past them. Every cap is still enforced on chain on every run. Details: [THREAT_MODEL.md](THREAT_MODEL.md).
-- **An address you type is your responsibility.** The verifier only checks that it appears exactly in your sentence. The summary shows every recipient outside your address book in full with a `NEW ADDRESS` warning. It warns; it does not block.
-- **The benchmark is small.** Benchmark B5 has 30 sentences, 5 of them in scope, and a model wrote them, not people. One in-scope item moves the success rate by 20 points ([C2](CLAIMS.md), [C3](CLAIMS.md)).
-- **The Reactive leg of the benchmark was simulated.** Benchmark rules ran on local forks, with the callback proxy impersonated. The live runs in the README are separate and few ([C2](CLAIMS.md)).
-- **Invariant evidence is bounded.** The earlier executor campaign did not reach every refusal reason; the later campaign also covers engine and watch invariants. Both use controlled handlers and mocked tokens and callback proxies. Unit tests and recorded live refusals provide separate evidence ([C16](CLAIMS.md), [C28](CLAIMS.md), [C9](CLAIMS.md)).
-- **Latency comes from a small sample.** The published figures cover the recorded testnet triggers only. Cross-chain timestamps have whole-second resolution, and the chains' clocks cannot resolve the trigger-to-Lasna stage. They do not establish latency under load or on mainnet ([C11](CLAIMS.md)).
-- **No audit.** The contracts have not been audited or formally verified. The mutation and invariant runs use our own tests and our own mutant list.
-- **Discovery is paginated.** The app reads executor rules and filters by connected owner. A partial read is labelled incomplete; finding older promises can require more reads. There is no dedicated owner index or external indexer.
-- **Recovery depends on available evidence.** Submitted management and funding hashes are retained in browser storage. Clearing that storage removes the local recovery record; a wallet error that returns no hash can require checking the wallet and explorer. Imported receipt files can be compared with chain parameters, but do not authenticate who approved their text.
-- **Fee credit is shared.** Funding an executor or engine benefits a shared service, not an isolated wallet budget. The app distinguishes contract balance, prepaid credit and blocking debt. A deposit does not automatically retry refused payments or create a refund right.
-- **Hosting is not an availability guarantee.** The app is hosted at https://alkawari.vercel.app. Planning depends on the model provider and public RPCs; execution after authorization depends on the chains and funded contracts. A recorded server-off execution window has not been established.
-- **Self-run notifications need your machine.** `packages/notifier` runs with your own bot while your machine is on. Its recorded send log is separate from the hosted bot screenshots; those screenshots confirm hosted delivery only. Delivery is at-least-once, so a crash can repeat a message ([C26](CLAIMS.md)).
-- **Hosted Telegram alerts trade privacy for convenience.** If you link a wallet with "Get alerts on Telegram", the bot service stores which Telegram chat belongs to that wallet until you send /stop. Anyone who reads that database (us, Cloudflare, or someone who breaks in) can tie the wallet to your Telegram account. The self-run notifier keeps nothing on our side. Details: [THREAT_MODEL.md](THREAT_MODEL.md).
-- **Only ordinary wallets can link.** Linking checks a plain signature by ECDSA recovery, so smart-contract wallets (Safe and other ERC-1271 wallets) are not supported.
-- **Alerts are polled, not instant.** The hosted bot waits for confirmations and scans on its cron schedule. Its sent log records delivery times, but screenshots have only minute resolution. Missed cron runs, RPC failures or Telegram throttling can add delay. Delivery is at-least-once, so a rare duplicate is possible ([C26](CLAIMS.md)).
-- **Hosted delivery is proven for our recorded chat only.** The hosted Worker serves the live app and delivered the recorded deployment's events. This does not establish delivery to other users, long-term uptime or operator handoff. `/status` reads its current health; [docs/HOSTED-BOT.md](docs/HOSTED-BOT.md) documents its operation ([C26](CLAIMS.md)).
+## Networks and execution
+
+- **Testnet deployment.** Payment promises, goals and wallet watches run on Base Sepolia, Unichain Sepolia and Reactive Lasna. The recorded proofs use controlled wallets; mainnet operation is outside this release.
+- **Network expansion.** The payment-and-watch deployment uses its configured executor capacity. Adding another action chain requires a separate engine deployment. [C17](CLAIMS.md).
+- **Bounded schedules.** Scheduled payment rules expire within 7 days on testnet and must be recreated to continue. [C18](CLAIMS.md).
+- **Cross-chain funding.** A trigger on another chain spends existing USDC on the action chain. Alkawari does not bridge tokens. Execution requires token balance, allowance and funded watching/callback services.
+- **Service availability.** The app is hosted at [alkawari.vercel.app](https://alkawari.vercel.app). Planning depends on the model provider and RPC access. Authorized execution depends on the chains, contracts and service credit. [Status](https://alkawari.vercel.app/status) reports observable health.
+
+## Permissions and budgets
+
+- **Approval boundaries.** The deterministic verifier checks user intent before the app offers a transaction. Some intent checks, including recipient provenance, exist in the verifier; direct contract callers do not receive those app-level checks. Contract authentication and spending limits still apply. [Threat model](THREAT_MODEL.md).
+- **Recipient review.** An address typed into a request is not proof of the recipient's identity. Addresses outside the contact book appear in full with a `NEW ADDRESS` warning for review.
+- **Goals policy scope.** A shared goals budget and protected balance cover goals payments on the selected executor and chain. They do not constrain legacy promises, other approvals or direct wallet spending. Token allowances do not expire automatically and can be revoked separately. [Goals guide](docs/GOALS.md).
+- **Bill periods and retries.** Recurring bills use exact elapsed-day periods rather than calendar months. Missed bills do not accumulate. A due bill must fit in full before lower-priority goals receive funds. Refused triggers are not automatically retried.
+- **Shared service credit.** Engine and executor fee deposits fund shared services rather than a wallet-specific reserved balance. Funding does not replay refused triggers or create an automatic refund entitlement.
+
+## Notifications and recovery
+
+- **Hosted Telegram delivery.** The hosted service is deployed, with recorded delivery for payment and watch events. Goals-specific Telegram delivery is not part of this release. [C26](CLAIMS.md), [roadmap](ROADMAP.md).
+- **Delivery timing.** Alerts wait for confirmations and polling. RPC failures or Telegram throttling can delay delivery; at-least-once delivery can produce a duplicate. Alerts report events and cannot prevent or reverse wallet transactions. [C26](CLAIMS.md).
+- **Wallet linking and privacy.** Hosted linking currently supports ordinary ECDSA wallets. Linking stores the wallet-to-chat association until `/stop`; smart-contract wallets are not supported. [Privacy and trust boundaries](THREAT_MODEL.md), [bot runbook](docs/HOSTED-BOT.md).
+- **Discovery and receipt recovery.** Promise discovery is paginated. Pending transaction recovery uses the hashes retained in browser storage; clearing that storage removes the local record. Imported receipts can be compared with chain parameters but do not authenticate who approved their wording. [Lifecycle guide](docs/PROMISE-LIFECYCLE.md).
+
+## Security and measurements
+
+The contracts have not undergone an independent audit or formal verification. Published benchmarks, mutation tests, invariant campaigns and live receipts each have defined coverage in [CLAIMS.md](CLAIMS.md). Measured testnet latency describes the recorded cases, not a performance guarantee under load or on mainnet. [C11](CLAIMS.md).

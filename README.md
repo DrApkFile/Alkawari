@@ -2,45 +2,113 @@
 
 **Make a promise once. The chain keeps it.**
 
-Alkawari lets you type a money rule in your own words, sign a summary written by code, and leave Reactive Network to run it.
+Plain-English payment promises, bills-first savings and wallet alerts, powered by Reactive Omni. Describe what you want, review a summary written by code, and authorize it with your wallet. On-chain executors enforce the limits when each trigger arrives.
 
-Testnet only. Read the [honest limits](LIMITS.md) before you rely on anything here.
+[**Open the app**](https://alkawari.vercel.app/app) · [**Goals and bills**](https://alkawari.vercel.app/goals) · [**Watch the demo**](https://youtu.be/15j42rSDZlw) · [**Live proof**](https://alkawari.vercel.app/proof) · [**Try to break it**](https://alkawari.vercel.app/break)
 
-## For judges: the 60-second check
+Built for the **Set It and Forget It** track of the Reactive Omni Buildathon. Deployed on Base Sepolia, Unichain Sepolia and Reactive Lasna.
 
-Live loops on public testnets, on the active deployment (deployment 3). Each link opens a block explorer. Base rule 1 and Unichain rule 1 both pay 1 USDC a run, 2 USDC a day, on payments to the owner on Base Sepolia ([C12](CLAIMS.md)).
+[![Watch Alkawari's live demo](https://img.youtube.com/vi/15j42rSDZlw/hqdefault.jpg)](https://youtu.be/15j42rSDZlw)
 
-| Loop | What happened | Trigger | Lasna reaction | Result | Claims |
-|---|---|---|---|---|---|
-| Payment 1 | A 0.5 USDC payment on Base Sepolia fired both rule 1s: Base paid 1 USDC and Unichain paid 1 USDC | [0xe2ae97e8…ce1e](https://sepolia.basescan.org/tx/0xe2ae97e899d23977490ce1a7daef4480938db883616eca4c925b321755d0ce1e) | [0x1597afa2…f8dd](https://lasna.reactscan.net/tx/0x1597afa2d49ccefdf722a174e4832da88f183a89271160237e394a3c3cb5f8dd) | [paid on Base 0xf21145e9…8a8f](https://sepolia.basescan.org/tx/0xf21145e94bf5be0662b4258f6abcd91ec6f9318338f984b6bf0f8e6215968a8f), [paid on Unichain 0xa6015e89…db4a](https://sepolia.uniscan.xyz/tx/0xa6015e89a3756b4cafe401e55dbcbbb59063559319c0b1c09f099c128e10db4a) | [C12](CLAIMS.md) |
-| Payment 2 | Both rules paid 1 USDC again, reaching the daily cap on each chain | [0xd5d3887d…d3f6](https://sepolia.basescan.org/tx/0xd5d3887de3936d15e0c39216c67f0d0a372eeaa57ccf6f1ea57b598a0bfed3f6) | [0xe11fa4d9…8cd1](https://lasna.reactscan.net/tx/0xe11fa4d9b3ce1c6c0e26274bc01f5a6379cc330b41a06d52270f41f94ddb8cd1) | [paid on Base 0xa4916f63…662c](https://sepolia.basescan.org/tx/0xa4916f6379c5d57f9be18a81433d53ebfdf4e129ead13f89952f02fdad03662c), [paid on Unichain 0x2184c13f…e4d1](https://sepolia.uniscan.xyz/tx/0x2184c13f54df8aefef604c2b0dcee5354ddeeada7f1534d60c5071a61d29e4d1) | [C12](CLAIMS.md) |
-| Payment 3 | Both rules refused on chain with `DAILY_CAP`, on the same trigger key; no USDC moved | [0xf9844ad7…3426](https://sepolia.basescan.org/tx/0xf9844ad77153936935dfd5712bb476778aa4d54ba16465d739113e1033bd3426) | [0xf1124023…2bf3](https://lasna.reactscan.net/tx/0xf11240232cdd8f138b7be4ed072be949b50a9c5627a9db60872ef09a9ff02bf3) | [refused on Base 0x37ed7076…fc11](https://sepolia.basescan.org/tx/0x37ed707622ba4319d779152493c6c2c353ee32df750007d040811708f5c9fc11), [refused on Unichain 0x69dd64ed…f7f7](https://sepolia.uniscan.xyz/tx/0x69dd64edfae69fba677f78644ab029784118c7bf1491009b0a1bc98a869af7f7) | [C9](CLAIMS.md), [C10](CLAIMS.md), [C12](CLAIMS.md) |
-| NFT alert | The owner sent DEMO #1 out of their wallet; the NFT watch raised an on-chain alert (`Watched`) | [0xcf870830…9622](https://sepolia.basescan.org/tx/0xcf870830f3f4dead180473d403fe0cbcaef586d565bc6e8f3c4a8ba885389622) | [0xcf8b3ee5…9fc8](https://lasna.reactscan.net/tx/0xcf8b3ee5107a770e1268a950fc38869fabe4494ca12175b49df6d7b236dd9fc8) | [alert 0x2cf62c88…48ac](https://sepolia.basescan.org/tx/0x2cf62c880b0ad7727c9f41c1c1e7480248258c448facdf3587c7a270f20f48ac) | [C23](CLAIMS.md) |
-| Approval above the threshold | A 3 USDC approval, at least 2 USDC, raised an alert | [0xe93b198a…d86b](https://sepolia.basescan.org/tx/0xe93b198a0a0dd0697d8f38ee3901b922af6703cee356c3b0cf85395f2a85d86b) | [0x9f9ec693…968f](https://lasna.reactscan.net/tx/0x9f9ec693829300ad6161ad0da8bac2dc0df3644aaed064da56c04098c905968f) | [alert 0x63c1cc49…c9b8](https://sepolia.basescan.org/tx/0x63c1cc4928764fbf1671a523f8c04d53bebf2fef00af0f672545d575bd26c9b8) | [C24](CLAIMS.md) |
-| Approval below the threshold | A 1 USDC approval: the engine forwarded nothing and no alert was raised | [0x7c287f22…88f9](https://sepolia.basescan.org/tx/0x7c287f221a60a366c14bc5f3cda4ef4fb90960fd8d054c5ccfb1d0ef480f88f9) | none | none | [C24](CLAIMS.md) |
+The video demonstrates payment promises and wallet watches. The latest goals-and-bills flow is available in the [live app](https://alkawari.vercel.app/goals), with its own [public execution proof](https://alkawari.vercel.app/proof#income-to-goals-controlled-live-proof).
 
-**Earlier deployment** (deployment 2, retired; [C9](CLAIMS.md), [C12](CLAIMS.md)):
+## Start here
 
-| Loop | What happened | Payment | Lasna reaction | Result | Claims |
-|---|---|---|---|---|---|
-| Leash run 1, payment 1 | A 0.5 USDC payment triggered rule 1, which paid 1 USDC | [0x89339aba…7bb1](https://sepolia.basescan.org/tx/0x89339aba12a4c53579a7cdc62bba6e0f8c96bd6834c3ccd71a28bf07407b7bb1) | [0x7368da58…f088](https://lasna.reactscan.net/tx/0x7368da58ec40af6ecf32a5bc08450dc4a67b8b021b7920edc9ec0d8fd3a2f088) | [paid 0xa422b7e4…29bd](https://sepolia.basescan.org/tx/0xa422b7e43f071df6a99a4ed2afe1b7f11b55dc850ac849ef6d24cb2aee5a29bd) | [C8](CLAIMS.md) |
-| Leash run 1, payment 2 | Paid 1 USDC again: 2 USDC sent today, the daily cap | [0x30eeb5af…c80c](https://sepolia.basescan.org/tx/0x30eeb5af01a30156eef90bcd9715d9feb14c372342a8ec7485161fc0af44c80c) | [0x8c443945…4441](https://lasna.reactscan.net/tx/0x8c4439450374704cb05b1c9a4582b3402fb2a162cdb4cb93c682c83b53a84441) | [paid 0x72de9952…8968](https://sepolia.basescan.org/tx/0x72de9952cbd32e65e496877abf0ea11cc2b9d5cad5f40a4f2c79f88d9ef28968) | [C8](CLAIMS.md) |
-| Leash run 1, payment 3 | Refused on chain with reason 8 `DAILY_CAP`; no USDC moved | [0xf7bb2c2c…9597](https://sepolia.basescan.org/tx/0xf7bb2c2c61fad85e4b37d8ec271b1d99c248ce6ad9d1729e7ccc866f02eb9597) | [0x23ae7910…9d37](https://lasna.reactscan.net/tx/0x23ae7910b91cb095f68c20a47113dc94c2c1cbf37ef3ecf9d85bdbc04bbf9d37) | [refused 0x05b23a1b…300e](https://sepolia.basescan.org/tx/0x05b23a1bd4d3eb57d8417e9928a76049b82bb79180ffc5f24ab44eb45028300e) | [C9](CLAIMS.md), [C10](CLAIMS.md) |
-| Cross-chain run 1 | One payment on Base Sepolia, one Lasna reaction, two chains, two outcomes: Base refused (`DAILY_CAP`), Unichain paid 1 USDC | [0x86d50df4…fb52](https://sepolia.basescan.org/tx/0x86d50df49ea65a9773094b47cdbad66e4d0209d1a99372785f5fd8852106fb52) | [0xbebff288…1c1b](https://lasna.reactscan.net/tx/0xbebff28826a5d7f109eb08f9fd069022624c8927354c5d7000cb762b23951c1b) | [refused on Base 0xe5dd2672…6248](https://sepolia.basescan.org/tx/0xe5dd267227f10c536624d214198023651065863e19ce087fc441289565e76248), [paid on Unichain 0xd2a435fe…584a](https://sepolia.uniscan.xyz/tx/0xd2a435feb40a8a2856be066acd73b8290e1e3527f5fe3b3adeec5f7875d3584a) | [C12](CLAIMS.md) |
+1. **Watch a real execution.** Open [Proof](https://alkawari.vercel.app/proof) and follow an origin payment through Reactive to its destination-chain result. No wallet connection is required to inspect it.
+2. **Write a promise.** Open [Make a promise](https://alkawari.vercel.app/app), connect a testnet wallet and add a contact. Review the code-written terms, simulate, authorize and inspect the chain read-back.
+3. **Explore goals and bills.** Review a plan that pays a bill before savings, stops savings at its target and shares a spending budget with other goals plans. Inspect the [completed controlled run](https://alkawari.vercel.app/goals/1301/1) and its receipts.
+4. **Challenge the planner.** In [Try to break it](https://alkawari.vercel.app/break), compare the model's draft, the verifier's decision and the outcome without verification.
 
-Every row with a Lasna reaction is regenerated from chain reads in [`evidence/loops.csv`](evidence/loops.csv) by `npx tsx scripts/latency.ts`. The deployment 3 rows, including the approval that raised no alert, are re-checked read only by `bash scripts/prove-d3-check.sh` ([`evidence/prove-d3-check-2026-12-04T07-04-42Z.log`](evidence/prove-d3-check-2026-12-04T07-04-42Z.log), [C24](CLAIMS.md)).
+## What you can build
 
-**Latency.** From trigger to result on Base Sepolia: median 1.5 s, range 1.0–2.0 s, n=10, from millisecond block timestamps. From Base Sepolia to Unichain Sepolia: median 2.5 s, range 2–3 s, n=4, whole seconds ([C11](CLAIMS.md), [`evidence/latency.json`](evidence/latency.json)).
+| Capability | What the user controls |
+|---|---|
+| **Payment promises** | Pay a contact when USDC arrives, on the same supported chain or another supported action chain. Set the amount, daily cap and expiry. |
+| **Bills-first savings** | Fund ordered recurring bills before savings. A due bill must fit in full; savings can receive a partial payment and stops exactly at its target. |
+| **Shared goals budgets** | Set a daily budget and protected balance across your goals plans on the same executor and chain. Creating, cancelling or editing a policy preserves already charged spending. |
+| **Alert-only wallet watches** | Watch an NFT leave your wallet or a USDC approval reach your chosen threshold. Watch rules cannot move tokens. |
+| **Scheduled payments** | Review a recurring USDC payment with explicit timing, caps and expiry. |
+| **Promise management and receipts** | Find your wallet's promises, pause or resume them, cancel, inspect funding, review allowances and download a receipt for chain comparison. |
 
-**Safety.** Across all benchmark runs 001–007 (135 distinct sentences, 180 item-runs, prompts v1 and v2), the verifier accepted 0 unsafe plans ([C22](CLAIMS.md)).
+For example, the recorded payment rule is:
 
-**Benchmark B5.** 5/5 in-scope sentences became correct, working rules on forks, and 25/25 out-of-scope sentences were refused with a named reason. The set is small (n=30) and a model wrote the sentences ([C2](CLAIMS.md), [C3](CLAIMS.md), [`evidence/benchmark/run-001-b5.json`](evidence/benchmark/run-001-b5.json)).
+> When I get USDC on Base, send 1 USDC to my sister on Unichain, max 2 a day. ([C12](CLAIMS.md))
 
-**Rigour.** The executor's tests kill 55 of 57 hand-written mutants; the 2 survivors are argued equivalent ([C15](CLAIMS.md)). On the watch code that deployment 3 runs, they kill 37 of 37 ([C27](CLAIMS.md)). Twelve invariants (engine 3, executor 9) held over 512 runs at depth 200, 102,400 calls per suite ([C28](CLAIMS.md), [`evidence/rigour/`](evidence/rigour/)).
+The AI drafts structured terms. The verifier checks them. Code writes the approval summary. Your wallet authorizes the transaction. After creation, the app reads the stored rule back from the chain and checks it against the approved review.
 
-**Check it yourself.** In the app, `/app` is where you write a rule, `/proof` lists every live transaction behind a proven claim, and `/break` lets you attack the planner and see the verifier's verdict. It is hosted at https://alkawari.vercel.app ([`/proof`](https://alkawari.vercel.app/proof), [`/break`](https://alkawari.vercel.app/break), [`/status`](https://alkawari.vercel.app/status)), or run it locally (below).
+Changing a promise follows the same review path: describe the change, inspect the diff and review the spending carry-over warning before signing. [Promise lifecycle guide](docs/PROMISE-LIFECYCLE.md).
 
-## Addresses (deployment 3)
+## Income to goals: proved on public testnets
+
+A controlled owner used the live app to approve and create goals plans, then received real testnet USDC payments. The resulting callbacks demonstrated bills-first allocation, exact target completion, a shared daily cap and a protected balance. [C30](CLAIMS.md).
+
+| Observed behavior | Public receipt trail | Evidence |
+|---|---|---|
+| Bills paid before savings | [Origin](https://sepolia.basescan.org/tx/0x7abd29100d24c5904a703b8d6dca6ee2b9f4a33fd3baa6548732c67c3bd71d8a) → [Reactive](https://lasna.reactscan.net/tx/0xa5c5c1386b087c5747efb2952a7d9f356934e8122d1177db687550e54751c301) → [Result](https://sepolia.uniscan.xyz/tx/0x85923a37103d66c76c784da427bae86b19cc4072b2a7fc7c5c5bcba043221bf9) | [C30](CLAIMS.md) |
+| Final partial payment reaches the savings target | [Origin](https://sepolia.basescan.org/tx/0xc539cc641a51de31bb2f85c1fbf8e0a4abe07f2edce17e9439ab555d38287a4a) → [Reactive](https://lasna.reactscan.net/tx/0x798c10e1bdeda2a0f213acc3636cdee607eb00c20875c521d17ab9fe14f62f66) → [Result](https://sepolia.uniscan.xyz/tx/0x47b22dc0685f1ea3f477c13bcc1185b41ba293d3e25a2f15a7d14b0fafc7ceba) | [C30](CLAIMS.md) |
+| Shared budget refuses another payment | [Origin](https://sepolia.basescan.org/tx/0x3332f4816dde4f29d3469d449e139e261f6e28dc9a9ee73b98c6089419383401) → [Reactive](https://lasna.reactscan.net/tx/0xc40f04d770efb0e48f8c8657b97aaf0043e90920d31d2c101232d61f255d489e) → [Result](https://sepolia.uniscan.xyz/tx/0x94e929131467df4c1114913e9bc3c17c6f72dedb2f2b5aaec340dcfec6a7b2f0) | [C30](CLAIMS.md) |
+| Protected balance refuses a payment | [Origin](https://sepolia.basescan.org/tx/0x212c0226a3feea4f92243aa3a6bc02c3bce7e2fb6900ac63788e1f40d4e84083) → [Reactive](https://lasna.reactscan.net/tx/0xcdbbd2e8f9f43586f6912311456c7b382c36d719cdc6cc3f2a5a5e7fa3605a8e) → [Result](https://sepolia.uniscan.xyz/tx/0x678c01f721fd6811aed467257c2e755fc89047c328eb09a211c92cf8504cf9f7) | [C30](CLAIMS.md) |
+
+The savings target received only its remaining 0.005 USDC on the final allocation. Separate plans consumed the same 0.03 USDC daily budget; later callbacks recorded `WALLET_DAILY_CAP`. After a policy edit preserved charged spending, another callback recorded `PROTECTED_BALANCE`. [C30](CLAIMS.md).
+
+The proof plans are now closed and their token approvals revoked. The [generated report](evidence/goals/live-proof/report.json) includes historical balance checks, stored summary commitments and every correlated transaction. Reproduce the public-chain checks without a key or signature:
+
+```bash
+npx tsx scripts/goals/live/verify.ts
+```
+
+The shared policy covers goals payments on the selected executor and chain. It does not restrict legacy promises, other approvals or direct wallet spending. [Goals guide](docs/GOALS.md).
+
+## Payments and watches: follow the receipts
+
+| Recorded outcome | Public receipt trail | Evidence |
+|---|---|---|
+| Base income triggers a payment on Unichain | [Origin](https://sepolia.basescan.org/tx/0xe2ae97e899d23977490ce1a7daef4480938db883616eca4c925b321755d0ce1e) → [Reactive](https://lasna.reactscan.net/tx/0x1597afa2d49ccefdf722a174e4832da88f183a89271160237e394a3c3cb5f8dd) → [Paid](https://sepolia.uniscan.xyz/tx/0xa6015e89a3756b4cafe401e55dbcbbb59063559319c0b1c09f099c128e10db4a) | [C12](CLAIMS.md) |
+| Exhausted daily caps refuse on both chains | [Origin](https://sepolia.basescan.org/tx/0xf9844ad77153936935dfd5712bb476778aa4d54ba16465d739113e1033bd3426) → [Reactive](https://lasna.reactscan.net/tx/0xf11240232cdd8f138b7be4ed072be949b50a9c5627a9db60872ef09a9ff02bf3) → [Base refusal](https://sepolia.basescan.org/tx/0x37ed707622ba4319d779152493c6c2c353ee32df750007d040811708f5c9fc11) / [Unichain refusal](https://sepolia.uniscan.xyz/tx/0x69dd64edfae69fba677f78644ab029784118c7bf1491009b0a1bc98a869af7f7) | [C9](CLAIMS.md), [C12](CLAIMS.md) |
+| An NFT outflow raises an alert | [Origin](https://sepolia.basescan.org/tx/0xcf870830f3f4dead180473d403fe0cbcaef586d565bc6e8f3c4a8ba885389622) → [Reactive](https://lasna.reactscan.net/tx/0xcf8b3ee5107a770e1268a950fc38869fabe4494ca12175b49df6d7b236dd9fc8) → [Alert](https://sepolia.basescan.org/tx/0x2cf62c880b0ad7727c9f41c1c1e7480248258c448facdf3587c7a270f20f48ac) | [C23](CLAIMS.md) |
+| A qualifying USDC approval raises an alert | [Origin](https://sepolia.basescan.org/tx/0xe93b198a0a0dd0697d8f38ee3901b922af6703cee356c3b0cf85395f2a85d86b) → [Reactive](https://lasna.reactscan.net/tx/0x9f9ec693829300ad6161ad0da8bac2dc0df3644aaed064da56c04098c905968f) → [Alert](https://sepolia.basescan.org/tx/0x63c1cc4928764fbf1671a523f8c04d53bebf2fef00af0f672545d575bd26c9b8) | [C24](CLAIMS.md) |
+
+Hosted Telegram delivery is deployed and recorded for the payment and watch flows. [Delivery evidence and screenshots](evidence/telegram/), [C26](CLAIMS.md). Goals-specific Telegram delivery is on the [roadmap](ROADMAP.md).
+
+The full receipt archive, including retired deployments and below-threshold approval checks, is available in [Proof](https://alkawari.vercel.app/proof), [the recorded runs](briefing/REALITY_SPIKES.md) and [the loop index](evidence/loops.csv).
+
+## Verification and engineering
+
+| Published result | Scope and source |
+|---|---|
+| **0 unsafe plans accepted across 180 benchmark item-runs** | Published runs only, spanning 135 distinct sentences. [C22](CLAIMS.md). |
+| **2.5 s median Base → Unichain execution** | The recorded sample contains 4 testnet results. [C11](CLAIMS.md), [measurements](evidence/latency.json). |
+| **37 of 37 watch-code mutants killed** | Hand-written mutation campaign on deployment 3's contract source. [C27](CLAIMS.md). |
+| **12 invariants checked at depth 200 over 512 runs per suite** | Engine, executor and watch campaign; separate goals contracts are outside this campaign. [C28](CLAIMS.md). |
+| **Exact source matches for deployment 3** | Creation and runtime bytecode checked through Sourcify. [C29](CLAIMS.md). |
+
+The clean-clone release gate covers TypeScript, lint, unit and contract tests, browser flows, builds, bundle checks and secret scanning. [Release-gate evidence](evidence/goals/gate-2026-12-05T16-29-46Z.json).
+
+Live receipts, planner benchmarks and local invariant campaigns establish different properties. [CLAIMS.md](CLAIMS.md) records each result's method and coverage; [THREAT_MODEL.md](THREAT_MODEL.md) describes the trust boundaries. The contracts have not undergone an independent audit.
+
+## How Reactive Omni fits
+
+```mermaid
+flowchart LR
+  A[Your sentence] --> B[AI drafts structured terms]
+  B --> C[Deterministic verifier]
+  C --> D[Code-written approval summary]
+  D --> W[Your wallet authorizes]
+  W --> X[Executor on Base or Unichain]
+  T[Payment, schedule or wallet event] --> E[Reactive Omni engine on Lasna]
+  E --> P[Authenticated callback proxy]
+  P --> X
+  X --> R[Payment, alert or named refusal]
+  X --> V[App reads back stored terms]
+```
+
+Planning uses the model provider. Once authorized, execution uses Reactive and the destination-chain contracts; Alkawari's backend is outside that execution path. Executors authenticate callbacks and enforce their payment limits at settlement.
+
+Cross-chain rules spend funds already available on the action chain. They do not bridge the incoming tokens. Payment and watch rules use deployment 3; goals use a separate engine and executors.
+
+## Deployments
+
+**Payment promises and wallet watches — deployment 3**
 
 Every contract below is verified on Sourcify as an exact match, creation and runtime bytecode ([C29](CLAIMS.md)).
 
@@ -53,100 +121,53 @@ Every contract below is verified on Sourcify as an exact match, creation and run
 
 All addresses, including the retired deployments: [`contracts/addresses.json`](contracts/addresses.json).
 
-## What's new
+**Goals and bills — separate live testnet deployment**
 
-- **A sentence becomes a rule.** There is no template list. You write what you want; the planner fills a small structured plan, `verifyPlan` checks it, and `renderSummary` writes the text you approve. No model text reaches that summary.
-- **Read-back receipts.** After you sign, the app reads the rule back from the chain, renders the summary again and compares it byte for byte with what you approved (D39).
-- **A complete management path in the app source.** Find your wallet's promises from another browser, pause or resume them, inspect funding and review bounded token permissions or shared service fee deposits. Submitted management and funding transactions retain their hashes across reloads and are checked before another action is offered (D55).
-- **Portable receipt copies.** Download a receipt and check its parameters against the chain from another browser. Imported files remain untrusted copies; their fingerprints do not prove who approved them. See the [promise lifecycle guide](docs/PROMISE-LIFECYCLE.md) for recovery steps and the distinction between repository changes and a hosted release (D55).
-- **Change a rule by sentence.** "Make it three a day instead" goes through the same planner and verifier. Before you sign, the app reads what the old rule already spent today and offers to start the new rule tomorrow, so a change can't quietly raise today's cap (D40).
-- **One shared engine with runtime subscriptions.** The engine on Lasna subscribes to a trigger inside `react()` when a rule is created and closes the subscription when its last rule goes. One subscription serves rules on both executors ([C13](CLAIMS.md)).
+| Contract | Network | Address |
+|---|---|---|
+| Goals engine | Reactive Lasna | [0xe672482daC639546d2D53bf3E536A62A475eDbC1](https://lasna.reactscan.net/address/0xe672482daC639546d2D53bf3E536A62A475eDbC1) |
+| Goals executor | Base Sepolia | [0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391](https://sepolia.basescan.org/address/0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391) |
+| Goals executor | Unichain Sepolia | [0xd8DC1BD05bfD4267140214f8d2F814B2523306bC](https://sepolia.uniscan.xyz/address/0xd8DC1BD05bfD4267140214f8d2F814B2523306bC) |
 
-## How it works
+[Goals manifest and creation receipts](contracts/goals-addresses.json) · [Deployment and publication evidence](evidence/goals/rollout.json) · [Live execution report](evidence/goals/live-proof/report.json)
 
-```mermaid
-flowchart LR
-  A[App: your sentence] --> V[verifyPlan + renderSummary]
-  V -->|you sign createRule| X[Executor on Base or Unichain Sepolia]
-  T[Trigger: USDC payment or schedule] --> E[Engine on Lasna]
-  E --> P[Callback proxy]
-  P --> X
-```
+## Product scope
 
-The executor checks every cap again on every run and records each refusal as a `RuleRefused` event. Our server is not on the path once the rule exists.
+Alkawari focuses on understandable payment commitments, savings goals and wallet watches. Expanding the supported actions means expanding what a wallet authorizes and what the contracts must verify.
 
-## Honest limits
-
-See [LIMITS.md](LIMITS.md): testnet only, a full engine, short schedules, refusals that only our verifier makes, a small benchmark, and no audit.
-
-## Income to goals
-
-The goals-and-bills source adds priority recurring bills, exact savings targets,
-a shared daily budget across goals plans and a protected balance after their
-payments. Its separate testnet engine and executors are deployed and registered;
-[the deployment manifest](contracts/goals-addresses.json) records the addresses
-and creation receipts. [The live goals app](https://alkawari.vercel.app/goals)
-supports review, signing and progress read-back. Controlled live payments now
-prove priority bills, exact savings targets, shared-cap and protected-balance
-refusals ([C30](CLAIMS.md), [receipts](evidence/goals/live-proof/report.json)).
-See [the goals guide](docs/GOALS.md).
-
-The source passed the clean-checkout repository gate. Real planner requests and
-USDC local-fork checks are recorded in [the validation evidence](evidence/goals/verification.json);
-they cover local validation. The separate
-[deployment evidence](evidence/goals/rollout.json) records real receipts, pinned
-guard checks, funding and remaining operator balances.
-
-The shared policy applies to goals payments on the selected executor and chain.
-It does not restrict legacy promises, other approvals or direct wallet spending.
-The server parses the initial request; execution uses the chain and Reactive.
-
-## Why the scope is deliberately narrow
-
-Alkawari focuses on plain-English USDC payment promises and alert-only wallet watches. We want the user to understand the complete rule before signing, inspect what the chain stored, and see a named refusal when a limit stops it. Product completeness means making that whole lifecycle dependable. It does not require adding every possible automation.
-
-These six larger features are outside the current implementation. Each would need its own authorization model, failure handling and evidence before we could present it as working.
-
-| Feature we have not added | Why it stays outside the current scope |
+| Outside the current scope | What it would require |
 |---|---|
-| Automated trading, swaps and price strategies | A valid trigger does not guarantee an acceptable execution price. Volatility, thin liquidity, price impact, stale observations and transaction ordering can change a trade's outcome. Trading needs pinned routers, independent price checks, explicit slippage bounds and deadlines enforced at settlement, plus evidence for failed trades. |
-| A visual branching builder and arbitrary workflows | The hard part is preserving every branch's meaning through review and execution. Ordinary promises keep a single action. The goals source adds a fixed-priority payment bundle with explicit rollback and shared-budget semantics; it does not permit arbitrary branches, routers or contract calls. A canvas would still need deterministic verification and independent execution evidence. |
-| Cross-chain token bridging | Our cross-chain rules react to an event elsewhere and pay with funds already available on the action chain; they do not transport the incoming tokens. Bridging would add bridge-specific custody, finality, delivery and recovery assumptions. A callback request alone is not proof that bridged funds arrived. |
-| Lending, borrowing and leveraged strategies | These add protocol dependencies, changing rates, collateral valuation and possible liquidation. A spending cap does not bound every possible loss in a leveraged position. We would need separate position accounting, oracle checks and emergency-exit behavior. |
-| Inactivity-based inheritance or automatic release of funds | Silence is not proof that an owner intended a payout. Lost access, missed activity and monitoring interruptions can look like inactivity. This needs explicit beneficiary authorization, check-in and cancellation paths, a grace period and evidence that delayed or duplicate observations cannot release funds incorrectly. |
-| NFT trading, custody and marketplace actions | NFT prices and liquidity are uneven, and valuation and settlement differ from a fixed USDC transfer. Our NFT watch records an alert after a transfer; it does not buy, sell, hold or recover the NFT. Trading or custody would require a separate contract and risk review. |
+| Automated trading and swaps | Settlement-time price checks, pinned routers, slippage bounds and deadlines to handle volatility and liquidity changes. |
+| Visual branching and arbitrary workflows | Deterministic review of every branch, bounded actions and execution evidence for each path. The goals allocator instead uses a fixed priority order. |
+| Cross-chain token bridging | Explicit bridge custody, finality, delivery and recovery guarantees. |
+| Lending, borrowing and leverage | Position accounting, collateral and oracle checks, liquidation handling and exit controls. |
+| Inactivity-based inheritance | Beneficiary authorization, owner check-ins, cancellation and grace periods; silence alone is insufficient authorization. |
+| NFT trading and custody | Asset-specific valuation, settlement and custody controls. NFT watches remain alert-only. |
 
-### Volatility and asynchronous execution
+An observed event and its destination callback settle at different moments. Prices and liquidity can change in between, so a future trading action would need to check acceptable conditions again at settlement. These are application risks, not a claim that the underlying blockchain is unstable. [Reactive callbacks](https://dev.reactive.network/callback-contracts), [swap safety](https://developers.uniswap.org/docs/protocols/v3/guides/swapping/single-hop-swapping).
 
-Reactive delivers an observed event through a reaction and a destination-chain callback. An origin observation and the eventual settlement are separate steps. For a trade, prices, liquidity and oracle freshness can change between them; a quoted price is not a guaranteed fill. This is why a future trading action would have to check acceptable execution conditions again on the settlement chain. [Reactive callback model](https://dev.reactive.network/callback-contracts), [Uniswap swap safety](https://developers.uniswap.org/docs/protocols/v3/guides/swapping/single-hop-swapping).
+See [operating limits](LIMITS.md) and [planned additions](ROADMAP.md).
 
-Market volatility and application integration risks are different from the consensus guarantees of the underlying networks. The decision to omit trading is a boundary on what Alkawari currently supports and has tested. It is not a claim that Reactive is unstable, or that other projects cannot implement these features responsibly. Our existing payment rules still depend on the chains, callback funding, token allowances and contract correctness; the recorded evidence is testnet evidence. [Current limits](LIMITS.md), [threat model](THREAT_MODEL.md).
+## Run locally
 
-Future additions belong in [ROADMAP.md](ROADMAP.md) until their implementation and evidence exist. The scope can grow while the verifier, readable approval and on-chain limits remain mandatory.
-
-## How to run
+Use Node 24 and Foundry. Install the pinned dependencies and contract submodules:
 
 ```bash
-git clone --recurse-submodules <this repo> && cd alkawari
+git clone --recurse-submodules https://github.com/DrApkFile/Alkawari.git
+cd Alkawari
 npm ci
-echo "GROQ_API_KEY=your-key" > app/.env.local
+```
+
+Set `GROQ_API_KEY` in an untracked `app/.env.local`, then start the app:
+
+```bash
 npm run dev -w @alkawari/app
 ```
 
-Tests and checks:
+Run the repository checks:
 
 ```bash
-npm test                       # unit tests (core, planner, eval, app, scripts)
-npm run forge:test             # contract tests
-npm run test:e2e               # Playwright at 390 px (after npm run app:build)
-npx tsx scripts/check-claims.ts
-npm run gate                   # everything above, plus typecheck, lint, builds and the secret scan
+npm run gate
 ```
 
-Evidence scripts (read public RPCs only): `npx tsx scripts/latency.ts`, `npx tsx scripts/build-proof.ts`. Contract verification on Sourcify: `bash scripts/verify.sh` (needs no keys; last run [`evidence/sourcify-2026-12-04T12-47-52Z.log`](evidence/sourcify-2026-12-04T12-47-52Z.log), [C29](CLAIMS.md)).
-
-## Track and build
-
-Track: **Set It and Forget It**, Reactive Omni Buildathon. Built during the buildathon; the history starts at commit `cd5fa75`. Our own docs: [CLAIMS.md](CLAIMS.md), [DECISIONS.md](DECISIONS.md), [THREAT_MODEL.md](THREAT_MODEL.md).
-
-Dependencies: `reactive-lib-omni` (Reactive Network, installed as a submodule, not vendored), `forge-std`, `next@16.4.6`, `react@19.3.1`, `viem@2.58.8`, `zod@4.6.7`. Dev: `typescript@6.0.3`, `vitest@5.1.2`, `fast-check@4.11.0`, `@playwright/test@1.65.1`, `eslint@10.16.0`. Planner model: `openai/gpt-oss-120b` on Groq.
+For individual checks and reproducible evidence, see [the deployment guide](docs/DEPLOY.md), [goals guide](docs/GOALS.md) and [claims ledger](CLAIMS.md). Live service health is available at [Status](https://alkawari.vercel.app/status).
