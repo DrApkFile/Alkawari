@@ -27,6 +27,7 @@ Recorded the first time each was hit. Installed versions are the source of truth
 - Checked: 2026-11-27. `npm view typescript` → latest 7.0.2, but typescript-eslint 8.74.0 has the peer
   `typescript >=4.8.4 <6.1.0`, so we pin 6.0.3.
 - TS 6 with `moduleResolution: Bundler`: `.ts` import paths need `allowImportingTsExtensions` (only allowed with `noEmit`).
+- TS 6 rejects explicit command-line files beside a `tsconfig.json` with TS5112. Use `--ignoreConfig` and explicit project-equivalent strict options for a focused file check, or use `-p` for the project. Confirmed with installed `tsc --help --all` and the [release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html).
 - ESLint 10 loads `eslint.config.ts` only if `jiti` is installed.
 - `tseslint.config(...)` is deprecated (flagged by `no-deprecated` in strictTypeChecked); use `defineConfig` from `eslint/config`.
 - `restrict-template-expressions` no longer accepts `allowBigInt`; bigint in templates passes with `allowNumber: true`.

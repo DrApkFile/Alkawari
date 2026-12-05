@@ -3,8 +3,8 @@
 Status: separate testnet contracts deployed, funded and registered. Activation
 verified real creation bytecode, receipts, owner, guards and authorization events.
 See [the manifest](../contracts/goals-addresses.json) and
-[deployment evidence](../evidence/goals/rollout.json). App publication and public
-goals execution proof remain pending. Historical source validation is recorded
+[deployment evidence](../evidence/goals/rollout.json). The app update is live;
+public goals execution proof remains pending. Historical source validation is recorded
 in [the earlier evidence](../evidence/goals/verification.json).
 
 ## Prepare

@@ -27,8 +27,26 @@
   },
   "publicGoalsExecutionProven": false,
   "webPublication": {
-    "published": false,
-    "reason": "Existing Vercel GitHub integration publishes master pushes; checked update awaits push"
+    "published": true,
+    "verifiedAt": "2026-12-05T14:57:03.345615+00:00",
+    "url": "https://alkawari.vercel.app/goals",
+    "sourceCommit": "a38a3e9f144db7af8c183986db08d39c188db36b",
+    "vercelStatus": {
+      "state": "success",
+      "context": "Vercel",
+      "description": "Deployment has completed",
+      "target_url": "https://vercel.com/kenephils-projects/alkawari/EMJ5s1m7LxuouL5z51D3PoojRAu6"
+    },
+    "plannerEvidence": "evidence/goals/planner-2026-12-05T14-51-22.372Z.json",
+    "earlierPlannerReadFailure": "evidence/goals/planner-2026-12-05T14-49-59.039Z.json",
+    "browserEvidence": "evidence/goals/hosted-browser-2026-12-05T14-52-52.678Z.json",
+    "productionSourceMatchesConfigurationGate": true,
+    "fullAudit": {
+      "passed": false,
+      "path": "evidence/judge-audit-2026-12-05T14-50-17Z.json",
+      "reason": "Audit read timeline before bounded async scanning completed; real browser recheck found events. Audit wait correction is pending a rerun."
+    }
   },
-  "ongoingBalanceMonitoring": false
+  "ongoingBalanceMonitoring": false,
+  "latestBalanceEvidence": "evidence/goals/balances-2026-12-05T14-50-25.364Z.json"
 }

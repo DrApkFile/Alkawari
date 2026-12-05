@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-12-05T14:56:46.818580+00:00",
+  "classification": "focused validation of a hosted audit wait; deployed production source unchanged",
+  "earlierAttempts": [
+    {
+      "log": "evidence/goals/hosted-audit-typecheck.log",
+      "exitCode": 143
+    },
+    {
+      "log": "evidence/goals/hosted-audit-focused-typecheck.log",
+      "exitCode": 1,
+      "reason": "TS5112: explicit files require --ignoreConfig in TypeScript 6"
+    }
+  ],
+  "checks": [
+    {
+      "name": "focused-typecheck",
+      "command": [
+        "npx",
+        "tsc",
+        "--ignoreConfig",
+        "--noEmit",
+        "--strict",
+        "--skipLibCheck",
+        "--noUncheckedIndexedAccess",
+        "--exactOptionalPropertyTypes",
+        "--noImplicitOverride",
+        "--noFallthroughCasesInSwitch",
+        "--noPropertyAccessFromIndexSignature",
+        "--verbatimModuleSyntax",
+        "--isolatedModules",
+        "--target",
+        "ES2023",
+        "--lib",
+        "ES2023,DOM,DOM.Iterable",
+        "--module",
+        "ESNext",
+        "--moduleResolution",
+        "Bundler",
+        "--allowImportingTsExtensions",
+        "scripts/judge-audit/pages.ts"
+      ],
+      "exitCode": 0,
+      "log": "evidence/goals/hosted-audit-focused-typecheck-verified.log"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "npx",
+        "eslint",
+        "--max-warnings",
+        "0",
+        "scripts/judge-audit/pages.ts"
+      ],
+      "exitCode": 0,
+      "log": "evidence/goals/hosted-audit-lint-verified.log"
+    }
+  ],
+  "passed": true
+}

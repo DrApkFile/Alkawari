@@ -1,0 +1,28 @@
+{
+  "classification": "real hosted browser checks; no injected wallet, mocked network or transactions",
+  "checkedAt": "2026-12-05T14:52:52.678Z",
+  "results": [
+    {
+      "route": "/goals",
+      "width": 390,
+      "httpStatus": 200,
+      "overflow": 0,
+      "screenshot": "evidence/goals/hosted-goals-390.png",
+      "actualBrowser": true
+    },
+    {
+      "route": "/goals",
+      "width": 1280,
+      "httpStatus": 200,
+      "overflow": 0,
+      "screenshot": "evidence/goals/hosted-goals-1280.png",
+      "actualBrowser": true
+    },
+    {
+      "route": "/rule/3/84532/1/receipt?from=66958561",
+      "timelineRows": 5,
+      "body": "Menu\nConnect wallet\nReceipt\n\nThe summary you signed, its fingerprint, and the rule as the chain holds it now.\n\nBack to the rule\n\nWhat you signed\n\nThis browser has no record of signing this rule. You can check an exported receipt file below. A file can be compared with the chain, but does not prove who approved its wording.\n\nTake this receipt with you\n\nDownload the summary and creation details, then open the copy on this rule’s receipt page in another browser. Importing only checks public chain data; it never asks for a wallet signature.\n\nCheck a receipt file\nThe rule as the chain holds it\n\nRead now from the executor on chain 84532 with getRule, including the stored trigger fields.\n\nReading the rule…\n\nRead again\nRule 1 on Base Sepolia: every run\nCreation (from chain events)\n0xaa688241…121933\nRule\nActive\nRuns seen\n0 executed, 0 refused, 0 alerts, 0 failed callbacks\n\nCounts cover only the blocks read so far; the rule page can read older blocks.\n\nOn Base Sepolia\nRule created\nblock 66982221\n0xaa688241…121933\nOn Reactive Lasna (the engine)\nTrigger forwarded by the engine\nobserved 0.5 USDC\nraw\nblock 9911796\n0xf1124023…f02bf3\ntrigger 0xbc467b25…ebe19c\nTrigger forwarded by the engine\nobserved 0.5 USDC\nraw\nblock 9911734\n0xe11fa4d9…db8cd1\ntrigger 0x644b4ac0…35a149\nTrigger forwarded by the engine\nobserved 0.5 USDC\nraw\nblock 9911673\n0x1597afa2…b5f8dd\ntrigger 0x163ae7e1…76f381\nEngine is watching (RuleRegistered)\nblock 9869999\n0x2b0f152d…15b286",
+      "error": null
+    }
+  ]
+}

@@ -6,8 +6,9 @@ goals spending policy. The source passed the clean-checkout repository gate;
 The separate testnet engine and executors are deployed and registered, with their
 creation receipts in [the manifest](../contracts/goals-addresses.json).
 [Deployment evidence](../evidence/goals/rollout.json) records activation and
-funding checks. Publishing the app update and live goals execution proof remain
-pending. Existing promises and alert-only watches keep their contracts.
+funding checks. [The app update is live](https://alkawari.vercel.app/goals);
+live goals execution proof remains pending. Existing promises and alert-only
+watches keep their contracts.
 
 ## Review a plan
 
