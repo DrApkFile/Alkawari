@@ -1,0 +1,33 @@
+{
+  "readAt": "2026-12-05T14:01:36.039309+00:00",
+  "classification": "real public RPC deployment preflight; no signing",
+  "wallets": [
+    {
+      "alias": "lasna",
+      "chainId": 5318007,
+      "deployerBalanceWei": "874220499991942205",
+      "payerBalanceWei": "0",
+      "deployerNonce": "14",
+      "gasPriceWei": "112000000000",
+      "baseFeePerGas": null
+    },
+    {
+      "alias": "base_sepolia",
+      "chainId": 84532,
+      "deployerBalanceWei": "7872252399582402",
+      "payerBalanceWei": "196880531722311",
+      "deployerNonce": "43",
+      "gasPriceWei": "6000000",
+      "baseFeePerGas": null
+    },
+    {
+      "alias": "unichain_sepolia",
+      "chainId": 1301,
+      "deployerBalanceWei": "6295224001240455",
+      "payerBalanceWei": "0",
+      "deployerNonce": "15",
+      "gasPriceWei": "1500000",
+      "baseFeePerGas": null
+    }
+  ]
+}

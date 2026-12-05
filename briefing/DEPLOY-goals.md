@@ -1,9 +1,11 @@
 # Goals deployment and proof runbook
 
-Status: source validation passed; see [the evidence](../evidence/goals/verification.json).
-No public goals contract address is recorded.
-The manifest remains empty and signing stays unavailable until activation checks
-real deployment receipts, code, guards and engine registration.
+Status: separate testnet contracts deployed, funded and registered. Activation
+verified real creation bytecode, receipts, owner, guards and authorization events.
+See [the manifest](../contracts/goals-addresses.json) and
+[deployment evidence](../evidence/goals/rollout.json). App publication and public
+goals execution proof remain pending. Historical source validation is recorded
+in [the earlier evidence](../evidence/goals/verification.json).
 
 ## Prepare
 
@@ -23,6 +25,15 @@ commands fund their callback balances with a small explicit ETH amount. These
 are operational inputs, not measured fee guarantees. Recheck prepaid reserves
 and debt after deployment, and fund service providers if needed.
 
+The completed rollout used explicit fee caps and left at least 0.2 lREACT on
+Lasna and 0.002 ETH on each action chain. Before another signed operation, compare
+current balances against its buffered gas limit, fee cap, transferred funding and
+these reserves. Stop and alert the operator if the balance cannot cover them.
+The payer is already below those reserves and was not used. Run
+`npx tsx scripts/goals/check-balances.ts` from the repository root for a read-only
+balance and service-credit snapshot. It records unknown reads as unknown and exits
+nonzero on warnings. It does not install a background monitor or top up accounts.
+
 ## Signed deployments
 
 Run from the repository root:
@@ -30,7 +41,7 @@ Run from the repository root:
 ```bash
 cd contracts
 source .env
-forge script script/DeployGoals.s.sol:DeployGoals --sig 'deployEngine(uint256)' 100000000000000000 --rpc-url lasna --account alkawari-test --sender "$ME" --broadcast
+forge script script/DeployGoals.s.sol:DeployGoals --sig 'deployEngine(uint256)' 100000000000000000 --rpc-url lasna --account alkawari-test --sender "$ME" --with-gas-price 125gwei --priority-gas-price 12gwei --broadcast
 ```
 
 Stop if it fails. Keep the actual transaction hash and deployed address. Set
@@ -45,7 +56,7 @@ Set `BASE_GOALS` and `UNICHAIN_GOALS` to those actual receipt addresses. Confirm
 the new engine owner and both executor guards before authorizing them:
 
 ```bash
-forge script script/DeployGoals.s.sol:DeployGoals --sig 'configureEngine(address,address,address)' "$GOALS_ENGINE" "$BASE_GOALS" "$UNICHAIN_GOALS" --rpc-url lasna --account alkawari-test --sender "$ME" --broadcast
+forge script script/DeployGoals.s.sol:DeployGoals --sig 'configureEngine(address,address,address)' "$GOALS_ENGINE" "$BASE_GOALS" "$UNICHAIN_GOALS" --rpc-url lasna --account alkawari-test --sender "$ME" --with-gas-price 125gwei --priority-gas-price 12gwei --broadcast --slow
 ```
 
 Configuration submits a separate `addExecutor` transaction for each chain. Keep

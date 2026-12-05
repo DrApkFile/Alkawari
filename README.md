@@ -83,14 +83,17 @@ See [LIMITS.md](LIMITS.md): testnet only, a full engine, short schedules, refusa
 
 The goals-and-bills source adds priority recurring bills, exact savings targets,
 a shared daily budget across goals plans and a protected balance after their
-payments. Open `/goals` to review a code-written draft. Deployment and live proof
-are pending; an empty deployment manifest disables signing. The progress page
-reads actual settled amounts, policy versions and named refusals when contracts
-are configured. See [the goals guide](docs/GOALS.md).
+payments. Its separate testnet engine and executors are deployed and registered;
+[the deployment manifest](contracts/goals-addresses.json) records the addresses
+and creation receipts. The configured app supports review, signing and progress
+read-back. Publishing this app update and public goals execution proof remain
+pending. See [the goals guide](docs/GOALS.md).
 
 The source passed the clean-checkout repository gate. Real planner requests and
 USDC local-fork checks are recorded in [the validation evidence](evidence/goals/verification.json);
-they do not establish a public goals deployment or live execution proof.
+they do not establish live goals execution proof. The separate
+[deployment evidence](evidence/goals/rollout.json) records real receipts, pinned
+guard checks, funding and remaining operator balances.
 
 The shared policy applies to goals payments on the selected executor and chain.
 It does not restrict legacy promises, other approvals or direct wallet spending.

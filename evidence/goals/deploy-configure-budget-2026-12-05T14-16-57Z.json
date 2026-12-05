@@ -1,0 +1,49 @@
+{
+  "classification": "unsigned current-RPC configuration budget and executor pin check",
+  "checkedAt": "2026-12-05T14:16:57.705970+00:00",
+  "pins": [
+    {
+      "alias": "base_sepolia",
+      "executor": "0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391",
+      "signature": "actionToken()(address)",
+      "actual": "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+    },
+    {
+      "alias": "base_sepolia",
+      "executor": "0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391",
+      "signature": "_SERVICE_PROVIDER()(address)",
+      "actual": "0x476F44b11F5C942c58f4c8E3d0300E5710743585"
+    },
+    {
+      "alias": "base_sepolia",
+      "executor": "0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391",
+      "signature": "_CALLBACK_SENDER()(address)",
+      "actual": "0xe672482daC639546d2D53bf3E536A62A475eDbC1"
+    },
+    {
+      "alias": "unichain_sepolia",
+      "executor": "0xd8DC1BD05bfD4267140214f8d2F814B2523306bC",
+      "signature": "actionToken()(address)",
+      "actual": "0x31d0220469e10c4E71834a79b1f276d740d3768F"
+    },
+    {
+      "alias": "unichain_sepolia",
+      "executor": "0xd8DC1BD05bfD4267140214f8d2F814B2523306bC",
+      "signature": "_SERVICE_PROVIDER()(address)",
+      "actual": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1"
+    },
+    {
+      "alias": "unichain_sepolia",
+      "executor": "0xd8DC1BD05bfD4267140214f8d2F814B2523306bC",
+      "signature": "_CALLBACK_SENDER()(address)",
+      "actual": "0xe672482daC639546d2D53bf3E536A62A475eDbC1"
+    }
+  ],
+  "gasLimitBoundForBothAuthorizations": "218039",
+  "maxFeePerGasWei": "125000000000",
+  "balanceWei": "498239731991942205",
+  "minimumBalanceWei": "200000000000000000",
+  "maximumImmediateCostWei": "27254875000000000",
+  "balanceAfterMaximumCostWei": "470984856991942205",
+  "safeToProceed": true
+}

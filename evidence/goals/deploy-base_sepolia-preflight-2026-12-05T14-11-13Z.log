@@ -1,0 +1,29 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Return ==
+deployed_: address 0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391
+
+== Logs ==
+  Goals executor 0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 84532
+
+Estimated gas price: 0.012 gwei
+
+Estimated total gas used for script: 4607547
+
+Estimated amount required: 0.000055290564 ETH
+
+==========================
+
+SIMULATION COMPLETE. To broadcast these transactions, add --broadcast and wallet configuration(s) to the previous command. See forge script --help for more.
+
+Transactions saved to: /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/broadcast/DeployGoals.s.sol/84532/dry-run/deployExecutor-latest.json
+
+Sensitive values saved to: /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/cache/DeployGoals.s.sol/84532/dry-run/deployExecutor-latest.json
+
