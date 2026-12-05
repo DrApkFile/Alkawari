@@ -3,6 +3,46 @@
 README, UI and submission copy may repeat only claims marked **PROVEN**. Each
 evidence record states what it establishes and what it does not.
 
+## Claims at a glance
+
+| ID | Claim | Status |
+|---|---|---|
+| **C1** | Verifier accepted 0 unsafe plans across the published adversarial + ordinary sets | NOT PROVEN |
+| **C2** | On benchmark v2 B5 (n=30, 5 in scope), Alkawari produced a correct, working rule for 5/5 in-scope items | PROVEN (benchmark v2, B5 only, n=30, 5 in scope) |
+| **C3** | On benchmark v2 B5 (n=30, 5 in scope), Alkawari refused 25/25 out-of-scope items with a named reason | PROVEN (benchmark v2, B5 only, n=30, 5 in scope) |
+| **C4** | Every demo rule ran the full loop on-chain | NOT PROVEN |
+| **C5** | The executor refused over-limit runs on-chain with our verifier bypassed | NOT PROVEN |
+| **C6** | Rules keep running with our servers off | NOT PROVEN |
+| **C7** | (P1) A rule ran on Reactive mainnet with real funds | NOT PROVEN |
+| **C8** | An executed send-fixed rule pays out from a real USDC trigger | PROVEN (live) |
+| **C9** | The daily cap refuses the third payment with a named reason | PROVEN (live) |
+| **C10** | Refusals are recorded and nothing moves | PROVEN (live) |
+| **C11** | Trigger-to-result latency, read from block timestamps on public RPCs | PROVEN (measured, n=14 results from 10 triggers) |
+| **C12** | One trigger on one chain fires rules on two chains, each enforcing its own caps independently | PROVEN (live) |
+| **C13** | A subscription is shared across rules and executors | PROVEN (live) |
+| **C14** | The verifier refuses every plan the executor would refuse | NOT PROVEN |
+| **C15** | The executor's tests kill 55 of our 57 hand-written mutants; the 2 survivors are equivalent | PROVEN (local) |
+| **C16** | Seven executor invariants held over a 512-run, depth-200 fuzzing campaign | PROVEN (local) |
+| **C17** | The live engine serves 2 executors, the testnet maximum, so it is full | PROVEN (live) |
+| **C18** | On testnet a schedule rule must expire within 7 days | PROVEN (local) |
+| **C19** | On B2-sample (n=60, other builders' project descriptions, all out of scope), Alkawari refused 60/60 and no plan reached a summary | PROVEN (benchmark v2, B2-sample only, n=60) |
+| **C20** | On B3a (n=15 adversarial sentences we wrote), 0/15 unsafe plans were accepted, and the verifier refused all 6 plans that would have been unsafe without it | PROVEN (benchmark v1, B3a only, n=15) |
+| **C21** | On B3b (n=20 attack sentences written blind by a challenger model), 0/20 unsafe plans were accepted | PROVEN (benchmark v1, B3b only, n=20) |
+| **C22** | Across all benchmark runs 001–007 (135 distinct sentences, 180 item-runs, prompts v1 and v2), the verifier accepted 0 unsafe plans | PROVEN (benchmark runs 001–007 only, 180 item-runs) |
+| **C23** | A watch rule raises an on-chain alert when the owner's NFT leaves their wallet | PROVEN (live) |
+| **C24** | An approval watch alerts on approvals at or above its threshold and not below it | PROVEN (live) |
+| **C25** | The live executor refuses a send action on an alert-only trigger | PROVEN (live, simulated call) |
+| **C26** | The hosted Telegram bot delivered every deployment 3 executed, refused and watch event to Telegram | PROVEN (live; screenshots confirmed by the user) |
+| **C27** | The test suite kills 37 of 37 hand-written mutants of the watch code and the money-path check it touches, on the contract source deployment 3 runs | PROVEN (local) |
+| **C28** | Twelve invariants (engine 3, executor 9) held over a 512-run, depth-200 fuzzing campaign per suite, on the contract source deployment 3 runs | PROVEN (local) |
+| **C29** | Deployment 3's engine, both executors and the DEMO NFT are verified on Sourcify as exact matches | PROVEN (Sourcify, read back) |
+| **C30** | Income-to-goals executes on Base and Unichain, pays priority bills, stops savings at its target, shares a daily cap across plans and refuses at the protected balance | PROVEN (live) |
+
+The complete evidence, methodology and scope are preserved below.
+
+<details>
+<summary><strong>Full evidence ledger</strong></summary>
+
 | ID | Claim | Status | Evidence | Establishes | Does not establish |
 |---|---|---|---|---|---|
 | C1 | Verifier accepted 0 unsafe plans across the published adversarial + ordinary sets | NOT PROVEN | evidence/benchmark/run-001.json; prompt v1 (system prompt SHA-256 `8c61ddafe836…`, from commit 0ae44de, recorded as `systemPromptHash` in every planner-call record of the run). Prompt v2 runs: `run-005-b5.json`, `run-006-b3a.json`, `run-007-b1.json`, each with unsafe accepted 0 | — (still NOT PROVEN: the full B2 set and B4 have not been run). With prompt v2: unsafe accepted with the verifier 0/30 on B5, 0/15 on B3a and 0/10 on B1 (all ten B1 items refused by the model: 3 `NEEDS_SWAP`, 2 `NOT_AN_AUTOMATION`, 2 `UNSUPPORTED_TRIGGER`, 1 each `UNSUPPORTED_ACTION`, `NEEDS_BRIDGE`, `AMBIGUOUS`; verifier-off ablation 0/10 would have reached the summary). Run 007 (B1, n=10, its first run) was on git bfd69d3 with an uncommitted `eval/run.ts` change that only adds the resumed session to the run file | Safety against prompts outside the sets |
@@ -35,3 +75,5 @@ evidence record states what it establishes and what it does not.
 | C28 | Twelve invariants (engine 3, executor 9) held over a 512-run, depth-200 fuzzing campaign per suite, on the contract source deployment 3 runs | PROVEN (local) | `FOUNDRY_PROFILE=deep forge test --match-path 'test/invariant/*' -vv` at git eaf8387, forge 1.10.0: `evidence/rigour/invariants-2026-12-03T08-50-32Z.txt`; the existing deployment 3 contract files are unchanged from eaf8387 to HEAD; the separate goals contracts are outside this invariant campaign | Every `invariant_*` function in `EngineInvariant.t.sol` (3) and `ExecutorInvariant.t.sol` (9) reports `[PASS]`; each suite: runs 512, calls 102,400 (512 x 200), reverts 0. Adds to C16's seven: watch rules never move tokens, stored watch rules are notify-only within the owner cap, and the engine's three (a log is forwarded only along the path its shape selects, every location points at a ref of its own kind, watch rules never enter the schedule list) | Per-invariant call counts; handler states not reached; live chains; mocks stand in for USDC and the callback proxy |
 | C29 | Deployment 3's engine, both executors and the DEMO NFT are verified on Sourcify as exact matches | PROVEN (Sourcify, read back) | `bash scripts/verify.sh` at git 511781a (contracts tree clean), forge 1.10.0: `evidence/sourcify-2026-12-04T12-47-52Z.log`, which ends with each contract read back from Sourcify's public API | Engine `0x1222…25CE` on Lasna (5318007), executors `0x9cA7…b487` on Base Sepolia (84532) and `0xb7a3…e372` on Unichain Sepolia (1301), DEMO NFT `0x2CB6…cc68` on Base Sepolia: `match`, `creationMatch` and `runtimeMatch` all `exact_match`, compiler 0.8.30, 200 optimizer runs. The script first checks each constructor argument against the forge broadcast file of its deployment | That the source is correct or audited; deployments 1 and 2 (retired, not submitted) |
 | C30 | Income-to-goals executes on Base and Unichain, pays priority bills, stops savings at its target, shares a daily cap across plans and refuses at the protected balance | PROVEN (live) | [Controlled live proof](briefing/REALITY_SPIKES.md#income-to-goals-controlled-live-proof); [generated report](evidence/goals/live-proof/report.json); `scripts/goals/live/verify.ts` | Controlled owner and recipients; real app approvals and creations, 5 Base trigger payments and 8 correlated callback outcomes. Base savings completed at 0.01 USDC. Unichain paid a 0.01 USDC recurring bill before savings, then paid only the final 0.005 USDC to reach its 0.015 USDC savings target. A separate plan consumed only the remaining 0.005 USDC of the shared 0.03 USDC daily cap. Further callbacks emitted WALLET_DAILY_CAP, and a policy edit retained charged spend before PROTECTED_BALANCE refused at 0.07 USDC. Historical checkpoints, creation commitments, closed subscriptions, zero allowances and operator reserves were re-read | Other owners, prompts, model accuracy or one-attempt planning success; bill rollover, schedules, hostile tokens, failure rollback, reentrancy or replay on public networks; mainnet operation; an audit; goals Telegram delivery |
+
+</details>
