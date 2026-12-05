@@ -17,7 +17,7 @@ Foundry keystore and its actual owner as sender. Enter the password only at the
 Foundry prompt; never put it in a command, environment variable, file or chat.
 
 Check the deployer's native balances on Lasna and both action chains. The example
-engine command below funds its reaction balance with a quarter of an lREACT; executor
+engine command below funds its reaction balance with a tenth of an lREACT; executor
 commands fund their callback balances with a small explicit ETH amount. These
 are operational inputs, not measured fee guarantees. Recheck prepaid reserves
 and debt after deployment, and fund service providers if needed.
@@ -29,7 +29,7 @@ Run from the repository root:
 ```bash
 cd contracts
 source .env
-forge script script/DeployGoals.s.sol:DeployGoals --sig 'deployEngine(uint256)' 250000000000000000 --rpc-url lasna --account alkawari-test --sender "$ME" --broadcast
+forge script script/DeployGoals.s.sol:DeployGoals --sig 'deployEngine(uint256)' 100000000000000000 --rpc-url lasna --account alkawari-test --sender "$ME" --broadcast
 ```
 
 Stop if it fails. Keep the actual transaction hash and deployed address. Set
