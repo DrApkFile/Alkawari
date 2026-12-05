@@ -5,7 +5,7 @@ import { noComments } from "./eslint-rules/no-comments.ts";
 
 export default defineConfig(
   {
-    ignores: ["**/node_modules/**", "contracts/**", "app/.next/**", "app/next-env.d.ts", "app/postcss.config.mjs", "**/*.json", "packages/hosted-bot/dist/**", "packages/hosted-bot/.wrangler/**", "video/assets/vendor/**"],
+    ignores: ["**/node_modules/**", "**/.hyperframes/**", "contracts/**", "app/.next/**", "app/next-env.d.ts", "app/postcss.config.mjs", "**/*.json", "packages/hosted-bot/dist/**", "packages/hosted-bot/.wrangler/**", "video/assets/vendor/**"],
   },
   {
     linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: "error" },

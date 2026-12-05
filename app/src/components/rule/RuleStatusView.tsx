@@ -7,7 +7,8 @@ import { executorComplete } from "../../lib/status/ruleScanner.ts";
 import { formatChainTime } from "../../lib/time.ts";
 import { Dash } from "../TxLink.tsx";
 import { ChangeRule } from "../change/ChangeRule.tsx";
-import { CancelRule } from "./CancelRule.tsx";
+import { RuleControls } from "./RuleControls.tsx";
+import { RuleHealth } from "./RuleHealth.tsx";
 import { TelegramAlerts } from "../TelegramAlerts.tsx";
 import { Timeline } from "./Timeline.tsx";
 import { useRuleStatus } from "./useRuleStatus.ts";
@@ -71,8 +72,9 @@ export function RuleStatusView({ deployment: deploymentId, chainId, ruleId, from
       </Panel>
       <Timeline title={`On ${chainName}`} rows={status?.executorTimeline ?? null} />
       <Timeline title={`On ${chainInfo(LASNA_CHAIN_ID)?.name ?? "Reactive Lasna"} (the engine)`} rows={status?.engineTimeline ?? null} />
+      <RuleHealth key={`health:${deploymentId}:${chainId}:${ruleId.toString()}`} target={deployment} ruleId={ruleId} />
       <ChangeRule chainId={chainId} executor={deployment.executor} abi={deployment.abi} ruleId={ruleId} createTx={createdTx} lifecycle={status?.lifecycle ?? null} />
-      <CancelRule chainId={chainId} executor={deployment.executor} ruleId={ruleId} cancelled={status?.lifecycle === "Cancelled"} />
+      <RuleControls key={`controls:${deploymentId}:${chainId}:${ruleId.toString()}`} target={{ chainId, executor: deployment.executor, ruleId }} abi={deployment.abi} />
       <TelegramAlerts botServiceUrl={botServiceUrl} />
     </>
   );

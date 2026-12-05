@@ -19,17 +19,17 @@ describe("status checks are never blank: red or amber says why", () => {
   });
 
   it("the executor reserve is shown in ETH with callbacks left at the measured cost, and base units only as raw", () => {
-    const check = executorCheck("Base Sepolia", 84532, { ok: true, value: { balance: 94_725_266_800_000n, debt: 0n } }, { maxCostWei: 1_366_879_800_000n, n: 4 });
-    expect(check).toMatchObject({ level: "amber", value: "0.0000947252668 ETH, about 69 callbacks left", raw: "94725266800000 wei" });
+    const check = executorCheck("Base Sepolia", 84532, { ok: true, value: { balance: 94_725_266_800_000n, debt: 0n, reserves: 0n } }, { maxCostWei: 1_366_879_800_000n, n: 4 });
+    expect(check).toMatchObject({ level: "amber", value: "0.0000947252668 ETH balance, 0 ETH prepaid, about 69 callbacks at the recorded cost", raw: "balance 94725266800000 wei; reserves 0 wei" });
     expect(check.value).not.toContain("wei");
   });
 
   it("any executor or engine debt is red; low lREACT is amber; no measured cost is amber, not a guess", () => {
-    expect(executorCheck("X", 1, { ok: true, value: { balance: 10n ** 18n, debt: 1n } }, { maxCostWei: 1n, n: 1 }).level).toBe("red");
-    expect(executorCheck("X", 1, { ok: true, value: { balance: 10n ** 18n, debt: 0n } }, null)).toMatchObject({ level: "amber", reason: expect.stringContaining("No measured callback cost") as unknown });
-    expect(engineCheck({ ok: true, value: { balance: 118_854_300_000_000_000n, debt: 0n } })).toMatchObject({ level: "green", value: "0.1188543 lREACT, debt 0" });
-    expect(engineCheck({ ok: true, value: { balance: 20_000_000_000_000_000n, debt: 0n } }).level).toBe("amber");
-    expect(engineCheck({ ok: true, value: { balance: 10n ** 18n, debt: 5n } }).level).toBe("red");
+    expect(executorCheck("X", 1, { ok: true, value: { balance: 10n ** 18n, debt: 1n, reserves: 0n } }, { maxCostWei: 1n, n: 1 }).level).toBe("red");
+    expect(executorCheck("X", 1, { ok: true, value: { balance: 10n ** 18n, debt: 0n, reserves: 0n } }, null)).toMatchObject({ level: "amber", reason: expect.stringContaining("No measured callback cost") as unknown });
+    expect(engineCheck({ ok: true, value: { balance: 118_854_300_000_000_000n, debt: 0n, reserves: 0n } })).toMatchObject({ level: "green", value: "0.1188543 lREACT balance, 0 lREACT prepaid, debt 0" });
+    expect(engineCheck({ ok: true, value: { balance: 20_000_000_000_000_000n, debt: 0n, reserves: 0n } }).level).toBe("amber");
+    expect(engineCheck({ ok: true, value: { balance: 10n ** 18n, debt: 5n, reserves: 0n } }).level).toBe("red");
   });
 
   it("Groq: no key and failures are red, 429 is amber; quota comes from the last planning call's headers", () => {
@@ -41,6 +41,14 @@ describe("status checks are never blank: red or amber says why", () => {
     const seen = seenFrom({ status: 200, headers }, 1_000);
     expect(groqQuotaCheck(seen, 0, 40, 61_000).value).toBe("990 of 1000 requests left, 7800 of 8000 tokens left this minute (at the last planning call, 60 s ago); /break today on this server instance: 0 of 40");
     expect(groqQuotaCheck(seenFrom({ status: 429, headers: new Headers() }, 0), 0, 40, 0).level).toBe("red");
+  });
+
+  it("A-C08 prepaid credit funds callbacks even with an empty contract balance, but never overrides debt or an unread ledger", () => {
+    const funded = { balance: 0n, reserves: 10n ** 18n, debt: 0n };
+    expect(executorCheck("Base", 84532, { ok: true, value: funded }, { maxCostWei: 1_000_000_000_000n, n: 4 }).level).toBe("green");
+    expect(engineCheck({ ok: true, value: funded }).level).toBe("green");
+    expect(engineCheck({ ok: true, value: { ...funded, debt: 1n } }).level).toBe("red");
+    expect(executorCheck("Base", 84532, { ok: false, error: "reserves unavailable" }, null)).toMatchObject({ level: "red", value: "not read" });
   });
 
   it("the last executed run shows its age and the amount in USDC", () => {
@@ -90,6 +98,7 @@ describe("/api/status report", () => {
       timeOf: (chainId, block) => Promise.resolve(chainId === 5318007 ? NOW_S - (lasnaLatest - block) * 2n : NOW_S - (67_270_000n - block) / 5n),
       balance: () => Promise.resolve(10n ** 17n),
       debt: () => Promise.resolve(0n),
+      reserves: () => Promise.resolve(0n),
       groq: () => Promise.resolve({ kind: "answered", httpStatus: 200, latencyMs: 5 }),
       groqSeen: () => null,
       breakUsage: () => ({ used: 0, cap: 40 }),

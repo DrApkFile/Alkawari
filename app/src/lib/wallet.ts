@@ -5,6 +5,7 @@ export interface TxRequest {
   readonly chainId: number;
   readonly to: Address;
   readonly data: Hex;
+  readonly value?: bigint;
 }
 
 export type WalletResult<T> = { readonly ok: true; readonly value: T } | { readonly ok: false; readonly message: string };
@@ -22,6 +23,7 @@ function errorCode(error: unknown): number | null {
 
 function walletMessage(error: unknown, what: string): string {
   if (errorCode(error) === USER_REJECTED) return `You declined to ${what} in your wallet. Nothing was sent.`;
+  if (what === "send the transaction") return "The wallet did not return a transaction hash. Submission status is unknown. Check your wallet activity and the explorer before trying again.";
   const detail = error instanceof Error ? error.message.split("\n")[0] ?? "" : "";
   return `The wallet could not ${what}${detail === "" ? "" : `: ${detail}`}. If you saw no confirmation, nothing was sent.`;
 }
@@ -62,7 +64,7 @@ export async function sendTx(provider: EIP1193Provider, from: Address, tx: TxReq
   if (found === null) return { ok: false, message: `Alkawari has no settings for chain ${tx.chainId}.` };
   try {
     const client = createWalletClient({ chain: found.chain, transport: custom(provider) });
-    const hash = await client.sendTransaction({ account: from, to: tx.to, data: tx.data, chain: found.chain });
+    const hash = await client.sendTransaction({ account: from, to: tx.to, data: tx.data, chain: found.chain, ...(tx.value === undefined ? {} : { value: tx.value }) });
     return { ok: true, value: hash };
   } catch (error) {
     return { ok: false, message: walletMessage(error, "send the transaction") };

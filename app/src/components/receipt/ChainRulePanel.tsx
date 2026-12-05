@@ -3,6 +3,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import type { Hex } from "viem";
 import { TESTNET_REGISTRY } from "@alkawari/core";
+import { deploymentFor } from "../../lib/chains.ts";
 import { liveReadBackIo } from "../../lib/readback.ts";
 import { NOT_READABLE_YET, READ_RETRIES, readChainRuleOnce, sleepMs, withRetries, type ChainRuleRead } from "../../lib/receiptRead.ts";
 import { Raw } from "../common/Raw.tsx";
@@ -23,16 +24,17 @@ type View = { readonly phase: "waiting" } | { readonly phase: "reading"; readonl
 export function ChainRulePanel({ deployment, chainId, ruleId, createTx }: Props) {
   const [view, setView] = useState<View>({ phase: "waiting" });
   const live = useRef(true);
+  const needsCreation = deploymentFor(deployment, chainId)?.abi !== "v3";
 
   const run = useCallback(async () => {
-    if (createTx === null) return;
+    if (createTx === null && needsCreation) return;
     setView({ phase: "reading", retry: 0 });
     const read = await withRetries(() => readChainRuleOnce(liveReadBackIo, deployment, chainId, ruleId, createTx, TESTNET_REGISTRY), {
       sleep: sleepMs,
       onRetry: (retry) => { if (live.current) setView({ phase: "reading", retry }); },
     });
     if (live.current) setView({ phase: "done", read });
-  }, [deployment, chainId, ruleId, createTx]);
+  }, [deployment, chainId, ruleId, createTx, needsCreation]);
 
   useEffect(() => {
     live.current = true;
@@ -43,7 +45,7 @@ export function ChainRulePanel({ deployment, chainId, ruleId, createTx }: Props)
   return (
     <Panel labelledBy="chain-rule-title" testId="chain-rule">
       <h2 id="chain-rule-title" className={H2}>The rule as the chain holds it</h2>
-      <p className={`${MUTED_SMALL} mb-3`}>Read now from the executor on chain {chainId} with <code className={CODE}>getRule</code> and the creation transaction&rsquo;s <code className={CODE}>RuleCreated</code> event.</p>
+      <p className={`${MUTED_SMALL} mb-3`}>Read now from the executor on chain {chainId} with <code className={CODE}>getRule</code>{needsCreation ? " and the creation transaction’s RuleCreated event" : ", including the stored trigger fields"}.</p>
       {view.phase === "waiting" && <p>Looking for the creation transaction <Dash /></p>}
       {view.phase === "reading" && <p>{view.retry === 0 ? "Reading the rule…" : `Not readable yet; trying again (${view.retry} of ${READ_RETRIES})…`}</p>}
       {view.phase === "done" && view.read.kind === "not_yet" && <p className={STALE} role="status"><strong>{NOT_READABLE_YET}</strong> {view.read.message}</p>}
@@ -58,7 +60,7 @@ export function ChainRulePanel({ deployment, chainId, ruleId, createTx }: Props)
           ))}
         </dl>
       )}
-      <PillButton variant="secondary" disabled={view.phase === "reading" || createTx === null} onClick={() => { void run(); }}>Read again</PillButton>
+      <PillButton variant="secondary" disabled={view.phase === "reading" || (createTx === null && needsCreation)} onClick={() => { void run(); }}>Read again</PillButton>
     </Panel>
   );
 }

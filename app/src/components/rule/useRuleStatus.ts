@@ -44,14 +44,17 @@ export function useRuleStatus(ref: RuleRef | null, fromHint: bigint | null): Rul
   const [lastReadAt, setLastReadAt] = useState<Date | null>(null);
   const current = useRef<ScannerState | null>(null);
   const inFlight = useRef(false);
+  const generation = useRef(0);
 
   const run = useCallback(async (step: (state: ScannerState) => Promise<ScannerState>): Promise<ScannerState | null> => {
     if (ref === null || inFlight.current) return null;
     const base = current.current ?? initialState(ref, fromHint);
+    const version = generation.current;
     inFlight.current = true;
     setBusy(true);
     try {
       const next = await step(base);
+      if (version !== generation.current) return null;
       current.current = next;
       setScanner(next);
       setStale(false);
@@ -59,17 +62,26 @@ export function useRuleStatus(ref: RuleRef | null, fromHint: bigint | null): Rul
       setLastReadAt(new Date());
       return next;
     } catch (caught) {
+      if (version !== generation.current) return null;
       setStale(current.current !== null);
       setError(caught instanceof Error ? caught.message.split("\n")[0] ?? "read failed" : "read failed");
       return null;
     } finally {
-      inFlight.current = false;
-      setBusy(false);
+      if (version === generation.current) {
+        inFlight.current = false;
+        setBusy(false);
+      }
     }
   }, [ref, fromHint]);
 
   useEffect(() => {
+    generation.current += 1;
     current.current = null;
+    inFlight.current = false;
+    setScanner(null);
+    setStale(false);
+    setError(null);
+    setLastReadAt(null);
     let alive = true;
     const catchUp = async () => {
       for (let pass = 0; pass < MAX_CATCH_UP_PASSES && alive; pass += 1) {
@@ -79,16 +91,17 @@ export function useRuleStatus(ref: RuleRef | null, fromHint: bigint | null): Rul
     };
     void catchUp();
     const timer = setInterval(() => { void catchUp(); }, REFRESH_MS);
-    return () => { alive = false; clearInterval(timer); };
+    return () => { alive = false; generation.current += 1; clearInterval(timer); };
   }, [run]);
 
+  const visible = scanner !== null && ref !== null && scanner.ref.deployment === ref.deployment && scanner.ref.chainId === ref.chainId && scanner.ref.ruleId === ref.ruleId && scanner.ref.executor.toLowerCase() === ref.executor.toLowerCase() ? scanner : null;
   return {
-    scanner,
-    status: scanner === null ? null : toStatus(scanner),
-    stale,
-    error,
+    scanner: visible,
+    status: visible === null ? null : toStatus(visible),
+    stale: visible !== null && stale,
+    error: scanner !== null && visible === null ? null : error,
     busy,
-    lastReadAt,
+    lastReadAt: visible === null ? null : lastReadAt,
     loadOlder: () => { void run((state) => scanOlder(io, state)); },
     reload: () => { void run((state) => refresh(io, state)); },
   };

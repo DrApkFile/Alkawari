@@ -14,7 +14,7 @@ import { buildReport, type Measured, type StatusIo } from "./report.ts";
 import { GROQ_TIMEOUT_MS, STATUS_CACHE_MS } from "./thresholds.ts";
 import type { StatusReport } from "./types.ts";
 
-const DEBT_ABI = parseAbi(["function debt(address) view returns (uint256)"]);
+const DEBT_ABI = parseAbi(["function debt(address) view returns (uint256)", "function reserves(address) view returns (uint256)"]);
 const GROQ_MODEL_URL = `https://api.groq.com/openai/v1/models/${PLANNER_MODEL}`;
 
 const costSchema = z.object({ chains: z.record(z.string(), z.object({ executor: z.string(), n: z.number().int(), maxCostWei: z.string().regex(/^\d+$/) }).loose()) }).loose();
@@ -68,6 +68,7 @@ function liveIo(): StatusIo {
     },
     balance: (chainId, address) => publicClient(chainId).getBalance({ address }),
     debt: (chainId, ledger, address) => publicClient(chainId).readContract({ address: ledger, abi: DEBT_ABI, functionName: "debt", args: [address] }),
+    reserves: (chainId, ledger, address) => publicClient(chainId).readContract({ address: ledger, abi: DEBT_ABI, functionName: "reserves", args: [address] }),
     groq: probeGroq,
     groqSeen: lastGroqSeen,
     breakUsage,

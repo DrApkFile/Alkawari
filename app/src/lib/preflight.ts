@@ -18,6 +18,7 @@ export interface PreflightReport {
 export interface CallTx {
   readonly to: Address;
   readonly data: Hex;
+  readonly value?: bigint;
 }
 
 export interface PreflightClient {
@@ -44,7 +45,8 @@ const REVERT_MESSAGES: Readonly<Record<string, string>> = {
   WatchCrossChain: "An NFT or approval alert must watch the same network its executor is on.",
   NotAnNft: "The chain says this contract is not an ERC-721 contract (its ERC-165 answers are wrong or missing). Nothing was created.",
   RuleNotFound: "The executor has no rule with this number.",
-  NotRuleOwner: "Only the wallet that created the rule can cancel it.",
+  NotRuleOwner: "Only the wallet that created the rule can manage it.",
+  RuleStateUnchanged: "The rule is already in that state. Read its current state before acting again.",
   RuleIsCancelled: "The rule is already cancelled.",
   ERC20InvalidSpender: "The token refused the executor as a spender.",
   ERC20InvalidApprover: "The token refused your wallet as the approver.",

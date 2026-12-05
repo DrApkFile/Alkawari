@@ -1,6 +1,6 @@
 import type { Address } from "viem";
 import { TESTNET_REGISTRY } from "@alkawari/core";
-import { CHAINS, currentDeploymentFor, LASNA_CHAIN_ID } from "../../chains.ts";
+import { CHAINS, currentDeploymentFor, LASNA_CHAIN_ID, REACTIVE_SYSTEM_ADDRESS } from "../../chains.ts";
 import type { GroqSeen } from "./groqSeen.ts";
 import { engineCheck, executorCheck, groqCheck, groqQuotaCheck, lastRunCheck, notifierCheck, previousEngineCheck, rpcCheck, type GroqProbe, type Read } from "./judge.ts";
 import { hostedBotCheck, type HostedHealthRead } from "./hostedBot.ts";
@@ -9,7 +9,7 @@ import { findLastRun, type ChainIo } from "./lastRun.ts";
 import { LAST_RUN_BACKOFF_MS, LAST_RUN_MAX_REQUESTS } from "./thresholds.ts";
 import { overallOf, type Check, type StatusReport } from "./types.ts";
 
-export const SYSTEM_CONTRACT: Address = "0x8888888888888888888888888888888888888888";
+export const SYSTEM_CONTRACT: Address = REACTIVE_SYSTEM_ADDRESS;
 const MS_PER_SECOND = 1_000;
 
 export interface Measured {
@@ -20,6 +20,7 @@ export interface Measured {
 export interface StatusIo extends ChainIo {
   readonly balance: (chainId: number, address: Address) => Promise<bigint>;
   readonly debt: (chainId: number, ledger: Address, address: Address) => Promise<bigint>;
+  readonly reserves: (chainId: number, ledger: Address, address: Address) => Promise<bigint>;
   readonly groq: () => Promise<GroqProbe>;
   readonly groqSeen: () => GroqSeen | null;
   readonly breakUsage: (nowMs: number) => { readonly used: number; readonly cap: number };
@@ -51,8 +52,8 @@ async function executorChecks(io: StatusIo): Promise<Check[]> {
     const deployment = currentDeploymentFor(chain.chain.id);
     if (deployment === null) return executorCheck(chain.name, chain.chain.id, { ok: false, error: "no executor deployed" }, null);
     const read = await attempt(async () => {
-      const [balance, debt] = await Promise.all([io.balance(chain.chain.id, deployment.executor), io.debt(chain.chain.id, deployment.callbackProxy, deployment.executor)]);
-      return { balance, debt };
+      const [balance, debt, reserves] = await Promise.all([io.balance(chain.chain.id, deployment.executor), io.debt(chain.chain.id, deployment.callbackProxy, deployment.executor), io.reserves(chain.chain.id, deployment.callbackProxy, deployment.executor)]);
+      return { balance, debt, reserves };
     });
     return executorCheck(chain.name, chain.chain.id, read, io.measured(chain.chain.id));
   }));
@@ -62,8 +63,8 @@ async function engineChecks(io: StatusIo): Promise<Check> {
   const engine = TESTNET_REGISTRY.deployments.find((entry) => entry.current)?.lasnaEngine ?? null;
   if (engine === null) return engineCheck({ ok: false, error: "no engine deployed" });
   return engineCheck(await attempt(async () => {
-    const [balance, debt] = await Promise.all([io.balance(LASNA_CHAIN_ID, engine), io.debt(LASNA_CHAIN_ID, SYSTEM_CONTRACT, engine)]);
-    return { balance, debt };
+    const [balance, debt, reserves] = await Promise.all([io.balance(LASNA_CHAIN_ID, engine), io.debt(LASNA_CHAIN_ID, SYSTEM_CONTRACT, engine), io.reserves(LASNA_CHAIN_ID, SYSTEM_CONTRACT, engine)]);
+    return { balance, debt, reserves };
   }));
 }
 

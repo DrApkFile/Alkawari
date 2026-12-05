@@ -57,6 +57,8 @@ All addresses, including the retired deployments: [`contracts/addresses.json`](c
 
 - **A sentence becomes a rule.** There is no template list. You write what you want; the planner fills a small structured plan, `verifyPlan` checks it, and `renderSummary` writes the text you approve. No model text reaches that summary.
 - **Read-back receipts.** After you sign, the app reads the rule back from the chain, renders the summary again and compares it byte for byte with what you approved (D39).
+- **A complete management path in the app source.** Find your wallet's promises from another browser, pause or resume them, inspect funding and review bounded token permissions or shared service fee deposits. Submitted management and funding transactions retain their hashes across reloads and are checked before another action is offered (D55).
+- **Portable receipt copies.** Download a receipt and check its parameters against the chain from another browser. Imported files remain untrusted copies; their fingerprints do not prove who approved them. See the [promise lifecycle guide](docs/PROMISE-LIFECYCLE.md) for recovery steps and the distinction between repository changes and a hosted release (D55).
 - **Change a rule by sentence.** "Make it three a day instead" goes through the same planner and verifier. Before you sign, the app reads what the old rule already spent today and offers to start the new rule tomorrow, so a change can't quietly raise today's cap (D40).
 - **One shared engine with runtime subscriptions.** The engine on Lasna subscribes to a trigger inside `react()` when a rule is created and closes the subscription when its last rule goes. One subscription serves rules on both executors ([C13](CLAIMS.md)).
 
