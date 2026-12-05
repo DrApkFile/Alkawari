@@ -1,0 +1,207 @@
+{
+  "classification": "real planner and chain RPC reads; controlled review requests; no signing or transactions",
+  "origin": "https://alkawari.vercel.app",
+  "checkedAt": "2026-12-05T14:51:22.373Z",
+  "sourceCommit": "a38a3e9f144db7af8c183986db08d39c188db36b",
+  "trackedSourceDirty": false,
+  "passed": true,
+  "results": [
+    {
+      "request": {
+        "sentence": "When I get USDC on Base, pay 1 USDC for bills to sister every day first, then save 2 USDC for trip to sister",
+        "connectedAddress": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+        "addressBook": [
+          {
+            "label": "sister",
+            "address": "0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b"
+          }
+        ],
+        "settings": {
+          "network": "base",
+          "perRun": "2",
+          "perDay": "3",
+          "walletPerDay": "4",
+          "protectedBalance": "1",
+          "expiresInDays": 7
+        }
+      },
+      "httpStatus": 200,
+      "independentlyVerified": true,
+      "response": {
+        "status": "checked",
+        "model": {
+          "kind": "goals",
+          "trigger": {
+            "type": "token_received",
+            "network": "base",
+            "minAmount": null
+          },
+          "items": [
+            {
+              "label": "pay 1 USDC for bills to sister",
+              "recipient": "book:sister",
+              "target": "1",
+              "repeatDays": 1
+            },
+            {
+              "label": "save 2 USDC for trip to sister",
+              "recipient": "book:sister",
+              "target": "2",
+              "repeatDays": null
+            }
+          ]
+        },
+        "context": {
+          "now": "1796482278",
+          "deployment": {
+            "executor": "0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391",
+            "engine": "0xe672482daC639546d2D53bf3E536A62A475eDbC1"
+          },
+          "policy": {
+            "perDay": "0",
+            "protectedBalance": "0",
+            "version": "0",
+            "paused": false
+          }
+        },
+        "summary": "When 0x2B40C3271B664f096D888569577dA82bFF6Cf234 receives any positive amount of USDC on Base Sepolia, fund these entries in order on Base Sepolia:\n\n1. \"pay 1 USDC for bills to sister\": pay 1 USDC in full every day, measured from creation; eligible in the first period to \"sister\" (0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b).\n\n2. \"save 2 USDC for trip to sister\": save up to 2 USDC in total, stopping exactly at that target to \"sister\" (0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b).\n\nAllocate at most 2 USDC per trigger and 3 USDC per UTC day for this plan. Each allocation is also limited to the observed payment amount.\n\nAll your goals plans on this executor share a 4 USDC UTC-day budget. Keep at least 1 USDC in your paying wallet after its payments. This protection applies to this executor only, on this chain; direct spending, other approvals and legacy promises are outside it.\n\nA due bill that cannot be paid in full blocks lower-priority entries. Savings goals can receive partial payments. Missed bill periods are not caught up. Failed token transfers roll back the entire selected allocation; refused triggers are not automatically retried.\n\nPriority applies within this plan. Other goals plans can use the shared daily budget first; there is no global ordering across separate plans.\n\nStops on 12 Dec 2026, 14:51 UTC. A plan containing only savings goals closes when every target is funded. Funds remain in your wallet until payment. A cross-chain trigger spends existing funds on the action chain; it does not bridge money.\n\nApprove a total token allowance of up to 28 USDC to this goals executor, shared by your plans. Per-plan caps, the shared cap and protected balance still apply. Token allowance does not expire by itself; you can revoke it separately.\n\nGoals executor: 0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391. Shared-policy version: 0.\n\nCreating this plan establishes the reviewed shared policy.\n\nNetwork: testnet. Watching and callback fees are separate from USDC payment funds.",
+        "summaryHash": "0x9de4c614aa113f54b9fc26602bca91919b4c46fe0239e33d5ba0f8f261ef7309",
+        "plannerRecord": {
+          "status": "not_recorded",
+          "reason": "Not recorded: planner-call records are off on this server (ALKAWARI_PLANNER_RECORDS=off)."
+        }
+      }
+    },
+    {
+      "request": {
+        "sentence": "When I get USDC on Base, pay 1 USDC for bills to sister every day first, then save 2 USDC for trip to sister",
+        "connectedAddress": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+        "addressBook": [
+          {
+            "label": "sister",
+            "address": "0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b"
+          }
+        ],
+        "settings": {
+          "network": "unichain",
+          "perRun": "2",
+          "perDay": "3",
+          "walletPerDay": "4",
+          "protectedBalance": "1",
+          "expiresInDays": 7
+        }
+      },
+      "httpStatus": 200,
+      "independentlyVerified": true,
+      "response": {
+        "status": "checked",
+        "model": {
+          "kind": "goals",
+          "trigger": {
+            "type": "token_received",
+            "network": "base",
+            "minAmount": null
+          },
+          "items": [
+            {
+              "label": "pay 1 USDC for bills to sister",
+              "recipient": "book:sister",
+              "target": "1",
+              "repeatDays": 1
+            },
+            {
+              "label": "save 2 USDC for trip to sister",
+              "recipient": "book:sister",
+              "target": "2",
+              "repeatDays": null
+            }
+          ]
+        },
+        "context": {
+          "now": "1796482278",
+          "deployment": {
+            "executor": "0xd8DC1BD05bfD4267140214f8d2F814B2523306bC",
+            "engine": "0xe672482daC639546d2D53bf3E536A62A475eDbC1"
+          },
+          "policy": {
+            "perDay": "0",
+            "protectedBalance": "0",
+            "version": "0",
+            "paused": false
+          }
+        },
+        "summary": "When 0x2B40C3271B664f096D888569577dA82bFF6Cf234 receives any positive amount of USDC on Base Sepolia, fund these entries in order on Unichain Sepolia:\n\n1. \"pay 1 USDC for bills to sister\": pay 1 USDC in full every day, measured from creation; eligible in the first period to \"sister\" (0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b).\n\n2. \"save 2 USDC for trip to sister\": save up to 2 USDC in total, stopping exactly at that target to \"sister\" (0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b).\n\nAllocate at most 2 USDC per trigger and 3 USDC per UTC day for this plan. Each allocation is also limited to the observed payment amount.\n\nAll your goals plans on this executor share a 4 USDC UTC-day budget. Keep at least 1 USDC in your paying wallet after its payments. This protection applies to this executor only, on this chain; direct spending, other approvals and legacy promises are outside it.\n\nA due bill that cannot be paid in full blocks lower-priority entries. Savings goals can receive partial payments. Missed bill periods are not caught up. Failed token transfers roll back the entire selected allocation; refused triggers are not automatically retried.\n\nPriority applies within this plan. Other goals plans can use the shared daily budget first; there is no global ordering across separate plans.\n\nStops on 12 Dec 2026, 14:51 UTC. A plan containing only savings goals closes when every target is funded. Funds remain in your wallet until payment. A cross-chain trigger spends existing funds on the action chain; it does not bridge money.\n\nApprove a total token allowance of up to 28 USDC to this goals executor, shared by your plans. Per-plan caps, the shared cap and protected balance still apply. Token allowance does not expire by itself; you can revoke it separately.\n\nGoals executor: 0xd8DC1BD05bfD4267140214f8d2F814B2523306bC. Shared-policy version: 0.\n\nCreating this plan establishes the reviewed shared policy.\n\nNetwork: testnet. Watching and callback fees are separate from USDC payment funds.",
+        "summaryHash": "0x534ea36f1d48642dd6f643acbf27e14a41767e1a0ca4218f3446f5ee5fabff57",
+        "plannerRecord": {
+          "status": "not_recorded",
+          "reason": "Not recorded: planner-call records are off on this server (ALKAWARI_PLANNER_RECORDS=off)."
+        }
+      }
+    },
+    {
+      "request": {
+        "sentence": "Every day, pay my 1 USDC daily bills to sister first, then save 2 USDC for trip to sister",
+        "connectedAddress": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+        "addressBook": [
+          {
+            "label": "sister",
+            "address": "0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b"
+          }
+        ],
+        "settings": {
+          "network": "unichain",
+          "perRun": "2",
+          "perDay": "3",
+          "walletPerDay": "4",
+          "protectedBalance": "1",
+          "expiresInDays": 7
+        }
+      },
+      "httpStatus": 200,
+      "independentlyVerified": true,
+      "response": {
+        "status": "checked",
+        "model": {
+          "kind": "goals",
+          "trigger": {
+            "type": "schedule",
+            "everySeconds": 86400
+          },
+          "items": [
+            {
+              "label": "pay my 1 USDC daily bills",
+              "recipient": "book:sister",
+              "target": "1",
+              "repeatDays": 1
+            },
+            {
+              "label": "save 2 USDC for trip to sister",
+              "recipient": "book:sister",
+              "target": "2",
+              "repeatDays": null
+            }
+          ]
+        },
+        "context": {
+          "now": "1796482280",
+          "deployment": {
+            "executor": "0xd8DC1BD05bfD4267140214f8d2F814B2523306bC",
+            "engine": "0xe672482daC639546d2D53bf3E536A62A475eDbC1"
+          },
+          "policy": {
+            "perDay": "0",
+            "protectedBalance": "0",
+            "version": "0",
+            "paused": false
+          }
+        },
+        "summary": "Starting after the first day, then every day, fund these entries in order on Unichain Sepolia:\n\n1. \"pay my 1 USDC daily bills\": pay 1 USDC in full every day, measured from creation; eligible in the first period to \"sister\" (0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b).\n\n2. \"save 2 USDC for trip to sister\": save up to 2 USDC in total, stopping exactly at that target to \"sister\" (0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b).\n\nAllocate at most 2 USDC per trigger and 3 USDC per UTC day for this plan. Cron delivery can occur after the scheduled eligibility time.\n\nAll your goals plans on this executor share a 4 USDC UTC-day budget. Keep at least 1 USDC in your paying wallet after its payments. This protection applies to this executor only, on this chain; direct spending, other approvals and legacy promises are outside it.\n\nA due bill that cannot be paid in full blocks lower-priority entries. Savings goals can receive partial payments. Missed bill periods are not caught up. Failed token transfers roll back the entire selected allocation; refused triggers are not automatically retried.\n\nPriority applies within this plan. Other goals plans can use the shared daily budget first; there is no global ordering across separate plans.\n\nStops on 12 Dec 2026, 14:51 UTC. A plan containing only savings goals closes when every target is funded. Funds remain in your wallet until payment. A cross-chain trigger spends existing funds on the action chain; it does not bridge money.\n\nApprove a total token allowance of up to 28 USDC to this goals executor, shared by your plans. Per-plan caps, the shared cap and protected balance still apply. Token allowance does not expire by itself; you can revoke it separately.\n\nGoals executor: 0xd8DC1BD05bfD4267140214f8d2F814B2523306bC. Shared-policy version: 0.\n\nCreating this plan establishes the reviewed shared policy.\n\nNetwork: testnet. Watching and callback fees are separate from USDC payment funds.",
+        "summaryHash": "0x321ed84b3bad11a2009100ee5a9bdec1b8b155aa2ad1e02be4e40062d8469f7f",
+        "plannerRecord": {
+          "status": "not_recorded",
+          "reason": "Not recorded: planner-call records are off on this server (ALKAWARI_PLANNER_RECORDS=off)."
+        }
+      }
+    }
+  ]
+}

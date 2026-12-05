@@ -115,6 +115,7 @@ export async function auditReceipt(page: Page, result: PageResult): Promise<void
   await settle(() => panel.locator("dl.facts, .stale, .notice").first().waitFor({ timeout: LONG_MS }), result.failures, "the rule read from the chain");
   result.facts["chainRule"] = await panel.innerText().catch(() => "");
   if ((await panel.locator("dl.facts").count()) === 0) result.failures.push("the rule as the chain holds it was not shown");
+  await settle(() => page.locator("section[aria-label^='On '] .ledger li").first().waitFor({ timeout: LONG_MS }), result.failures, "a chain timeline event");
   await settle(() => page.getByText(/\d+ executed, \d+ refused/).first().waitFor({ timeout: LONG_MS }), result.failures, "the run counts");
   result.facts["runs"] = await page.getByText(/\d+ executed, \d+ refused/).first().innerText().catch(() => null);
   const timeline = await page.locator("section[aria-label^='On '] .ledger li").count();
