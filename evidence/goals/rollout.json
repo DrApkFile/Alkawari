@@ -10,7 +10,21 @@
   "receiptAndPinChecksPassed": true,
   "reservesPreserved": true,
   "payerUsed": false,
-  "configurationGate": null,
+  "configurationGate": {
+    "path": "evidence/goals/gate-2026-12-05T14-33-00Z.json",
+    "passed": true,
+    "sourceCommit": "ee761e2ee1a5ea446038f16e47dc3288e51a522e",
+    "passedCases": {
+      "unit": 998,
+      "contract": 198,
+      "browser": 26
+    },
+    "totalExcludingBundleChecksAndForkReplays": 1222,
+    "skippedCases": {
+      "unit": 1,
+      "contract": 3
+    }
+  },
   "publicGoalsExecutionProven": false,
   "webPublication": {
     "published": false,
