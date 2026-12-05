@@ -1,7 +1,7 @@
 {
   "classification": "controlled wallets, real public testnet transactions; independently reread origin receipts, reaction inputs, callback receipts, historical checkpoints, current chain state and stored summaries",
-  "checkedAt": "2026-12-05T16:16:26.312Z",
-  "sourceCommit": "b2e8ba8b0430d9306284c09506b744071c5c9ea2",
+  "checkedAt": "2026-12-05T16:24:44.277Z",
+  "sourceCommit": "39da6ff8a92d278361dc551ae3a2f0daa69f440f",
   "operatorToolingWasUncommittedDuringCapture": true,
   "passed": true,
   "cases": {
