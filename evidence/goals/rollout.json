@@ -42,10 +42,27 @@
     "browserEvidence": "evidence/goals/hosted-browser-2026-12-05T14-52-52.678Z.json",
     "productionSourceMatchesConfigurationGate": true,
     "fullAudit": {
-      "passed": false,
-      "path": "evidence/judge-audit-2026-12-05T14-50-17Z.json",
-      "reason": "Audit read timeline before bounded async scanning completed; real browser recheck found events. Audit wait correction is pending a rerun."
-    }
+      "passed": true,
+      "path": "evidence/judge-audit-2026-12-05T14-57-53Z.json",
+      "sourceCommit": "7813642b85d985e1f4a348d5da5204d072f7241b",
+      "earlierFailure": "evidence/judge-audit-2026-12-05T14-50-17Z.json",
+      "warnings": [
+        {
+          "page": "/status",
+          "warnings": [
+            "amber: Groq quota, as far as this server knows WARNING not reported yet; /break today on this server instance: 0 of 40 Groq reports remaining quota only on a planning call, and none has run on this server instance since it started.",
+            "amber: Telegram notifier WARNING self-run, not observable here The notifier runs on the rule owner's own machine with their own bot token. This server never sees it, so it can't say whether it is running or whether a message was delivered."
+          ]
+        },
+        {
+          "page": "/api/status",
+          "warnings": [
+            "notifier amber: The notifier runs on the rule owner's own machine with their own bot token. This server never sees it, so it can't say whether it is running or whether a message was delivered."
+          ]
+        }
+      ]
+    },
+    "auditWaitValidation": "evidence/goals/hosted-audit-validation.json"
   },
   "ongoingBalanceMonitoring": false,
   "latestBalanceEvidence": "evidence/goals/balances-2026-12-05T14-50-25.364Z.json"
