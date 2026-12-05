@@ -1,0 +1,188 @@
+{"stage": "fast-forward clone", "command": ["git", "fetch", "origin"]}
+From /home/kingghidorah/Documents/projects/bounties/alkawari
+   f70c53f..5cd5391  master     -> origin/master
+{"stage": "fast-forward clone", "command": ["git", "merge", "--ff-only", "5cd5391b8e2945c03364eda462a1e9ce7c63935a"]}
+Updating f70c53f..5cd5391
+Fast-forward
+ README.md                                          |   15 +-
+ ROADMAP.md                                         |   11 +-
+ app/e2e/goals.spec.ts                              |   15 +-
+ app/test/goalsConfigured.test.ts                   |   36 +
+ app/test/goalsRoute.test.ts                        |    2 +
+ briefing/DEPLOY-goals.md                           |   22 +-
+ briefing/PRD.md                                    |    4 +-
+ contracts/goals-addresses.json                     |   21 +-
+ docs/GOALS.md                                      |   12 +-
+ evidence/goals/app-build-first.log                 |   47 +
+ evidence/goals/app-build-second.log                |   47 +
+ evidence/goals/app-build-third.log                 |   47 +
+ evidence/goals/app-typecheck-fifth.log             |    0
+ evidence/goals/app-typecheck-first.log             |    1 +
+ evidence/goals/app-typecheck-fourth.log            |    0
+ evidence/goals/app-typecheck-second.log            |    0
+ evidence/goals/app-typecheck-third.log             |    0
+ .../goals/balances-2026-12-05T14-25-58.377Z.json   |   60 +
+ evidence/goals/browser-first.log                   |  101 +
+ evidence/goals/browser-layout-diagnostic.log       |   35 +
+ evidence/goals/browser-second.log                  |   45 +
+ evidence/goals/browser-third.log                   |   15 +
+ evidence/goals/claims-final.log                    |    5 +
+ evidence/goals/claims-first.log                    |    1 +
+ evidence/goals/contracts-build-first.log           |  814 +++++++
+ evidence/goals/contracts-tests-fifth.log           |   61 +
+ evidence/goals/contracts-tests-first.log           |    6 +
+ evidence/goals/contracts-tests-fourth.log          |   51 +
+ evidence/goals/contracts-tests-second.log          |   16 +
+ evidence/goals/contracts-tests-seventh.log         |   66 +
+ evidence/goals/contracts-tests-sixth.log           |   62 +
+ evidence/goals/contracts-tests-third.log           |   65 +
+ evidence/goals/controlled-goals-390.png            |  Bin 0 -> 218949 bytes
+ evidence/goals/core-tests-first.log                |   35 +
+ evidence/goals/core-typecheck-first.log            |    2 +
+ evidence/goals/core-typecheck-second.log           |    0
+ evidence/goals/dependency-lock.log                 |   15 +
+ evidence/goals/deploy-base-broadcast.log           |   35 +
+ ...y-base_sepolia-budget-2026-12-05T14-11-13Z.json |   17 +
+ ...base_sepolia-preflight-2026-12-05T14-11-13Z.log |   29 +
+ evidence/goals/deploy-configure-broadcast.log      |   26 +
+ ...ploy-configure-budget-2026-12-05T14-16-57Z.json |   49 +
+ ...oy-configure-preflight-2026-12-05T14-16-57Z.log |   23 +
+ evidence/goals/deploy-engine-broadcast.log         |   35 +
+ .../deploy-engine-budget-2026-12-05T14-07-37Z.json |   15 +
+ ...eploy-engine-preflight-2026-12-05T14-07-37Z.log |   29 +
+ evidence/goals/deploy-unichain-broadcast.log       |   35 +
+ ...ichain_sepolia-budget-2026-12-05T14-11-27Z.json |   17 +
+ ...hain_sepolia-preflight-2026-12-05T14-11-27Z.log |   29 +
+ .../goals/deployment-2026-12-05T14-24-40.307Z.json |   30 +
+ evidence/goals/deployment-costs.json               |  110 +
+ .../engine-simulation-2026-12-05T10-35-42Z.json    |   19 +
+ .../engine-simulation-2026-12-05T10-35-42Z.log     |   33 +
+ .../engine-simulation-2026-12-05T10-38-43Z.json    |   19 +
+ .../engine-simulation-2026-12-05T10-38-43Z.log     |   31 +
+ evidence/goals/forge-format-second.log             |    2 +
+ evidence/goals/forge-format-third.log              |    1 +
+ evidence/goals/forge-format.log                    |   15 +
+ .../fork-base_sepolia-2026-12-05T09-35-02Z.log     |   16 +
+ .../fork-base_sepolia-2026-12-05T10-33-25Z.log     |   14 +
+ .../fork-unichain_sepolia-2026-12-05T09-35-02Z.log |   14 +
+ .../fork-unichain_sepolia-2026-12-05T10-33-25Z.log |   14 +
+ evidence/goals/forks-2026-12-05T09-35-02Z.json     |   42 +
+ evidence/goals/forks-2026-12-05T10-33-25Z.json     |   42 +
+ evidence/goals/gate-2026-12-05T10-00-40Z.json      |   13 +
+ evidence/goals/gate-2026-12-05T10-00-40Z.log       |  293 +++
+ evidence/goals/gate-2026-12-05T10-15-08Z.json      |   11 +
+ evidence/goals/gate-2026-12-05T10-15-08Z.log       | 2371 +++++++++++++++++++
+ evidence/goals/gate-2026-12-05T10-38-03Z.json      |   11 +
+ evidence/goals/gate-2026-12-05T10-38-03Z.log       | 2385 ++++++++++++++++++++
+ evidence/goals/lint-first.log                      |   21 +
+ .../operator-balances-2026-12-05T10-03-41Z.json    |   22 +
+ .../operator-preflight-2026-12-05T14-01-36Z.json   |   33 +
+ .../goals/planner-2026-12-05T10-14-44.042Z.json    |  122 +
+ evidence/goals/planner-check-first.log             |    1 +
+ evidence/goals/rollout.json                        |   20 +
+ evidence/goals/root-typecheck-fifth.log            |    0
+ evidence/goals/root-typecheck-fourth.log           |    1 +
+ evidence/goals/root-typecheck-third.log            |    0
+ evidence/goals/secrets-before-commit.log           |    5 +
+ evidence/goals/secrets-final.log                   |    5 +
+ evidence/goals/typecheck-first.log                 |   19 +
+ evidence/goals/typecheck-second.log                |   26 +
+ evidence/goals/typescript-tests-fourth.log         |   17 +
+ evidence/goals/typescript-tests-second.log         |  100 +
+ evidence/goals/typescript-tests-third.log          |   43 +
+ evidence/goals/verification.json                   |   43 +
+ scripts/goals/check-balances.ts                    |   44 +
+ 88 files changed, 8058 insertions(+), 24 deletions(-)
+ create mode 100644 app/test/goalsConfigured.test.ts
+ create mode 100644 evidence/goals/app-build-first.log
+ create mode 100644 evidence/goals/app-build-second.log
+ create mode 100644 evidence/goals/app-build-third.log
+ create mode 100644 evidence/goals/app-typecheck-fifth.log
+ create mode 100644 evidence/goals/app-typecheck-first.log
+ create mode 100644 evidence/goals/app-typecheck-fourth.log
+ create mode 100644 evidence/goals/app-typecheck-second.log
+ create mode 100644 evidence/goals/app-typecheck-third.log
+ create mode 100644 evidence/goals/balances-2026-12-05T14-25-58.377Z.json
+ create mode 100644 evidence/goals/browser-first.log
+ create mode 100644 evidence/goals/browser-layout-diagnostic.log
+ create mode 100644 evidence/goals/browser-second.log
+ create mode 100644 evidence/goals/browser-third.log
+ create mode 100644 evidence/goals/claims-final.log
+ create mode 100644 evidence/goals/claims-first.log
+ create mode 100644 evidence/goals/contracts-build-first.log
+ create mode 100644 evidence/goals/contracts-tests-fifth.log
+ create mode 100644 evidence/goals/contracts-tests-first.log
+ create mode 100644 evidence/goals/contracts-tests-fourth.log
+ create mode 100644 evidence/goals/contracts-tests-second.log
+ create mode 100644 evidence/goals/contracts-tests-seventh.log
+ create mode 100644 evidence/goals/contracts-tests-sixth.log
+ create mode 100644 evidence/goals/contracts-tests-third.log
+ create mode 100644 evidence/goals/controlled-goals-390.png
+ create mode 100644 evidence/goals/core-tests-first.log
+ create mode 100644 evidence/goals/core-typecheck-first.log
+ create mode 100644 evidence/goals/core-typecheck-second.log
+ create mode 100644 evidence/goals/dependency-lock.log
+ create mode 100644 evidence/goals/deploy-base-broadcast.log
+ create mode 100644 evidence/goals/deploy-base_sepolia-budget-2026-12-05T14-11-13Z.json
+ create mode 100644 evidence/goals/deploy-base_sepolia-preflight-2026-12-05T14-11-13Z.log
+ create mode 100644 evidence/goals/deploy-configure-broadcast.log
+ create mode 100644 evidence/goals/deploy-configure-budget-2026-12-05T14-16-57Z.json
+ create mode 100644 evidence/goals/deploy-configure-preflight-2026-12-05T14-16-57Z.log
+ create mode 100644 evidence/goals/deploy-engine-broadcast.log
+ create mode 100644 evidence/goals/deploy-engine-budget-2026-12-05T14-07-37Z.json
+ create mode 100644 evidence/goals/deploy-engine-preflight-2026-12-05T14-07-37Z.log
+ create mode 100644 evidence/goals/deploy-unichain-broadcast.log
+ create mode 100644 evidence/goals/deploy-unichain_sepolia-budget-2026-12-05T14-11-27Z.json
+ create mode 100644 evidence/goals/deploy-unichain_sepolia-preflight-2026-12-05T14-11-27Z.log
+ create mode 100644 evidence/goals/deployment-2026-12-05T14-24-40.307Z.json
+ create mode 100644 evidence/goals/deployment-costs.json
+ create mode 100644 evidence/goals/engine-simulation-2026-12-05T10-35-42Z.json
+ create mode 100644 evidence/goals/engine-simulation-2026-12-05T10-35-42Z.log
+ create mode 100644 evidence/goals/engine-simulation-2026-12-05T10-38-43Z.json
+ create mode 100644 evidence/goals/engine-simulation-2026-12-05T10-38-43Z.log
+ create mode 100644 evidence/goals/forge-format-second.log
+ create mode 100644 evidence/goals/forge-format-third.log
+ create mode 100644 evidence/goals/forge-format.log
+ create mode 100644 evidence/goals/fork-base_sepolia-2026-12-05T09-35-02Z.log
+ create mode 100644 evidence/goals/fork-base_sepolia-2026-12-05T10-33-25Z.log
+ create mode 100644 evidence/goals/fork-unichain_sepolia-2026-12-05T09-35-02Z.log
+ create mode 100644 evidence/goals/fork-unichain_sepolia-2026-12-05T10-33-25Z.log
+ create mode 100644 evidence/goals/forks-2026-12-05T09-35-02Z.json
+ create mode 100644 evidence/goals/forks-2026-12-05T10-33-25Z.json
+ create mode 100644 evidence/goals/gate-2026-12-05T10-00-40Z.json
+ create mode 100644 evidence/goals/gate-2026-12-05T10-00-40Z.log
+ create mode 100644 evidence/goals/gate-2026-12-05T10-15-08Z.json
+ create mode 100644 evidence/goals/gate-2026-12-05T10-15-08Z.log
+ create mode 100644 evidence/goals/gate-2026-12-05T10-38-03Z.json
+ create mode 100644 evidence/goals/gate-2026-12-05T10-38-03Z.log
+ create mode 100644 evidence/goals/lint-first.log
+ create mode 100644 evidence/goals/operator-balances-2026-12-05T10-03-41Z.json
+ create mode 100644 evidence/goals/operator-preflight-2026-12-05T14-01-36Z.json
+ create mode 100644 evidence/goals/planner-2026-12-05T10-14-44.042Z.json
+ create mode 100644 evidence/goals/planner-check-first.log
+ create mode 100644 evidence/goals/rollout.json
+ create mode 100644 evidence/goals/root-typecheck-fifth.log
+ create mode 100644 evidence/goals/root-typecheck-fourth.log
+ create mode 100644 evidence/goals/root-typecheck-third.log
+ create mode 100644 evidence/goals/secrets-before-commit.log
+ create mode 100644 evidence/goals/secrets-final.log
+ create mode 100644 evidence/goals/typecheck-first.log
+ create mode 100644 evidence/goals/typecheck-second.log
+ create mode 100644 evidence/goals/typescript-tests-fourth.log
+ create mode 100644 evidence/goals/typescript-tests-second.log
+ create mode 100644 evidence/goals/typescript-tests-third.log
+ create mode 100644 evidence/goals/verification.json
+ create mode 100644 scripts/goals/check-balances.ts
+{"stage": "npm run gate", "command": ["npm", "run", "gate"]}
+
+> gate
+> npm run typecheck && npm run lint && npm run test && npm run check:claims && npm run forge:build && npm run forge:test && npm run app:build && npm run bot:build && npm run test:bundle && npm run test:e2e && npm run scan:secrets
+
+
+> typecheck
+> tsc -p tsconfig.json --noEmit && tsc -p packages/core --noEmit && tsc -p packages/planner --noEmit && tsc -p packages/notifier --noEmit && tsc -p packages/hosted-bot --noEmit && tsc -p eval --noEmit && tsc -p app --noEmit
+
+app/test/goalsConfigured.test.ts(34,60): error TS2345: Argument of type '{ now: string; deployment: { executor: string; engine: `0x${string}`; }; policy: { perDay: string; protectedBalance: string; version: string; paused: boolean; }; } | { now: string; deployment: { engine: string; executor: `0x${string}`; }; policy: { ...; }; } | { ...; }' is not assignable to parameter of type '{ now: string; deployment: { executor: `0x${string}`; engine: `0x${string}`; } | null; policy: { perDay: string; protectedBalance: string; version: string; paused: boolean; } | null; }'.
+  Type '{ now: string; deployment: { executor: string; engine: `0x${string}`; }; policy: { perDay: string; protectedBalance: string; version: string; paused: boolean; }; }' is not assignable to type '{ now: string; deployment: { executor: `0x${string}`; engine: `0x${string}`; } | null; policy: { perDay: string; protectedBalance: string; version: string; paused: boolean; } | null; }'.
+    The types of 'deployment.executor' are incompatible between these types.
+      Type 'string' is not assignable to type '`0x${string}`'.

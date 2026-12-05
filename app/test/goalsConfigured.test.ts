@@ -27,10 +27,11 @@ describe("G10 activated goals manifest with controlled planner and policy reads"
   });
   it("refuses internally consistent server reviews that replace the executor, engine or recorded deployment", async () => {
     const wrong = "0x3333333333333333333333333333333333333333";
-    for (const context of [
+    const contexts: readonly GoalContextWire[] = [
       { now: GOAL_TEST_NOW.toString(), deployment: { ...deployment, executor: wrong }, policy },
       { now: GOAL_TEST_NOW.toString(), deployment: { ...deployment, engine: wrong }, policy },
       { now: GOAL_TEST_NOW.toString(), deployment: null, policy: null },
-    ]) expect(checkGoalResponse(request, await checkedWith(context))).toBeNull();
+    ];
+    for (const context of contexts) expect(checkGoalResponse(request, await checkedWith(context))).toBeNull();
   });
 });
