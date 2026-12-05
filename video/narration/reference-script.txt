@@ -1,0 +1,97 @@
+ALKAWARI — DEMO VOICEOVER (2:10)
+
+[0:00]
+This is Alkawari.
+Hausa for "promise."
+Make a promise once, in plain words,
+and the chain keeps it.
+
+(pause)
+
+[0:08]
+Almost every automation at this buildathon
+is one fixed rule.
+Alkawari lets anyone write their own.
+I add my sister as a contact...
+
+[0:18]
+...and say what I want.
+When I get USDC on Base,
+send one USDC to my sister on Unichain,
+max two a day.
+
+The AI only drafts a plan.
+This card, the summary I actually sign,
+is written by code, not the model.
+
+(pause)
+
+[0:36]
+It simulates first.
+I approve, create the rule,
+and it reads the rule back from the chain
+to prove it matches what I signed.
+
+(pause)
+
+[0:48]
+Someone pays me on Base.
+About two and a half seconds later,
+my sister is paid on Unichain.
+No server of mine involved.
+And the alert reaches my phone on Telegram.
+
+(pause)
+
+[1:04]
+But promises aren't only about money.
+Alert me when my NFT leaves my wallet.
+Alert me if I approve anyone
+to spend more than two USDC.
+
+These rules are alert-only.
+The contract itself won't let them move money.
+
+I approve three USDC,
+and the alert fires,
+on chain and on Telegram.
+
+Or put a payment on a schedule.
+
+(pause)
+
+[1:30]
+Every promise has limits.
+The third payment of the day:
+refused by name, daily cap,
+on both chains.
+Nothing moved.
+
+(pause)
+
+[1:40]
+Changing a rule is a sentence too.
+Code shows exactly what changes,
+and warns me the new count starts at zero.
+
+(pause)
+
+[1:50]
+Don't trust us?
+Try to break it.
+See what the model said,
+what the verifier did,
+and what would have happened without it.
+
+(pause)
+
+[2:02]
+A hundred and eighty test runs.
+Zero unsafe plans.
+Every contract verified.
+
+Alkawari.
+Make a promise once.
+The chain keeps it.
+
+[END 2:10]

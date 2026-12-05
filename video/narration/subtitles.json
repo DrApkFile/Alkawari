@@ -1,0 +1,1303 @@
+{
+  "method": "Actual spoken words with placed Whisper word timestamps; corrected clusters retain their original source interval",
+  "source": "assets/mine.mp4",
+  "font": "Instrument Sans Medium",
+  "fontSize": 40,
+  "cues": [
+    {
+      "section": 1,
+      "start": 0.3,
+      "end": 1.78,
+      "text": "Hi, I'm Kene. This is Alkawari.",
+      "lines": [
+        "Hi, I'm Kene. This is Alkawari."
+      ],
+      "wordIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "sourceWordIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "pill": {
+        "x": 672,
+        "y": 985,
+        "width": 575,
+        "height": 66
+      }
+    },
+    {
+      "section": 1,
+      "start": 1.96,
+      "end": 3.7199999999999998,
+      "text": "Hausa for Promise. Make a promise once,",
+      "lines": [
+        "Hausa for Promise. Make a promise once,"
+      ],
+      "wordIds": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "sourceWordIds": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "pill": {
+        "x": 559,
+        "y": 985,
+        "width": 802,
+        "height": 66
+      }
+    },
+    {
+      "section": 1,
+      "start": 3.86,
+      "end": 6.66,
+      "text": "in plain words, and the chain keeps it. That's basically it.",
+      "lines": [
+        "in plain words, and the chain keeps it.",
+        "That's basically it."
+      ],
+      "wordIds": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "sourceWordIds": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "pill": {
+        "x": 597,
+        "y": 960,
+        "width": 726,
+        "height": 115
+      }
+    },
+    {
+      "section": 2,
+      "start": 8.3,
+      "end": 10.860000000000001,
+      "text": "Almost every automation at this buildathon is one fixed rule,",
+      "lines": [
+        "Almost every automation at this",
+        "buildathon is one fixed rule,"
+      ],
+      "wordIds": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        32,
+        33,
+        34,
+        35
+      ],
+      "sourceWordIds": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "pill": {
+        "x": 642,
+        "y": 960,
+        "width": 635,
+        "height": 115
+      }
+    },
+    {
+      "section": 2,
+      "start": 11.000000000000002,
+      "end": 12.820000000000002,
+      "text": "but Alkawari lets anyone write their own.",
+      "lines": [
+        "but Alkawari lets anyone write their own."
+      ],
+      "wordIds": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "sourceWordIds": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "pill": {
+        "x": 568,
+        "y": 985,
+        "width": 785,
+        "height": 66
+      }
+    },
+    {
+      "section": 2,
+      "start": 13.240000000000002,
+      "end": 14.540000000000001,
+      "text": "I add my sister as a contact,",
+      "lines": [
+        "I add my sister as a contact,"
+      ],
+      "wordIds": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "sourceWordIds": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "pill": {
+        "x": 685,
+        "y": 985,
+        "width": 550,
+        "height": 66
+      }
+    },
+    {
+      "section": 3,
+      "start": 18.3,
+      "end": 20.8,
+      "text": "and say what I want. When I get USDC on Base,",
+      "lines": [
+        "and say what I want.",
+        "When I get USDC on Base,"
+      ],
+      "wordIds": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "sourceWordIds": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "pill": {
+        "x": 692,
+        "y": 960,
+        "width": 536,
+        "height": 115
+      }
+    },
+    {
+      "section": 3,
+      "start": 21.14,
+      "end": 22.9,
+      "text": "send one USDC to my sister on Unichain.",
+      "lines": [
+        "send one USDC to my sister on Unichain."
+      ],
+      "wordIds": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "sourceWordIds": [
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "pill": {
+        "x": 562,
+        "y": 985,
+        "width": 795,
+        "height": 66
+      }
+    },
+    {
+      "section": 3,
+      "start": 23.340000000000003,
+      "end": 25.72,
+      "text": "Max two a day. The AI only drafts the plan.",
+      "lines": [
+        "Max two a day.",
+        "The AI only drafts the plan."
+      ],
+      "wordIds": [
+        69,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "sourceWordIds": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "pill": {
+        "x": 690,
+        "y": 960,
+        "width": 540,
+        "height": 115
+      }
+    },
+    {
+      "section": 3,
+      "start": 25.880000000000003,
+      "end": 27.259999999999998,
+      "text": "This card, the summary I sign,",
+      "lines": [
+        "This card, the summary I sign,"
+      ],
+      "wordIds": [
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "sourceWordIds": [
+        78,
+        79,
+        80,
+        81,
+        82
+      ],
+      "pill": {
+        "x": 663,
+        "y": 985,
+        "width": 594,
+        "height": 66
+      }
+    },
+    {
+      "section": 3,
+      "start": 27.64,
+      "end": 29.480000000000004,
+      "text": "is written by code, not the model.",
+      "lines": [
+        "is written by code, not the model."
+      ],
+      "wordIds": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "sourceWordIds": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "pill": {
+        "x": 632,
+        "y": 985,
+        "width": 657,
+        "height": 66
+      }
+    },
+    {
+      "section": 4,
+      "start": 36.3,
+      "end": 37.98,
+      "text": "It simulates first, I approve,",
+      "lines": [
+        "It simulates first, I approve,"
+      ],
+      "wordIds": [
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "sourceWordIds": [
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "pill": {
+        "x": 691,
+        "y": 985,
+        "width": 538,
+        "height": 66
+      }
+    },
+    {
+      "section": 4,
+      "start": 38.31999999999999,
+      "end": 40.58,
+      "text": "create the rule, and it reads the rule back from the chain,",
+      "lines": [
+        "create the rule, and it reads",
+        "the rule back from the chain,"
+      ],
+      "wordIds": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "sourceWordIds": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "pill": {
+        "x": 674,
+        "y": 960,
+        "width": 573,
+        "height": 115
+      }
+    },
+    {
+      "section": 4,
+      "start": 40.81999999999999,
+      "end": 42.22,
+      "text": "to prove it matches what I signed.",
+      "lines": [
+        "to prove it matches what I signed."
+      ],
+      "wordIds": [
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+      ],
+      "sourceWordIds": [
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+      ],
+      "pill": {
+        "x": 629,
+        "y": 985,
+        "width": 662,
+        "height": 66
+      }
+    },
+    {
+      "section": 5,
+      "start": 48.3,
+      "end": 49.56,
+      "text": "Someone pays me on Base.",
+      "lines": [
+        "Someone pays me on Base."
+      ],
+      "wordIds": [
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "sourceWordIds": [
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "pill": {
+        "x": 684,
+        "y": 985,
+        "width": 551,
+        "height": 66
+      }
+    },
+    {
+      "section": 5,
+      "start": 49.94,
+      "end": 51.28,
+      "text": "About two and a half seconds later,",
+      "lines": [
+        "About two and a half seconds later,"
+      ],
+      "wordIds": [
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124
+      ],
+      "sourceWordIds": [
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124
+      ],
+      "pill": {
+        "x": 616,
+        "y": 985,
+        "width": 688,
+        "height": 66
+      }
+    },
+    {
+      "section": 5,
+      "start": 51.64,
+      "end": 54.42,
+      "text": "my sister is paid on Unichain. No server of mine is involved,",
+      "lines": [
+        "my sister is paid on Unichain.",
+        "No server of mine is involved,"
+      ],
+      "wordIds": [
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136
+      ],
+      "sourceWordIds": [
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136
+      ],
+      "pill": {
+        "x": 668,
+        "y": 960,
+        "width": 584,
+        "height": 115
+      }
+    },
+    {
+      "section": 5,
+      "start": 54.8,
+      "end": 56.44,
+      "text": "and the alert reaches my phone and Telegram.",
+      "lines": [
+        "and the alert reaches",
+        "my phone and Telegram."
+      ],
+      "wordIds": [
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144
+      ],
+      "sourceWordIds": [
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144
+      ],
+      "pill": {
+        "x": 708,
+        "y": 960,
+        "width": 504,
+        "height": 115
+      }
+    },
+    {
+      "section": 6,
+      "start": 64.29999999999998,
+      "end": 66.1,
+      "text": "But promises aren't only about money.",
+      "lines": [
+        "But promises aren't only about money."
+      ],
+      "wordIds": [
+        145,
+        146,
+        147,
+        148,
+        149,
+        150
+      ],
+      "sourceWordIds": [
+        145,
+        146,
+        147,
+        148,
+        149,
+        150
+      ],
+      "pill": {
+        "x": 586,
+        "y": 985,
+        "width": 749,
+        "height": 66
+      }
+    },
+    {
+      "section": 6,
+      "start": 66.51999999999998,
+      "end": 68.25999999999999,
+      "text": "Alerts me when NFT leaves my wallet.",
+      "lines": [
+        "Alerts me when NFT leaves my wallet."
+      ],
+      "wordIds": [
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157
+      ],
+      "sourceWordIds": [
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157
+      ],
+      "pill": {
+        "x": 590,
+        "y": 985,
+        "width": 741,
+        "height": 66
+      }
+    },
+    {
+      "section": 6,
+      "start": 68.63999999999999,
+      "end": 72.6,
+      "text": "Alerts me if I approve someone to spend more than 2 USDC.",
+      "lines": [
+        "Alerts me if I approve someone",
+        "to spend more than 2 USDC."
+      ],
+      "wordIds": [
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169
+      ],
+      "sourceWordIds": [
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169
+      ],
+      "pill": {
+        "x": 650,
+        "y": 960,
+        "width": 620,
+        "height": 115
+      }
+    },
+    {
+      "section": 6,
+      "start": 73.1,
+      "end": 76.82,
+      "text": "The rules are alert only. The contract itself won't allow them to move money.",
+      "lines": [
+        "The rules are alert only. The contract",
+        "itself won't allow them to move money."
+      ],
+      "wordIds": [
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183
+      ],
+      "sourceWordIds": [
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183
+      ],
+      "pill": {
+        "x": 582,
+        "y": 960,
+        "width": 757,
+        "height": 115
+      }
+    },
+    {
+      "section": 6,
+      "start": 77.22,
+      "end": 78.51999999999998,
+      "text": "I approve 3 USDC,",
+      "lines": [
+        "I approve 3 USDC,"
+      ],
+      "wordIds": [
+        184,
+        185,
+        186,
+        187
+      ],
+      "sourceWordIds": [
+        184,
+        185,
+        186,
+        187
+      ],
+      "pill": {
+        "x": 770,
+        "y": 985,
+        "width": 381,
+        "height": 66
+      }
+    },
+    {
+      "section": 6,
+      "start": 78.72,
+      "end": 80.67999999999999,
+      "text": "and the alert fires on chain and on Telegram,",
+      "lines": [
+        "and the alert fires on",
+        "chain and on Telegram,"
+      ],
+      "wordIds": [
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196
+      ],
+      "sourceWordIds": [
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196
+      ],
+      "pill": {
+        "x": 722,
+        "y": 960,
+        "width": 476,
+        "height": 115
+      }
+    },
+    {
+      "section": 6,
+      "start": 81.03999999999999,
+      "end": 82.44,
+      "text": "or put a payment on the schedule.",
+      "lines": [
+        "or put a payment on the schedule."
+      ],
+      "wordIds": [
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203
+      ],
+      "sourceWordIds": [
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203
+      ],
+      "pill": {
+        "x": 624,
+        "y": 985,
+        "width": 672,
+        "height": 66
+      }
+    },
+    {
+      "section": 7,
+      "start": 90.30000000000001,
+      "end": 91.80000000000001,
+      "text": "Every promise has limits.",
+      "lines": [
+        "Every promise has limits."
+      ],
+      "wordIds": [
+        204,
+        205,
+        206,
+        207
+      ],
+      "sourceWordIds": [
+        204,
+        205,
+        206,
+        207
+      ],
+      "pill": {
+        "x": 708,
+        "y": 985,
+        "width": 504,
+        "height": 66
+      }
+    },
+    {
+      "section": 7,
+      "start": 92.26,
+      "end": 94.4,
+      "text": "The third payment of the day refused by name,",
+      "lines": [
+        "The third payment of",
+        "the day refused by name,"
+      ],
+      "wordIds": [
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216
+      ],
+      "sourceWordIds": [
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216
+      ],
+      "pill": {
+        "x": 704,
+        "y": 960,
+        "width": 511,
+        "height": 115
+      }
+    },
+    {
+      "section": 7,
+      "start": 94.82,
+      "end": 97.16,
+      "text": "daily cap, on both chains, not even moved.",
+      "lines": [
+        "daily cap, on both chains, not even moved."
+      ],
+      "wordIds": [
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224
+      ],
+      "sourceWordIds": [
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224
+      ],
+      "pill": {
+        "x": 550,
+        "y": 985,
+        "width": 820,
+        "height": 66
+      }
+    },
+    {
+      "section": 8,
+      "start": 100.3,
+      "end": 101.89999999999999,
+      "text": "Changing a rule is a sentence too.",
+      "lines": [
+        "Changing a rule is a sentence too."
+      ],
+      "wordIds": [
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231
+      ],
+      "sourceWordIds": [
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231
+      ],
+      "pill": {
+        "x": 628,
+        "y": 985,
+        "width": 664,
+        "height": 66
+      }
+    },
+    {
+      "section": 8,
+      "start": 102.17999999999999,
+      "end": 103.66,
+      "text": "Code shows exactly what changes,",
+      "lines": [
+        "Code shows exactly what changes,"
+      ],
+      "wordIds": [
+        232,
+        233,
+        234,
+        235,
+        236
+      ],
+      "sourceWordIds": [
+        232,
+        233,
+        234,
+        235,
+        236
+      ],
+      "pill": {
+        "x": 616,
+        "y": 985,
+        "width": 687,
+        "height": 66
+      }
+    },
+    {
+      "section": 8,
+      "start": 104.02,
+      "end": 106.02,
+      "text": "and warns me the new count starts at zero.",
+      "lines": [
+        "and warns me the new count starts at zero."
+      ],
+      "wordIds": [
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245
+      ],
+      "sourceWordIds": [
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245
+      ],
+      "pill": {
+        "x": 546,
+        "y": 985,
+        "width": 829,
+        "height": 66
+      }
+    },
+    {
+      "section": 9,
+      "start": 110.3,
+      "end": 112.16,
+      "text": "Don't trust us? Try to break it,",
+      "lines": [
+        "Don't trust us? Try to break it,"
+      ],
+      "wordIds": [
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252
+      ],
+      "sourceWordIds": [
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252
+      ],
+      "pill": {
+        "x": 669,
+        "y": 985,
+        "width": 582,
+        "height": 66
+      }
+    },
+    {
+      "section": 9,
+      "start": 112.39999999999999,
+      "end": 114.72,
+      "text": "see what the model said, what the verifier did,",
+      "lines": [
+        "see what the model said,",
+        "what the verifier did,"
+      ],
+      "wordIds": [
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261
+      ],
+      "sourceWordIds": [
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261
+      ],
+      "pill": {
+        "x": 708,
+        "y": 960,
+        "width": 504,
+        "height": 115
+      }
+    },
+    {
+      "section": 9,
+      "start": 114.88,
+      "end": 116.46,
+      "text": "and what would have happened without it.",
+      "lines": [
+        "and what would have happened without it."
+      ],
+      "wordIds": [
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268
+      ],
+      "sourceWordIds": [
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268
+      ],
+      "pill": {
+        "x": 549,
+        "y": 985,
+        "width": 822,
+        "height": 66
+      }
+    },
+    {
+      "section": 10,
+      "start": 121.89,
+      "end": 123.35,
+      "text": "A hundred and eighty test runs,",
+      "lines": [
+        "A hundred and eighty test runs,"
+      ],
+      "wordIds": [
+        269,
+        270,
+        271,
+        272,
+        273,
+        274
+      ],
+      "sourceWordIds": [
+        269,
+        270,
+        271,
+        272,
+        273,
+        274
+      ],
+      "pill": {
+        "x": 647,
+        "y": 985,
+        "width": 626,
+        "height": 66
+      }
+    },
+    {
+      "section": 10,
+      "start": 123.83,
+      "end": 126.45,
+      "text": "zero unsafe plans, every contract verified.",
+      "lines": [
+        "zero unsafe plans,",
+        "every contract verified."
+      ],
+      "wordIds": [
+        275,
+        276,
+        277,
+        278,
+        279,
+        280
+      ],
+      "sourceWordIds": [
+        275,
+        276,
+        277,
+        278,
+        279,
+        280
+      ],
+      "pill": {
+        "x": 724,
+        "y": 960,
+        "width": 473,
+        "height": 115
+      }
+    },
+    {
+      "section": 10,
+      "start": 126.45,
+      "end": 129.85,
+      "text": "Alkawari, make a promise once and the chain keeps it.",
+      "lines": [
+        "Alkawari, make a promise",
+        "once and the chain keeps it."
+      ],
+      "wordIds": [
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290
+      ],
+      "sourceWordIds": [
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290
+      ],
+      "pill": {
+        "x": 680,
+        "y": 960,
+        "width": 559,
+        "height": 115
+      }
+    }
+  ]
+}

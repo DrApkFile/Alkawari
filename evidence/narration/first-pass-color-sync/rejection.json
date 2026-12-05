@@ -1,0 +1,4 @@
+{
+  "accepted": false,
+  "reason": "Camera and gap clips had different color metadata; filter reinitialization duplicated three frames. All concatenated clips now use identical BT.709/limited-range stream metadata. The verifier now rejects any duplicated or dropped picture frames."
+}
