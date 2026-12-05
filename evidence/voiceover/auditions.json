@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "slotStart": 0,
+    "slotEnd": 8,
+    "text": "This is Alkawari. Hausa for \"promise.\" Make a promise once, in plain words, and the chain keeps it.",
+    "lines": [
+      "This is Alkawari.",
+      "Hausa for \"promise.\"",
+      "Make a promise once, in plain words,",
+      "and the chain keeps it."
+    ],
+    "voice": "af_heart",
+    "speed": 1.0,
+    "duration": 6.08,
+    "sampleRate": 24000,
+    "audio": "video/voiceover/auditions/section-01-af_heart-1.00.wav",
+    "phonemes": "ðɪs ɪz ælkəwˈɑːɹi . hˈɔːsə fɔːɹ \"pɹˈɑːmɪs.\" mˌeɪk ɐ pɹˈɑːmɪs wˈʌns, ɪn plˈeɪn wˈɜːdz, ænd ðə tʃˈeɪn kˈiːps ɪt.",
+    "sha256": "118235ddbed9dafc5d5af030565c3d48a6c69bfee8583b1ede9cd1853141e29a",
+    "nativeWordTimestamps": false
+  },
+  {
+    "id": 1,
+    "slotStart": 0,
+    "slotEnd": 8,
+    "text": "This is Alkawari. Hausa for \"promise.\" Make a promise once, in plain words, and the chain keeps it.",
+    "lines": [
+      "This is Alkawari.",
+      "Hausa for \"promise.\"",
+      "Make a promise once, in plain words,",
+      "and the chain keeps it."
+    ],
+    "voice": "af_nova",
+    "speed": 1.0,
+    "duration": 5.952,
+    "sampleRate": 24000,
+    "audio": "video/voiceover/auditions/section-01-af_nova-1.00.wav",
+    "phonemes": "ðɪs ɪz ælkəwˈɑːɹi . hˈɔːsə fɔːɹ \"pɹˈɑːmɪs.\" mˌeɪk ɐ pɹˈɑːmɪs wˈʌns, ɪn plˈeɪn wˈɜːdz, ænd ðə tʃˈeɪn kˈiːps ɪt.",
+    "sha256": "08d8d335dfd5067ddfbc57bf5cf5195a16f8ea9cf19c192c1004658364e55d49",
+    "nativeWordTimestamps": false
+  },
+  {
+    "id": 1,
+    "slotStart": 0,
+    "slotEnd": 8,
+    "text": "This is Alkawari. Hausa for \"promise.\" Make a promise once, in plain words, and the chain keeps it.",
+    "lines": [
+      "This is Alkawari.",
+      "Hausa for \"promise.\"",
+      "Make a promise once, in plain words,",
+      "and the chain keeps it."
+    ],
+    "voice": "am_michael",
+    "speed": 1.0,
+    "duration": 6.762666666666667,
+    "sampleRate": 24000,
+    "audio": "video/voiceover/auditions/section-01-am_michael-1.00.wav",
+    "phonemes": "ðɪs ɪz ælkəwˈɑːɹi . hˈɔːsə fɔːɹ \"pɹˈɑːmɪs.\" mˌeɪk ɐ pɹˈɑːmɪs wˈʌns, ɪn plˈeɪn wˈɜːdz, ænd ðə tʃˈeɪn kˈiːps ɪt.",
+    "sha256": "bb4247c2f5688f838c9e8ffd700979bad66172b86b203dfa72aaaa057bafb08e",
+    "nativeWordTimestamps": false
+  }
+]

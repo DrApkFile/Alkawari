@@ -1,0 +1,27 @@
+{
+  "path": "video/out/alkawari-screen-2m10.mp4",
+  "sha256": "e2e56ee50dfb83570e46bd61e063f9847bc964bdd9dc80e7509c950ea20fd219",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "nb_frames": "3900"
+      },
+      {
+        "codec_type": "audio",
+        "r_frame_rate": "0/0",
+        "nb_frames": "6095"
+      }
+    ],
+    "format": {
+      "duration": "130.000000"
+    }
+  },
+  "scriptSha256": "13758b627bb6c6e5aecdc8a6cfe230d2ab00e4b56276e104f4076e69f7d156ef",
+  "fontSha256": "58dec0a8a697c5029a8f54acd0d5f2005ad4496dd01ae4ac790c795c620bc34a"
+}

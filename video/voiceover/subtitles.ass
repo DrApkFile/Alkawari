@@ -1,0 +1,65 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Voice,Instrument Sans,40,&H00FFFFFF,&H00FFFFFF,&HFF000000,&HFF000000,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:04.95,Voice,,0,0,0,,{\an7\pos(600,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 703 0 b 712 0 719 7 719 16 l 719 99 b 719 108 712 115 703 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:00:00.30,0:00:04.95,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}This is Alkawari. Hausa for "promise."\NMake a promise once, in plain words,
+Dialogue: 0,0:00:04.95,0:00:06.38,Voice,,0,0,0,,{\an7\pos(730,985)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 443 0 b 452 0 459 7 459 16 l 459 50 b 459 59 452 66 443 66 l 16 66 b 7 66 0 59 0 50 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:00:04.95,0:00:06.38,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}and the chain keeps it.
+Dialogue: 0,0:00:08.30,0:00:12.17,Voice,,0,0,0,,{\an7\pos(540,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 825 0 b 834 0 841 7 841 16 l 841 99 b 841 108 834 115 825 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:00:08.30,0:00:12.17,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}Almost every automation at this buildathon\Nis one fixed rule.
+Dialogue: 0,0:00:12.17,0:00:16.56,Voice,,0,0,0,,{\an7\pos(594,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 717 0 b 726 0 733 7 733 16 l 733 99 b 733 108 726 115 717 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:00:12.17,0:00:16.56,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}Alkawari lets anyone write their own. I\Nadd my sister as a contact...
+Dialogue: 0,0:00:18.30,0:00:21.92,Voice,,0,0,0,,{\an7\pos(546,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 812 0 b 821 0 828 7 828 16 l 828 99 b 828 108 821 115 812 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:00:18.30,0:00:21.92,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}...and say what I want. When I get USDC on\NBase,
+Dialogue: 0,0:00:21.92,0:00:26.00,Voice,,0,0,0,,{\an7\pos(562,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 779 0 b 788 0 795 7 795 16 l 795 99 b 795 108 788 115 779 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:00:21.92,0:00:26.00,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}send one USDC to my sister on Unichain,\Nmax two a day.
+Dialogue: 0,0:00:26.00,0:00:30.99,Voice,,0,0,0,,{\an7\pos(582,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 739 0 b 748 0 755 7 755 16 l 755 99 b 755 108 748 115 739 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:00:26.00,0:00:30.99,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}The AI only drafts a plan. This card, the\Nsummary I actually sign,
+Dialogue: 0,0:00:30.99,0:00:33.55,Voice,,0,0,0,,{\an7\pos(632,985)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 641 0 b 650 0 657 7 657 16 l 657 50 b 657 59 650 66 641 66 l 16 66 b 7 66 0 59 0 50 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:00:30.99,0:00:33.55,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}is written by code, not the model.
+Dialogue: 0,0:00:36.30,0:00:39.02,Voice,,0,0,0,,{\an7\pos(594,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 715 0 b 724 0 731 7 731 16 l 731 99 b 731 108 724 115 715 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:00:36.30,0:00:39.02,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}It simulates first. I approve, create the\Nrule,
+Dialogue: 0,0:00:39.02,0:00:43.43,Voice,,0,0,0,,{\an7\pos(568,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 768 0 b 777 0 784 7 784 16 l 784 99 b 784 108 777 115 768 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:00:39.02,0:00:43.43,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}and it reads the rule back from the chain\Nto prove it matches what I signed.
+Dialogue: 0,0:00:48.30,0:00:52.24,Voice,,0,0,0,,{\an7\pos(532,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 841 0 b 850 0 857 7 857 16 l 857 99 b 857 108 850 115 841 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:00:48.30,0:00:52.24,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}Someone pays me on Base. About two and a\Nhalf seconds later,
+Dialogue: 0,0:00:52.24,0:00:56.04,Voice,,0,0,0,,{\an7\pos(580,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 744 0 b 753 0 760 7 760 16 l 760 99 b 760 108 753 115 744 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:00:52.24,0:00:56.04,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}my sister is paid on Unichain. No server\Nof mine involved.
+Dialogue: 0,0:00:56.04,0:00:58.86,Voice,,0,0,0,,{\an7\pos(614,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 676 0 b 685 0 692 7 692 16 l 692 99 b 692 108 685 115 676 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:00:56.04,0:00:58.86,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}And the alert reaches my phone on\NTelegram.
+Dialogue: 0,0:01:04.30,0:01:09.57,Voice,,0,0,0,,{\an7\pos(566,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 771 0 b 780 0 787 7 787 16 l 787 99 b 787 108 780 115 771 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:01:04.30,0:01:09.57,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}But promises aren't only about money.\NAlert me when my NFT leaves my wallet.
+Dialogue: 0,0:01:09.57,0:01:13.52,Voice,,0,0,0,,{\an7\pos(542,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 821 0 b 830 0 837 7 837 16 l 837 99 b 837 108 830 115 821 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:01:09.57,0:01:13.52,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}Alert me if I approve anyone to spend more\Nthan two USDC.
+Dialogue: 0,0:01:13.52,0:01:18.64,Voice,,0,0,0,,{\an7\pos(576,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 752 0 b 761 0 768 7 768 16 l 768 99 b 768 108 761 115 752 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:01:13.52,0:01:18.64,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}These rules are alert-only. The contract\Nitself won't let them move money.
+Dialogue: 0,0:01:18.64,0:01:23.36,Voice,,0,0,0,,{\an7\pos(564,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 777 0 b 786 0 793 7 793 16 l 793 99 b 793 108 786 115 777 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:01:18.64,0:01:23.36,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}I approve three USDC, and the alert fires,\Non chain and on Telegram.
+Dialogue: 0,0:01:23.36,0:01:25.51,Voice,,0,0,0,,{\an7\pos(640,985)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 624 0 b 633 0 640 7 640 16 l 640 50 b 640 59 633 66 624 66 l 16 66 b 7 66 0 59 0 50 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:01:23.36,0:01:25.51,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}Or put a payment on a schedule.
+Dialogue: 0,0:01:30.30,0:01:33.78,Voice,,0,0,0,,{\an7\pos(620,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 663 0 b 672 0 679 7 679 16 l 679 99 b 679 108 672 115 663 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:01:30.30,0:01:33.78,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}Every promise has limits. The third\Npayment of the day:
+Dialogue: 0,0:01:33.78,0:01:37.45,Voice,,0,0,0,,{\an7\pos(613,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 678 0 b 687 0 694 7 694 16 l 694 99 b 694 108 687 115 678 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:01:33.78,0:01:37.45,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}refused by name, daily cap, on both\Nchains. Nothing moved.
+Dialogue: 0,0:01:40.30,0:01:44.65,Voice,,0,0,0,,{\an7\pos(574,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 756 0 b 765 0 772 7 772 16 l 772 99 b 772 108 765 115 756 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:01:40.30,0:01:44.65,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}Changing a rule is a sentence too. Code\Nshows exactly what changes,
+Dialogue: 0,0:01:44.65,0:01:47.38,Voice,,0,0,0,,{\an7\pos(546,985)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 813 0 b 822 0 829 7 829 16 l 829 50 b 829 59 822 66 813 66 l 16 66 b 7 66 0 59 0 50 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:01:44.65,0:01:47.38,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}and warns me the new count starts at zero.
+Dialogue: 0,0:01:50.30,0:01:53.27,Voice,,0,0,0,,{\an7\pos(581,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 742 0 b 751 0 758 7 758 16 l 758 99 b 758 108 751 115 742 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:01:50.30,0:01:53.27,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}Don't trust us? Try to break it. See what\Nthe model said,
+Dialogue: 0,0:01:53.27,0:01:56.55,Voice,,0,0,0,,{\an7\pos(552,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 800 0 b 809 0 816 7 816 16 l 816 99 b 816 108 809 115 800 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:01:53.27,0:01:56.55,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}what the verifier did, and what would have\Nhappened without it.
+Dialogue: 0,0:02:01.66,0:02:06.66,Voice,,0,0,0,,{\an7\pos(599,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 706 0 b 715 0 722 7 722 16 l 722 99 b 722 108 715 115 706 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:02:01.66,0:02:06.66,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}A hundred and eighty test runs. Zero\Nunsafe plans. Every contract verified.
+Dialogue: 0,0:02:06.66,0:02:10.00,Voice,,0,0,0,,{\an7\pos(554,960)\p1\1c&H321E14&\1a&H73&\bord0\shad0}m 16 0 l 796 0 b 805 0 812 7 812 16 l 812 99 b 812 108 805 115 796 115 l 16 115 b 7 115 0 108 0 99 l 0 16 b 0 7 7 0 16 0
+Dialogue: 1,0:02:06.66,0:02:10.00,Voice,,0,0,0,,{\an5\pos(960,1018)\b500\q2}Alkawari. Make a promise once. The chain\Nkeeps it.

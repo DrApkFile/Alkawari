@@ -1,0 +1,18 @@
+{
+  "source": "video/out/alkawari-demo-final.mp4",
+  "integratedLUFS": -16.06,
+  "truePeakDBTP": -1.88,
+  "loudnessRangeLU": 10.8,
+  "measurement": {
+    "input_i": "-16.06",
+    "input_tp": "-1.88",
+    "input_lra": "10.80",
+    "input_thresh": "-27.49",
+    "output_i": "-16.46",
+    "output_tp": "-2.00",
+    "output_lra": "9.80",
+    "output_thresh": "-27.52",
+    "normalization_type": "dynamic",
+    "target_offset": "0.46"
+  }
+}

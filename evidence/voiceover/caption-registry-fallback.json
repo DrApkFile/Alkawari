@@ -1,0 +1,11 @@
+{
+  "source": "https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry/registry.json",
+  "sha256": "86d1ff1e9ae6490d85cabc0ef2b567ef3e62885ea72b3b4e20958bcee418b08f",
+  "matches": [
+    {
+      "name": "caption-pill-karaoke",
+      "type": "hyperframes:component"
+    }
+  ],
+  "renderer": "The requested static pill style is authored in ASS for the locked MP4 finish; no karaoke effect is added"
+}
