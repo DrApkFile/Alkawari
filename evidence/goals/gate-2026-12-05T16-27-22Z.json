@@ -1,0 +1,9 @@
+{
+  "classification": "interrupted clean-clone local verification",
+  "sourceCommit": "96f2dd9c7ef95f74a62fcbbe4645e95b35267960",
+  "log": "evidence/goals/gate-2026-12-05T16-27-22Z.log",
+  "passed": false,
+  "exitCode": 143,
+  "reason": "The command session reported termination by SIGTERM during typecheck; no compiler diagnostic was captured",
+  "recordedAt": "2026-12-05T16:29:19.232975+00:00"
+}

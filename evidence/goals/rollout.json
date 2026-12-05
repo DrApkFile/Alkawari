@@ -91,5 +91,24 @@
     "latestRecheckAt": "2026-12-05T16:24:44.277Z",
     "recheckSourceCommit": "39da6ff8a92d278361dc551ae3a2f0daa69f440f",
     "initialCaptureReport": "evidence/goals/live-proof/report-capture.json"
+  },
+  "liveProofReleaseGate": {
+    "path": "evidence/goals/gate-2026-12-05T16-29-46Z.json",
+    "sourceCommit": "96f2dd9c7ef95f74a62fcbbe4645e95b35267960",
+    "passed": true,
+    "passedCases": {
+      "unit": 998,
+      "contract": 198,
+      "browser": 26
+    },
+    "totalExcludingBundleChecksAndForkReplays": 1222,
+    "skippedCases": {
+      "unit": 1,
+      "contract": 3
+    }
+  },
+  "proofPublication": {
+    "published": false,
+    "reason": "Validated C30 proof index awaits GitHub push and hosted check"
   }
 }
