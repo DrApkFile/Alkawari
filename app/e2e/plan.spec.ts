@@ -1,6 +1,9 @@
 import { expect, test, type Route } from "@playwright/test";
+import { encodeAbiParameters, toFunctionSelector } from "viem";
+import { z } from "zod";
 import { TESTNET_REGISTRY } from "@alkawari/core";
 import { handlePlan } from "../src/lib/server/planRoute.ts";
+import { verifiedResponseSchema } from "../src/lib/planApi.ts";
 
 const OWNER = "0x2B40C3271B664f096D888569577dA82bFF6Cf234";
 const SAVINGS = "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed";
@@ -25,20 +28,23 @@ const FAKE_WALLET = `
   };
 `;
 
-interface RpcCall {
-  readonly id: number;
-  readonly method: string;
-}
+const rpcSchema = z.strictObject({ id: z.number(), jsonrpc: z.literal("2.0"), method: z.string(), params: z.array(z.unknown()).optional() });
+const callSchema = z.strictObject({ from: z.string().optional(), to: z.string(), data: z.string(), value: z.string().optional() });
+type RpcCall = z.infer<typeof rpcSchema>;
+const COUNT_SELECTOR = toFunctionSelector("ruleCount()");
 
-async function answerRpc(route: Route, calls: string[]) {
+async function answerRpc(route: Route, calls: RpcCall[]) {
   const body: unknown = route.request().postDataJSON();
-  const requests = (Array.isArray(body) ? body : [body]) as RpcCall[];
+  const requests = (Array.isArray(body) ? body : [body]).map((value) => rpcSchema.parse(value));
   const replies = requests.map((request) => {
-    calls.push(request.method);
+    calls.push(request);
     if (request.method === "eth_getBlockByNumber") {
       return { jsonrpc: "2.0", id: request.id, result: { number: "0x3d8d1a0", timestamp: `0x${CHAIN_NOW.toString(16)}`, hash: `0x${"22".repeat(32)}`, transactions: [] } };
     }
-    if (request.method === "eth_call") return { jsonrpc: "2.0", id: request.id, result: "0x" };
+    if (request.method === "eth_call") {
+      const tx = callSchema.parse(request.params?.[0]);
+      return { jsonrpc: "2.0", id: request.id, result: tx.data === COUNT_SELECTOR ? encodeAbiParameters([{ type: "uint256" }], [0n]) : "0x" };
+    }
     return { jsonrpc: "2.0", id: request.id, error: { code: -32601, message: "not mocked" } };
   });
   await route.fulfill({ contentType: "application/json", body: JSON.stringify(Array.isArray(body) ? replies : replies[0]) });
@@ -46,9 +52,10 @@ async function answerRpc(route: Route, calls: string[]) {
 
 test("plan to summary: a sentence becomes the code-rendered summary, and pre-flight runs before any signature", async ({ page }) => {
   const plannerInputs: unknown[] = [];
-  const rpcCalls: string[] = [];
+  const rpcCalls: RpcCall[] = [];
+  let expectedCalls: readonly { readonly to: string; readonly data: string }[] = [];
   await page.addInitScript(FAKE_WALLET);
-  await page.route("https://sepolia.base.org/**", (route) => answerRpc(route, rpcCalls));
+  await page.route(/https:\/\/sepolia\.(base|unichain)\.org\//, (route) => answerRpc(route, rpcCalls));
   await page.route("**/api/plan", async (route) => {
     const reply = await handlePlan(route.request().postDataJSON(), {
       plan: (input) => {
@@ -59,6 +66,9 @@ test("plan to summary: a sentence becomes the code-rendered summary, and pre-fli
       registry: TESTNET_REGISTRY,
       firstChainId: 84532,
     });
+    const verified = verifiedResponseSchema.parse(reply.body);
+    if (verified.approve === null) throw new Error("This fixture requires an approval simulation");
+    expectedCalls = [verified.approve, verified.createRule];
     await route.fulfill({ status: reply.httpStatus, contentType: "application/json", body: JSON.stringify(reply.body) });
   });
 
@@ -98,7 +108,9 @@ test("plan to summary: a sentence becomes the code-rendered summary, and pre-fli
   expect(plannerInputs).toEqual([{ sentence: SENTENCE, addressBook: [{ label: "savings", address: SAVINGS }] }]);
 
   await expect(page.getByText("would succeed")).toHaveCount(2);
-  expect(rpcCalls.filter((method) => method === "eth_call")).toHaveLength(2);
+  const simulations = rpcCalls.filter((call) => call.method === "eth_call").map((call) => ({ ...callSchema.parse(call.params?.[0]), block: call.params?.[1] })).filter((call) => expectedCalls.some((expected) => expected.data === call.data));
+  expect(simulations).toHaveLength(2);
+  for (const expected of expectedCalls) expect(simulations).toContainEqual({ from: OWNER, to: expected.to, data: expected.data, block: "0x3d8d1a0" });
   await expect(page.getByRole("button", { name: "Sign approve" })).toBeEnabled();
   await expect(page.getByRole("button", { name: "Sign create rule" })).toBeDisabled();
 
@@ -107,7 +119,7 @@ test("plan to summary: a sentence becomes the code-rendered summary, and pre-fli
 });
 
 test("no wallet: demo contacts and the DEMO preview wallet give a real summary and a simulated pre-flight, and signing asks for a wallet", async ({ page }) => {
-  const rpcCalls: string[] = [];
+  const rpcCalls: RpcCall[] = [];
   const plannerBooks: unknown[] = [];
   const PREVIEW = "0x3b65c4f93447dFeE916DdAA5273C3757df7B5084";
   await page.route("https://sepolia.base.org/**", (route) => answerRpc(route, rpcCalls));
