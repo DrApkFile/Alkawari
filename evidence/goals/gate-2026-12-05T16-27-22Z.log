@@ -1,0 +1,232 @@
+{"stage": "fast-forward clone", "command": ["git", "fetch", "origin"]}
+From /home/kingghidorah/Documents/projects/bounties/alkawari
+   7813642..96f2dd9  master     -> origin/master
+{"stage": "fast-forward clone", "command": ["git", "merge", "--ff-only", "96f2dd9c7ef95f74a62fcbbe4645e95b35267960"]}
+Updating 7813642..96f2dd9
+Fast-forward
+ CLAIMS.md                                          |   5 +-
+ README.md                                          |   8 +-
+ ROADMAP.md                                         |  11 +-
+ briefing/DEPLOY-goals.md                           |   3 +-
+ briefing/PRD.md                                    |   4 +-
+ briefing/REALITY_SPIKES.md                         |  17 ++
+ briefing/knowledge/reactive-omni-contracts.md      |   6 +
+ docs/GOALS.md                                      |   8 +-
+ .../goals/balances-2026-12-05T15-41-38.225Z.json   |  60 ++++
+ .../goals/live-proof/api-base-1796484824191.json   |  69 +++++
+ .../goals/live-proof/api-base-1796485005835.json   |  33 ++
+ .../goals/live-proof/api-base-1796485092351.json   |  63 ++++
+ .../live-proof/api-priority-1796485141997.json     |  69 +++++
+ .../goals/live-proof/api-shared-1796485747353.json |  33 ++
+ .../goals/live-proof/api-shared-1796485792075.json |  63 ++++
+ .../attempt-cancel-priority-1796486284102.png      | Bin 0 -> 854353 bytes
+ .../attempt-cancel-shared-1796487114977.png        | Bin 0 -> 773627 bytes
+ .../attempt-create-base-1796484824237.png          | Bin 0 -> 660008 bytes
+ .../attempt-create-base-1796484945730.png          | Bin 0 -> 303240 bytes
+ .../attempt-create-base-1796485005848.png          | Bin 0 -> 311219 bytes
+ .../attempt-create-base-1796485108667.png          | Bin 0 -> 643033 bytes
+ .../attempt-create-base-selector-timeout.png       | Bin 0 -> 304799 bytes
+ .../attempt-create-priority-1796485170400.png      | Bin 0 -> 742043 bytes
+ .../attempt-create-shared-1796485747366.png        | Bin 0 -> 312810 bytes
+ .../attempt-create-shared-1796485806276.png        | Bin 0 -> 696179 bytes
+ .../attempt-policy-shared-1796486344077.png        | Bin 0 -> 781482 bytes
+ .../goals/live-proof/browser-attempt-errors.jsonl  |   2 +
+ .../goals/live-proof/browser-cancel-priority.json  |   5 +
+ .../goals/live-proof/browser-cancel-shared.json    |   5 +
+ evidence/goals/live-proof/browser-create-base.json |   5 +
+ .../goals/live-proof/browser-create-priority.json  |   5 +
+ .../goals/live-proof/browser-create-shared.json    |   5 +
+ .../goals/live-proof/browser-policy-shared.json    |   5 +
+ .../live-proof/cancel-priority-1796486281985.png   | Bin 0 -> 855294 bytes
+ evidence/goals/live-proof/cancel-registration.log  |   1 +
+ .../live-proof/cancel-shared-1796487113302.png     | Bin 0 -> 772880 bytes
+ evidence/goals/live-proof/cleanup-events.log       |   1 +
+ .../goals/live-proof/create-base-1796485107207.png | Bin 0 -> 643032 bytes
+ .../live-proof/create-priority-1796485168426.png   | Bin 0 -> 739222 bytes
+ .../live-proof/create-shared-1796485804420.png     | Bin 0 -> 679011 bytes
+ evidence/goals/live-proof/cursor.json              |   5 +
+ evidence/goals/live-proof/engine-topup-1.log       |   1 +
+ .../goals/live-proof/engine-topup-preflight-1.json |  11 +
+ evidence/goals/live-proof/events.jsonl             |  44 +++
+ evidence/goals/live-proof/failure-names.log        |   6 +
+ evidence/goals/live-proof/failures.jsonl           |   6 +
+ evidence/goals/live-proof/funding-0.log            |   1 +
+ evidence/goals/live-proof/funding-1.log            |   1 +
+ evidence/goals/live-proof/funding-2.log            |   1 +
+ evidence/goals/live-proof/funding-3.log            |   1 +
+ evidence/goals/live-proof/funding-4.log            |   1 +
+ evidence/goals/live-proof/funding-5.log            |   1 +
+ evidence/goals/live-proof/funding-preflight.json   |  99 ++++++
+ evidence/goals/live-proof/funding-receipts.json    | 266 +++++++++++++++++
+ evidence/goals/live-proof/known-key-scan.json      |   8 +
+ evidence/goals/live-proof/lint-final.log           |   0
+ evidence/goals/live-proof/lint-first.log           |   0
+ evidence/goals/live-proof/loop-1.json              | 123 ++++++++
+ evidence/goals/live-proof/loop-2.json              |  62 ++++
+ evidence/goals/live-proof/loop-3.json              | 104 +++++++
+ evidence/goals/live-proof/loop-4.json              | 101 +++++++
+ evidence/goals/live-proof/loop-5.json              |  59 ++++
+ evidence/goals/live-proof/origin-1.json            |   9 +
+ evidence/goals/live-proof/origin-2.json            |   9 +
+ evidence/goals/live-proof/origin-3.json            |   9 +
+ evidence/goals/live-proof/origin-4.json            |   9 +
+ evidence/goals/live-proof/origin-5.json            |   9 +
+ .../live-proof/policy-shared-1796486342500.png     | Bin 0 -> 781481 bytes
+ .../live-proof/reaction-envelope-example.json      |  24 ++
+ evidence/goals/live-proof/registration-shared.log  |   1 +
+ evidence/goals/live-proof/report-capture.json      | 332 +++++++++++++++++++++
+ evidence/goals/live-proof/report.json              | 332 +++++++++++++++++++++
+ evidence/goals/live-proof/review-base.json         |  63 ++++
+ evidence/goals/live-proof/review-base.png          | Bin 0 -> 632611 bytes
+ evidence/goals/live-proof/review-priority.json     |  69 +++++
+ evidence/goals/live-proof/review-priority.png      | Bin 0 -> 668093 bytes
+ evidence/goals/live-proof/review-shared.json       |  63 ++++
+ evidence/goals/live-proof/review-shared.png        | Bin 0 -> 653460 bytes
+ evidence/goals/live-proof/revoke-1301.json         |   4 +
+ evidence/goals/live-proof/revoke-84532.json        |   4 +
+ evidence/goals/live-proof/snapshot-baseline.json   | 113 +++++++
+ evidence/goals/live-proof/snapshot-cancel.json     | 247 +++++++++++++++
+ evidence/goals/live-proof/snapshot-cap.json        | 247 +++++++++++++++
+ evidence/goals/live-proof/snapshot-final.json      | 247 +++++++++++++++
+ evidence/goals/live-proof/snapshot-first.json      | 206 +++++++++++++
+ evidence/goals/live-proof/snapshot-floor.json      | 247 +++++++++++++++
+ evidence/goals/live-proof/snapshot-policy.json     | 247 +++++++++++++++
+ evidence/goals/live-proof/snapshot-refused.json    | 247 +++++++++++++++
+ .../goals/live-proof/snapshot-shared-created.json  | 247 +++++++++++++++
+ evidence/goals/live-proof/snapshot-target.json     | 206 +++++++++++++
+ evidence/goals/live-proof/start-blocks.json        |   5 +
+ evidence/goals/live-proof/state.json               |  22 ++
+ evidence/goals/live-proof/transactions.jsonl       |  16 +
+ evidence/goals/live-proof/typecheck-final.log      |   0
+ .../verification-failed-1796487186650.json         |   5 +
+ evidence/goals/live-proof/wallets.json             |  10 +
+ evidence/goals/rollout.json                        |  55 +++-
+ evidence/judge-audit-2026-12-05T14-57-53Z.json     | 200 +++++++++++++
+ evidence/proof.json                                | 291 +++++++++++++++++-
+ scripts/goals/live/README.md                       |  39 +++
+ scripts/goals/live/browser.ts                      | 110 +++++++
+ scripts/goals/live/context.ts                      |  58 ++++
+ scripts/goals/live/fund.py                         |  81 +++++
+ scripts/goals/live/observe.ts                      |  75 +++++
+ scripts/goals/live/plans.ts                        |  10 +
+ scripts/goals/live/provider.ts                     |  55 ++++
+ scripts/goals/live/run.ts                          |  53 ++++
+ scripts/goals/live/schema.ts                       |  23 ++
+ scripts/goals/live/sign.ts                         |  29 ++
+ scripts/goals/live/verify-checkpoints.ts           |  31 ++
+ scripts/goals/live/verify-loops.ts                 |  64 ++++
+ scripts/goals/live/verify.ts                       |  65 ++++
+ scripts/goals/live/wait.ts                         |  27 ++
+ 113 files changed, 5875 insertions(+), 27 deletions(-)
+ create mode 100644 evidence/goals/balances-2026-12-05T15-41-38.225Z.json
+ create mode 100644 evidence/goals/live-proof/api-base-1796484824191.json
+ create mode 100644 evidence/goals/live-proof/api-base-1796485005835.json
+ create mode 100644 evidence/goals/live-proof/api-base-1796485092351.json
+ create mode 100644 evidence/goals/live-proof/api-priority-1796485141997.json
+ create mode 100644 evidence/goals/live-proof/api-shared-1796485747353.json
+ create mode 100644 evidence/goals/live-proof/api-shared-1796485792075.json
+ create mode 100644 evidence/goals/live-proof/attempt-cancel-priority-1796486284102.png
+ create mode 100644 evidence/goals/live-proof/attempt-cancel-shared-1796487114977.png
+ create mode 100644 evidence/goals/live-proof/attempt-create-base-1796484824237.png
+ create mode 100644 evidence/goals/live-proof/attempt-create-base-1796484945730.png
+ create mode 100644 evidence/goals/live-proof/attempt-create-base-1796485005848.png
+ create mode 100644 evidence/goals/live-proof/attempt-create-base-1796485108667.png
+ create mode 100644 evidence/goals/live-proof/attempt-create-base-selector-timeout.png
+ create mode 100644 evidence/goals/live-proof/attempt-create-priority-1796485170400.png
+ create mode 100644 evidence/goals/live-proof/attempt-create-shared-1796485747366.png
+ create mode 100644 evidence/goals/live-proof/attempt-create-shared-1796485806276.png
+ create mode 100644 evidence/goals/live-proof/attempt-policy-shared-1796486344077.png
+ create mode 100644 evidence/goals/live-proof/browser-attempt-errors.jsonl
+ create mode 100644 evidence/goals/live-proof/browser-cancel-priority.json
+ create mode 100644 evidence/goals/live-proof/browser-cancel-shared.json
+ create mode 100644 evidence/goals/live-proof/browser-create-base.json
+ create mode 100644 evidence/goals/live-proof/browser-create-priority.json
+ create mode 100644 evidence/goals/live-proof/browser-create-shared.json
+ create mode 100644 evidence/goals/live-proof/browser-policy-shared.json
+ create mode 100644 evidence/goals/live-proof/cancel-priority-1796486281985.png
+ create mode 100644 evidence/goals/live-proof/cancel-registration.log
+ create mode 100644 evidence/goals/live-proof/cancel-shared-1796487113302.png
+ create mode 100644 evidence/goals/live-proof/cleanup-events.log
+ create mode 100644 evidence/goals/live-proof/create-base-1796485107207.png
+ create mode 100644 evidence/goals/live-proof/create-priority-1796485168426.png
+ create mode 100644 evidence/goals/live-proof/create-shared-1796485804420.png
+ create mode 100644 evidence/goals/live-proof/cursor.json
+ create mode 100644 evidence/goals/live-proof/engine-topup-1.log
+ create mode 100644 evidence/goals/live-proof/engine-topup-preflight-1.json
+ create mode 100644 evidence/goals/live-proof/events.jsonl
+ create mode 100644 evidence/goals/live-proof/failure-names.log
+ create mode 100644 evidence/goals/live-proof/failures.jsonl
+ create mode 100644 evidence/goals/live-proof/funding-0.log
+ create mode 100644 evidence/goals/live-proof/funding-1.log
+ create mode 100644 evidence/goals/live-proof/funding-2.log
+ create mode 100644 evidence/goals/live-proof/funding-3.log
+ create mode 100644 evidence/goals/live-proof/funding-4.log
+ create mode 100644 evidence/goals/live-proof/funding-5.log
+ create mode 100644 evidence/goals/live-proof/funding-preflight.json
+ create mode 100644 evidence/goals/live-proof/funding-receipts.json
+ create mode 100644 evidence/goals/live-proof/known-key-scan.json
+ create mode 100644 evidence/goals/live-proof/lint-final.log
+ create mode 100644 evidence/goals/live-proof/lint-first.log
+ create mode 100644 evidence/goals/live-proof/loop-1.json
+ create mode 100644 evidence/goals/live-proof/loop-2.json
+ create mode 100644 evidence/goals/live-proof/loop-3.json
+ create mode 100644 evidence/goals/live-proof/loop-4.json
+ create mode 100644 evidence/goals/live-proof/loop-5.json
+ create mode 100644 evidence/goals/live-proof/origin-1.json
+ create mode 100644 evidence/goals/live-proof/origin-2.json
+ create mode 100644 evidence/goals/live-proof/origin-3.json
+ create mode 100644 evidence/goals/live-proof/origin-4.json
+ create mode 100644 evidence/goals/live-proof/origin-5.json
+ create mode 100644 evidence/goals/live-proof/policy-shared-1796486342500.png
+ create mode 100644 evidence/goals/live-proof/reaction-envelope-example.json
+ create mode 100644 evidence/goals/live-proof/registration-shared.log
+ create mode 100644 evidence/goals/live-proof/report-capture.json
+ create mode 100644 evidence/goals/live-proof/report.json
+ create mode 100644 evidence/goals/live-proof/review-base.json
+ create mode 100644 evidence/goals/live-proof/review-base.png
+ create mode 100644 evidence/goals/live-proof/review-priority.json
+ create mode 100644 evidence/goals/live-proof/review-priority.png
+ create mode 100644 evidence/goals/live-proof/review-shared.json
+ create mode 100644 evidence/goals/live-proof/review-shared.png
+ create mode 100644 evidence/goals/live-proof/revoke-1301.json
+ create mode 100644 evidence/goals/live-proof/revoke-84532.json
+ create mode 100644 evidence/goals/live-proof/snapshot-baseline.json
+ create mode 100644 evidence/goals/live-proof/snapshot-cancel.json
+ create mode 100644 evidence/goals/live-proof/snapshot-cap.json
+ create mode 100644 evidence/goals/live-proof/snapshot-final.json
+ create mode 100644 evidence/goals/live-proof/snapshot-first.json
+ create mode 100644 evidence/goals/live-proof/snapshot-floor.json
+ create mode 100644 evidence/goals/live-proof/snapshot-policy.json
+ create mode 100644 evidence/goals/live-proof/snapshot-refused.json
+ create mode 100644 evidence/goals/live-proof/snapshot-shared-created.json
+ create mode 100644 evidence/goals/live-proof/snapshot-target.json
+ create mode 100644 evidence/goals/live-proof/start-blocks.json
+ create mode 100644 evidence/goals/live-proof/state.json
+ create mode 100644 evidence/goals/live-proof/transactions.jsonl
+ create mode 100644 evidence/goals/live-proof/typecheck-final.log
+ create mode 100644 evidence/goals/live-proof/verification-failed-1796487186650.json
+ create mode 100644 evidence/goals/live-proof/wallets.json
+ create mode 100644 evidence/judge-audit-2026-12-05T14-57-53Z.json
+ create mode 100644 scripts/goals/live/README.md
+ create mode 100644 scripts/goals/live/browser.ts
+ create mode 100644 scripts/goals/live/context.ts
+ create mode 100644 scripts/goals/live/fund.py
+ create mode 100644 scripts/goals/live/observe.ts
+ create mode 100644 scripts/goals/live/plans.ts
+ create mode 100644 scripts/goals/live/provider.ts
+ create mode 100644 scripts/goals/live/run.ts
+ create mode 100644 scripts/goals/live/schema.ts
+ create mode 100644 scripts/goals/live/sign.ts
+ create mode 100644 scripts/goals/live/verify-checkpoints.ts
+ create mode 100644 scripts/goals/live/verify-loops.ts
+ create mode 100644 scripts/goals/live/verify.ts
+ create mode 100644 scripts/goals/live/wait.ts
+{"stage": "npm run gate", "command": ["npm", "run", "gate"]}
+
+> gate
+> npm run typecheck && npm run lint && npm run test && npm run check:claims && npm run forge:build && npm run forge:test && npm run app:build && npm run bot:build && npm run test:bundle && npm run test:e2e && npm run scan:secrets
+
+
+> typecheck
+> tsc -p tsconfig.json --noEmit && tsc -p packages/core --noEmit && tsc -p packages/planner --noEmit && tsc -p packages/notifier --noEmit && tsc -p packages/hosted-bot --noEmit && tsc -p eval --noEmit && tsc -p app --noEmit
+

@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-05T16:43:31.992199+00:00",
+  "classification": "in-memory exact proof-key scan of public capture files, source and clean-clone app build; values not recorded",
+  "keysChecked": 4,
+  "publicFilesChecked": 791,
+  "findings": [],
+  "passed": true
+}
