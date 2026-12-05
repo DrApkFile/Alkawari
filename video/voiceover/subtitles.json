@@ -1,0 +1,427 @@
+{
+  "method": "Phrases from the unchanged script; section duration distributed by character count, with a one-second minimum",
+  "nativeWordTimestamps": false,
+  "font": "Instrument Sans",
+  "weight": 500,
+  "fontSize": 40,
+  "picture": {
+    "x": 112,
+    "y": 0,
+    "width": 1696,
+    "height": 954
+  },
+  "cues": [
+    {
+      "section": 1,
+      "start": 0.3,
+      "end": 4.953061,
+      "lines": [
+        "This is Alkawari. Hausa for \"promise.\"",
+        "Make a promise once, in plain words,"
+      ],
+      "text": "This is Alkawari. Hausa for \"promise.\" Make a promise once, in plain words,",
+      "pill": {
+        "x": 600,
+        "y": 960,
+        "width": 719,
+        "height": 115
+      }
+    },
+    {
+      "section": 1,
+      "start": 4.953061,
+      "end": 6.38,
+      "lines": [
+        "and the chain keeps it."
+      ],
+      "text": "and the chain keeps it.",
+      "pill": {
+        "x": 730,
+        "y": 985,
+        "width": 459,
+        "height": 66
+      }
+    },
+    {
+      "section": 2,
+      "start": 8.3,
+      "end": 12.173969,
+      "lines": [
+        "Almost every automation at this buildathon",
+        "is one fixed rule."
+      ],
+      "text": "Almost every automation at this buildathon is one fixed rule.",
+      "pill": {
+        "x": 540,
+        "y": 960,
+        "width": 841,
+        "height": 115
+      }
+    },
+    {
+      "section": 2,
+      "start": 12.173969,
+      "end": 16.556,
+      "lines": [
+        "Alkawari lets anyone write their own. I",
+        "add my sister as a contact..."
+      ],
+      "text": "Alkawari lets anyone write their own. I add my sister as a contact...",
+      "pill": {
+        "x": 594,
+        "y": 960,
+        "width": 733,
+        "height": 115
+      }
+    },
+    {
+      "section": 3,
+      "start": 18.3,
+      "end": 21.924554,
+      "lines": [
+        "...and say what I want. When I get USDC on",
+        "Base,"
+      ],
+      "text": "...and say what I want. When I get USDC on Base,",
+      "pill": {
+        "x": 546,
+        "y": 960,
+        "width": 828,
+        "height": 115
+      }
+    },
+    {
+      "section": 3,
+      "start": 21.924554,
+      "end": 26.002178,
+      "lines": [
+        "send one USDC to my sister on Unichain,",
+        "max two a day."
+      ],
+      "text": "send one USDC to my sister on Unichain, max two a day.",
+      "pill": {
+        "x": 562,
+        "y": 960,
+        "width": 795,
+        "height": 115
+      }
+    },
+    {
+      "section": 3,
+      "start": 26.002178,
+      "end": 30.985941,
+      "lines": [
+        "The AI only drafts a plan. This card, the",
+        "summary I actually sign,"
+      ],
+      "text": "The AI only drafts a plan. This card, the summary I actually sign,",
+      "pill": {
+        "x": 582,
+        "y": 960,
+        "width": 755,
+        "height": 115
+      }
+    },
+    {
+      "section": 3,
+      "start": 30.985941,
+      "end": 33.553333,
+      "lines": [
+        "is written by code, not the model."
+      ],
+      "text": "is written by code, not the model.",
+      "pill": {
+        "x": 632,
+        "y": 985,
+        "width": 657,
+        "height": 66
+      }
+    },
+    {
+      "section": 4,
+      "start": 36.3,
+      "end": 39.022688,
+      "lines": [
+        "It simulates first. I approve, create the",
+        "rule,"
+      ],
+      "text": "It simulates first. I approve, create the rule,",
+      "pill": {
+        "x": 594,
+        "y": 960,
+        "width": 731,
+        "height": 115
+      }
+    },
+    {
+      "section": 4,
+      "start": 39.022688,
+      "end": 43.425333,
+      "lines": [
+        "and it reads the rule back from the chain",
+        "to prove it matches what I signed."
+      ],
+      "text": "and it reads the rule back from the chain to prove it matches what I signed.",
+      "pill": {
+        "x": 568,
+        "y": 960,
+        "width": 784,
+        "height": 115
+      }
+    },
+    {
+      "section": 5,
+      "start": 48.3,
+      "end": 52.235404,
+      "lines": [
+        "Someone pays me on Base. About two and a",
+        "half seconds later,"
+      ],
+      "text": "Someone pays me on Base. About two and a half seconds later,",
+      "pill": {
+        "x": 532,
+        "y": 960,
+        "width": 857,
+        "height": 115
+      }
+    },
+    {
+      "section": 5,
+      "start": 52.235404,
+      "end": 56.039627,
+      "lines": [
+        "my sister is paid on Unichain. No server",
+        "of mine involved."
+      ],
+      "text": "my sister is paid on Unichain. No server of mine involved.",
+      "pill": {
+        "x": 580,
+        "y": 960,
+        "width": 760,
+        "height": 115
+      }
+    },
+    {
+      "section": 5,
+      "start": 56.039627,
+      "end": 58.86,
+      "lines": [
+        "And the alert reaches my phone on",
+        "Telegram."
+      ],
+      "text": "And the alert reaches my phone on Telegram.",
+      "pill": {
+        "x": 614,
+        "y": 960,
+        "width": 692,
+        "height": 115
+      }
+    },
+    {
+      "section": 6,
+      "start": 64.3,
+      "end": 69.566684,
+      "lines": [
+        "But promises aren't only about money.",
+        "Alert me when my NFT leaves my wallet."
+      ],
+      "text": "But promises aren't only about money. Alert me when my NFT leaves my wallet.",
+      "pill": {
+        "x": 566,
+        "y": 960,
+        "width": 787,
+        "height": 115
+      }
+    },
+    {
+      "section": 6,
+      "start": 69.566684,
+      "end": 73.516697,
+      "lines": [
+        "Alert me if I approve anyone to spend more",
+        "than two USDC."
+      ],
+      "text": "Alert me if I approve anyone to spend more than two USDC.",
+      "pill": {
+        "x": 542,
+        "y": 960,
+        "width": 837,
+        "height": 115
+      }
+    },
+    {
+      "section": 6,
+      "start": 73.516697,
+      "end": 78.644784,
+      "lines": [
+        "These rules are alert-only. The contract",
+        "itself won't let them move money."
+      ],
+      "text": "These rules are alert-only. The contract itself won't let them move money.",
+      "pill": {
+        "x": 576,
+        "y": 960,
+        "width": 768,
+        "height": 115
+      }
+    },
+    {
+      "section": 6,
+      "start": 78.644784,
+      "end": 83.357081,
+      "lines": [
+        "I approve three USDC, and the alert fires,",
+        "on chain and on Telegram."
+      ],
+      "text": "I approve three USDC, and the alert fires, on chain and on Telegram.",
+      "pill": {
+        "x": 564,
+        "y": 960,
+        "width": 793,
+        "height": 115
+      }
+    },
+    {
+      "section": 6,
+      "start": 83.357081,
+      "end": 85.505333,
+      "lines": [
+        "Or put a payment on a schedule."
+      ],
+      "text": "Or put a payment on a schedule.",
+      "pill": {
+        "x": 640,
+        "y": 985,
+        "width": 640,
+        "height": 66
+      }
+    },
+    {
+      "section": 7,
+      "start": 90.3,
+      "end": 93.778466,
+      "lines": [
+        "Every promise has limits. The third",
+        "payment of the day:"
+      ],
+      "text": "Every promise has limits. The third payment of the day:",
+      "pill": {
+        "x": 620,
+        "y": 960,
+        "width": 679,
+        "height": 115
+      }
+    },
+    {
+      "section": 7,
+      "start": 93.778466,
+      "end": 97.446667,
+      "lines": [
+        "refused by name, daily cap, on both",
+        "chains. Nothing moved."
+      ],
+      "text": "refused by name, daily cap, on both chains. Nothing moved.",
+      "pill": {
+        "x": 613,
+        "y": 960,
+        "width": 694,
+        "height": 115
+      }
+    },
+    {
+      "section": 8,
+      "start": 100.3,
+      "end": 104.653566,
+      "lines": [
+        "Changing a rule is a sentence too. Code",
+        "shows exactly what changes,"
+      ],
+      "text": "Changing a rule is a sentence too. Code shows exactly what changes,",
+      "pill": {
+        "x": 574,
+        "y": 960,
+        "width": 772,
+        "height": 115
+      }
+    },
+    {
+      "section": 8,
+      "start": 104.653566,
+      "end": 107.382667,
+      "lines": [
+        "and warns me the new count starts at zero."
+      ],
+      "text": "and warns me the new count starts at zero.",
+      "pill": {
+        "x": 546,
+        "y": 985,
+        "width": 829,
+        "height": 66
+      }
+    },
+    {
+      "section": 9,
+      "start": 110.3,
+      "end": 113.269067,
+      "lines": [
+        "Don't trust us? Try to break it. See what",
+        "the model said,"
+      ],
+      "text": "Don't trust us? Try to break it. See what the model said,",
+      "pill": {
+        "x": 581,
+        "y": 960,
+        "width": 758,
+        "height": 115
+      }
+    },
+    {
+      "section": 9,
+      "start": 113.269067,
+      "end": 116.550667,
+      "lines": [
+        "what the verifier did, and what would have",
+        "happened without it."
+      ],
+      "text": "what the verifier did, and what would have happened without it.",
+      "pill": {
+        "x": 552,
+        "y": 960,
+        "width": 816,
+        "height": 115
+      }
+    },
+    {
+      "section": 10,
+      "start": 121.658667,
+      "end": 126.663467,
+      "lines": [
+        "A hundred and eighty test runs. Zero",
+        "unsafe plans. Every contract verified."
+      ],
+      "text": "A hundred and eighty test runs. Zero unsafe plans. Every contract verified.",
+      "pill": {
+        "x": 599,
+        "y": 960,
+        "width": 722,
+        "height": 115
+      }
+    },
+    {
+      "section": 10,
+      "start": 126.663467,
+      "end": 130.0,
+      "lines": [
+        "Alkawari. Make a promise once. The chain",
+        "keeps it."
+      ],
+      "text": "Alkawari. Make a promise once. The chain keeps it.",
+      "pill": {
+        "x": 554,
+        "y": 960,
+        "width": 812,
+        "height": 115
+      }
+    }
+  ]
+}

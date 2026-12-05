@@ -1,0 +1,227 @@
+{
+  "output": "video/out/alkawari-demo-final.mp4",
+  "sha256": "9df89acffccec729826f36d7d135dbe8de7f7157f23524835a85c1cebbfb68f3",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "nb_frames": "3900"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "nb_frames": "6095"
+      }
+    ],
+    "format": {
+      "duration": "130.000000",
+      "size": "17072359"
+    }
+  },
+  "sourceSha256": "e2e56ee50dfb83570e46bd61e063f9847bc964bdd9dc80e7509c950ea20fd219",
+  "pictureFrameCount": 3900,
+  "maximumTimestampDelta": 0.0,
+  "subtitleCueCount": 26,
+  "subtitleMethod": "Phrases from the unchanged script; section duration distributed by character count, with a one-second minimum",
+  "protectedPicture": {
+    "x": 112,
+    "y": 0,
+    "width": 1696,
+    "height": 954
+  },
+  "frameChecks": [
+    {
+      "section": 1,
+      "kind": "slot",
+      "seconds": 0,
+      "frame": "evidence/voiceover/frames/section-01-slot.png",
+      "expectedSubtitle": [],
+      "voiceActive": false
+    },
+    {
+      "section": 1,
+      "kind": "voice",
+      "seconds": 0.4,
+      "frame": "evidence/voiceover/frames/section-01-voice.png",
+      "expectedSubtitle": [
+        "This is Alkawari. Hausa for \"promise.\" Make a promise once, in plain words,"
+      ],
+      "voiceActive": true
+    },
+    {
+      "section": 2,
+      "kind": "slot",
+      "seconds": 8,
+      "frame": "evidence/voiceover/frames/section-02-slot.png",
+      "expectedSubtitle": [],
+      "voiceActive": false
+    },
+    {
+      "section": 2,
+      "kind": "voice",
+      "seconds": 8.4,
+      "frame": "evidence/voiceover/frames/section-02-voice.png",
+      "expectedSubtitle": [
+        "Almost every automation at this buildathon is one fixed rule."
+      ],
+      "voiceActive": true
+    },
+    {
+      "section": 3,
+      "kind": "slot",
+      "seconds": 18,
+      "frame": "evidence/voiceover/frames/section-03-slot.png",
+      "expectedSubtitle": [],
+      "voiceActive": false
+    },
+    {
+      "section": 3,
+      "kind": "voice",
+      "seconds": 18.433333333333334,
+      "frame": "evidence/voiceover/frames/section-03-voice.png",
+      "expectedSubtitle": [
+        "...and say what I want. When I get USDC on Base,"
+      ],
+      "voiceActive": true
+    },
+    {
+      "section": 4,
+      "kind": "slot",
+      "seconds": 36,
+      "frame": "evidence/voiceover/frames/section-04-slot.png",
+      "expectedSubtitle": [],
+      "voiceActive": false
+    },
+    {
+      "section": 4,
+      "kind": "voice",
+      "seconds": 36.4,
+      "frame": "evidence/voiceover/frames/section-04-voice.png",
+      "expectedSubtitle": [
+        "It simulates first. I approve, create the rule,"
+      ],
+      "voiceActive": true
+    },
+    {
+      "section": 5,
+      "kind": "slot",
+      "seconds": 48,
+      "frame": "evidence/voiceover/frames/section-05-slot.png",
+      "expectedSubtitle": [],
+      "voiceActive": false
+    },
+    {
+      "section": 5,
+      "kind": "voice",
+      "seconds": 48.4,
+      "frame": "evidence/voiceover/frames/section-05-voice.png",
+      "expectedSubtitle": [
+        "Someone pays me on Base. About two and a half seconds later,"
+      ],
+      "voiceActive": true
+    },
+    {
+      "section": 6,
+      "kind": "slot",
+      "seconds": 64,
+      "frame": "evidence/voiceover/frames/section-06-slot.png",
+      "expectedSubtitle": [],
+      "voiceActive": false
+    },
+    {
+      "section": 6,
+      "kind": "voice",
+      "seconds": 64.4,
+      "frame": "evidence/voiceover/frames/section-06-voice.png",
+      "expectedSubtitle": [
+        "But promises aren't only about money. Alert me when my NFT leaves my wallet."
+      ],
+      "voiceActive": true
+    },
+    {
+      "section": 7,
+      "kind": "slot",
+      "seconds": 90,
+      "frame": "evidence/voiceover/frames/section-07-slot.png",
+      "expectedSubtitle": [],
+      "voiceActive": false
+    },
+    {
+      "section": 7,
+      "kind": "voice",
+      "seconds": 90.4,
+      "frame": "evidence/voiceover/frames/section-07-voice.png",
+      "expectedSubtitle": [
+        "Every promise has limits. The third payment of the day:"
+      ],
+      "voiceActive": true
+    },
+    {
+      "section": 8,
+      "kind": "slot",
+      "seconds": 100,
+      "frame": "evidence/voiceover/frames/section-08-slot.png",
+      "expectedSubtitle": [],
+      "voiceActive": false
+    },
+    {
+      "section": 8,
+      "kind": "voice",
+      "seconds": 100.4,
+      "frame": "evidence/voiceover/frames/section-08-voice.png",
+      "expectedSubtitle": [
+        "Changing a rule is a sentence too. Code shows exactly what changes,"
+      ],
+      "voiceActive": true
+    },
+    {
+      "section": 9,
+      "kind": "slot",
+      "seconds": 110,
+      "frame": "evidence/voiceover/frames/section-09-slot.png",
+      "expectedSubtitle": [],
+      "voiceActive": false
+    },
+    {
+      "section": 9,
+      "kind": "voice",
+      "seconds": 110.4,
+      "frame": "evidence/voiceover/frames/section-09-voice.png",
+      "expectedSubtitle": [
+        "Don't trust us? Try to break it. See what the model said,"
+      ],
+      "voiceActive": true
+    },
+    {
+      "section": 10,
+      "kind": "slot",
+      "seconds": 122,
+      "frame": "evidence/voiceover/frames/section-10-slot.png",
+      "expectedSubtitle": [
+        "A hundred and eighty test runs. Zero unsafe plans. Every contract verified."
+      ],
+      "voiceActive": true
+    },
+    {
+      "section": 10,
+      "kind": "voice",
+      "seconds": 121.76666666666667,
+      "frame": "evidence/voiceover/frames/section-10-voice.png",
+      "expectedSubtitle": [
+        "A hundred and eighty test runs. Zero unsafe plans. Every contract verified."
+      ],
+      "voiceActive": true
+    }
+  ],
+  "listeningReviewPerformed": false,
+  "listeningReviewLimitation": "This session has no audio-listening tool. Pronunciation was set directly with Kokoro phoneme input and samples were retained for audition."
+}
