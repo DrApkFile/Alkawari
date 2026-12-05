@@ -1,0 +1,27 @@
+import { parseAbi } from "viem";
+
+export const GOALS_ERRORS_ABI = parseAbi(["error GoalInvalid()", "error GoalPriorityInvalid()", "error GoalLabelInvalid()", "error GoalPolicyChanged(uint64 expected, uint64 actual)", "error GoalPolicyMismatch()", "error GoalNotOwner()", "error GoalNotFound()", "error GoalAlreadyStopped()", "error GoalStateUnchanged()", "error GoalReentered()", "error GoalOnlySelf()", "error GoalTokenTransferFailed()", "error GoalReserveBreached()"]);
+export const GOAL_TERMS_COMPONENTS = [
+  { name: "triggerKind", type: "uint8" }, { name: "triggerChainId", type: "uint64" }, { name: "triggerToken", type: "address" }, { name: "minAmount", type: "uint256" }, { name: "everySeconds", type: "uint64" }, { name: "perRun", type: "uint256" }, { name: "perDay", type: "uint256" }, { name: "expiresAt", type: "uint64" }, { name: "walletPerDay", type: "uint256" }, { name: "protectedBalance", type: "uint256" }, { name: "expectedPolicyVersion", type: "uint64" }, { name: "summaryHash", type: "bytes32" },
+] as const;
+export const GOAL_ITEM_INPUT_COMPONENTS = [{ name: "label", type: "string" }, { name: "recipient", type: "address" }, { name: "target", type: "uint256" }, { name: "intervalSeconds", type: "uint64" }] as const;
+export const GOAL_POLICY_COMPONENTS = [{ name: "perDay", type: "uint256" }, { name: "protectedBalance", type: "uint256" }, { name: "spentInDay", type: "uint256" }, { name: "dayIndex", type: "uint64" }, { name: "version", type: "uint64" }, { name: "paused", type: "bool" }] as const;
+export const GOAL_PLAN_COMPONENTS = [{ name: "owner", type: "address" }, { name: "terms", type: "tuple", components: GOAL_TERMS_COMPONENTS }, { name: "createdAt", type: "uint64" }, { name: "dayIndex", type: "uint64" }, { name: "spentInDay", type: "uint256" }, { name: "totalPaid", type: "uint256" }, { name: "runs", type: "uint256" }, { name: "subscriptionKey", type: "bytes32" }, { name: "paused", type: "bool" }, { name: "cancelled", type: "bool" }, { name: "completed", type: "bool" }] as const;
+export const GOAL_ITEM_COMPONENTS = [...GOAL_ITEM_INPUT_COMPONENTS, { name: "periodIndex", type: "uint64" }, { name: "paidInPeriod", type: "uint256" }, { name: "totalPaid", type: "uint256" }] as const;
+export const GOALS_ABI = [
+  { type: "function", name: "createPlan", stateMutability: "nonpayable", inputs: [{ name: "input_", type: "tuple", components: GOAL_TERMS_COMPONENTS }, { name: "items_", type: "tuple[]", components: GOAL_ITEM_INPUT_COMPONENTS }], outputs: [{ name: "planId_", type: "uint256" }] },
+  { type: "function", name: "getPlan", stateMutability: "view", inputs: [{ name: "planId_", type: "uint256" }], outputs: [{ name: "", type: "tuple", components: GOAL_PLAN_COMPONENTS }] },
+  { type: "function", name: "getItems", stateMutability: "view", inputs: [{ name: "planId_", type: "uint256" }], outputs: [{ name: "", type: "tuple[]", components: GOAL_ITEM_COMPONENTS }] },
+  { type: "function", name: "getWalletPolicy", stateMutability: "view", inputs: [{ name: "owner_", type: "address" }], outputs: [{ name: "", type: "tuple", components: GOAL_POLICY_COMPONENTS }] },
+  { type: "function", name: "setWalletPolicy", stateMutability: "nonpayable", inputs: [{ name: "perDay_", type: "uint256" }, { name: "protectedBalance_", type: "uint256" }, { name: "paused_", type: "bool" }, { name: "expectedVersion_", type: "uint64" }], outputs: [] },
+  { type: "function", name: "setPlanPaused", stateMutability: "nonpayable", inputs: [{ name: "planId_", type: "uint256" }, { name: "paused_", type: "bool" }], outputs: [] },
+  { type: "function", name: "cancelPlan", stateMutability: "nonpayable", inputs: [{ name: "planId_", type: "uint256" }], outputs: [] },
+  { type: "function", name: "ruleCount", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "uint256" }] },
+  { type: "function", name: "actionToken", stateMutability: "view", inputs: [], outputs: [{ name: "", type: "address" }] },
+  { type: "event", name: "GoalPlanCreated", inputs: [{ name: "planId", type: "uint256", indexed: true }, { name: "owner", type: "address", indexed: true }, { name: "summaryHash", type: "bytes32", indexed: true }] },
+  { type: "event", name: "GoalPolicySet", inputs: [{ name: "owner", type: "address", indexed: true }, { name: "perDay", type: "uint256", indexed: false }, { name: "protectedBalance", type: "uint256", indexed: false }, { name: "paused", type: "bool", indexed: false }, { name: "version", type: "uint64", indexed: false }] },
+  { type: "event", name: "GoalItemPaid", inputs: [{ name: "planId", type: "uint256", indexed: true }, { name: "itemIndex", type: "uint256", indexed: true }, { name: "triggerKey", type: "bytes32", indexed: true }, { name: "amount", type: "uint256", indexed: false }, { name: "totalPaid", type: "uint256", indexed: false }, { name: "paidInPeriod", type: "uint256", indexed: false }] },
+  { type: "event", name: "GoalRunRefused", inputs: [{ name: "planId", type: "uint256", indexed: true }, { name: "triggerKey", type: "bytes32", indexed: true }, { name: "reason", type: "uint8", indexed: false }] },
+  { type: "event", name: "GoalPlanCompleted", inputs: [{ name: "planId", type: "uint256", indexed: true }] },
+  { type: "event", name: "GoalAllocationStopped", inputs: [{ name: "planId", type: "uint256", indexed: true }, { name: "triggerKey", type: "bytes32", indexed: true }, { name: "itemIndex", type: "uint8", indexed: false }, { name: "reason", type: "uint8", indexed: false }] },
+] as const;

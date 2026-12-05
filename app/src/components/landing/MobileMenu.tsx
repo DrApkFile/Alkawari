@@ -17,7 +17,7 @@ export function MobileMenu({ appLink = false }: { readonly appLink?: boolean }) 
     return () => { window.removeEventListener("keydown", close); };
   }, [open]);
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button type="button" aria-expanded={open} aria-controls={panelId} onClick={() => { setOpen(!open); }} className={PILL}>
         {open ? <X className="w-4 h-4" aria-hidden /> : <Menu className="w-4 h-4" aria-hidden />}
         Menu

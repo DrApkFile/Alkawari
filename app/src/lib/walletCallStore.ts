@@ -4,6 +4,7 @@ import type { KeyValueStore } from "./addressBook.ts";
 import type { TxRequest } from "./wallet.ts";
 
 export const WALLET_CALLS_KEY = "alkawari.walletCalls.v1";
+export const WALLET_CALLS_CHANGED = "alkawari:wallet-calls-changed";
 const MAX_PENDING_CALLS = 64;
 const address = z.string().regex(/^0x[0-9a-fA-F]{40}$/).transform((value) => getAddress(value));
 const data = z.string().regex(/^0x(?:[0-9a-fA-F]{2})*$/).transform((value) => value as Hex);
@@ -29,7 +30,11 @@ export function saveWalletCall(store: KeyValueStore | null, scope: string, call:
   const others = read.calls.filter((entry) => entry.scope !== scope);
   const next = call === null ? others : [call, ...others];
   if (next.length > MAX_PENDING_CALLS || !list.safeParse(next).success) return false;
-  try { store.setItem(WALLET_CALLS_KEY, JSON.stringify(next)); return true; } catch { return false; }
+  try {
+    store.setItem(WALLET_CALLS_KEY, JSON.stringify(next));
+    if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") window.dispatchEvent(new Event(WALLET_CALLS_CHANGED));
+    return true;
+  } catch { return false; }
 }
 
 export function pendingWalletCall(scope: string, label: string, account: Address, hash: Hex, tx: TxRequest): PendingWalletCall {

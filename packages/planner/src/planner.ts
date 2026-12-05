@@ -13,7 +13,7 @@ import {
 } from "./constants.ts";
 import type { PlannerInput } from "./prompt.ts";
 import type { PlannerCallRecord, Recorder } from "./record.ts";
-import { buildRequest, RESPONSE_SCHEMA_HASH } from "./request.ts";
+import { buildRequest, RESPONSE_SCHEMA_HASH, sha256, type PlannerProfile } from "./request.ts";
 import { postWithRetry, type FetchLike, type TransportOutcome } from "./transport.ts";
 
 const SERVER_ERROR_FLOOR = 500;
@@ -31,6 +31,7 @@ export interface PlannerCall {
   readonly input: PlannerInput;
   readonly config: PlannerConfig;
   readonly purpose: string;
+  readonly profile?: PlannerProfile;
 }
 
 export type PlannerResult =
@@ -59,7 +60,7 @@ function failureCode(outcome: TransportOutcome, completion: Completion | null): 
 }
 
 export async function runPlanner(call: PlannerCall, deps: PlannerDeps): Promise<PlannerResult> {
-  const request = buildRequest(call.input);
+  const request = buildRequest(call.input, call.profile);
   const recordedAt = deps.wallClock().toISOString();
   const started = deps.elapsedMs();
   const outcome = await postWithRetry(
@@ -89,7 +90,7 @@ export async function runPlanner(call: PlannerCall, deps: PlannerDeps): Promise<
     structuredOutput: STRUCTURED_OUTPUT_MODE,
     promptHash: request.promptHash,
     systemPromptHash: request.systemPromptHash,
-    responseSchemaHash: RESPONSE_SCHEMA_HASH,
+    responseSchemaHash: call.profile === undefined ? RESPONSE_SCHEMA_HASH : sha256(JSON.stringify(call.profile.responseSchema)),
     outcome: code ?? "model_output",
     finishReason: completion?.finishReason ?? null,
     rawOutput: completion?.content ?? null,

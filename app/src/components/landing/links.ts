@@ -15,6 +15,7 @@ export interface NavItem extends NavLink {
 }
 
 export const NAV_ITEMS: readonly NavItem[] = [
+  { label: "Goals and bills", href: "/goals", menu: [] },
   { label: "How it works", href: `${REPO_URL}#how-it-works`, menu: [] },
   {
     label: "Proof",

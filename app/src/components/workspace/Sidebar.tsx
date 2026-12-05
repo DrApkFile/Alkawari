@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, PanelLeft, Plus, ShieldCheck, Swords, X } from "lucide-react";
+import { Activity, PanelLeft, Plus, ShieldCheck, Swords, Target, X } from "lucide-react";
 import { HOME_HREF } from "../landing/links.ts";
 import { SidebarContacts } from "./SidebarContacts.tsx";
 import { SidebarRules } from "./SidebarRules.tsx";
@@ -20,6 +20,7 @@ interface Props {
 }
 
 const LINKS = [
+  { href: "/goals", label: "Goals and bills", Icon: Target },
   { href: "/proof", label: "Proof", Icon: ShieldCheck },
   { href: "/break", label: "Try to break it", Icon: Swords },
   { href: "/status", label: "Status", Icon: Activity },

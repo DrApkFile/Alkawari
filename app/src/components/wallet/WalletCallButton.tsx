@@ -19,7 +19,7 @@ interface Props {
   readonly label: string;
   readonly request: TxRequest | null;
   readonly confirm: (receipt: TransactionReceipt, call: PendingWalletCall) => boolean;
-  readonly onConfirmed: () => void;
+  readonly onConfirmed: (receipt: TransactionReceipt) => void;
 }
 
 const RECHECK_TIMEOUT_MS = 5_000;
@@ -57,7 +57,7 @@ export function WalletCallButton({ scope, account, label, request, confirm, onCo
       if (!saveWalletCall(browserStore(), call.scope, null)) setMessage("The transaction was checked, but its local pending record could not be cleared.");
       setPending(null);
       setVerified(matches);
-      if (matches) completed.current();
+      if (matches && result.state === "Confirmed") completed.current(result.receipt);
     }
   }, [confirm]);
 

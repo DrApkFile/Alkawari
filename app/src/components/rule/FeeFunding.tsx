@@ -8,7 +8,7 @@ import type { FeeCredit } from "../../lib/ruleHealthLive.ts";
 import { WalletCallButton } from "../wallet/WalletCallButton.tsx";
 import { FIELD, LABEL, MUTED_SMALL, NOTICE } from "../ui/styles.ts";
 
-export function FeeFunding({ fee, target, account, onConfirmed }: { readonly fee: FeeCredit; readonly target: Deployment; readonly account: Address; readonly onConfirmed: () => void }) {
+export function FeeFunding({ fee, target, account, onConfirmed }: { readonly fee: FeeCredit; readonly target: Pick<Deployment, "callbackProxy">; readonly account: Address; readonly onConfirmed: () => void }) {
   const [input, setInput] = useState("");
   const [accepted, setAccepted] = useState(false);
   const chain = chainInfo(fee.chainId);
