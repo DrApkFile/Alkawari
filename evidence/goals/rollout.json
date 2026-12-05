@@ -1,0 +1,20 @@
+{
+  "classification": "real testnet goals deployment and configuration; public goals execution not yet proven",
+  "generatedAt": "2026-12-05T14:27:33.014078+00:00",
+  "deploymentSourceCommit": "df60df3954be62c53fcdcbd958ba0407a1f40f47",
+  "activationEvidence": "evidence/goals/deployment-2026-12-05T14-24-40.307Z.json",
+  "balanceEvidence": "evidence/goals/balances-2026-12-05T14-25-58.377Z.json",
+  "costEvidence": "evidence/goals/deployment-costs.json",
+  "historicalSourceVerification": "evidence/goals/verification.json",
+  "publicGoalsDeploymentConfigured": true,
+  "receiptAndPinChecksPassed": true,
+  "reservesPreserved": true,
+  "payerUsed": false,
+  "configurationGate": null,
+  "publicGoalsExecutionProven": false,
+  "webPublication": {
+    "published": false,
+    "reason": "Vercel CLI is logged out; authenticated publication is pending"
+  },
+  "ongoingBalanceMonitoring": false
+}

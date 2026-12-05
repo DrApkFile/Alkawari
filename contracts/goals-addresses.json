@@ -1,5 +1,22 @@
 {
   "environment": "testnet",
-  "engine": null,
-  "chains": []
+  "engine": {
+    "address": "0xe672482daC639546d2D53bf3E536A62A475eDbC1",
+    "deployBlock": "10018377",
+    "transactionHash": "0x01627f4084c00820d28717cc5f69d96e4a578dde49c4e0fe8f4e36d134d25492"
+  },
+  "chains": [
+    {
+      "chainId": 84532,
+      "executor": "0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391",
+      "deployBlock": "67790503",
+      "transactionHash": "0xee53fe6e6e820d177f5060017ad9039f9b336b26a9136c2e475ed20b46654819"
+    },
+    {
+      "chainId": 1301,
+      "executor": "0xd8DC1BD05bfD4267140214f8d2F814B2523306bC",
+      "deployBlock": "69627689",
+      "transactionHash": "0xf1a366798eceacef56da4362e4d08c7cd16a7a34bc0ffdef6041f7d2cc461ce7"
+    }
+  ]
 }

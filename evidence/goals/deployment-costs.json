@@ -1,0 +1,110 @@
+{
+  "classification": "real successful testnet receipts reconciled with before and after native balances",
+  "checkedAt": "2026-12-05T14:27:32.971302+00:00",
+  "deploymentSourceCommit": "df60df3954be62c53fcdcbd958ba0407a1f40f47",
+  "transactions": [
+    {
+      "chainId": 5318007,
+      "operation": "deployEngine",
+      "transactionHash": "0x01627f4084c00820d28717cc5f69d96e4a578dde49c4e0fe8f4e36d134d25492",
+      "blockNumber": "10018377",
+      "gasUsed": "2464114",
+      "effectiveGasPriceWei": "112000000000",
+      "gasCostWei": "275980768000000000",
+      "l1FeeWei": null,
+      "l1FeeApplicable": false,
+      "totalRecordedFeesWei": "275980768000000000",
+      "fundingWei": "100000000000000000"
+    },
+    {
+      "chainId": 84532,
+      "operation": "deployExecutor",
+      "transactionHash": "0xee53fe6e6e820d177f5060017ad9039f9b336b26a9136c2e475ed20b46654819",
+      "blockNumber": "67790503",
+      "gasUsed": "3544267",
+      "effectiveGasPriceWei": "6000000",
+      "gasCostWei": "21265602000000",
+      "l1FeeWei": "872504231",
+      "l1FeeApplicable": true,
+      "totalRecordedFeesWei": "21266474504231",
+      "fundingWei": "1000000000000000"
+    },
+    {
+      "chainId": 1301,
+      "operation": "deployExecutor",
+      "transactionHash": "0xf1a366798eceacef56da4362e4d08c7cd16a7a34bc0ffdef6041f7d2cc461ce7",
+      "blockNumber": "69627689",
+      "gasUsed": "3568865",
+      "effectiveGasPriceWei": "500001",
+      "gasCostWei": "1784436068865",
+      "l1FeeWei": "1406529963",
+      "l1FeeApplicable": true,
+      "totalRecordedFeesWei": "1785842598828",
+      "fundingWei": "1000000000000000"
+    },
+    {
+      "chainId": 5318007,
+      "operation": "configureEngine",
+      "transactionHash": "0x673ea1e06e051a55a77c64688bc92ab8811ff424bbb417691fca66c5864e6cc5",
+      "blockNumber": "10019198",
+      "gasUsed": "87485",
+      "effectiveGasPriceWei": "112000000000",
+      "gasCostWei": "9798320000000000",
+      "l1FeeWei": null,
+      "l1FeeApplicable": false,
+      "totalRecordedFeesWei": "9798320000000000",
+      "fundingWei": "0"
+    },
+    {
+      "chainId": 5318007,
+      "operation": "configureEngine",
+      "transactionHash": "0xa64cb96db01ff8bc2cdafc48e400b1d8f15296bc915b5bfb98507a8a04015e8a",
+      "blockNumber": "10019200",
+      "gasUsed": "70373",
+      "effectiveGasPriceWei": "112000000000",
+      "gasCostWei": "7881776000000000",
+      "l1FeeWei": null,
+      "l1FeeApplicable": false,
+      "totalRecordedFeesWei": "7881776000000000",
+      "fundingWei": "0"
+    }
+  ],
+  "chains": [
+    {
+      "chainId": 5318007,
+      "beforeWei": "874220499991942205",
+      "afterWei": "480559635991942205",
+      "minimumReserveWei": "200000000000000000",
+      "feesWei": "293660864000000000",
+      "contractFundingWei": "100000000000000000",
+      "balanceDecreaseWei": "393660864000000000",
+      "matchesRecordedCosts": true,
+      "payerUnchanged": true,
+      "reservePreserved": true
+    },
+    {
+      "chainId": 84532,
+      "beforeWei": "7872252399582402",
+      "afterWei": "6850985925078171",
+      "minimumReserveWei": "2000000000000000",
+      "feesWei": "21266474504231",
+      "contractFundingWei": "1000000000000000",
+      "balanceDecreaseWei": "1021266474504231",
+      "matchesRecordedCosts": true,
+      "payerUnchanged": true,
+      "reservePreserved": true
+    },
+    {
+      "chainId": 1301,
+      "beforeWei": "6295224001240455",
+      "afterWei": "5293438158641627",
+      "minimumReserveWei": "2000000000000000",
+      "feesWei": "1785842598828",
+      "contractFundingWei": "1000000000000000",
+      "balanceDecreaseWei": "1001785842598828",
+      "matchesRecordedCosts": true,
+      "payerUnchanged": true,
+      "reservePreserved": true
+    }
+  ]
+}

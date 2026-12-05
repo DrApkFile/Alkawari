@@ -6,6 +6,7 @@ import { handleGoalsPlan } from "../src/lib/server/goalsRoute.ts";
 import { GOAL_TEST_MODEL, GOAL_TEST_SETTINGS, GOAL_TEST_TEXT, GOAL_TEST_NOW, goalContext } from "../../packages/core/test/goals/fixture.ts";
 import { installCompletenessWallet } from "./completenessWallet.ts";
 import { mockGoalsWalletRpc } from "./goalsMock.ts";
+import { goalsDeployment } from "../src/lib/goals/deployments.ts";
 
 test("G12 goals navigation stays reachable without overflow across tablet and desktop widths", async ({ page }) => {
   for (const width of [768, 1024, 1280]) {
@@ -18,10 +19,13 @@ test("G12 goals navigation stays reachable without overflow across tablet and de
   }
 });
 
-test("G12 the real goals editor verifies an undeployed draft without offering a fake signing flow at mobile width", async ({ page }) => {
+test("G12 the real goals editor verifies the configured deployment and withholds signing until its owner connects at mobile width", async ({ page }) => {
+  const target = goalsDeployment(84532);
+  const context = { now: GOAL_TEST_NOW.toString(), deployment: target === null ? null : { executor: target.executor, engine: target.engine }, policy: target === null ? null : { perDay: "0", protectedBalance: "0", version: "0", paused: false } };
+  await mockGoalsWalletRpc(page);
   await page.addInitScript((book) => { localStorage.setItem("alkawari.addressBook.v1", JSON.stringify(book)); }, goalContext().addressBook);
   await page.route("**/api/goals/plan", async (route) => {
-    const response = await handleGoalsPlan(route.request().postDataJSON(), { plan: () => Promise.resolve({ ok: true, output: GOAL_TEST_MODEL, record: { status: "recorded" } }), context: () => Promise.resolve({ now: GOAL_TEST_NOW.toString(), deployment: null, policy: null }) });
+    const response = await handleGoalsPlan(route.request().postDataJSON(), { plan: () => Promise.resolve({ ok: true, output: GOAL_TEST_MODEL, record: { status: "recorded" } }), context: () => Promise.resolve(context) });
     await route.fulfill({ status: response.httpStatus, contentType: "application/json", body: JSON.stringify(response.body) });
   });
   await page.goto("/goals");
@@ -32,7 +36,12 @@ test("G12 the real goals editor verifies an undeployed draft without offering a 
   await expect(review).toContainText("summary written by code");
   await expect(review).toContainText("rent");
   await expect(review).toContainText("Keep at least 50 USDC");
-  await expect(review).toContainText("transaction signing is unavailable");
+  if (target === null) await expect(review).toContainText("transaction signing is unavailable");
+  else {
+    await expect(review).toContainText(target.executor);
+    await expect(review).toContainText("Connect the wallet named in this review");
+    await expect(review.getByRole("button", { name: "Connect wallet", exact: true })).toHaveCount(2);
+  }
   await expect(page.getByRole("button", { name: "Create this goals plan" })).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   await page.getByLabel("Maximum USDC per trigger").fill("2");

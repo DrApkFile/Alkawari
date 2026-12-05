@@ -1,0 +1,17 @@
+{
+  "classification": "unsigned current-RPC deployment budget check",
+  "checkedAt": "2026-12-05T14:11:28.231919+00:00",
+  "stage": "executor",
+  "chainId": 1301,
+  "alias": "unichain_sepolia",
+  "engine": "0xe672482daC639546d2D53bf3E536A62A475eDbC1",
+  "gasLimitBound": "4639524",
+  "maxFeePerGasWei": "3000000",
+  "fundingWei": "1000000000000000",
+  "rollupL1FeeBudgetWei": "500000000000000",
+  "balanceWei": "6295224001240455",
+  "minimumBalanceWei": "2000000000000000",
+  "maximumImmediateCostIncludingL1BudgetWei": "1513918572000000",
+  "balanceAfterMaximumCostWei": "4781305429240455",
+  "safeToProceed": true
+}

@@ -1,0 +1,30 @@
+{
+  "classification": "real testnet receipts and pinned getter checks",
+  "checkedAt": "2026-12-05T14:24:40.308Z",
+  "manifest": {
+    "environment": "testnet",
+    "engine": {
+      "address": "0xe672482daC639546d2D53bf3E536A62A475eDbC1",
+      "deployBlock": "10018377",
+      "transactionHash": "0x01627f4084c00820d28717cc5f69d96e4a578dde49c4e0fe8f4e36d134d25492"
+    },
+    "chains": [
+      {
+        "chainId": 84532,
+        "executor": "0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391",
+        "deployBlock": "67790503",
+        "transactionHash": "0xee53fe6e6e820d177f5060017ad9039f9b336b26a9136c2e475ed20b46654819"
+      },
+      {
+        "chainId": 1301,
+        "executor": "0xd8DC1BD05bfD4267140214f8d2F814B2523306bC",
+        "deployBlock": "69627689",
+        "transactionHash": "0xf1a366798eceacef56da4362e4d08c7cd16a7a34bc0ffdef6041f7d2cc461ce7"
+      }
+    ]
+  },
+  "engineConfigurationTransactions": [
+    "0x673ea1e06e051a55a77c64688bc92ab8811ff424bbb417691fca66c5864e6cc5",
+    "0xa64cb96db01ff8bc2cdafc48e400b1d8f15296bc915b5bfb98507a8a04015e8a"
+  ]
+}

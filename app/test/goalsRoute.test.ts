@@ -4,6 +4,8 @@ import { checkGoalResponse, goalsRequestSchema, goalsResponseSchema } from "../s
 import type { PlannerOutcome } from "../src/lib/server/planRoute.ts";
 import { GOAL_TEST_MODEL, GOAL_TEST_SETTINGS, GOAL_TEST_TEXT, GOAL_TEST_NOW, goalContext } from "../../packages/core/test/goals/fixture.ts";
 
+vi.mock("../src/lib/goals/deployments.ts", () => ({ goalsDeployment: () => null, goalProtectedAddresses: () => [] }));
+
 const request = goalsRequestSchema.parse({ sentence: GOAL_TEST_TEXT, connectedAddress: goalContext().connectedAddress, addressBook: goalContext().addressBook, settings: GOAL_TEST_SETTINGS });
 function harness(output: unknown = GOAL_TEST_MODEL) {
   const deps: GoalsRouteDeps = { plan: vi.fn((): Promise<PlannerOutcome> => Promise.resolve({ ok: true, output, record: { status: "recorded" } })), context: vi.fn(() => Promise.resolve({ now: GOAL_TEST_NOW.toString(), deployment: null, policy: null })) };

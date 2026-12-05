@@ -1,0 +1,26 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 5318007
+
+Estimated gas price: 125 gwei
+
+Estimated total gas used for script: 218039
+
+Estimated amount required: 0.027254875 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Transactions saved to: /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/broadcast/DeployGoals.s.sol/5318007/configureEngine-latest.json
+
+Sensitive values saved to: /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/cache/DeployGoals.s.sol/5318007/configureEngine-latest.json
+

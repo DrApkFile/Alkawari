@@ -1,0 +1,15 @@
+{
+  "classification": "unsigned current-RPC deployment budget check",
+  "checkedAt": "2026-12-05T14:07:38.001786+00:00",
+  "stage": "engine",
+  "chainId": 5318007,
+  "gasLimitBound": "3203348",
+  "maxFeePerGasWei": "125000000000",
+  "fundingWei": "100000000000000000",
+  "balanceWei": "874220499991942205",
+  "minimumBalanceWei": "200000000000000000",
+  "futureConfigurationBudgetWei": "100000000000000000",
+  "maximumImmediateCostWei": "500418500000000000",
+  "balanceAfterMaximumImmediateCostWei": "373801999991942205",
+  "safeToProceed": true
+}

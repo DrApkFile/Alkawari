@@ -3,9 +3,11 @@
 Income-to-goals groups priority bills and target-limited savings under a shared
 goals spending policy. The source passed the clean-checkout repository gate;
 [verification evidence](../evidence/goals/verification.json) records its scope.
-Testnet deployment and live
-proof remain pending; checked drafts cannot be signed while the goals deployment
-manifest is empty. Existing promises and alert-only watches keep their contracts.
+The separate testnet engine and executors are deployed and registered, with their
+creation receipts in [the manifest](../contracts/goals-addresses.json).
+[Deployment evidence](../evidence/goals/rollout.json) records activation and
+funding checks. Publishing the app update and live goals execution proof remain
+pending. Existing promises and alert-only watches keep their contracts.
 
 ## Review a plan
 
@@ -20,7 +22,7 @@ verbatim addresses, checks the plan and renders the summary. Unsupported request
 remain refusals. No model text supplies transaction calldata. Changing the
 sentence, contacts or settings invalidates the old review.
 
-After deployment is configured, approve the reviewed total allowance and create
+In the configured app, approve the reviewed total allowance and create
 the plan. Every call is simulated before signing. An unresolved transaction hash
 stays in the browser journal across reloads; rechecking never resubmits it.
 Download the checked review before leaving if browser storage is unavailable.

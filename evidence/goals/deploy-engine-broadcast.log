@@ -1,0 +1,35 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Return ==
+deployed_: address 0xe672482daC639546d2D53bf3E536A62A475eDbC1
+
+== Logs ==
+  Goals engine 0xe672482daC639546d2D53bf3E536A62A475eDbC1
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 5318007
+
+Estimated gas price: 125 gwei
+
+Estimated total gas used for script: 3203348
+
+Estimated amount required: 0.4004185 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Deployed contracts (chain 5318007):
+  AlkawariEngine  0xe672482daC639546d2D53bf3E536A62A475eDbC1
+
+Transactions saved to: /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/broadcast/DeployGoals.s.sol/5318007/deployEngine-latest.json
+
+Sensitive values saved to: /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/cache/DeployGoals.s.sol/5318007/deployEngine-latest.json
+

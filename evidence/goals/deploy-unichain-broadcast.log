@@ -1,0 +1,35 @@
+No files changed, compilation skipped
+Script ran successfully.
+
+== Return ==
+deployed_: address 0xd8DC1BD05bfD4267140214f8d2F814B2523306bC
+
+== Logs ==
+  Goals executor 0xd8DC1BD05bfD4267140214f8d2F814B2523306bC
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 1301
+
+Estimated gas price: 0.003 gwei
+
+Estimated total gas used for script: 4639524
+
+Estimated amount required: 0.000013918572 ETH
+
+==========================
+
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+Deployed contracts (chain 1301):
+  AlkawariGoals  0xd8DC1BD05bfD4267140214f8d2F814B2523306bC
+
+Transactions saved to: /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/broadcast/DeployGoals.s.sol/1301/deployExecutor-latest.json
+
+Sensitive values saved to: /home/kingghidorah/Documents/projects/bounties/alkawari/contracts/cache/DeployGoals.s.sol/1301/deployExecutor-latest.json
+
