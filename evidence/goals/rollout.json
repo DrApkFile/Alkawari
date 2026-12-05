@@ -87,6 +87,9 @@
       "Goals Telegram delivery remains unimplemented",
       "Earlier planner refusals, RPC failures and automation failures remain in the evidence",
       "Unused proof-wallet and recipient funds remain in wallets whose keys are stored outside the repository"
-    ]
+    ],
+    "latestRecheckAt": "2026-12-05T16:24:44.277Z",
+    "recheckSourceCommit": "39da6ff8a92d278361dc551ae3a2f0daa69f440f",
+    "initialCaptureReport": "evidence/goals/live-proof/report-capture.json"
   }
 }
