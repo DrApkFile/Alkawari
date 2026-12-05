@@ -1,13 +1,16 @@
 # Hosting the app on Vercel's free tier
 
-Status: **written, not tried.** Nothing here has been deployed. The steps follow
-Vercel's documented settings for a monorepo with npm workspaces; check each setting
-name in the dashboard on the day, because Vercel changes them.
+The existing production app is [alkawari.vercel.app](https://alkawari.vercel.app).
+Its GitHub integration deploys pushes to `master`; a local Vercel CLI login is
+not required for that path. Validate changes before pushing, then verify the
+deployed routes. The settings below describe the monorepo setup; check setting
+names in the dashboard when changing hosting configuration.
 
 ## What gets deployed
 Only the Next.js app in `app/`. It imports `@alkawari/core` and `@alkawari/planner`
 from `packages/` (npm workspaces) and reads committed files outside `app/`:
-`contracts/addresses.json`, `evidence/proof.json` and `evidence/break-recorded.json`.
+`contracts/addresses.json`, `contracts/goals-addresses.json`, `evidence/proof.json`
+and `evidence/break-recorded.json`.
 The contracts are already deployed on testnets and are not part of this.
 
 Our server is never on a rule's execution path (invariant 6). The deployed app plans

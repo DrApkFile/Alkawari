@@ -14,7 +14,7 @@
   "publicGoalsExecutionProven": false,
   "webPublication": {
     "published": false,
-    "reason": "Vercel CLI is logged out; authenticated publication is pending"
+    "reason": "Existing Vercel GitHub integration publishes master pushes; checked update awaits push"
   },
   "ongoingBalanceMonitoring": false
 }

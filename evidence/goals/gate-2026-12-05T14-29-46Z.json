@@ -1,0 +1,13 @@
+{
+  "classification": "clean clone local verification",
+  "startedAt": "2026-12-05T14:29:46.478258+00:00",
+  "sourceCommit": "5cd5391b8e2945c03364eda462a1e9ce7c63935a",
+  "clone": "/home/kingghidorah/Documents/projects/bounties/alkawari/video/.hyperframes/gate-clone",
+  "passed": false,
+  "dependencies": "Reused dependencies with an identical committed lock",
+  "statusBeforeGate": "",
+  "failedStage": "npm run gate",
+  "exitCode": 2,
+  "reason": "Command '['npm', 'run', 'gate']' returned non-zero exit status 2.",
+  "finishedAt": "2026-12-05T14:32:09.951755+00:00"
+}
