@@ -1,0 +1,31 @@
+{
+  "generatedAt": "2026-12-05T07:48:00.674738+00:00",
+  "kind": "Controlled browser fixtures for layout and transaction recovery; not live chain execution proof",
+  "playwright": {
+    "status": "passed",
+    "failedTests": []
+  },
+  "images": [
+    {
+      "path": "evidence/completeness/controlled-controls-390.png",
+      "source": "app/test-results/completeness-A-C03-an-UNKN-23440-es-before-resume-is-offered-chromium-390/controls-390.png",
+      "sha256": "a0ec078d681672202c8cf983e24fdfccdafcddf8dbf53a867779c00566893499",
+      "width": 342,
+      "height": 427
+    },
+    {
+      "path": "evidence/completeness/controlled-funding-390.png",
+      "source": "app/test-results/completeness-A-C07-bounded-8d862-alue-to-the-pinned-provider-chromium-390/funding-390.png",
+      "sha256": "da8e4236421725cf8f3ff0c93e8aa062552fccd45a6531437620aa3e8c118dba",
+      "width": 342,
+      "height": 1888
+    },
+    {
+      "path": "evidence/completeness/controlled-funding-desktop.png",
+      "source": "app/test-results/completeness-A-C07-bounded-8d862-alue-to-the-pinned-provider-chromium-390/funding-desktop.png",
+      "sha256": "f6c01e8393fae3ce622bef73ad3e667440889a13a41261172d2043de0ba91e92",
+      "width": 720,
+      "height": 1467
+    }
+  ]
+}

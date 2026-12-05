@@ -1,0 +1,21 @@
+
+> lint
+> NODE_OPTIONS=--max-old-space-size=3584 eslint --max-warnings 0 .
+
+
+/home/kingghidorah/Documents/projects/bounties/alkawari/app/e2e/completeness.spec.ts
+  25:7  error  Unnecessary conditional, the types have no overlap  @typescript-eslint/no-unnecessary-condition
+
+/home/kingghidorah/Documents/projects/bounties/alkawari/app/e2e/completenessWallet.ts
+  43:109  error  `getFunctionSelector` is deprecated. use `toFunctionSelector`  @typescript-eslint/no-deprecated
+  43:170  error  `getFunctionSelector` is deprecated. use `toFunctionSelector`  @typescript-eslint/no-deprecated
+  43:232  error  `getFunctionSelector` is deprecated. use `toFunctionSelector`  @typescript-eslint/no-deprecated
+
+/home/kingghidorah/Documents/projects/bounties/alkawari/app/src/components/rule/RuleActionFeedback.tsx
+  27:23  error  Unnecessary optional chain on a non-nullish value  @typescript-eslint/no-unnecessary-condition
+
+/home/kingghidorah/Documents/projects/bounties/alkawari/app/src/lib/funding.ts
+  48:42  error  Unnecessary conditional, comparison is always true, since `"depositTo" === "depositTo"` is true  @typescript-eslint/no-unnecessary-condition
+
+✖ 6 problems (6 errors, 0 warnings)
+

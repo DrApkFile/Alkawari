@@ -1,0 +1,49 @@
+
+ RUN  v5.1.2 /home/kingghidorah/Documents/projects/bounties/alkawari
+
+ ✓ app/test/funding.test.ts > A-C06 explicit funding calls stay bounded and target the reviewed account > bounds an allowance by the remaining term and the approval horizon, with none for stopped or alert-only rules 10ms
+ ✓ app/test/funding.test.ts > A-C06 explicit funding calls stay bounded and target the reviewed account > rejects exponent notation, excessive precision and negative amounts instead of rounding a funding instruction 3ms
+ ✓ app/test/funding.test.ts > A-C06 explicit funding calls stay bounded and target the reviewed account > prepares approval on the token and fee credit on the service provider, never a token transfer to an operator 14ms
+ ✓ app/test/funding.test.ts > A-C06 explicit funding calls stay bounded and target the reviewed account > does not confirm approval without the exact owner, spender, token and approved amount 21ms
+ ✓ app/test/funding.test.ts > A-C07 funding transactions remain identifiable after reload > stores exact calldata and native value, keeps other scopes intact, and clears only a verified scope 10ms
+ ✓ app/test/funding.test.ts > A-C07 funding transactions remain identifiable after reload > preserves an unreadable journal instead of erasing a potentially pending transfer 1ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > round trips a receipt without exporting the browser's other contacts or signing records 24ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > rejects altered wording, other rule IDs, networks, deployments and oversized files 4ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > requires the actual creation transaction to emit this rule's event 6ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > checks rule parameters even when imported contact names differ from the current browser 14ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > never turns an RPC outage or missing creation receipt into a successful comparison 1ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > an unreachable RPC is red with the error; a stale one is amber 10ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > the executor reserve is shown in ETH with callbacks left at the measured cost, and base units only as raw 5ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > any executor or engine debt is red; low lREACT is amber; no measured cost is amber, not a guess 3ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > Groq: no key and failures are red, 429 is amber; quota comes from the last planning call's headers 100ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > the last executed run shows its age and the amount in USDC 3ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > a rate-limited or failed chain search is amber and names the last run on record; only a misconfigured search is red 3ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > the /break quota reports today's use without spending any 2ms
+ ✓ app/test/statusChecks.test.ts > /api/status report > reads every check and finds the last executed run from the engine's forward on its own chain 27ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > finds only the connected owner's rules on both executors, including paused and cancelled promises 20ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > pages older promises rather than calling an incomplete scan an empty wallet 3ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > retains successful newer reads and retries the exact failed rule without skipping it 4ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > keeps the other chain's results when one RPC fails and never claims complete 3ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > does not read completed executors again until the owner requests a refresh 3ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > keeps previous deployments opt-in and preserves the executor identity for equal rule IDs 2ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > counts only this UTC day's spending and never shows a negative remaining budget 11ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > names insufficient balance, allowance and daily cap separately 2ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > keeps failed reads unknown rather than inventing zero balances or sufficient funds 1ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > never asks an alert-only rule for money or token allowance 1ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > does not call a cancelled, expired, paused or exhausted promise ready 2ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > qualifies percentage funding instead of predicting the next observed payment amount 1ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > offers pause or resume and cancel to the owner only, and no resume for expired or exhausted promises 12ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > encodes pause for the exact executor, chain and rule 10ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > encodes resume for the exact executor, chain and rule 3ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > encodes cancel for the exact executor, chain and rule 2ms
+ ✓ app/test/ruleActions.test.ts > A-C03 pending rule actions survive reload without being submitted twice > retains a submitted hash across reads and keeps equal rule IDs on different executors separate 8ms
+ ✓ app/test/ruleActions.test.ts > A-C03 pending rule actions survive reload without being submitted twice > does not erase corrupt or unreadable pending records to pretend the wallet is clear 2ms
+
+ Test Files  6 passed (6)
+      Tests  37 passed (37)
+   Start at  08:16:40
+   Duration  5.00s (import 87%, transform 9%, tests 3%, worker 1%)
+
+    Isolate  6 workers spawned · ~371ms startup each (spawn + environment, per file)
+             at least ~371ms faster with isolate: false — reuses workers across files instead of one per file
+

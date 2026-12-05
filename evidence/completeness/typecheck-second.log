@@ -1,0 +1,5 @@
+
+> typecheck
+> tsc -p tsconfig.json --noEmit && tsc -p packages/core --noEmit && tsc -p packages/planner --noEmit && tsc -p packages/notifier --noEmit && tsc -p packages/hosted-bot --noEmit && tsc -p eval --noEmit && tsc -p app --noEmit
+
+app/e2e/completenessMock.ts(32,171): error TS18048: 'base' is possibly 'undefined'.

@@ -1,0 +1,41 @@
+[WebServer] (node:1406187) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1406200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:1406230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium-390] › e2e/completeness.spec.ts:6:1 › A-C01 a fresh browser discovers only its wallet's promises and reads a receipt without local signing history (5.0s)
+  ✘  2 [chromium-390] › e2e/completeness.spec.ts:23:1 › A-C03 an UNKNOWN pause survives reload, blocks a second submission and resolves before resume is offered (11.7s)
+
+
+  1) [chromium-390] › e2e/completeness.spec.ts:23:1 › A-C03 an UNKNOWN pause survives reload, blocks a second submission and resolves before resume is offered 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/Paused on chain in block/)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/Paused on chain in block/) with timeout 5000ms
+      - waiting for getByText(/Paused on chain in block/)
+
+
+      36 |   mock.confirm("pause");
+      37 |   await page.getByRole("button", { name: "Read this transaction again", exact: true }).click();
+    > 38 |   await expect(page.getByText(/Paused on chain in block/)).toBeVisible();
+         |                                                            ^
+      39 |   await expect(page.getByRole("button", { name: "Resume this rule" })).toBeEnabled();
+      40 |   await page.getByRole("button", { name: "Resume this rule" }).click();
+      41 |   mock.confirm("resume");
+        at /home/kingghidorah/Documents/projects/bounties/alkawari/app/e2e/completeness.spec.ts:38:60
+
+    Error Context: test-results/completeness-A-C03-an-UNKN-23440-es-before-resume-is-offered-chromium-390/error-context.md
+
+  1 failed
+    [chromium-390] › e2e/completeness.spec.ts:23:1 › A-C03 an UNKNOWN pause survives reload, blocks a second submission and resolves before resume is offered 
+  1 passed (31.9s)

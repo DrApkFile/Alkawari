@@ -1,0 +1,27 @@
+
+ RUN  v5.1.2 /home/kingghidorah/Documents/projects/bounties/alkawari
+
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > offers pause or resume and cancel to the owner only, and no resume for expired or exhausted promises 8ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > encodes pause for the exact executor, chain and rule 6ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > encodes resume for the exact executor, chain and rule 1ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > encodes cancel for the exact executor, chain and rule 1ms
+ ✓ app/test/ruleActions.test.ts > A-C03 pending rule actions survive reload without being submitted twice > retains a submitted hash across reads and keeps equal rule IDs on different executors separate 5ms
+ ✓ app/test/ruleActions.test.ts > A-C03 pending rule actions survive reload without being submitted twice > does not erase corrupt or unreadable pending records to pretend the wallet is clear 2ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > finds only the connected owner's rules on both executors, including paused and cancelled promises 11ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > pages older promises rather than calling an incomplete scan an empty wallet 1ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > retains successful newer reads and retries the exact failed rule without skipping it 2ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > keeps the other chain's results when one RPC fails and never claims complete 1ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > does not read completed executors again until the owner requests a refresh 1ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > keeps previous deployments opt-in and preserves the executor identity for equal rule IDs 1ms
+ ✓ app/test/receiptRetry.test.ts > A01 receipt read state right after creation (RPC lag) > A01 a rule the RPC does not show yet reads as not-yet, then ✓ after an automatic retry 21ms
+ ✓ app/test/receiptRetry.test.ts > A01 receipt read state right after creation (RPC lag) > A01 after 3 retries 5 s apart it stops at 'Not readable yet', never ✗ 5ms
+ ✓ app/test/receiptRetry.test.ts > A01 receipt read state right after creation (RPC lag) > A01 an RPC error is not-yet as well, and a real mismatch is still reported as one 4ms
+ ✓ app/test/receiptRetry.test.ts > A01 every read uses the rule's own chain and executor (wrong-chain regression) > A01 a Unichain rule 2 is read on Unichain from the Unichain executor, while Base has no rule 2 4ms
+ ✓ app/test/receiptRetry.test.ts > A01 every read uses the rule's own chain and executor (wrong-chain regression) > A01 a Unichain rule 2 still matches when Base holds a different rule 2 3ms
+ ✓ app/test/receiptRetry.test.ts > A01 every read uses the rule's own chain and executor (wrong-chain regression) > A01 the chain-rule panel for a browser with no signed record also reads Unichain and shows 1 USDC 4ms
+
+ Test Files  3 passed (3)
+      Tests  18 passed (18)
+   Start at  07:52:08
+   Duration  8.40s (import 90%, transform 9%)
+

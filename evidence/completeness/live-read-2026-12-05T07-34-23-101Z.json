@@ -1,0 +1,349 @@
+{
+  "startedAt": "2026-12-05T07:34:23.101Z",
+  "owner": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+  "mode": "Public testnet reads only; no wallet provider, signature or transaction submission",
+  "passed": true,
+  "discovery": {
+    "owner": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+    "cursors": [
+      {
+        "target": {
+          "deployment": 3,
+          "abi": "v3",
+          "current": true,
+          "lasnaDeployBlock": "9865649",
+          "chainId": 84532,
+          "executor": "0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487",
+          "engine": "0x1222F30d72E3f02393De018B0F918891a7e725CE",
+          "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+          "deployBlock": "66958561"
+        },
+        "next": "0",
+        "chainNow": "1796456068",
+        "error": null
+      },
+      {
+        "target": {
+          "deployment": 3,
+          "abi": "v3",
+          "current": true,
+          "lasnaDeployBlock": "9865649",
+          "chainId": 1301,
+          "executor": "0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372",
+          "engine": "0x1222F30d72E3f02393De018B0F918891a7e725CE",
+          "callbackProxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+          "deployBlock": "69461170"
+        },
+        "next": "0",
+        "chainNow": "1796456074",
+        "error": null
+      }
+    ],
+    "rules": [
+      {
+        "target": {
+          "deployment": 3,
+          "abi": "v3",
+          "current": true,
+          "lasnaDeployBlock": "9865649",
+          "chainId": 84532,
+          "executor": "0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487",
+          "engine": "0x1222F30d72E3f02393De018B0F918891a7e725CE",
+          "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+          "deployBlock": "66958561"
+        },
+        "ruleId": "3",
+        "rule": {
+          "owner": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+          "triggerKind": 4,
+          "actionKind": 3,
+          "paused": false,
+          "cancelled": false,
+          "percentBps": 0,
+          "maxRuns": 0,
+          "actionToken": "0x0000000000000000000000000000000000000000",
+          "expiresAt": "1796968635",
+          "runs": 2,
+          "recipient": "0x0000000000000000000000000000000000000000",
+          "dayIndex": "0",
+          "amount": "0",
+          "perRun": "0",
+          "perDay": "0",
+          "spentInDay": "0",
+          "subscriptionKey": "0xae2f8de3204f615ef316fa50e21662ccac9c1455160e7f3babd0658bad804417",
+          "triggerChainId": "84532",
+          "triggerContract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "minAmount": "2000000",
+          "everySeconds": "0",
+          "firstRunAt": "0",
+          "createdAt": "1796363845"
+        },
+        "chainNow": "1796456068"
+      },
+      {
+        "target": {
+          "deployment": 3,
+          "abi": "v3",
+          "current": true,
+          "lasnaDeployBlock": "9865649",
+          "chainId": 84532,
+          "executor": "0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487",
+          "engine": "0x1222F30d72E3f02393De018B0F918891a7e725CE",
+          "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+          "deployBlock": "66958561"
+        },
+        "ruleId": "2",
+        "rule": {
+          "owner": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+          "triggerKind": 3,
+          "actionKind": 3,
+          "paused": false,
+          "cancelled": false,
+          "percentBps": 0,
+          "maxRuns": 0,
+          "actionToken": "0x0000000000000000000000000000000000000000",
+          "expiresAt": "1796968586",
+          "runs": 2,
+          "recipient": "0x0000000000000000000000000000000000000000",
+          "dayIndex": "0",
+          "amount": "0",
+          "perRun": "0",
+          "perDay": "0",
+          "spentInDay": "0",
+          "subscriptionKey": "0x4203dcc18c12349e48fd1087b3c2c3de93eed1a4c9ca7d8461db7704013178a4",
+          "triggerChainId": "84532",
+          "triggerContract": "0x2CB6B1687C2520B0b7F94604B9BC76D4c1Dacc68",
+          "minAmount": "0",
+          "everySeconds": "0",
+          "firstRunAt": "0",
+          "createdAt": "1796363810"
+        },
+        "chainNow": "1796456068"
+      },
+      {
+        "target": {
+          "deployment": 3,
+          "abi": "v3",
+          "current": true,
+          "lasnaDeployBlock": "9865649",
+          "chainId": 84532,
+          "executor": "0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487",
+          "engine": "0x1222F30d72E3f02393De018B0F918891a7e725CE",
+          "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+          "deployBlock": "66958561"
+        },
+        "ruleId": "1",
+        "rule": {
+          "owner": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+          "triggerKind": 1,
+          "actionKind": 2,
+          "paused": false,
+          "cancelled": false,
+          "percentBps": 0,
+          "maxRuns": 0,
+          "actionToken": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "expiresAt": "1798910296",
+          "runs": 2,
+          "recipient": "0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b",
+          "dayIndex": "20791",
+          "amount": "1000000",
+          "perRun": "1000000",
+          "perDay": "2000000",
+          "spentInDay": "2000000",
+          "subscriptionKey": "0x7c9d0af45e672fbc8453f3475c3ac0cbffcdf70cdfd05edf4b7614570d96d266",
+          "triggerChainId": "84532",
+          "triggerContract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "minAmount": "0",
+          "everySeconds": "0",
+          "firstRunAt": "0",
+          "createdAt": "1796318313"
+        },
+        "chainNow": "1796456068"
+      },
+      {
+        "target": {
+          "deployment": 3,
+          "abi": "v3",
+          "current": true,
+          "lasnaDeployBlock": "9865649",
+          "chainId": 1301,
+          "executor": "0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372",
+          "engine": "0x1222F30d72E3f02393De018B0F918891a7e725CE",
+          "callbackProxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+          "deployBlock": "69461170"
+        },
+        "ruleId": "1",
+        "rule": {
+          "owner": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+          "triggerKind": 1,
+          "actionKind": 2,
+          "paused": false,
+          "cancelled": false,
+          "percentBps": 0,
+          "maxRuns": 0,
+          "actionToken": "0x31d0220469e10c4E71834a79b1f276d740d3768F",
+          "expiresAt": "1798910329",
+          "runs": 2,
+          "recipient": "0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b",
+          "dayIndex": "20791",
+          "amount": "1000000",
+          "perRun": "1000000",
+          "perDay": "2000000",
+          "spentInDay": "2000000",
+          "subscriptionKey": "0x7c9d0af45e672fbc8453f3475c3ac0cbffcdf70cdfd05edf4b7614570d96d266",
+          "triggerChainId": "84532",
+          "triggerContract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+          "minAmount": "0",
+          "everySeconds": "0",
+          "firstRunAt": "0",
+          "createdAt": "1796318341"
+        },
+        "chainNow": "1796456074"
+      }
+    ]
+  },
+  "discoveryComplete": true,
+  "healthReads": [
+    {
+      "target": {
+        "deployment": 3,
+        "abi": "v3",
+        "current": true,
+        "lasnaDeployBlock": "9865649",
+        "chainId": 84532,
+        "executor": "0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487",
+        "engine": "0x1222F30d72E3f02393De018B0F918891a7e725CE",
+        "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+        "deployBlock": "66958561"
+      },
+      "ruleId": "3",
+      "health": {
+        "snapshot": {
+          "rule": {
+            "owner": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+            "triggerKind": 4,
+            "actionKind": 3,
+            "paused": false,
+            "cancelled": false,
+            "percentBps": 0,
+            "maxRuns": 0,
+            "actionToken": "0x0000000000000000000000000000000000000000",
+            "expiresAt": "1796968635",
+            "runs": 2,
+            "recipient": "0x0000000000000000000000000000000000000000",
+            "dayIndex": "0",
+            "amount": "0",
+            "perRun": "0",
+            "perDay": "0",
+            "spentInDay": "0",
+            "subscriptionKey": "0xae2f8de3204f615ef316fa50e21662ccac9c1455160e7f3babd0658bad804417",
+            "triggerChainId": "84532",
+            "triggerContract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+            "minAmount": "2000000",
+            "everySeconds": "0",
+            "firstRunAt": "0",
+            "createdAt": "1796363845"
+          },
+          "now": "1796456077",
+          "blockNumber": "67671042"
+        },
+        "token": null,
+        "money": {
+          "balance": null,
+          "allowance": null
+        },
+        "fees": [
+          {
+            "chainId": 84532,
+            "beneficiary": "0x9cA7A8D95ccd2673e080Ba1b68D90C153b34b487",
+            "provider": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+            "balance": "492136661334260",
+            "reserves": "0",
+            "debt": "0"
+          },
+          {
+            "chainId": 5318007,
+            "beneficiary": "0x1222F30d72E3f02393De018B0F918891a7e725CE",
+            "provider": "0x8888888888888888888888888888888888888888",
+            "balance": "69931800000000000",
+            "reserves": "0",
+            "debt": "0"
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "deployment": 3,
+        "abi": "v3",
+        "current": true,
+        "lasnaDeployBlock": "9865649",
+        "chainId": 1301,
+        "executor": "0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372",
+        "engine": "0x1222F30d72E3f02393De018B0F918891a7e725CE",
+        "callbackProxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+        "deployBlock": "69461170"
+      },
+      "ruleId": "1",
+      "health": {
+        "snapshot": {
+          "rule": {
+            "owner": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+            "triggerKind": 1,
+            "actionKind": 2,
+            "paused": false,
+            "cancelled": false,
+            "percentBps": 0,
+            "maxRuns": 0,
+            "actionToken": "0x31d0220469e10c4E71834a79b1f276d740d3768F",
+            "expiresAt": "1798910329",
+            "runs": 2,
+            "recipient": "0xA1ddEB46A1060C8970E68C3dA34427B1a7B91D4b",
+            "dayIndex": "20791",
+            "amount": "1000000",
+            "perRun": "1000000",
+            "perDay": "2000000",
+            "spentInDay": "2000000",
+            "subscriptionKey": "0x7c9d0af45e672fbc8453f3475c3ac0cbffcdf70cdfd05edf4b7614570d96d266",
+            "triggerChainId": "84532",
+            "triggerContract": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+            "minAmount": "0",
+            "everySeconds": "0",
+            "firstRunAt": "0",
+            "createdAt": "1796318341"
+          },
+          "now": "1796456083",
+          "blockNumber": "69603655"
+        },
+        "token": {
+          "symbol": "USDC",
+          "address": "0x31d0220469e10c4E71834a79b1f276d740d3768F",
+          "decimals": 6
+        },
+        "money": {
+          "balance": "7000000",
+          "allowance": "5000000"
+        },
+        "fees": [
+          {
+            "chainId": 1301,
+            "beneficiary": "0xb7a3E0ef4c003E6780e08c5a302A7568Bf52e372",
+            "provider": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+            "balance": "498886929800000",
+            "reserves": "0",
+            "debt": "0"
+          },
+          {
+            "chainId": 5318007,
+            "beneficiary": "0x1222F30d72E3f02393De018B0F918891a7e725CE",
+            "provider": "0x8888888888888888888888888888888888888888",
+            "balance": "69931800000000000",
+            "reserves": "0",
+            "debt": "0"
+          }
+        ]
+      }
+    }
+  ],
+  "finishedAt": "2026-12-05T07:34:47.288Z"
+}

@@ -1,0 +1,17 @@
+
+ RUN  v5.1.2 /home/kingghidorah/Documents/projects/bounties/alkawari
+
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > an unreachable RPC is red with the error; a stale one is amber 16ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > the executor reserve is shown in ETH with callbacks left at the measured cost, and base units only as raw 4ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > any executor or engine debt is red; low lREACT is amber; no measured cost is amber, not a guess 3ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > Groq: no key and failures are red, 429 is amber; quota comes from the last planning call's headers 56ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > the last executed run shows its age and the amount in USDC 2ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > a rate-limited or failed chain search is amber and names the last run on record; only a misconfigured search is red 1ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > the /break quota reports today's use without spending any 1ms
+ ✓ app/test/statusChecks.test.ts > /api/status report > reads every check and finds the last executed run from the engine's forward on its own chain 16ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  08:06:59
+   Duration  3.72s (transform 56%, import 41%, tests 3%)
+

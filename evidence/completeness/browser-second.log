@@ -1,0 +1,100 @@
+[WebServer] (node:1409008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1409020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:1409050) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [chromium-390] › e2e/completeness.spec.ts:6:1 › A-C01 a fresh browser discovers only its wallet's promises and reads a receipt without local signing history (4.5s)
+(node:1409169) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [chromium-390] › e2e/completeness.spec.ts:23:1 › A-C03 an UNKNOWN pause survives reload, blocks a second submission and resolves before resume is offered (30.1s)
+(node:1409331) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [chromium-390] › e2e/completeness.spec.ts:49:1 › A-C07 bounded approval survives reload and fee funding sends only the reviewed native value to the pinned provider (30.2s)
+
+
+  1) [chromium-390] › e2e/completeness.spec.ts:6:1 › A-C01 a fresh browser discovers only its wallet's promises and reads a receipt without local signing history 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Check a receipt file' })
+    Expected: visible
+    Error: strict mode violation: getByRole('button', { name: 'Check a receipt file' }) resolved to 2 elements:
+        1) <button tabindex="0" type="button" class="inline-flex items-center rounded-full pl-1.5 pr-5 py-1.5 gap-2 text-[14px] font-normal transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 bg-white text-[rgba(30,50,90,0.9)] enabled:hover:bg-white/90 ">…</button> aka getByRole('button', { name: 'Check a receipt file' }).first()
+        2) <button tabindex="0" type="button" class="inline-flex items-center rounded-full pl-1.5 pr-5 py-1.5 gap-2 text-[14px] font-normal transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 bg-white text-[rgba(30,50,90,0.9)] enabled:hover:bg-white/90 ">…</button> aka getByRole('button', { name: 'Check a receipt file' }).nth(1)
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Check a receipt file' }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Check a receipt file' })
+
+
+      16 |   await expect(page.getByTestId("chain-rule")).toContainText("1 USDC");
+      17 |   await expect(page.getByText("This browser has no record of signing this rule.")).toBeVisible();
+    > 18 |   await expect(page.getByRole("button", { name: "Check a receipt file" })).toBeVisible();
+         |                                                                            ^
+      19 |   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      20 |   expect(mock.target).toBeDefined();
+      21 | });
+        at /home/kingghidorah/Documents/projects/bounties/alkawari/app/e2e/completeness.spec.ts:18:76
+
+    Error Context: test-results/completeness-A-C01-a-fresh-08f40-thout-local-signing-history-chromium-390/error-context.md
+
+  2) [chromium-390] › e2e/completeness.spec.ts:23:1 › A-C03 an UNKNOWN pause survives reload, blocks a second submission and resolves before resume is offered 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Read this transaction again', exact: true })
+        - locator resolved to <button tabindex="0" type="button" class="inline-flex items-center rounded-full pl-1.5 pr-5 py-1.5 gap-2 text-[14px] font-normal transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 bg-white text-[rgba(30,50,90,0.9)] enabled:hover:bg-white/90 ">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not stable
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+      - element was detached from the DOM, retrying
+
+
+      34 |   expect(await page.evaluate(() => localStorage.getItem("e2e.submitted"))).toBe("1");
+      35 |   mock.confirm("pause");
+    > 36 |   await page.getByRole("button", { name: "Read this transaction again", exact: true }).click();
+         |                                                                                        ^
+      37 |   await expect(page.getByText(/Paused on chain in block/)).toBeVisible();
+      38 |   await expect(page.getByRole("button", { name: "Resume this rule" })).toBeEnabled();
+      39 |   await page.getByRole("button", { name: "Resume this rule" }).click();
+        at /home/kingghidorah/Documents/projects/bounties/alkawari/app/e2e/completeness.spec.ts:36:88
+
+    Error Context: test-results/completeness-A-C03-an-UNKN-23440-es-before-resume-is-offered-chromium-390/error-context.md
+
+  3) [chromium-390] › e2e/completeness.spec.ts:49:1 › A-C07 bounded approval survives reload and fee funding sends only the reviewed native value to the pinned provider 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('region', { name: 'Rule health and funding' }).getByRole('button', { name: 'Read this transaction again', exact: true })
+        - locator resolved to <button tabindex="0" type="button" class="inline-flex items-center rounded-full pl-1.5 pr-5 py-1.5 gap-2 text-[14px] font-normal transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-45 bg-white text-[rgba(30,50,90,0.9)] enabled:hover:bg-white/90 ">…</button>
+      - attempting click action
+        - waiting for element to be visible, enabled and stable
+      - element was detached from the DOM, retrying
+
+
+      60 |   await expect(health.getByText("Pending: Set allowance to 3 USDC")).toBeVisible();
+      61 |   mock.confirm("approve");
+    > 62 |   await health.getByRole("button", { name: "Read this transaction again", exact: true }).click();
+         |                                                                                          ^
+      63 |   await expect(health.getByText("The requested action was confirmed on chain.")).toHaveCount(1);
+      64 |   expect(await page.evaluate(() => localStorage.getItem("e2e.submitted"))).toBe("1");
+      65 |   const group = health.locator("details").filter({ has: page.locator("summary", { hasText: "Add fee credit on Base Sepolia" }) });
+        at /home/kingghidorah/Documents/projects/bounties/alkawari/app/e2e/completeness.spec.ts:62:90
+
+    Error Context: test-results/completeness-A-C07-bounded-8d862-alue-to-the-pinned-provider-chromium-390/error-context.md
+
+  3 failed
+    [chromium-390] › e2e/completeness.spec.ts:6:1 › A-C01 a fresh browser discovers only its wallet's promises and reads a receipt without local signing history 
+    [chromium-390] › e2e/completeness.spec.ts:23:1 › A-C03 an UNKNOWN pause survives reload, blocks a second submission and resolves before resume is offered 
+    [chromium-390] › e2e/completeness.spec.ts:49:1 › A-C07 bounded approval survives reload and fee funding sends only the reviewed native value to the pinned provider 

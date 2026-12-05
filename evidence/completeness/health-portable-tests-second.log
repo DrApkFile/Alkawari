@@ -1,0 +1,41 @@
+
+ RUN  v5.1.2 /home/kingghidorah/Documents/projects/bounties/alkawari
+
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > finds only the connected owner's rules on both executors, including paused and cancelled promises 14ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > pages older promises rather than calling an incomplete scan an empty wallet 3ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > retains successful newer reads and retries the exact failed rule without skipping it 4ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > keeps the other chain's results when one RPC fails and never claims complete 2ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > does not read completed executors again until the owner requests a refresh 1ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > keeps previous deployments opt-in and preserves the executor identity for equal rule IDs 1ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > round trips a receipt without exporting the browser's other contacts or signing records 26ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > rejects altered wording, other rule IDs, networks, deployments and oversized files 3ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > requires the actual creation transaction to emit this rule's event 5ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > checks rule parameters even when imported contact names differ from the current browser 13ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > never turns an RPC outage or missing creation receipt into a successful comparison 1ms
+ ✓ app/test/receiptRetry.test.ts > A01 receipt read state right after creation (RPC lag) > A01 a rule the RPC does not show yet reads as not-yet, then ✓ after an automatic retry 31ms
+ ✓ app/test/receiptRetry.test.ts > A01 receipt read state right after creation (RPC lag) > A01 after 3 retries 5 s apart it stops at 'Not readable yet', never ✗ 8ms
+ ✓ app/test/receiptRetry.test.ts > A01 receipt read state right after creation (RPC lag) > A01 an RPC error is not-yet as well, and a real mismatch is still reported as one 6ms
+ ✓ app/test/receiptRetry.test.ts > A01 every read uses the rule's own chain and executor (wrong-chain regression) > A01 a Unichain rule 2 is read on Unichain from the Unichain executor, while Base has no rule 2 6ms
+ ✓ app/test/receiptRetry.test.ts > A01 every read uses the rule's own chain and executor (wrong-chain regression) > A01 a Unichain rule 2 still matches when Base holds a different rule 2 5ms
+ ✓ app/test/receiptRetry.test.ts > A01 every read uses the rule's own chain and executor (wrong-chain regression) > A01 the chain-rule panel for a browser with no signed record also reads Unichain and shows 1 USDC 5ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > offers pause or resume and cancel to the owner only, and no resume for expired or exhausted promises 8ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > encodes pause for the exact executor, chain and rule 7ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > encodes resume for the exact executor, chain and rule 1ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > encodes cancel for the exact executor, chain and rule 1ms
+ ✓ app/test/ruleActions.test.ts > A-C03 pending rule actions survive reload without being submitted twice > retains a submitted hash across reads and keeps equal rule IDs on different executors separate 5ms
+ ✓ app/test/ruleActions.test.ts > A-C03 pending rule actions survive reload without being submitted twice > does not erase corrupt or unreadable pending records to pretend the wallet is clear 1ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > counts only this UTC day's spending and never shows a negative remaining budget 7ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > names insufficient balance, allowance and daily cap separately 1ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > keeps failed reads unknown rather than inventing zero balances or sufficient funds 1ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > never asks an alert-only rule for money or token allowance 1ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > does not call a cancelled, expired, paused or exhausted promise ready 2ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > qualifies percentage funding instead of predicting the next observed payment amount 1ms
+
+ Test Files  5 passed (5)
+      Tests  29 passed (29)
+   Start at  08:05:15
+   Duration  4.63s (import 90%, transform 7%, tests 2%, worker 1%)
+
+    Isolate  5 workers spawned · ~464ms startup each (spawn + environment, per file)
+             at least ~310ms faster with isolate: false — reuses workers across files instead of one per file
+

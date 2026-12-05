@@ -1,0 +1,16 @@
+[WebServer] (node:1413677) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1413693) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:1413745) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium-390] › e2e/completeness.spec.ts:6:1 › A-C01 a fresh browser discovers only its wallet's promises and reads a receipt without local signing history (3.8s)
+  ✓  2 [chromium-390] › e2e/completeness.spec.ts:23:1 › A-C03 an UNKNOWN pause survives reload, blocks a second submission and resolves before resume is offered (12.8s)
+  ✓  3 [chromium-390] › e2e/completeness.spec.ts:53:1 › A-C07 bounded approval survives reload and fee funding sends only the reviewed native value to the pinned provider (13.7s)
+  ✓  4 [chromium-390] › e2e/plan.spec.ts:53:1 › plan to summary: a sentence becomes the code-rendered summary, and pre-flight runs before any signature (3.2s)
+  ✓  5 [chromium-390] › e2e/plan.spec.ts:121:1 › no wallet: demo contacts and the DEMO preview wallet give a real summary and a simulated pre-flight, and signing asks for a wallet (2.1s)
+
+  5 passed (1.0m)

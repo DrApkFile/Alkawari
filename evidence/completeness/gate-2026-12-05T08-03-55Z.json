@@ -1,0 +1,10 @@
+{
+  "startedAt": "2026-12-05T08:03:55.569965+00:00",
+  "sourceCommit": "14dadbd3546a686a9fa7d2f18e057a3d595b8906",
+  "clone": "/home/kingghidorah/Documents/projects/bounties/alkawari/video/.hyperframes/gate-clone",
+  "passed": true,
+  "dependencies": "Reused the prior clean clone's dependencies after checking identical package-lock.json",
+  "statusBeforeGate": "",
+  "statusAfterGate": "",
+  "finishedAt": "2026-12-05T08:16:13.710163+00:00"
+}

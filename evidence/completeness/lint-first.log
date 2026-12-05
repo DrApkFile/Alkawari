@@ -1,0 +1,4 @@
+
+> lint
+> NODE_OPTIONS=--max-old-space-size=3584 eslint --max-warnings 0 .
+
