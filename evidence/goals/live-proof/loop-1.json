@@ -1,0 +1,123 @@
+{
+  "classification": "real origin-to-reaction-to-callback event correlation",
+  "origin": {
+    "hash": "0x7abd29100d24c5904a703b8d6dca6ee2b9f4a33fd3baa6548732c67c3bd71d8a",
+    "blockNumber": "67818184",
+    "logIndex": 8,
+    "triggerKey": "0x1a12c7f01351dcaff75075298efdaa07b02fc6a790c456d8799d62d67b7da231",
+    "from": "0xecd71aA93832718DC4e8aE961bD167529817a467",
+    "to": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+    "amount": "20000"
+  },
+  "matched": [
+    {
+      "chainId": 84532,
+      "address": "0x9f27d732038d61b2ebfb38ed67ada81bd2721391",
+      "eventName": "GoalItemPaid",
+      "args": {
+        "planId": "1",
+        "itemIndex": "0",
+        "triggerKey": "0x1a12c7f01351dcaff75075298efdaa07b02fc6a790c456d8799d62d67b7da231",
+        "amount": "10000",
+        "totalPaid": "10000",
+        "paidInPeriod": "0"
+      },
+      "blockNumber": "67818190",
+      "logIndex": 3,
+      "hash": "0xafe2166e3aa098734aa1f1a470cc479dcefae9a48eb00a0120d4802c1916fde8"
+    },
+    {
+      "chainId": 84532,
+      "address": "0x9f27d732038d61b2ebfb38ed67ada81bd2721391",
+      "eventName": "RuleExecuted",
+      "args": {
+        "ruleId": "1",
+        "triggerKey": "0x1a12c7f01351dcaff75075298efdaa07b02fc6a790c456d8799d62d67b7da231",
+        "amount": "10000"
+      },
+      "blockNumber": "67818190",
+      "logIndex": 5,
+      "hash": "0xafe2166e3aa098734aa1f1a470cc479dcefae9a48eb00a0120d4802c1916fde8"
+    },
+    {
+      "chainId": 1301,
+      "address": "0xd8dc1bd05bfd4267140214f8d2f814b2523306bc",
+      "eventName": "GoalItemPaid",
+      "args": {
+        "planId": "1",
+        "itemIndex": "0",
+        "triggerKey": "0x1a12c7f01351dcaff75075298efdaa07b02fc6a790c456d8799d62d67b7da231",
+        "amount": "10000",
+        "totalPaid": "10000",
+        "paidInPeriod": "10000"
+      },
+      "blockNumber": "69633080",
+      "logIndex": 1,
+      "hash": "0x85923a37103d66c76c784da427bae86b19cc4072b2a7fc7c5c5bcba043221bf9"
+    },
+    {
+      "chainId": 1301,
+      "address": "0xd8dc1bd05bfd4267140214f8d2f814b2523306bc",
+      "eventName": "GoalItemPaid",
+      "args": {
+        "planId": "1",
+        "itemIndex": "1",
+        "triggerKey": "0x1a12c7f01351dcaff75075298efdaa07b02fc6a790c456d8799d62d67b7da231",
+        "amount": "10000",
+        "totalPaid": "10000",
+        "paidInPeriod": "0"
+      },
+      "blockNumber": "69633080",
+      "logIndex": 2,
+      "hash": "0x85923a37103d66c76c784da427bae86b19cc4072b2a7fc7c5c5bcba043221bf9"
+    },
+    {
+      "chainId": 1301,
+      "address": "0xd8dc1bd05bfd4267140214f8d2f814b2523306bc",
+      "eventName": "RuleExecuted",
+      "args": {
+        "ruleId": "1",
+        "triggerKey": "0x1a12c7f01351dcaff75075298efdaa07b02fc6a790c456d8799d62d67b7da231",
+        "amount": "20000"
+      },
+      "blockNumber": "69633080",
+      "logIndex": 5,
+      "hash": "0x85923a37103d66c76c784da427bae86b19cc4072b2a7fc7c5c5bcba043221bf9"
+    },
+    {
+      "chainId": 5318007,
+      "address": "0xe672482dac639546d2d53bf3e536a62a475edbc1",
+      "eventName": "TriggerForwarded",
+      "args": {
+        "chainId": "1301",
+        "executor": "0xd8DC1BD05bfD4267140214f8d2F814B2523306bC",
+        "ruleId": "1",
+        "triggerKey": "0x1a12c7f01351dcaff75075298efdaa07b02fc6a790c456d8799d62d67b7da231",
+        "observedAmount": "20000"
+      },
+      "blockNumber": "10023698",
+      "logIndex": 1,
+      "hash": "0xa5c5c1386b087c5747efb2952a7d9f356934e8122d1177db687550e54751c301"
+    },
+    {
+      "chainId": 5318007,
+      "address": "0xe672482dac639546d2d53bf3e536a62a475edbc1",
+      "eventName": "TriggerForwarded",
+      "args": {
+        "chainId": "84532",
+        "executor": "0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391",
+        "ruleId": "1",
+        "triggerKey": "0x1a12c7f01351dcaff75075298efdaa07b02fc6a790c456d8799d62d67b7da231",
+        "observedAmount": "20000"
+      },
+      "blockNumber": "10023698",
+      "logIndex": 3,
+      "hash": "0xa5c5c1386b087c5747efb2952a7d9f356934e8122d1177db687550e54751c301"
+    }
+  ],
+  "expectedStages": [
+    "base",
+    "priority"
+  ],
+  "passed": true
+}

@@ -17,8 +17,8 @@ Goals
   their payments. D56 and `DESIGN-goals.md` define the separate testnet executor,
   strict verifier and read-back. Source implementation is distinct from deployment
   and live execution evidence. Separate testnet contracts are deployed and
-  registered in the goals manifest. The app update is live; public goals
-  execution proof remains pending.
+  registered in the goals manifest. The app update is live; C30 records controlled
+  public-testnet payment, target, shared-cap and protected-balance evidence.
 
 Non-goals (refuse, don't approximate): swaps and trading, token bridging, lending,
 NFT trading or custody, inheritance payouts, arbitrary branching workflows, ENS, email

@@ -129,6 +129,12 @@ numbers drift from wall-clock time: compare `block.timestamp`, never tick counts
   no unbounded loops over rules.
 
 ## Known gotchas
+- Live Lasna reaction transactions target SYSTEM. In the controlled goals proof,
+  selector `0xcebbda8d` carries an engine address followed by a dynamic `LogRecord`
+  tuple. Decode and re-encode that envelope before comparing its origin hash,
+  chain, log index and payment fields; do not assume the outer transaction targets
+  the engine. [Captured transaction](../../evidence/goals/live-proof/reaction-envelope-example.json)
+  and `scripts/goals/live/verify-loops.ts` record the observed format.
 - Official demos repo is legacy (verified in source: `vm`, `vmOnly`, `emit Callback`,
   `lib/reactive-lib`). Use it only as **behaviour descriptions**, never as code.
 - Uniswap v4 pins solc 0.8.26; reactive-lib-omni needs ^0.8.29 (reported by the

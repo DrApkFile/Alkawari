@@ -25,7 +25,7 @@
       "contract": 3
     }
   },
-  "publicGoalsExecutionProven": false,
+  "publicGoalsExecutionProven": true,
   "webPublication": {
     "published": true,
     "verifiedAt": "2026-12-05T14:57:03.345615+00:00",
@@ -65,5 +65,28 @@
     "auditWaitValidation": "evidence/goals/hosted-audit-validation.json"
   },
   "ongoingBalanceMonitoring": false,
-  "latestBalanceEvidence": "evidence/goals/balances-2026-12-05T14-50-25.364Z.json"
+  "latestBalanceEvidence": "evidence/goals/balances-2026-12-05T14-50-25.364Z.json",
+  "publicGoalsExecutionEvidence": {
+    "path": "evidence/goals/live-proof/report.json",
+    "verifiedAt": "2026-12-05T16:16:26.312Z",
+    "claim": "C30",
+    "scope": {
+      "billsFirst": true,
+      "finalPartialTarget": true,
+      "baseTargetAutoCompleted": true,
+      "sharedDailyCapAcrossPlans": true,
+      "createCancelAndPolicyEditPreserveChargedSpend": true,
+      "namedCapRefusals": true,
+      "protectedBalanceRefusal": true,
+      "approvalsRevoked": true,
+      "subscriptionsClosed": true
+    },
+    "limitations": [
+      "One controlled owner and controlled recipients; not organic user demand or a general security proof",
+      "No live bill-period rollover, schedule proof, failure rollback or hostile-token proof in this run",
+      "Goals Telegram delivery remains unimplemented",
+      "Earlier planner refusals, RPC failures and automation failures remain in the evidence",
+      "Unused proof-wallet and recipient funds remain in wallets whose keys are stored outside the repository"
+    ]
+  }
 }

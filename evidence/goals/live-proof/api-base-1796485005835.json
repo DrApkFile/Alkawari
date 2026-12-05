@@ -1,0 +1,33 @@
+{
+  "request": {
+    "sentence": "When I get USDC on Base, save 0.004 USDC for buffer to bill first, then save 0.006 USDC for trip to savings",
+    "connectedAddress": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+    "addressBook": [
+      {
+        "label": "bill",
+        "address": "0x97B5ecbd055d3E92Ef12efB813A72cB558c18388"
+      },
+      {
+        "label": "savings",
+        "address": "0xd439Dc019516b9f75D32bD454E58EA8f4d296132"
+      }
+    ],
+    "settings": {
+      "network": "base",
+      "perRun": "0.01",
+      "perDay": "0.02",
+      "walletPerDay": "0.03",
+      "protectedBalance": "0.02",
+      "expiresInDays": 1
+    }
+  },
+  "httpStatus": 200,
+  "response": {
+    "status": "refused",
+    "code": "GOAL_MODEL_REFUSED",
+    "field": "model",
+    "message": "The request needs clarification or asks for behavior the goals system does not support. Nothing was created or transferred.",
+    "retryable": false,
+    "nextAction": "rephrase"
+  }
+}

@@ -86,12 +86,14 @@ a shared daily budget across goals plans and a protected balance after their
 payments. Its separate testnet engine and executors are deployed and registered;
 [the deployment manifest](contracts/goals-addresses.json) records the addresses
 and creation receipts. [The live goals app](https://alkawari.vercel.app/goals)
-supports review, signing and progress read-back. Public goals execution proof
-remains pending. See [the goals guide](docs/GOALS.md).
+supports review, signing and progress read-back. Controlled live payments now
+prove priority bills, exact savings targets, shared-cap and protected-balance
+refusals ([C30](CLAIMS.md), [receipts](evidence/goals/live-proof/report.json)).
+See [the goals guide](docs/GOALS.md).
 
 The source passed the clean-checkout repository gate. Real planner requests and
 USDC local-fork checks are recorded in [the validation evidence](evidence/goals/verification.json);
-they do not establish live goals execution proof. The separate
+they cover local validation. The separate
 [deployment evidence](evidence/goals/rollout.json) records real receipts, pinned
 guard checks, funding and remaining operator balances.
 

@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-05T16:21:04.241694+00:00",
+  "classification": "known proof private-key values checked in memory; key values not recorded",
+  "keysChecked": 4,
+  "publicFilesChecked": 99,
+  "findings": [],
+  "passed": true
+}

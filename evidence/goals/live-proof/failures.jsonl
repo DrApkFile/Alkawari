@@ -1,0 +1,6 @@
+{"at":"2026-12-05T15:33:02.753Z","arguments":["create","base"],"name":"TimeoutError","message":"locator.selectOption: Timeout 90000ms exceeded."}
+{"at":"2026-12-05T15:33:45.832Z","arguments":["create","base"],"name":"Error","message":"Proof requires the reviewed Base payment trigger"}
+{"at":"2026-12-05T15:35:46.567Z","arguments":["create","base"],"name":"TimeoutError","message":"locator.click: Timeout 90000ms exceeded."}
+{"at":"2026-12-05T15:36:46.775Z","arguments":["create","base"],"name":"ZodError","message":"["}
+{"at":"2026-12-05T15:40:40.532Z","arguments":["trigger","1"],"name":"Error","message":"Engine funding must be reviewed before another origin payment"}
+{"at":"2026-12-05T15:49:08.430Z","arguments":["create","shared"],"name":"Error","message":"Real planner returned GOAL_CHAIN_UNAVAILABLE; nothing was signed"}

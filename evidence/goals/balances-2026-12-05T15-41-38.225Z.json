@@ -1,0 +1,60 @@
+{
+  "classification": "real public RPC balance and goals service-credit snapshot; no signing or automatic top-ups",
+  "checkedAt": "2026-12-05T15:41:38.225Z",
+  "wallets": {
+    "deployer": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+    "payer": "0x34B3A8f0F307DcE5985378864Ad8c266B2cC44A8"
+  },
+  "chains": [
+    {
+      "chainId": 5318007,
+      "minimumWei": "200000000000000000",
+      "deployerWei": "480559635991942205",
+      "payerWei": "0"
+    },
+    {
+      "chainId": 84532,
+      "minimumWei": "2000000000000000",
+      "deployerWei": "6799988133501266",
+      "payerWei": "196880531722311"
+    },
+    {
+      "chainId": 1301,
+      "minimumWei": "2000000000000000",
+      "deployerWei": "5243313421792697",
+      "payerWei": "0"
+    }
+  ],
+  "serviceCredit": [
+    {
+      "chainId": 84532,
+      "beneficiary": "0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391",
+      "provider": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+      "balance": "1000000000000000",
+      "reserves": "0",
+      "debt": "0"
+    },
+    {
+      "chainId": 5318007,
+      "beneficiary": "0xe672482daC639546d2D53bf3E536A62A475eDbC1",
+      "provider": "0x8888888888888888888888888888888888888888",
+      "balance": "34649700000000000",
+      "reserves": "0",
+      "debt": "0"
+    },
+    {
+      "chainId": 1301,
+      "beneficiary": "0xd8DC1BD05bfD4267140214f8d2F814B2523306bC",
+      "provider": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+      "balance": "1000000000000000",
+      "reserves": "0",
+      "debt": "0"
+    }
+  ],
+  "alerts": [
+    "Chain 5318007: payer below reserve; leave it untouched.",
+    "Chain 84532: payer below reserve; leave it untouched.",
+    "Chain 1301: payer below reserve; leave it untouched."
+  ],
+  "ongoingMonitoring": false
+}

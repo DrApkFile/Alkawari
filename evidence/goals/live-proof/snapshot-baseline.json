@@ -1,0 +1,113 @@
+{
+  "classification": "real public testnet reads at recorded blocks",
+  "at": "2026-12-05T15:31:07.903Z",
+  "label": "baseline",
+  "chains": [
+    {
+      "chainId": 84532,
+      "blockNumber": "67813954",
+      "timestamp": "1796484659",
+      "wallets": [
+        {
+          "role": "owner",
+          "address": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+          "usdc": "50000",
+          "native": "25000000000000"
+        },
+        {
+          "role": "funder",
+          "address": "0xecd71aA93832718DC4e8aE961bD167529817a467",
+          "usdc": "150000",
+          "native": "25000000000000"
+        },
+        {
+          "role": "bill",
+          "address": "0x97B5ecbd055d3E92Ef12efB813A72cB558c18388",
+          "usdc": "0",
+          "native": "0"
+        },
+        {
+          "role": "savings",
+          "address": "0xd439Dc019516b9f75D32bD454E58EA8f4d296132",
+          "usdc": "0",
+          "native": "0"
+        }
+      ],
+      "policy": {
+        "perDay": "0",
+        "protectedBalance": "0",
+        "spentInDay": "0",
+        "dayIndex": "0",
+        "version": "0",
+        "paused": false
+      },
+      "allowance": "0",
+      "plans": [],
+      "credit": {
+        "chainId": 84532,
+        "beneficiary": "0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391",
+        "provider": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+        "balance": "1000000000000000",
+        "reserves": "0",
+        "debt": "0"
+      }
+    },
+    {
+      "chainId": 1301,
+      "blockNumber": "69632233",
+      "timestamp": "1796484661",
+      "wallets": [
+        {
+          "role": "owner",
+          "address": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+          "usdc": "100000",
+          "native": "50000000000000"
+        },
+        {
+          "role": "funder",
+          "address": "0xecd71aA93832718DC4e8aE961bD167529817a467",
+          "usdc": "0",
+          "native": "0"
+        },
+        {
+          "role": "bill",
+          "address": "0x97B5ecbd055d3E92Ef12efB813A72cB558c18388",
+          "usdc": "0",
+          "native": "0"
+        },
+        {
+          "role": "savings",
+          "address": "0xd439Dc019516b9f75D32bD454E58EA8f4d296132",
+          "usdc": "0",
+          "native": "0"
+        }
+      ],
+      "policy": {
+        "perDay": "0",
+        "protectedBalance": "0",
+        "spentInDay": "0",
+        "dayIndex": "0",
+        "version": "0",
+        "paused": false
+      },
+      "allowance": "0",
+      "plans": [],
+      "credit": {
+        "chainId": 1301,
+        "beneficiary": "0xd8DC1BD05bfD4267140214f8d2F814B2523306bC",
+        "provider": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+        "balance": "1000000000000000",
+        "reserves": "0",
+        "debt": "0"
+      }
+    }
+  ],
+  "engineCredit": {
+    "chainId": 5318007,
+    "beneficiary": "0xe672482daC639546d2D53bf3E536A62A475eDbC1",
+    "provider": "0x8888888888888888888888888888888888888888",
+    "balance": "100000000000000000",
+    "reserves": "0",
+    "debt": "0"
+  }
+}
