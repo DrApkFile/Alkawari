@@ -1,0 +1,66 @@
+
+ RUN  v5.1.2 /home/kingghidorah/Documents/projects/bounties/alkawari
+
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > an unreachable RPC is red with the error; a stale one is amber 9ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > the executor reserve is shown in ETH with callbacks left at the measured cost, and base units only as raw 2ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > any executor or engine debt is red; low lREACT is amber; no measured cost is amber, not a guess 2ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > Groq: no key and failures are red, 429 is amber; quota comes from the last planning call's headers 67ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > A-C08 prepaid credit funds callbacks even with an empty contract balance, but never overrides debt or an unread ledger 1ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > the last executed run shows its age and the amount in USDC 1ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > a rate-limited or failed chain search is amber and names the last run on record; only a misconfigured search is red 1ms
+ ✓ app/test/statusChecks.test.ts > status checks are never blank: red or amber says why > the /break quota reports today's use without spending any 1ms
+ ✓ app/test/statusChecks.test.ts > /api/status report > reads every check and finds the last executed run from the engine's forward on its own chain 16ms
+ ✓ app/test/funding.test.ts > A-C06 explicit funding calls stay bounded and target the reviewed account > bounds an allowance by the remaining term and the approval horizon, with none for stopped or alert-only rules 11ms
+ ✓ app/test/funding.test.ts > A-C06 explicit funding calls stay bounded and target the reviewed account > rejects exponent notation, excessive precision and negative amounts instead of rounding a funding instruction 3ms
+ ✓ app/test/funding.test.ts > A-C06 explicit funding calls stay bounded and target the reviewed account > prepares approval on the token and fee credit on the service provider, never a token transfer to an operator 9ms
+ ✓ app/test/funding.test.ts > A-C06 explicit funding calls stay bounded and target the reviewed account > does not confirm approval without the exact owner, spender, token and approved amount 12ms
+ ✓ app/test/funding.test.ts > A-C07 funding transactions remain identifiable after reload > stores exact calldata and native value, keeps other scopes intact, and clears only a verified scope 5ms
+ ✓ app/test/funding.test.ts > A-C07 funding transactions remain identifiable after reload > preserves an unreadable journal instead of erasing a potentially pending transfer 1ms
+ ✓ app/test/preflight.test.ts > pre-flight error mapping > names CapacityReached from a node's execution-reverted error 11ms
+ ✓ app/test/preflight.test.ts > pre-flight error mapping > names LimitAboveMax by its custom error 2ms
+ ✓ app/test/preflight.test.ts > pre-flight error mapping > names LoopRisk by its custom error 1ms
+ ✓ app/test/preflight.test.ts > pre-flight error mapping > finds revert data nested as { data: { data } } in the error chain 1ms
+ ✓ app/test/preflight.test.ts > pre-flight error mapping > decodes a token's Error(string) revert and keeps its reason 6ms
+ ✓ app/test/preflight.test.ts > pre-flight error mapping > reports an unknown selector as unknown, with the selector, instead of guessing a name 2ms
+ ✓ app/test/preflight.test.ts > pre-flight error mapping > reports a revert without data as a revert without a reason 1ms
+ ✓ app/test/preflight.test.ts > pre-flight error mapping > treats a network failure as not checked, never as a pass 1ms
+ ✓ app/test/preflight.test.ts > pre-flight run > simulates both transactions from the connected wallet at the latest block 2ms
+ ✓ app/test/preflight.test.ts > pre-flight run > blocks signing when createRule would revert, and names the revert 2ms
+ ✓ app/test/preflight.test.ts > pre-flight run > checks nothing and blocks signing when the latest block can't be read 1ms
+ ✓ app/test/preflight.test.ts > pre-flight run > skips the approve step for a rule that moves no funds 0ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > round trips a receipt without exporting the browser's other contacts or signing records 20ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > rejects altered wording, other rule IDs, networks, deployments and oversized files 3ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > requires the actual creation transaction to emit this rule's event 4ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > checks rule parameters even when imported contact names differ from the current browser 9ms
+ ✓ app/test/portableReceipt.test.ts > A-C05 portable receipt copies remain untrusted until checked against their own chain > never turns an RPC outage or missing creation receipt into a successful comparison 1ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > offers pause or resume and cancel to the owner only, and no resume for expired or exhausted promises 7ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > encodes pause for the exact executor, chain and rule 7ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > encodes resume for the exact executor, chain and rule 2ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > encodes cancel for the exact executor, chain and rule 1ms
+ ✓ app/test/ruleActions.test.ts > A-C02 owner-authorized lifecycle controls > requires the requested lifecycle event from the exact rule and executor, rather than transaction success alone 8ms
+ ✓ app/test/ruleActions.test.ts > A-C03 pending rule actions survive reload without being submitted twice > retains a submitted hash across reads and keeps equal rule IDs on different executors separate 5ms
+ ✓ app/test/ruleActions.test.ts > A-C03 pending rule actions survive reload without being submitted twice > does not erase corrupt or unreadable pending records to pretend the wallet is clear 1ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > finds only the connected owner's rules on both executors, including paused and cancelled promises 10ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > pages older promises rather than calling an incomplete scan an empty wallet 1ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > retains successful newer reads and retries the exact failed rule without skipping it 2ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > keeps the other chain's results when one RPC fails and never claims complete 1ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > does not read completed executors again until the owner requests a refresh 1ms
+ ✓ app/test/discovery.test.ts > A-C01 finding a wallet's promises without browser history > keeps previous deployments opt-in and preserves the executor identity for equal rule IDs 1ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > counts only this UTC day's spending and never shows a negative remaining budget 10ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > names insufficient balance, allowance and daily cap separately 2ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > keeps failed reads unknown rather than inventing zero balances or sufficient funds 1ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > never asks an alert-only rule for money or token allowance 2ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > does not call a cancelled, expired, paused or exhausted promise ready 2ms
+ ✓ app/test/ruleHealth.test.ts > A-C04 explaining a rule's funding and limits from current chain state > qualifies percentage funding instead of predicting the next observed payment amount 1ms
+ ✓ app/test/receiptPolling.test.ts > A-C03 explicit transaction reads do not wait for a new block notification > reads a mined receipt even when an older pending observer still has no new block 15ms
+ ✓ app/test/receiptPolling.test.ts > A-C03 explicit transaction reads do not wait for a new block notification > retains UNKNOWN and the submitted hash when neither receipt read succeeds 2ms
+ ✓ app/test/receiptPolling.test.ts > A-C03 explicit transaction reads do not wait for a new block notification > A-C06 includes the reviewed native-token value in the simulated fee deposit 2ms
+
+ Test Files  8 passed (8)
+      Tests  54 passed (54)
+   Start at  08:33:09
+   Duration  22.60s (import 90%, transform 8%, tests 2%, worker 1%)
+
+    Isolate  8 workers spawned · ~302ms startup each (spawn + environment, per file)
+             at least ~2.11s faster with isolate: false — reuses workers across files instead of one per file
+

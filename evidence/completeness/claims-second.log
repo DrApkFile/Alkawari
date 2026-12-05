@@ -1,0 +1,5 @@
+
+> check:claims
+> tsx scripts/check-claims.ts
+
+check-claims: 9 documents, app/src/app/(site)/proof/page.tsx and evidence/proof.json cite only PROVEN claims with evidence

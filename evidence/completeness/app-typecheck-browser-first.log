@@ -1,0 +1,3 @@
+app/e2e/completenessMock.ts(64,94): error TS2322: Type '{ paused: boolean; owner: string; triggerKind: number; actionKind: number; cancelled: boolean; percentBps: number; maxRuns: number; actionToken: Address; expiresAt: bigint; ... 13 more ...; createdAt: bigint; }' is not assignable to type '{ owner: `0x${string}`; triggerKind: number; actionKind: number; paused: boolean; cancelled: boolean; percentBps: number; maxRuns: number; actionToken: `0x${string}`; expiresAt: bigint; runs: number; recipient: `0x${string}`; ... 11 more ...; createdAt: bigint; }'.
+  Types of property 'owner' are incompatible.
+    Type 'string' is not assignable to type '`0x${string}`'.
