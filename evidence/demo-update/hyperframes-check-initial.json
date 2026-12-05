@@ -1,0 +1,316 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "multiple_root_compositions",
+        "severity": "error",
+        "message": "Multiple root-level HTML files with data-composition-id: goals-only.html, index.html. The runtime may discover both as entry points, causing duplicate audio playback.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "A project should have exactly one root index.html with data-composition-id. Remove or rename extra files."
+      }
+    ],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 140,
+    "samples": [
+      2,
+      92,
+      99,
+      108,
+      113,
+      118,
+      125,
+      136
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": false,
+      "reason": "could not download haarcascade_frontalface_alt2.xml (fetch failed)"
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2,
+      92,
+      108,
+      118,
+      136
+    ],
+    "checked": 6,
+    "passed": 6
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 140 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Unsigned review · no new transaction\" renders at 25 px for 5.84 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Unsigned review · no new transaction",
+        "selector": "#goal-summary-note",
+        "dataAttributes": {},
+        "sourceFile": "compositions/summary.html",
+        "bbox": {
+          "x": 122,
+          "y": 78,
+          "width": 426.34,
+          "height": 30
+        },
+        "time": 90.217,
+        "times": [
+          90.217
+        ],
+        "fontPx": 25,
+        "floorPx": 28,
+        "seconds": 5.843,
+        "elements": [
+          {
+            "selector": "#goal-summary-note",
+            "text": "Unsigned review · no new transaction",
+            "fontPx": 25,
+            "time": 90.217,
+            "seconds": 5.843
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Recorded testnet proof · plans now closed\" renders at 25 px for 9.12 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Recorded testnet proof · plans now closed",
+        "selector": "#goal-progress-note",
+        "dataAttributes": {},
+        "sourceFile": "compositions/progress.html",
+        "bbox": {
+          "x": 122,
+          "y": 78,
+          "width": 481.13,
+          "height": 30
+        },
+        "time": 96.06,
+        "times": [
+          96.06
+        ],
+        "fontPx": 25,
+        "floorPx": 28,
+        "seconds": 9.116,
+        "elements": [
+          {
+            "selector": "#goal-progress-note",
+            "text": "Recorded testnet proof · plans now closed",
+            "fontPx": 25,
+            "time": 96.06,
+            "seconds": 9.116
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Recorded testnet proof · plans now closed\" renders at 25 px for 4.91 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Recorded testnet proof · plans now closed",
+        "selector": "#goal-proof-note",
+        "dataAttributes": {},
+        "sourceFile": "compositions/proof.html",
+        "bbox": {
+          "x": 122,
+          "y": 78,
+          "width": 481.13,
+          "height": 30
+        },
+        "time": 105.175,
+        "times": [
+          105.175
+        ],
+        "fontPx": 25,
+        "floorPx": 28,
+        "seconds": 4.909,
+        "elements": [
+          {
+            "selector": "#goal-proof-note",
+            "text": "Recorded testnet proof · plans now closed",
+            "fontPx": 25,
+            "time": 105.175,
+            "seconds": 4.909
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Recorded testnet proof · plans now closed\" renders at 25 px for 5.14 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Recorded testnet proof · plans now closed",
+        "selector": "#goal-cap-note",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cap.html",
+        "bbox": {
+          "x": 122,
+          "y": 78,
+          "width": 481.13,
+          "height": 30
+        },
+        "time": 110.083,
+        "times": [
+          110.083
+        ],
+        "fontPx": 25,
+        "floorPx": 28,
+        "seconds": 5.143,
+        "elements": [
+          {
+            "selector": "#goal-cap-note",
+            "text": "Recorded testnet proof · plans now closed",
+            "fontPx": 25,
+            "time": 110.083,
+            "seconds": 5.143
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Recorded testnet proof · plans now closed\" renders at 25 px for 4.91 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Recorded testnet proof · plans now closed",
+        "selector": "#goal-floor-note",
+        "dataAttributes": {},
+        "sourceFile": "compositions/floor.html",
+        "bbox": {
+          "x": 122,
+          "y": 78,
+          "width": 481.13,
+          "height": 30
+        },
+        "time": 115.225,
+        "times": [
+          115.225
+        ],
+        "fontPx": 25,
+        "floorPx": 28,
+        "seconds": 4.909,
+        "elements": [
+          {
+            "selector": "#goal-floor-note",
+            "text": "Recorded testnet proof · plans now closed",
+            "fontPx": 25,
+            "time": 115.225,
+            "seconds": 4.909
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.23399999999999466,
+    "samples": 598
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "4d65d0db-575d-473e-a59e-f0c06a5b8382",
+    "revision": null,
+    "report": "/home/kingghidorah/Documents/projects/bounties/alkawari/video/update/.hyperframes/artifacts/checks/4d65d0db-575d-473e-a59e-f0c06a5b8382.json",
+    "attribution": "inputs-changed"
+  },
+  "_meta": {
+    "version": "0.10.15",
+    "latestVersion": "0.10.15",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-05T16:59:19.610Z"
+  }
+}

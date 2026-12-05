@@ -1,0 +1,21 @@
+
+◆  Rendering render → /home/kingghidorah/Documents/projects/bounties/alkawari/video/out/alkawari-goals-30s.mp4
+   30fps · delivery · 1 workers
+   GPU: browser GPU (auto-detect)
+
+Checking browser...
+Browser: cache
+  █░░░░░░░░░░░░░░░░░░░░░░░░  5%  Compiling composition
+@hf-progress {"code":"compile","pct":5}
+  █░░░░░░░░░░░░░░░░░░░░░░░░  5%  Failed: 1 composition file referenced by data-composition-src cannot be rendered:\x0a  - compositions/goals.html: it is outside the project, and any scripts in it would run; move it into the project, or pass --include-outside-files to hyperframes render, to include it\x0a\x0aCheck that each file referenced by data-composition-src contains valid HTML with a [data-composition-id] element in a <template>, <body>, or bare fragment. If a scene-authoring step is still running, wait for it to finish before referencing the file.
+[INFO] [Render] Failure summary {"renderJobId":"4c22679d-c07c-4b7a-861d-7caae475045e","failedStage":"Compiling composition","error":"1 composition file referenced by data-composition-src cannot be rendered:\n  - compositions/goals.html: it is outside the project, and any scripts in it would run; move it into the project, or pass --include-outside-files to hyperframes render, to include it\n\nCheck that each file referenced by data-composition-src contains valid HTML with a [data-composition-id] element in a <template>, <body>, or bare fragment. If a scene-authoring step is still running, wait for it to finish before referencing the file.","elapsedMs":88,"stageTimings":{},"isTimeout":false,"workers":1,"protocolTimeout":300000,"observedFailedPhase":"compile","observedLastPhase":"compile","observedLastStatus":"error","browserDiagnostics":{"total":0,"errors":0,"pageErrors":0,"requestFailed":0,"httpErrors":0,"navigationStarts":0,"navigationFailures":0,"consoleErrors":0,"consoleWarnings":0},"browserConsoleErrors":[]}
+@hf-diagnostic {"version":1,"operation":"render","code":"RENDER_FAILED"}
+
+✗  Render failed
+
+   1 composition file referenced by data-composition-src cannot be rendered:
+     - compositions/goals.html: it is outside the project, and any scripts in it would run; move it into the project, or pass --include-outside-files to hyperframes render, to include it
+   
+   Check that each file referenced by data-composition-src contains valid HTML with a [data-composition-id] element in a <template>, <body>, or bare fragment. If a scene-authoring step is still running, wait for it to finish before referencing the file.
+   Try --docker for containerized rendering
+

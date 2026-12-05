@@ -1,0 +1,10 @@
+{
+  "authoringSkill": "hyperframes",
+  "paths": {
+    "assets": "assets",
+    "blocks": "compositions"
+  },
+  "media": {
+    "autoProxy": false
+  }
+}

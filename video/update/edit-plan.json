@@ -1,0 +1,102 @@
+{
+  "duration": 140,
+  "fps": 30,
+  "originalRanges": [
+    {
+      "source": [
+        0,
+        90
+      ],
+      "start": 0
+    },
+    {
+      "source": [
+        110,
+        130
+      ],
+      "start": 120
+    }
+  ],
+  "newShots": [
+    {
+      "name": "summary",
+      "start": 90,
+      "duration": 6,
+      "sourceStart": 28.439,
+      "sourceEnd": 34.439,
+      "source": "evidence/demo-update/2026-12-05T17-01-06.288Z/raw/page@db09fed99d8d1c52c3512a600ba9783b.webm",
+      "focus": [
+        820,
+        340,
+        1.5
+      ],
+      "caption": "Bills first. Then savings.",
+      "sha256": "70c0374b30ae512e5ab1c8877e727084376095ff21f92ef72a9d1830fc2359f6"
+    },
+    {
+      "name": "progress",
+      "start": 96,
+      "duration": 9,
+      "sourceStart": 40.358,
+      "sourceEnd": 49.358,
+      "source": "evidence/demo-update/2026-12-05T17-01-06.288Z/raw/page@db09fed99d8d1c52c3512a600ba9783b.webm",
+      "focus": [
+        960,
+        530,
+        1.45
+      ],
+      "caption": "Savings stopped exactly at the target",
+      "sha256": "d12629689bb05a3804c6e79fdaa8acaea6f5e6a742e9e5d1dc9595eb914210b8"
+    },
+    {
+      "name": "proof",
+      "start": 105,
+      "duration": 5,
+      "sourceStart": 52.66,
+      "sourceEnd": 57.66,
+      "source": "evidence/demo-update/2026-12-05T17-01-06.288Z/raw/page@db09fed99d8d1c52c3512a600ba9783b.webm",
+      "focus": [
+        960,
+        570,
+        1.3
+      ],
+      "caption": "Follow the public receipts",
+      "sha256": "e0f7a798f1f66f277aa573602edae70821dc928ca51c01d20dd5e0c1cacc4691"
+    },
+    {
+      "name": "cap",
+      "start": 110,
+      "duration": 5,
+      "sourceStart": 58.868,
+      "sourceEnd": 63.868,
+      "source": "evidence/demo-update/2026-12-05T17-01-06.288Z/raw/page@db09fed99d8d1c52c3512a600ba9783b.webm",
+      "focus": [
+        960,
+        781,
+        1.6
+      ],
+      "caption": "One daily budget across plans",
+      "sha256": "867045bf58ff80b2bf6b62db9193e7fdb2ee3d85d746fa06a5f5ceca03b97bb9"
+    },
+    {
+      "name": "floor",
+      "start": 115,
+      "duration": 5,
+      "sourceStart": 64.95,
+      "sourceEnd": 69.95,
+      "source": "evidence/demo-update/2026-12-05T17-01-06.288Z/raw/page@db09fed99d8d1c52c3512a600ba9783b.webm",
+      "focus": [
+        960,
+        927,
+        1.6
+      ],
+      "caption": "Protected balance: refused by name",
+      "sha256": "b42889f39cb6f3149d90631c7871b18e3b3798ade0de9603d8c8a5af2e70ec56"
+    }
+  ],
+  "capture": "evidence/demo-update/2026-12-05T17-01-06.288Z/capture.json",
+  "pendingRecording": "assets/mine-update.mp4",
+  "narrationStatus": "Waiting for Kene's goals and closing takes; no synthetic voice",
+  "introCorrection": "Remove the unsupported competitor comparison at 8.3\u201311.24 seconds and its caption; retain the following original words",
+  "closingCorrection": "Replace original narration; C29 numbers on the end card remain explicitly scoped to deployment 3"
+}

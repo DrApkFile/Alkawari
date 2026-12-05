@@ -1,0 +1,8 @@
+{
+  "classification": "exact-value private-key scan of new video source and public evidence",
+  "checkedAt": "2026-12-05T17:27:33.483952+00:00",
+  "files": 65,
+  "keyCount": 4,
+  "leaks": [],
+  "passed": true
+}

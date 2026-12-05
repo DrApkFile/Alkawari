@@ -1,0 +1,12 @@
+┌  hyperframes preview
+
+  Project   update
+  Studio    http://localhost:3018/#project/update
+  Server    http://localhost:3018
+  Desktop   Keep editing by chatting with Framey in the HyperFrames desktop app → https://hyperframes.studio/studio/download?os=linux&src=cli
+
+  Running in the background. Log: /home/kingghidorah/.local/state/hyperframes/previews/d1df04cea0a43b4b.log
+  Changes reload automatically in the studio.
+
+  Stop with: hyperframes preview /home/kingghidorah/Documents/projects/bounties/alkawari/video/update --stop
+

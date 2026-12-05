@@ -1,0 +1,8 @@
+
+◆  Rendering render → /home/kingghidorah/Documents/projects/bounties/alkawari/video/out/alkawari-goals-30s.mp4
+   30fps · delivery · 1 workers
+   GPU: browser GPU (auto-detect)
+
+Render cancelled: render_cancelled_parent_exited
+@hf-diagnostic {"version":1,"operation":"render","code":"RENDER_FAILED"}
+render_cancelled_parent_exited
