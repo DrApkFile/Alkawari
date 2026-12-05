@@ -5,9 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 wallet = json.loads((Path.home() / ".config/alkawari/recorder-wallet.json").read_text())
-names = subprocess.check_output(["git", "diff", "--cached", "--name-only", "-z"], cwd=ROOT).decode().split("\0")
+names = subprocess.check_output(["git", "diff", "--cached", "--diff-filter=ACMR", "--name-only", "-z"], cwd=ROOT).decode().split("\0")
 names = [name for name in names if name]
-allowed = ["video/", "scripts/demo-video/", "evidence/demo-video/", "evidence/voiceover/"]
+allowed = ["video/", "scripts/demo-video/", "evidence/demo-video/", "evidence/voiceover/", "evidence/narration/"]
 patterns = [rb"gsk_[A-Za-z0-9]{20,}", rb"sk-or-v1-[A-Za-z0-9]{20,}", rb"\bsk-[A-Za-z0-9_-]{32,}", rb"-----BEGIN [A-Z ]*PRIVATE KEY-----", rb"Bearer\s+[A-Za-z0-9_.-]{20,}", rb"\b\d{8,10}:[A-Za-z0-9_-]{35}\b"]
 problems = []
 for name in names:
