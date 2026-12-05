@@ -1,0 +1,59 @@
+{
+  "classification": "real origin-to-reaction-to-callback event correlation",
+  "origin": {
+    "hash": "0x212c0226a3feea4f92243aa3a6bc02c3bce7e2fb6900ac63788e1f40d4e84083",
+    "blockNumber": "67822710",
+    "logIndex": 0,
+    "triggerKey": "0x548d46376486c2b3b643503c0d72cd626f0c3488a589545ce391ada6f17531ef",
+    "from": "0xecd71aA93832718DC4e8aE961bD167529817a467",
+    "to": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+    "amount": "20000"
+  },
+  "matched": [
+    {
+      "chainId": 1301,
+      "address": "0xd8dc1bd05bfd4267140214f8d2f814b2523306bc",
+      "eventName": "GoalRunRefused",
+      "args": {
+        "planId": "2",
+        "triggerKey": "0x548d46376486c2b3b643503c0d72cd626f0c3488a589545ce391ada6f17531ef",
+        "reason": 9
+      },
+      "blockNumber": "69633985",
+      "logIndex": 6,
+      "hash": "0x678c01f721fd6811aed467257c2e755fc89047c328eb09a211c92cf8504cf9f7"
+    },
+    {
+      "chainId": 1301,
+      "address": "0xd8dc1bd05bfd4267140214f8d2f814b2523306bc",
+      "eventName": "RuleRefused",
+      "args": {
+        "ruleId": "2",
+        "triggerKey": "0x548d46376486c2b3b643503c0d72cd626f0c3488a589545ce391ada6f17531ef",
+        "reason": 9
+      },
+      "blockNumber": "69633985",
+      "logIndex": 7,
+      "hash": "0x678c01f721fd6811aed467257c2e755fc89047c328eb09a211c92cf8504cf9f7"
+    },
+    {
+      "chainId": 5318007,
+      "address": "0xe672482dac639546d2d53bf3e536a62a475edbc1",
+      "eventName": "TriggerForwarded",
+      "args": {
+        "chainId": "1301",
+        "executor": "0xd8DC1BD05bfD4267140214f8d2F814B2523306bC",
+        "ruleId": "2",
+        "triggerKey": "0x548d46376486c2b3b643503c0d72cd626f0c3488a589545ce391ada6f17531ef",
+        "observedAmount": "20000"
+      },
+      "blockNumber": "10024531",
+      "logIndex": 1,
+      "hash": "0xcdbbd2e8f9f43586f6912311456c7b382c36d719cdc6cc3f2a5a5e7fa3605a8e"
+    }
+  ],
+  "expectedStages": [
+    "shared"
+  ],
+  "passed": true
+}

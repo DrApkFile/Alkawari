@@ -1,0 +1,10 @@
+{
+  "classification": "fresh real testnet proof wallets; keys outside repository",
+  "createdAt": "2026-12-05T15:18:47.364Z",
+  "addresses": {
+    "owner": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+    "funder": "0xecd71aA93832718DC4e8aE961bD167529817a467",
+    "bill": "0x97B5ecbd055d3E92Ef12efB813A72cB558c18388",
+    "savings": "0xd439Dc019516b9f75D32bD454E58EA8f4d296132"
+  }
+}

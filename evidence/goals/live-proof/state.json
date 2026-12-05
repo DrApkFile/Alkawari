@@ -1,0 +1,22 @@
+{
+  "plans": {
+    "base": {
+      "chainId": 84532,
+      "id": "1",
+      "hash": "0x813a8b0026a559a25e09ed75f840ff8134e7924bb0455c5227f3ed1adca29bfb",
+      "summaryHash": "0xd2d977ce543d45d8c52ab6c63aca24034d4c10aefada324d26ccd13f2e931e1b"
+    },
+    "priority": {
+      "chainId": 1301,
+      "id": "1",
+      "hash": "0xe216fd75503f39b2e0646ab491e720c497af310891684dde3f7949b90ae224fc",
+      "summaryHash": "0xf4e1342d99224eba04f4b52a47b83af9ed158369c01543f20b563ac3f08be607"
+    },
+    "shared": {
+      "chainId": 1301,
+      "id": "2",
+      "hash": "0x4c40e554dc21c9552165a7f75634a059d68fb6319471aa49b6ba5d70828ada6a",
+      "summaryHash": "0x319586967f51ad4b2eaeba556605de2459634e1920c40ceb13136c447419c211"
+    }
+  }
+}

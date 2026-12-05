@@ -1,0 +1,99 @@
+{
+  "classification": "real RPC funding simulation and maximum budget; no signing",
+  "checkedAt": "2026-12-05T15:19:20.662665+00:00",
+  "deployer": "0x2B40C3271B664f096D888569577dA82bFF6Cf234",
+  "checks": [
+    {
+      "chainId": 84532,
+      "nativeBeforeWei": "6850985925078171",
+      "usdcBeforeBaseUnits": "4500000",
+      "gasPriceWei": "6000000",
+      "maximumFundingAndFeesWei": "2052620080000000",
+      "minimumReserveWei": "2000000000000000",
+      "minimumUsdcReserveBaseUnits": "1000000",
+      "safe": true
+    },
+    {
+      "chainId": 1301,
+      "nativeBeforeWei": "5293438158641627",
+      "usdcBeforeBaseUnits": "7000000",
+      "gasPriceWei": "1500000",
+      "maximumFundingAndFeesWei": "1050327507000000",
+      "minimumReserveWei": "2000000000000000",
+      "minimumUsdcReserveBaseUnits": "1000000",
+      "safe": true
+    }
+  ],
+  "transactions": [
+    {
+      "chainId": 84532,
+      "alias": "base_sepolia",
+      "kind": "native",
+      "role": "owner",
+      "to": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+      "valueWei": "25000000000000",
+      "gasLimit": "27300",
+      "maxFeePerGasWei": "12000000",
+      "l1FeeBufferWei": "500000000000000"
+    },
+    {
+      "chainId": 84532,
+      "alias": "base_sepolia",
+      "kind": "native",
+      "role": "funder",
+      "to": "0xecd71aA93832718DC4e8aE961bD167529817a467",
+      "valueWei": "25000000000000",
+      "gasLimit": "27300",
+      "maxFeePerGasWei": "12000000",
+      "l1FeeBufferWei": "500000000000000"
+    },
+    {
+      "chainId": 84532,
+      "alias": "base_sepolia",
+      "kind": "usdc",
+      "role": "owner",
+      "to": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "recipient": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+      "amountBaseUnits": "50000",
+      "gasLimit": "81854",
+      "maxFeePerGasWei": "12000000",
+      "l1FeeBufferWei": "500000000000000"
+    },
+    {
+      "chainId": 84532,
+      "alias": "base_sepolia",
+      "kind": "usdc",
+      "role": "funder",
+      "to": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "recipient": "0xecd71aA93832718DC4e8aE961bD167529817a467",
+      "amountBaseUnits": "150000",
+      "gasLimit": "81886",
+      "maxFeePerGasWei": "12000000",
+      "l1FeeBufferWei": "500000000000000"
+    },
+    {
+      "chainId": 1301,
+      "alias": "unichain_sepolia",
+      "kind": "native",
+      "role": "owner",
+      "to": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+      "valueWei": "50000000000000",
+      "gasLimit": "27300",
+      "maxFeePerGasWei": "3000000",
+      "l1FeeBufferWei": "500000000000000"
+    },
+    {
+      "chainId": 1301,
+      "alias": "unichain_sepolia",
+      "kind": "usdc",
+      "role": "owner",
+      "to": "0x31d0220469e10c4E71834a79b1f276d740d3768F",
+      "recipient": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+      "amountBaseUnits": "100000",
+      "gasLimit": "81869",
+      "maxFeePerGasWei": "3000000",
+      "l1FeeBufferWei": "500000000000000"
+    }
+  ],
+  "passed": true
+}

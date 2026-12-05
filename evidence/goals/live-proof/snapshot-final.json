@@ -1,0 +1,247 @@
+{
+  "classification": "real public testnet reads at recorded blocks",
+  "at": "2026-12-05T16:12:31.832Z",
+  "label": "final",
+  "chains": [
+    {
+      "chainId": 84532,
+      "blockNumber": "67826368",
+      "timestamp": "1796487142",
+      "wallets": [
+        {
+          "role": "owner",
+          "address": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+          "usdc": "140000",
+          "native": "21424016599727"
+        },
+        {
+          "role": "funder",
+          "address": "0xecd71aA93832718DC4e8aE961bD167529817a467",
+          "usdc": "50000",
+          "native": "23648938511676"
+        },
+        {
+          "role": "bill",
+          "address": "0x97B5ecbd055d3E92Ef12efB813A72cB558c18388",
+          "usdc": "0",
+          "native": "0"
+        },
+        {
+          "role": "savings",
+          "address": "0xd439Dc019516b9f75D32bD454E58EA8f4d296132",
+          "usdc": "10000",
+          "native": "0"
+        }
+      ],
+      "policy": {
+        "perDay": "30000",
+        "protectedBalance": "20000",
+        "spentInDay": "10000",
+        "dayIndex": "20792",
+        "version": "1",
+        "paused": false
+      },
+      "allowance": "0",
+      "plans": [
+        {
+          "stage": "base",
+          "id": "1",
+          "plan": {
+            "owner": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+            "terms": {
+              "triggerKind": 1,
+              "triggerChainId": "84532",
+              "triggerToken": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "minAmount": "0",
+              "everySeconds": "0",
+              "perRun": "10000",
+              "perDay": "20000",
+              "expiresAt": "1796571491",
+              "walletPerDay": "30000",
+              "protectedBalance": "20000",
+              "expectedPolicyVersion": "0",
+              "summaryHash": "0xd2d977ce543d45d8c52ab6c63aca24034d4c10aefada324d26ccd13f2e931e1b"
+            },
+            "createdAt": "1796485103",
+            "dayIndex": "20792",
+            "spentInDay": "10000",
+            "totalPaid": "10000",
+            "runs": "1",
+            "subscriptionKey": "0x638057767636f2487233a586af722074bcefce6e5a536e10da4b8d23aa9b49bf",
+            "paused": false,
+            "cancelled": true,
+            "completed": true
+          },
+          "items": [
+            {
+              "label": "save 0.01 USDC",
+              "recipient": "0xd439Dc019516b9f75D32bD454E58EA8f4d296132",
+              "target": "10000",
+              "intervalSeconds": "0",
+              "periodIndex": "0",
+              "paidInPeriod": "0",
+              "totalPaid": "10000"
+            }
+          ]
+        }
+      ],
+      "credit": {
+        "chainId": 84532,
+        "beneficiary": "0x9f27d732038D61b2eBFB38Ed67aDa81bD2721391",
+        "provider": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+        "balance": "997441457200000",
+        "reserves": "0",
+        "debt": "0"
+      }
+    },
+    {
+      "chainId": 1301,
+      "blockNumber": "69634717",
+      "timestamp": "1796487145",
+      "wallets": [
+        {
+          "role": "owner",
+          "address": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+          "usdc": "70000",
+          "native": "48032849826726"
+        },
+        {
+          "role": "funder",
+          "address": "0xecd71aA93832718DC4e8aE961bD167529817a467",
+          "usdc": "0",
+          "native": "0"
+        },
+        {
+          "role": "bill",
+          "address": "0x97B5ecbd055d3E92Ef12efB813A72cB558c18388",
+          "usdc": "10000",
+          "native": "0"
+        },
+        {
+          "role": "savings",
+          "address": "0xd439Dc019516b9f75D32bD454E58EA8f4d296132",
+          "usdc": "20000",
+          "native": "0"
+        }
+      ],
+      "policy": {
+        "perDay": "50000",
+        "protectedBalance": "70000",
+        "spentInDay": "30000",
+        "dayIndex": "20792",
+        "version": "2",
+        "paused": false
+      },
+      "allowance": "0",
+      "plans": [
+        {
+          "stage": "priority",
+          "id": "1",
+          "plan": {
+            "owner": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+            "terms": {
+              "triggerKind": 1,
+              "triggerChainId": "84532",
+              "triggerToken": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "minAmount": "0",
+              "everySeconds": "0",
+              "perRun": "20000",
+              "perDay": "40000",
+              "expiresAt": "1796571539",
+              "walletPerDay": "30000",
+              "protectedBalance": "20000",
+              "expectedPolicyVersion": "0",
+              "summaryHash": "0xf4e1342d99224eba04f4b52a47b83af9ed158369c01543f20b563ac3f08be607"
+            },
+            "createdAt": "1796485151",
+            "dayIndex": "20792",
+            "spentInDay": "25000",
+            "totalPaid": "25000",
+            "runs": "2",
+            "subscriptionKey": "0x638057767636f2487233a586af722074bcefce6e5a536e10da4b8d23aa9b49bf",
+            "paused": false,
+            "cancelled": true,
+            "completed": false
+          },
+          "items": [
+            {
+              "label": "pay 0.01 USDC rent",
+              "recipient": "0x97B5ecbd055d3E92Ef12efB813A72cB558c18388",
+              "target": "10000",
+              "intervalSeconds": "86400",
+              "periodIndex": "0",
+              "paidInPeriod": "10000",
+              "totalPaid": "10000"
+            },
+            {
+              "label": "save 0.015 USDC for trip",
+              "recipient": "0xd439Dc019516b9f75D32bD454E58EA8f4d296132",
+              "target": "15000",
+              "intervalSeconds": "0",
+              "periodIndex": "0",
+              "paidInPeriod": "0",
+              "totalPaid": "15000"
+            }
+          ]
+        },
+        {
+          "stage": "shared",
+          "id": "2",
+          "plan": {
+            "owner": "0x599c495c002D5E3435e5075433fC182Ed0CCD8fB",
+            "terms": {
+              "triggerKind": 1,
+              "triggerChainId": "84532",
+              "triggerToken": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+              "minAmount": "0",
+              "everySeconds": "0",
+              "perRun": "20000",
+              "perDay": "40000",
+              "expiresAt": "1796572189",
+              "walletPerDay": "30000",
+              "protectedBalance": "20000",
+              "expectedPolicyVersion": "1",
+              "summaryHash": "0x319586967f51ad4b2eaeba556605de2459634e1920c40ceb13136c447419c211"
+            },
+            "createdAt": "1796485801",
+            "dayIndex": "20792",
+            "spentInDay": "5000",
+            "totalPaid": "5000",
+            "runs": "1",
+            "subscriptionKey": "0x638057767636f2487233a586af722074bcefce6e5a536e10da4b8d23aa9b49bf",
+            "paused": false,
+            "cancelled": true,
+            "completed": false
+          },
+          "items": [
+            {
+              "label": "save 0.02 USDC",
+              "recipient": "0xd439Dc019516b9f75D32bD454E58EA8f4d296132",
+              "target": "20000",
+              "intervalSeconds": "0",
+              "periodIndex": "0",
+              "paidInPeriod": "0",
+              "totalPaid": "5000"
+            }
+          ]
+        }
+      ],
+      "credit": {
+        "chainId": 1301,
+        "beneficiary": "0xd8DC1BD05bfD4267140214f8d2F814B2523306bC",
+        "provider": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+        "balance": "997318951300000",
+        "reserves": "0",
+        "debt": "0"
+      }
+    }
+  ],
+  "engineCredit": {
+    "chainId": 5318007,
+    "beneficiary": "0xe672482daC639546d2D53bf3E536A62A475eDbC1",
+    "provider": "0x8888888888888888888888888888888888888888",
+    "balance": "75038700000000000",
+    "reserves": "0",
+    "debt": "0"
+  }
+}

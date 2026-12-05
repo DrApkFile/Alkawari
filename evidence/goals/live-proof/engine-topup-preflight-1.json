@@ -1,0 +1,11 @@
+{
+  "classification": "real RPC engine top-up estimate; original wallet reserve enforced",
+  "at": "2026-12-05T15:42:57.701422+00:00",
+  "balanceBeforeWei": "480559635991942205",
+  "engineBalanceBeforeWei": "34649700000000000",
+  "fundingWei": "200000000000000000",
+  "gasLimit": "27586",
+  "maxFeePerGasWei": "125000000000",
+  "minimumReserveWei": "200000000000000000",
+  "safe": true
+}

@@ -26,9 +26,8 @@
 - Hosted bot: smart-contract wallet linking (ERC-1271 / ERC-6492 signature checks); unlinking from the app as well as by /stop; a measured CPU time per cron run on Cloudflare.
 - Notifier for previous deployments: it watches only the current deployment's executors.
 - Landing page: self-host the hero video and the Helvetica font so `/` makes no third-party requests (today CloudFront and db.onlinewebfonts.com).
-- Income-to-goals rollout (D56): record public execution proof. The app is live
-  and its separate engine and executors are deployed and registered. The goals,
-  priority bills, shared budget and protected-balance source is implemented and
-  passed the clean-checkout gate. See `evidence/goals/verification.json` and
-  `evidence/goals/rollout.json` and `briefing/DEPLOY-goals.md`. Local verification
-  and deployment receipts are not public goals execution proof.
+- Goals-specific Telegram delivery and live evidence for bill-period rollover,
+  schedules, failed-transfer rollback and hostile tokens. The deployed goals
+  release has controlled public-testnet payment, target, shared-cap and balance-floor
+  proof (C30, `evidence/goals/live-proof/report.json`). Those additional cases remain
+  covered by the stated local tests or unbuilt; they are not part of that live proof.
