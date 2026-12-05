@@ -38,17 +38,17 @@ contract AlkawariGoals is GoalPlanning {
     {
         GoalPlan storage plan = _plans[planId_];
         if (plan.owner == address(0)) {
-            emit GoalRunRefused(planId_, triggerKey_, GoalReason.PLAN_NOT_FOUND);
+            _refuse(planId_, triggerKey_, GoalReason.PLAN_NOT_FOUND);
             return;
         }
         if (usedTriggerKey[planId_][triggerKey_]) {
-            emit GoalRunRefused(planId_, triggerKey_, GoalReason.REPLAYED_TRIGGER);
+            _refuse(planId_, triggerKey_, GoalReason.REPLAYED_TRIGGER);
             return;
         }
         usedTriggerKey[planId_][triggerKey_] = true;
         try this.previewPlan(planId_, observedAmount_) returns (GoalAllocation memory allocation) {
             if (allocation.total == 0) {
-                emit GoalRunRefused(planId_, triggerKey_, allocation.reason);
+                _refuse(planId_, triggerKey_, allocation.reason);
                 return;
             }
             try this.settleAllocation(planId_, triggerKey_, allocation) {
@@ -56,10 +56,10 @@ contract AlkawariGoals is GoalPlanning {
                     emit GoalAllocationStopped(planId_, triggerKey_, allocation.stoppedAt, allocation.reason);
                 }
             } catch {
-                emit GoalRunRefused(planId_, triggerKey_, GoalReason.TRANSFER_FAILED);
+                _refuse(planId_, triggerKey_, GoalReason.TRANSFER_FAILED);
             }
         } catch {
-            emit GoalRunRefused(planId_, triggerKey_, GoalReason.TOKEN_READ_FAILED);
+            _refuse(planId_, triggerKey_, GoalReason.TOKEN_READ_FAILED);
         }
     }
 
@@ -97,6 +97,11 @@ contract AlkawariGoals is GoalPlanning {
         if (IERC20Minimal(actionToken).balanceOf(plan.owner) < policy.protectedBalance) revert GoalReserveBreached();
         emit RuleExecuted(planId_, triggerKey_, allocation_.total);
         if (_allGoalsComplete(items)) _close(planId_, true);
+    }
+
+    function _refuse(uint256 planId_, bytes32 key_, GoalReason reason_) private {
+        emit GoalRunRefused(planId_, key_, reason_);
+        emit RuleRefused(planId_, key_, uint8(reason_));
     }
 
     function _pull(address owner_, address recipient_, uint256 amount_) private returns (bool) {
