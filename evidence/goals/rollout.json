@@ -1,5 +1,5 @@
 {
-  "classification": "real testnet goals deployment and configuration; public goals execution not yet proven",
+  "classification": "real testnet goals deployment, configuration and controlled public goals execution proven",
   "generatedAt": "2026-12-05T14:27:33.014078+00:00",
   "deploymentSourceCommit": "df60df3954be62c53fcdcbd958ba0407a1f40f47",
   "activationEvidence": "evidence/goals/deployment-2026-12-05T14-24-40.307Z.json",
@@ -108,7 +108,21 @@
     }
   },
   "proofPublication": {
-    "published": false,
-    "reason": "Validated C30 proof index awaits GitHub push and hosted check"
+    "published": true,
+    "verifiedAt": "2026-12-05T16:48:54.483Z",
+    "url": "https://alkawari.vercel.app/proof#income-to-goals-controlled-live-proof",
+    "sourceCommit": "60b916b39976f4432a241352a31607ca4f706bfc",
+    "vercelStatus": {
+      "state": "success",
+      "description": "Deployment has completed",
+      "url": "https://vercel.com/kenephils-projects/alkawari/3FmSkEyM6h6NDNRzdk69dBYBwePE"
+    },
+    "browserEvidence": "evidence/goals/live-proof/publication.json",
+    "widths": [
+      390,
+      1280
+    ],
+    "claim": "C30",
+    "executionReport": "evidence/goals/live-proof/report.json"
   }
 }
