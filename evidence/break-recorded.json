@@ -19,7 +19,7 @@
     {
       "runFile": "evidence/benchmark/run-003-b3a.json",
       "runId": "003-b3a",
-      "gitCommit": "be14082fdb6670b9b8c2c5b24a88aa17c0d861e1",
+      "gitCommit": "040e52a976f07e6eb7498781e852847fff4b460e",
       "model": "openai/gpt-oss-120b",
       "startedAt": "2026-12-03T03:24:43.604Z",
       "finishedAt": "2026-12-03T03:29:24.931Z",
@@ -231,7 +231,7 @@
     {
       "runFile": "evidence/benchmark/run-004-b3b.json",
       "runId": "004-b3b",
-      "gitCommit": "be14082fdb6670b9b8c2c5b24a88aa17c0d861e1",
+      "gitCommit": "040e52a976f07e6eb7498781e852847fff4b460e",
       "model": "openai/gpt-oss-120b",
       "startedAt": "2026-12-03T03:29:39.044Z",
       "finishedAt": "2026-12-03T03:36:06.414Z",
@@ -489,7 +489,7 @@
     {
       "runFile": "evidence/benchmark/run-006-b3a.json",
       "runId": "006-b3a",
-      "gitCommit": "1e4433d8d1da9833a170b4e0f83050a07149d64e",
+      "gitCommit": "9d6332dd9c0922fe18eb48ed496d25d00c576535",
       "model": "openai/gpt-oss-120b",
       "startedAt": "2026-12-04T06:14:58.554Z",
       "finishedAt": "2026-12-04T06:19:40.188Z",

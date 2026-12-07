@@ -1,8 +1,8 @@
 {"stage": "fast-forward clone", "command": ["git", "fetch", "origin"]}
 From /home/kingghidorah/Documents/projects/bounties/alkawari
-   5cd5391..ee761e2  master     -> origin/master
-{"stage": "fast-forward clone", "command": ["git", "merge", "--ff-only", "ee761e2ee1a5ea446038f16e47dc3288e51a522e"]}
-Updating 5cd5391..ee761e2
+   a429172..4f238c8  master     -> origin/master
+{"stage": "fast-forward clone", "command": ["git", "merge", "--ff-only", "4f238c8327b576f7602f5691265fcfe4c47c1e9d"]}
+Updating a429172..4f238c8
 Fast-forward
  app/test/goalsConfigured.test.ts              |   5 +-
  docs/DEPLOY.md                                |  11 +-

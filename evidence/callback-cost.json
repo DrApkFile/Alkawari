@@ -2,7 +2,7 @@
   "kind": "callback-cost",
   "method": "Deployment 3: every transaction in evidence/proof.json sent to a chain's callback proxy that emitted an event from that chain's current executor (the prove-d3 runs: executed, refused and watch callbacks). Cost = the executor's ETH balance at the block before minus at the callback block, read over public RPC. The proxy charges the executor in the callback transaction.",
   "generatedAt": "2026-12-04T09:08:05.280Z",
-  "gitCommit": "b38ab117be257ebcaf4e26ebe76719c8c7505911",
+  "gitCommit": "1992c59952809f3a89f0c0e2b449c43d6246abfa",
   "deployment": 3,
   "chains": {
     "1301": {

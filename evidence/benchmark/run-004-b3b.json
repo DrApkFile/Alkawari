@@ -3,7 +3,7 @@
   "kind": "benchmark",
   "benchmarkVersion": 1,
   "freezeId": "v1",
-  "gitCommit": "be14082fdb6670b9b8c2c5b24a88aa17c0d861e1",
+  "gitCommit": "040e52a976f07e6eb7498781e852847fff4b460e",
   "gitDirty": false,
   "startedAt": "2026-12-03T03:29:39.044Z",
   "finishedAt": "2026-12-03T03:36:06.414Z",

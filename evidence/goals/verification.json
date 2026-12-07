@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-05T10:54:56.097987+00:00",
   "classification": "source verification; public goals deployment pending",
-  "sourceCommit": "f70c53f36b938c02b720301c2388622b98517166",
+  "sourceCommit": "f2dd10bd72f8c491df9afc5999c266650c014fed",
   "gate": "evidence/goals/gate-2026-12-05T10-38-03Z.json",
   "gatePassed": true,
   "passedCases": {
@@ -18,19 +18,19 @@
   "realPlannerCheck": {
     "path": "evidence/goals/planner-2026-12-05T10-14-44.042Z.json",
     "passed": true,
-    "sourceCommit": "302ef7e77be4cb63181ae1419fb26804d86b9b6c",
+    "sourceCommit": "e90379d1cbe2142529a346c98e4fef892bd0cc64",
     "plannerAndAppSourceMatchesGate": true
   },
   "realUsdcLocalForks": {
     "path": "evidence/goals/forks-2026-12-05T10-33-25Z.json",
     "passed": true,
-    "sourceCommit": "65927b2828cb72b21b1556f3e76c6ae10ec362cf",
+    "sourceCommit": "cc555738105bdc6c145a500f73de1fb892fd8caf",
     "contractSourceMatchesGate": true
   },
   "unsignedDeploymentSimulation": {
     "path": "evidence/goals/engine-simulation-2026-12-05T10-38-43Z.json",
     "passed": true,
-    "sourceCommit": "f70c53f36b938c02b720301c2388622b98517166"
+    "sourceCommit": "f2dd10bd72f8c491df9afc5999c266650c014fed"
   },
   "controlledBrowserScreenshot": {
     "path": "evidence/goals/controlled-goals-390.png",

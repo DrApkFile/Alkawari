@@ -1,5 +1,5 @@
 Mutation run 2026-12-02T02-50-26Z
-git commit: 29ffc7af1bcf9e85253fd41810d0389536111ec5
+git commit: e2cf05b383d910b45ec39b6983f2cc8d39e729f7
 contracts/src, test, script and foundry.toml clean at that commit: yes (checked before the run)
 forge: forge Version: 1.10.0
 command per mutant: forge test (whole suite, default profile; --fail-fast is not used: forge 1.10.0 exited 0 with 0 failures after cancelling suites on a failure)

@@ -70,7 +70,7 @@ Sent by the user with `scripts/prove-d3.sh` (logs `evidence/prove-d3-2026-12-03T
 | Owner re-approves 5 USDC | Unichain Sepolia | `0xef44fe0516f0d68cdb471ab43bf9c193df3fa081aa12970471fd75f6f8c5311f` | 69513671 | 38,325 | allowance 5,000,000 |
 
 - The three stops, all in the script, none on chain: run one (2026-12-03) read Unichain `ruleCount` 0 right after the rule's status-1 tx (RPC lag; reads now retry). Run two stopped reading the refusal reason: one `eth_getLogs` call over the whole range returned an error object that `jq` indexed as an array. Run three stopped at "Watched events for rule 3 is 2, expected 1": the count included the alert from the 5 USDC re-approval above, which is correct behaviour. Watch events are now matched by origin tx and value.
-- Every result below was re-checked read only by `bash scripts/prove-d3-check.sh` at git 3429778: `evidence/prove-d3-check-2026-12-04T07-04-42Z.log` (earlier passing checks from a dirty tree: `…T06-45-25Z.log`, `…T06-59-19Z.log`).
+- Every result below was re-checked read only by `bash scripts/prove-d3-check.sh` at git a5357a3: `evidence/prove-d3-check-2026-12-04T07-04-42Z.log` (earlier passing checks from a dirty tree: `…T06-45-25Z.log`, `…T06-59-19Z.log`).
 
 #### D3 leash and cross-chain run (2026-12-04)
 The payer sent 0.5 USDC to the owner three times on Base Sepolia. Each payment's Lasna reaction forwarded to both rule 1s: Base (paid in Base USDC) and Unichain (paid in Unichain USDC), each with 1 USDC a run and 2 a day. Each result's block and gas were read over RPC on 2026-12-04; trigger keys are shortened to their first 8 hex digits and printed in full in the check log.

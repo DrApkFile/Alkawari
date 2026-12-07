@@ -1,6 +1,6 @@
 {
   "startedAt": "2026-12-04T20:40:07.676809+00:00",
-  "sourceCommit": "146372b3414cbaf7bb13310d7dcd286293885e96",
+  "sourceCommit": "b6a298af1630505c7f19875955f3c8d7b9019029",
   "clone": "/home/kingghidorah/Documents/projects/bounties/alkawari/video/.hyperframes/gate-clone",
   "passed": true,
   "dependencies": "Copied installed lockfile-pinned dependencies; workspace symlinks resolve inside the clean clone",

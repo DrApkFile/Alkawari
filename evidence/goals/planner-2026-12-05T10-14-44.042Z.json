@@ -1,7 +1,7 @@
 {
   "classification": "real planner and chain RPC reads; controlled review requests; no signing or transactions",
   "checkedAt": "2026-12-05T10:14:44.043Z",
-  "sourceCommit": "302ef7e77be4cb63181ae1419fb26804d86b9b6c",
+  "sourceCommit": "e90379d1cbe2142529a346c98e4fef892bd0cc64",
   "trackedSourceDirty": false,
   "passed": true,
   "results": [

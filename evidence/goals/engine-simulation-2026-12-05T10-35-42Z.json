@@ -1,6 +1,6 @@
 {
   "classification": "unsigned RPC-fork simulation; no broadcast or keystore access",
-  "sourceCommit": "65927b2828cb72b21b1556f3e76c6ae10ec362cf",
+  "sourceCommit": "cc555738105bdc6c145a500f73de1fb892fd8caf",
   "command": [
     "forge",
     "script",

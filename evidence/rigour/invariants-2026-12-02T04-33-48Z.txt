@@ -1,5 +1,5 @@
 Invariant run 2026-12-02T04-33-48Z
-git commit: 59bb88494e6985ab1f6cc43ce23b19b92dfa6ee9
+git commit: 222322cfd029323dc8b0e2fb85edc9497e295e63
 forge: forge Version: 1.10.0
 command: FOUNDRY_PROFILE=deep forge test --match-path 'test/invariant/*' -vv
 

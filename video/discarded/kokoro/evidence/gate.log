@@ -1,8 +1,8 @@
 {"stage": "fast-forward clone", "command": ["git", "fetch", "origin"]}
 From /home/kingghidorah/Documents/projects/bounties/alkawari
-   146372b..405d563  master     -> origin/master
-{"stage": "fast-forward clone", "command": ["git", "merge", "--ff-only", "405d563e829fc6a599068bae9c2482d648f4c70c"]}
-Updating 146372b..405d563
+   b6a298a..faa1dff  master     -> origin/master
+{"stage": "fast-forward clone", "command": ["git", "merge", "--ff-only", "faa1dff3dc8e3f17d9bcafbd4886fa2582b1cbce"]}
+Updating b6a298a..faa1dff
 Fast-forward
  evidence/demo-video/gate-clean-clone.json          |   10 +
  evidence/demo-video/gate-clean-clone.log           | 1979 +++++++++++

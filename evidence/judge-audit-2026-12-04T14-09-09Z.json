@@ -1,7 +1,7 @@
 {
   "kind": "judge-audit",
   "baseUrl": "https://alkawari.vercel.app",
-  "gitCommit": "cad77c37cb818b71af402a874e52ca1f45a45175",
+  "gitCommit": "20b075c9accd0b7b2ef40233e7d9c00e576902a8",
   "startedAt": "2026-12-04T14:09:09.344Z",
   "finishedAt": "2026-12-04T14:11:25.879Z",
   "viewport": {

@@ -1,7 +1,7 @@
 {
   "classification": "real successful testnet receipts reconciled with before and after native balances",
   "checkedAt": "2026-12-05T14:27:32.971302+00:00",
-  "deploymentSourceCommit": "df60df3954be62c53fcdcbd958ba0407a1f40f47",
+  "deploymentSourceCommit": "22534cdc23dda992686da340f924701b27953c14",
   "transactions": [
     {
       "chainId": 5318007,

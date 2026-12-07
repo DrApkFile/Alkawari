@@ -31,6 +31,6 @@ Generated reports, audio measurements and full frames at every slot start and na
 
 The finished file passes ffprobe at exactly 130.000000 seconds, 1920 × 1080, 30 fps and 3,900 frames, with H.264 picture and AAC audio. Every picture timestamp matches the input. The encoded mix measures −16.06 LUFS and −1.88 dBTP. The first nine sections use speed 1.0; the closing section uses speed 1.1 and starts at 2:01.659, ending at 2:10. Full timings are in [the generated report](../../evidence/voiceover/REPORT.md).
 
-The full repository gate passed for source commit `405d563e829fc6a599068bae9c2482d648f4c70c` from the clean clone. Its working tree was clean before and after the run. The generated result and complete log are saved as `../../evidence/voiceover/gate.json` and `gate.log`.
+The full repository gate passed for source commit `faa1dff3dc8e3f17d9bcafbd4886fa2582b1cbce` from the clean clone. Its working tree was clean before and after the run. The generated result and complete log are saved as `../../evidence/voiceover/gate.json` and `gate.log`.
 
 This session has no audio-listening tool. The requested brand pronunciation is encoded directly as `ælkəwˈɑːɹi` (al-ka-WAH-ree), and the opening samples remain available for an auditory review. A listening review is not claimed.

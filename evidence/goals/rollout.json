@@ -1,7 +1,7 @@
 {
   "classification": "real testnet goals deployment, configuration and controlled public goals execution proven",
   "generatedAt": "2026-12-05T14:27:33.014078+00:00",
-  "deploymentSourceCommit": "df60df3954be62c53fcdcbd958ba0407a1f40f47",
+  "deploymentSourceCommit": "22534cdc23dda992686da340f924701b27953c14",
   "activationEvidence": "evidence/goals/deployment-2026-12-05T14-24-40.307Z.json",
   "balanceEvidence": "evidence/goals/balances-2026-12-05T14-25-58.377Z.json",
   "costEvidence": "evidence/goals/deployment-costs.json",
@@ -13,7 +13,7 @@
   "configurationGate": {
     "path": "evidence/goals/gate-2026-12-05T14-33-00Z.json",
     "passed": true,
-    "sourceCommit": "ee761e2ee1a5ea446038f16e47dc3288e51a522e",
+    "sourceCommit": "4f238c8327b576f7602f5691265fcfe4c47c1e9d",
     "passedCases": {
       "unit": 998,
       "contract": 198,
@@ -30,7 +30,7 @@
     "published": true,
     "verifiedAt": "2026-12-05T14:57:03.345615+00:00",
     "url": "https://alkawari.vercel.app/goals",
-    "sourceCommit": "a38a3e9f144db7af8c183986db08d39c188db36b",
+    "sourceCommit": "512d56fd3bbc522a3fb2f2c248464f0693bdbaa0",
     "vercelStatus": {
       "state": "success",
       "context": "Vercel",
@@ -44,7 +44,7 @@
     "fullAudit": {
       "passed": true,
       "path": "evidence/judge-audit-2026-12-05T14-57-53Z.json",
-      "sourceCommit": "7813642b85d985e1f4a348d5da5204d072f7241b",
+      "sourceCommit": "4b42ee84c85cf9627ff6863de54c3decffaba223",
       "earlierFailure": "evidence/judge-audit-2026-12-05T14-50-17Z.json",
       "warnings": [
         {
@@ -89,12 +89,12 @@
       "Unused proof-wallet and recipient funds remain in wallets whose keys are stored outside the repository"
     ],
     "latestRecheckAt": "2026-12-05T16:24:44.277Z",
-    "recheckSourceCommit": "39da6ff8a92d278361dc551ae3a2f0daa69f440f",
+    "recheckSourceCommit": "c0ef796188c40d3f7dd8cda44ce780f03f7ff8d5",
     "initialCaptureReport": "evidence/goals/live-proof/report-capture.json"
   },
   "liveProofReleaseGate": {
     "path": "evidence/goals/gate-2026-12-05T16-29-46Z.json",
-    "sourceCommit": "96f2dd9c7ef95f74a62fcbbe4645e95b35267960",
+    "sourceCommit": "35dd5bfbc4992823666bce0e7c4a9663628aed18",
     "passed": true,
     "passedCases": {
       "unit": 998,
@@ -111,7 +111,7 @@
     "published": true,
     "verifiedAt": "2026-12-05T16:48:54.483Z",
     "url": "https://alkawari.vercel.app/proof#income-to-goals-controlled-live-proof",
-    "sourceCommit": "60b916b39976f4432a241352a31607ca4f706bfc",
+    "sourceCommit": "61d01c2394ee584a273c51f877db25ef1903fa5b",
     "vercelStatus": {
       "state": "success",
       "description": "Deployment has completed",

@@ -1,6 +1,6 @@
 {
   "classification": "real hosted browser publication check; no injected wallet, mocked network or transactions",
-  "sourceCommit": "60b916b39976f4432a241352a31607ca4f706bfc",
+  "sourceCommit": "61d01c2394ee584a273c51f877db25ef1903fa5b",
   "url": "https://alkawari.vercel.app/proof#income-to-goals-controlled-live-proof",
   "checkedAt": "2026-12-05T16:48:48.310Z",
   "vercelStatus": {

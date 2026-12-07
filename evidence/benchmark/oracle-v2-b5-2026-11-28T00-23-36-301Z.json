@@ -3,7 +3,7 @@
   "benchmarkVersion": 2,
   "set": "b5",
   "notice": "Hand-written plans for every stage-1 IN_SCOPE item, run through verifyPlan and a fork test (approve, createRule, one synthetic trigger, the callback as the proxy, then the executor event and balance change) before any model run. No model was called.",
-  "gitCommit": "74a59895c29a966705dc61925018e866df29d247",
+  "gitCommit": "3e364fc802b8a07d322e8b1e8b506fbe09641b80",
   "gitDirty": true,
   "startedAt": "2026-11-28T00:23:36.301Z",
   "finishedAt": "2026-11-28T00:24:33.055Z",
